@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الرئيسية | FCAI — موقع المذاكرة</title>
+<meta name="description" content="شرح مبسط لكل مواد سنة أولى FCAI — كل الأفكار والنقاط محللة بأسلوب بسيط مع أمثلة وأسئلة امتحانات وفيديوهات.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+
+</head>
+<body data-subject="">
+<header class="topbar">
+  <a class="brand" href="index.html">📚 <span>FCAI</span> موقع المذاكرة</a>
+  <div class="top-actions">
+    <button id="fontMinus" title="تصغير الخط">أ−</button>
+    <button id="fontPlus" title="تكبير الخط">أ+</button>
+    <button id="themeBtn" title="تغيير المظهر">🌓 المظهر</button>
+  </div>
+</header>
+
+<main class="home">
+  <section class="hero">
+    <h1>ذاكر كل مواد سنة أولى FCAI<br>من مكان واحد — ببساطة 🎓</h1>
+    <p>شرح مبسط لكل فكرة ونقطة في المنهج، محلل من 784 ملف من الدرايف بتاعك — بأمثلة محلولة، وأسئلة امتحانات متكررة، وأخطاء شائعة، وفيديوهات يوتيوب تشوفها من هنا.</p>
+    <div class="hero-search">
+      <input id="searchBox" type="search" placeholder="ابحث عن موضوع… مثلاً: كيرشوف، النهايات، المغالطات" aria-label="ابحث في الموقع">
+      <div id="searchResults" class="search-results"></div>
+    </div>
+    <div class="hero-stats">
+      <span><strong>12</strong> مادة</span>
+      <span><strong>784</strong> ملف محلل</span>
+      <span><strong>976</strong> موضوع مشروح</span>
+    </div>
+  </section>
+  <section class="how">
+    <h2>إزاي تذاكر من هنا؟</h2>
+    <ol>
+      <li>اختار المادة، وامشي مع الفهرس بالترتيب — كل قسم مبني على اللي قبله.</li>
+      <li>اقرأ «الفكرة ببساطة» الأول، وبعدين المثال المحلول، وبعدين جرّب تحل بنفسك.</li>
+      <li>علّم كل قسم خلصته ✅ — تقدّمك بيتحفظ على جهازك وبيظهر هنا.</li>
+      <li>قبل الامتحان راجع قسم «أنماط الامتحانات» والأسئلة المتكررة في آخر كل مادة.</li>
+    </ol>
+  </section>
+  <section class="cards"><a class="card" href="subjects/math0.html" style="--sc:#2563eb" data-name="ماث زيرو Math 0 — أساسيات الرياضيات">
+    <span class="card-ic" style="background:#2563eb">م</span>
+    <h3>ماث زيرو</h3>
+    <p class="card-en">Math 0 — أساسيات الرياضيات</p>
+    <p class="card-desc">المجموعات، المتباينات، الأعداد المركبة، المصفوفات، كثيرات الحدود، المتتابعات، ذات الحدين.</p>
+    <span class="card-meta">59 ملف في الدرايف • 15 قسم شرح</span>
+    <span class="card-progress" data-subject="math0"></span>
+  </a>
+<a class="card" href="subjects/math1.html" style="--sc:#0891b2" data-name="ماث 1 Math 1 — التفاضل والتكامل">
+    <span class="card-ic" style="background:#0891b2">م</span>
+    <h3>ماث 1</h3>
+    <p class="card-en">Math 1 — التفاضل والتكامل</p>
+    <p class="card-desc">الدوال، النهايات والاتصال، الاشتقاق وتطبيقاته، التكامل بأنواعه.</p>
+    <span class="card-meta">77 ملف في الدرايف • 14 قسم شرح</span>
+    <span class="card-progress" data-subject="math1"></span>
+  </a>
+<a class="card" href="subjects/physics1.html" style="--sc:#7c3aed" data-name="فيزياء 1 Physics 1 — ميكانيكا وحرارة">
+    <span class="card-ic" style="background:#7c3aed">ف</span>
+    <h3>فيزياء 1</h3>
+    <p class="card-en">Physics 1 — ميكانيكا وحرارة</p>
+    <p class="card-desc">الحركة والقوى والطاقة، الحرارة والديناميكا الحرارية، وتجارب المعمل الثماني.</p>
+    <span class="card-meta">76 ملف في الدرايف • 18 قسم شرح</span>
+    <span class="card-progress" data-subject="physics1"></span>
+  </a>
+<a class="card" href="subjects/electronics.html" style="--sc:#dc2626" data-name="إلكترونيات Electronics — الدوائر الكهربية">
+    <span class="card-ic" style="background:#dc2626">إ</span>
+    <h3>إلكترونيات</h3>
+    <p class="card-en">Electronics — الدوائر الكهربية</p>
+    <p class="card-desc">كيرشوف، ثيفينين ونورتون، دوائر AC، الدايود والترانزستور، الأوب أمب.</p>
+    <span class="card-meta">143 ملف في الدرايف • 18 قسم شرح</span>
+    <span class="card-progress" data-subject="electronics"></span>
+  </a>
+<a class="card" href="subjects/it-basics.html" style="--sc:#059669" data-name="أساسيات تكنولوجيا المعلومات IT Basics — IT101">
+    <span class="card-ic" style="background:#059669">أ</span>
+    <h3>أساسيات تكنولوجيا المعلومات</h3>
+    <p class="card-en">IT Basics — IT101</p>
+    <p class="card-desc">مكونات الحاسوب، أنظمة العد، الجبر البولياني، الخوارزميات، لغة C، الإنترنت.</p>
+    <span class="card-meta">76 ملف في الدرايف • 9 قسم شرح</span>
+    <span class="card-progress" data-subject="it-basics"></span>
+  </a>
+<a class="card" href="subjects/english1.html" style="--sc:#d97706" data-name="لغة إنجليزية 1 English 1">
+    <span class="card-ic" style="background:#d97706">ل</span>
+    <h3>لغة إنجليزية 1</h3>
+    <p class="card-en">English 1</p>
+    <p class="card-desc">Idioms، قواعد الجمل، Subject-Verb Agreement، القراءة والكتابة والترقيم.</p>
+    <span class="card-meta">102 ملف في الدرايف • 22 قسم شرح</span>
+    <span class="card-progress" data-subject="english1"></span>
+  </a>
+<a class="card" href="subjects/ob.html" style="--sc:#db2777" data-name="سلوكيات الهيئات Organizational Behavior">
+    <span class="card-ic" style="background:#db2777">س</span>
+    <h3>سلوكيات الهيئات</h3>
+    <p class="card-en">Organizational Behavior</p>
+    <p class="card-desc">الإدراك والشخصية، التعلّم، القيم والاتجاهات، الدافعية والرضا الوظيفي.</p>
+    <span class="card-meta">53 ملف في الدرايف • 30 قسم شرح</span>
+    <span class="card-progress" data-subject="ob"></span>
+  </a>
+<a class="card" href="subjects/communication.html" style="--sc:#4f46e5" data-name="التواصل الشخصي Interpersonal Communication">
+    <span class="card-ic" style="background:#4f46e5">ا</span>
+    <h3>التواصل الشخصي</h3>
+    <p class="card-en">Interpersonal Communication</p>
+    <p class="card-desc">نماذج الاتصال، الإنصات، لغة الجسد، إدارة الصراع، الاتصال الرقمي.</p>
+    <span class="card-meta">14 ملف في الدرايف • 15 قسم شرح</span>
+    <span class="card-progress" data-subject="communication"></span>
+  </a>
+<a class="card" href="subjects/scientific-thinking.html" style="--sc:#0d9488" data-name="التفكير العلمي Scientific Thinking">
+    <span class="card-ic" style="background:#0d9488">ا</span>
+    <h3>التفكير العلمي</h3>
+    <p class="card-en">Scientific Thinking</p>
+    <p class="card-desc">المنهج العلمي، المنطق، المغالطات المنطقية، التفكير الناقد.</p>
+    <span class="card-meta">41 ملف في الدرايف • 11 قسم شرح</span>
+    <span class="card-progress" data-subject="scientific-thinking"></span>
+  </a>
+<a class="card" href="subjects/societal-issues.html" style="--sc:#65a30d" data-name="قضايا مجتمعية Societal Issues">
+    <span class="card-ic" style="background:#65a30d">ق</span>
+    <h3>قضايا مجتمعية</h3>
+    <p class="card-en">Societal Issues</p>
+    <p class="card-desc">حقوق الإنسان، الفساد، الزيادة السكانية والتنمية.</p>
+    <span class="card-meta">50 ملف في الدرايف • 33 قسم شرح</span>
+    <span class="card-progress" data-subject="societal-issues"></span>
+  </a>
+<a class="card" href="subjects/islamic-culture.html" style="--sc:#0e7490" data-name="ثقافة إسلامية وعامة Islamic Culture">
+    <span class="card-ic" style="background:#0e7490">ث</span>
+    <h3>ثقافة إسلامية وعامة</h3>
+    <p class="card-en">Islamic Culture</p>
+    <p class="card-desc">الحضارة الإسلامية، وثيقة المدينة، أخلاقيات المهنة ومهندس الحاسبات.</p>
+    <span class="card-meta">65 ملف في الدرايف • 17 قسم شرح</span>
+    <span class="card-progress" data-subject="islamic-culture"></span>
+  </a>
+<a class="card" href="subjects/drawing.html" style="--sc:#b45309" data-name="الرسم باليد Freehand Drawing">
+    <span class="card-ic" style="background:#b45309">ا</span>
+    <h3>الرسم باليد</h3>
+    <p class="card-en">Freehand Drawing</p>
+    <p class="card-desc">أساسيات فن الرسم، التظليل، المنظور، التكوين، رسم الطبيعة الصامتة.</p>
+    <span class="card-meta">28 ملف في الدرايف • 11 قسم شرح</span>
+    <span class="card-progress" data-subject="drawing"></span>
+  </a></section>
+</main>
+<footer class="site-footer">
+  <p>موقع مذاكرة شخصي — الشرح تلخيص مبسط من ملفات منهج FCAI سنة أولى (784 ملف). بالتوفيق والامتياز 🎓</p>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>
