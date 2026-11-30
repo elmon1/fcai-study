@@ -1,0 +1,1891 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إلكترونيات | FCAI — موقع المذاكرة</title>
+<meta name="description" content="شرح مبسط لكل مواد سنة أولى FCAI — كل الأفكار والنقاط محللة بأسلوب بسيط مع أمثلة وأسئلة امتحانات وفيديوهات.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body data-subject="electronics">
+<header class="topbar">
+  <a class="brand" href="../index.html">📚 <span>FCAI</span> موقع المذاكرة</a>
+  <div class="top-actions">
+    <button id="fontMinus" title="تصغير الخط">أ−</button>
+    <button id="fontPlus" title="تكبير الخط">أ+</button>
+    <button id="themeBtn" title="تغيير المظهر">🌓 المظهر</button>
+  </div>
+</header>
+
+<main class="subject-page">
+  <nav class="crumbs"><a href="../index.html">الرئيسية</a> ← إلكترونيات</nav>
+  <div class="subject-head" style="--sc:#dc2626">
+    <h1>إلكترونيات</h1>
+    <p class="en">Electronics — الدوائر الكهربية</p>
+    <p class="sub-desc">كيرشوف، ثيفينين ونورتون، دوائر AC، الدايود والترانزستور، الأوب أمب.</p>
+    <div class="progress-wrap"><div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div><span id="progressText"></span></div>
+  </div>
+  <div class="layout">
+    <aside class="toc" id="toc">
+      <h3>فهرس المادة</h3>
+      <ul><li class="toc-l1"><a href="#إلكترونيات-Electric-Electronic-Circuits-⚡">إلكترونيات — Electric &amp; Electronic Circuits ⚡</a></li>
+<li class="toc-l2"><a href="#1-خريطة-المادة-الترتيب-المنطقي-للمذاكرة">1) خريطة المادة — الترتيب المنطقي للمذاكرة</a></li>
+<li class="toc-l2"><a href="#2-الملفات-اللي-اتراجعت-وكل-ملف-استفدنا-منه-بإيه">2) الملفات اللي اتراجعت — وكل ملف استفدنا منه بإيه</a></li>
+<li class="toc-l3"><a href="#أ-الشباتر-الأساسية-نص-كامل-اتقرأت-كلها">أ) الشباتر الأساسية (نص كامل — اتقرأت كلها)</a></li>
+<li class="toc-l3"><a href="#ب-الملخصات-والشيتات">ب) الملخصات والشيتات</a></li>
+<li class="toc-l3"><a href="#ج-بنوك-الأسئلة">ج) بنوك الأسئلة</a></li>
+<li class="toc-l3"><a href="#د-الامتحانات-ميد-وفاينل">د) الامتحانات (ميد وفاينل)</a></li>
+<li class="toc-l3"><a href="#هـ-المحاضرات">هـ) المحاضرات</a></li>
+<li class="toc-l3"><a href="#و-ملفات-لم-يُستخرج-نصها-ولماذا">و) ملفات لم يُستخرج نصها — ولماذا</a></li>
+<li class="toc-l2"><a href="#3-شابتر-1-العناصر-والخصائص-Elements-and-Properties">3) شابتر 1 — العناصر والخصائص (Elements and Properties)</a></li>
+<li class="toc-l3"><a href="#3-1-التيار-والجهد-الفكرة-من-الأول">3.1 التيار والجهد — الفكرة من الأول</a></li>
+<li class="toc-l3"><a href="#3-2-مصادر-DC">3.2 مصادر DC</a></li>
+<li class="toc-l3"><a href="#3-3-تصنيف-المواد">3.3 تصنيف المواد</a></li>
+<li class="toc-l3"><a href="#3-4-العناصر-السلبية-R-و-L-و-C-جدول-المقارنة-الأهم-في-الشابتر">3.4 العناصر السلبية R و L و C — جدول المقارنة الأهم في الشابتر</a></li>
+<li class="toc-l3"><a href="#3-5-القدرة-والطاقة">3.5 القدرة والطاقة</a></li>
+<li class="toc-l3"><a href="#3-6-مسائل-شابتر-1-اللي-لازم-تعرف-تحلها-من-الشيت-والكتاب">3.6 مسائل شابتر 1 اللي لازم تعرف تحلها (من الشيت والكتاب)</a></li>
+<li class="toc-l2"><a href="#4-شابتر-2-القوانين-الأساسية-Fundamental-Laws">4) شابتر 2 — القوانين الأساسية (Fundamental Laws)</a></li>
+<li class="toc-l3"><a href="#4-1-التوالي-والتوازي-القواعد-الذهبية">4.1 التوالي والتوازي — القواعد الذهبية</a></li>
+<li class="toc-l3"><a href="#4-2-مقسّم-الجهد-ومقسّم-التيار">4.2 مقسّم الجهد ومقسّم التيار</a></li>
+<li class="toc-l3"><a href="#4-3-قانون-أوم-وقوانين-كيرشوف">4.3 قانون أوم وقوانين كيرشوف</a></li>
+<li class="toc-l3"><a href="#4-4-تحويل-نجمة-دلتا-Star-Delta">4.4 تحويل نجمة/دلتا (Star–Delta)</a></li>
+<li class="toc-l3"><a href="#4-5-تحليل-الشبكات-Mesh-Analysis-تيارات-الحلقات">4.5 تحليل الشبكات Mesh Analysis (تيارات الحلقات)</a></li>
+<li class="toc-l3"><a href="#4-6-تحليل-العقد-Nodal-Analysis-جهود-العقد">4.6 تحليل العقد Nodal Analysis (جهود العقد)</a></li>
+<li class="toc-l3"><a href="#4-7-متى-تستخدم-Mesh-ومتى-Nodal">4.7 متى تستخدم Mesh ومتى Nodal؟</a></li>
+<li class="toc-l3"><a href="#4-8-مسائل-شابتر-2-من-الكتاب-والشيتات">4.8 مسائل شابتر 2 (من الكتاب والشيتات)</a></li>
+<li class="toc-l2"><a href="#5-شابتر-3-نظريات-الدوائر-Circuit-Theorems">5) شابتر 3 — نظريات الدوائر (Circuit Theorems)</a></li>
+<li class="toc-l3"><a href="#5-1-مبدأ-التراكب-Superposition">5.1 مبدأ التراكب Superposition</a></li>
+<li class="toc-l3"><a href="#5-2-ثيفينين-Thevenin-النظرية-الأهم-في-المادة">5.2 ثيفينين Thevenin — النظرية الأهم في المادة</a></li>
+<li class="toc-l3"><a href="#5-3-نورتون-Norton-الوجه-التاني-لثيفينين">5.3 نورتون Norton — الوجه التاني لثيفينين</a></li>
+<li class="toc-l3"><a href="#5-4-أقصى-نقل-للقدرة-Maximum-Power-Transfer">5.4 أقصى نقل للقدرة Maximum Power Transfer</a></li>
+<li class="toc-l3"><a href="#5-5-مسائل-شابتر-3-اللي-بتتكرر-في-الامتحانات">5.5 مسائل شابتر 3 اللي بتتكرر في الامتحانات</a></li>
+<li class="toc-l2"><a href="#6-شابتر-4-أساسيات-التيار-المتردد-AC-Fundamentals">6) شابتر 4 — أساسيات التيار المتردد AC Fundamentals</a></li>
+<li class="toc-l3"><a href="#6-1-يعني-إيه-AC">6.1 يعني إيه AC؟</a></li>
+<li class="toc-l3"><a href="#6-2-القيمة-المتوسطة-Average-Value">6.2 القيمة المتوسطة Average Value</a></li>
+<li class="toc-l3"><a href="#6-3-القيمة-الفعالة-RMS-الأهم-في-الشابتر">6.3 القيمة الفعالة RMS — الأهم في الشابتر</a></li>
+<li class="toc-l3"><a href="#6-4-سلوك-العناصر-السلبية-في-AC-جدول-الحفظ">6.4 سلوك العناصر السلبية في AC — جدول الحفظ</a></li>
+<li class="toc-l3"><a href="#6-5-المعاوقة-Impedance-والسماحية-Admittance">6.5 المعاوقة Impedance والسماحية Admittance</a></li>
+<li class="toc-l3"><a href="#6-6-مسائل-شابتر-4-من-الكتاب">6.6 مسائل شابتر 4 (من الكتاب)</a></li>
+<li class="toc-l2"><a href="#7-شابتر-5-تحليل-الطور-Phasor-Analysis">7) شابتر 5 — تحليل الطور Phasor Analysis</a></li>
+<li class="toc-l3"><a href="#7-1-يعني-إيه-Phasor">7.1 يعني إيه Phasor؟</a></li>
+<li class="toc-l3"><a href="#7-2-دوائر-RLC-على-التوالي">7.2 دوائر RLC على التوالي</a></li>
+<li class="toc-l3"><a href="#7-3-دوائر-RLC-على-التوازي-وهنا-السماحية-أسهل">7.3 دوائر RLC على التوازي — وهنا السماحية أسهل</a></li>
+<li class="toc-l3"><a href="#7-4-ثيفينين-ونورتون-في-دوائر-AC">7.4 ثيفينين ونورتون في دوائر AC</a></li>
+<li class="toc-l2"><a href="#8-شابتر-6-القدرة-في-دوائر-AC-ومعامل-القدرة">8) شابتر 6 — القدرة في دوائر AC ومعامل القدرة</a></li>
+<li class="toc-l3"><a href="#8-1-القدرة-اللحظية-Instantaneous-Power">8.1 القدرة اللحظية Instantaneous Power</a></li>
+<li class="toc-l3"><a href="#8-2-أنواع-القدرة-احفظ-الفروق-دي-كويس">8.2 أنواع القدرة — احفظ الفروق دي كويس</a></li>
+<li class="toc-l3"><a href="#8-3-معامل-القدرة-Power-Factor-3-تعريفات-لنفس-الحاجة">8.3 معامل القدرة Power Factor — 3 تعريفات لنفس الحاجة</a></li>
+<li class="toc-l3"><a href="#8-4-تحسين-معامل-القدرة-بالمكثف-الثابت-Static-Capacitor">8.4 تحسين معامل القدرة بالمكثف الثابت Static Capacitor</a></li>
+<li class="toc-l2"><a href="#9-شابتر-7-الدايود-والترانزستور-PN-Diodes-and-Transistors">9) شابتر 7 — الدايود والترانزستور (PN, Diodes and Transistors)</a></li>
+<li class="toc-l3"><a href="#9-1-وصلة-PN-والانحياز">9.1 وصلة PN والانحياز</a></li>
+<li class="toc-l3"><a href="#9-2-المقوّمات-Rectifiers-أهم-تطبيقات-الدايود">9.2 المقوّمات Rectifiers — أهم تطبيقات الدايود</a></li>
+<li class="toc-l3"><a href="#9-3-الترانزستور-ثنائي-القطبية-BJT">9.3 الترانزستور ثنائي القطبية BJT</a></li>
+<li class="toc-l2"><a href="#10-شابتر-8-مضخم-العمليات-Op-Amp">10) شابتر 8 — مضخم العمليات Op-Amp</a></li>
+<li class="toc-l3"><a href="#10-1-إيه-هو-الـ-Op-Amp">10.1 إيه هو الـ Op-Amp؟</a></li>
+<li class="toc-l3"><a href="#10-2-الـ-Op-Amp-المثالي-قيدان-ذهبيان">10.2 الـ Op-Amp المثالي — قيدان ذهبيان</a></li>
+<li class="toc-l3"><a href="#10-3-الدوائر-الأساسية-احفظ-معادلات-الكسب-دي">10.3 الدوائر الأساسية — احفظ معادلات الكسب دي</a></li>
+<li class="toc-l2"><a href="#11-أنظمة-الأعداد-والجبر-البولياني-من-الـ-PPTX-والمحاضرات">11) أنظمة الأعداد والجبر البولياني (من الـ PPTX والمحاضرات)</a></li>
+<li class="toc-l3"><a href="#11-1-أنظمة-الأعداد-Number-Systems">11.1 أنظمة الأعداد Number Systems</a></li>
+<li class="toc-l3"><a href="#11-2-الجبر-البولياني-والبوابات-المنطقية-Boolean-Algebra">11.2 الجبر البولياني والبوابات المنطقية Boolean Algebra</a></li>
+<li class="toc-l2"><a href="#12-أسئلة-تدريبية-بإجاباتها-من-الشيتات-والامتحانات-الفعلية">12) أسئلة تدريبية بإجاباتها (من الشيتات والامتحانات الفعلية)</a></li>
+<li class="toc-l3"><a href="#أ-أساسيات-ش1">أ) أساسيات (ش1)</a></li>
+<li class="toc-l3"><a href="#ب-دوائر-DC-ش2-ش3">ب) دوائر DC (ش2–ش3)</a></li>
+<li class="toc-l3"><a href="#ج-AC-ش4-ش6">ج) AC (ش4–ش6)</a></li>
+<li class="toc-l3"><a href="#د-إلكترونيات-ش7-ش8">د) إلكترونيات (ش7–ش8)</a></li>
+<li class="toc-l3"><a href="#هـ-أسئلة-صح-خطأ-من-ملخص-Floyd-الدايودات">هـ) أسئلة صح/خطأ (من ملخص Floyd — الدايودات)</a></li>
+<li class="toc-l2"><a href="#13-أنماط-الامتحانات-المواضيع-الأكثر-تكراراً">13) أنماط الامتحانات — المواضيع الأكثر تكراراً</a></li>
+<li class="toc-l3"><a href="#ميد-1-DC-شباتر-1-3-من-امتحانات-2021-2025">ميد 1 (DC — شباتر 1–3) — من امتحانات 2021–2025</a></li>
+<li class="toc-l3"><a href="#ميد-2-AC-شباتر-4-6-من-امتحانات-2022-2025">ميد 2 (AC — شباتر 4–6) — من امتحانات 2022–2025</a></li>
+<li class="toc-l3"><a href="#فاينل-كل-المنهج-من-امتحانات-2019-2024">فاينل (كل المنهج) — من امتحانات 2019–2024</a></li>
+<li class="toc-l3"><a href="#توزيع-المذاكرة-المقترح-حسب-وزن-الامتحان">توزيع المذاكرة المقترح حسب وزن الامتحان</a></li>
+<li class="toc-l2"><a href="#14-أخطاء-شائعة-تجنبها">14) أخطاء شائعة — تجنبها</a></li>
+<li class="toc-l2"><a href="#15-مصطلحات-إنجليزي-عربي-احفظها">15) مصطلحات إنجليزي/عربي — احفظها</a></li>
+<li class="toc-l2"><a href="#16-مواضيع-بحث-على-يوتيوب-للفهم-ابحث-بالعناوين-دي-بدون-روابط-مخترعة">16) مواضيع بحث على يوتيوب للفهم (ابحث بالعناوين دي — بدون روابط مخترعة)</a></li>
+<li class="toc-l2"><a href="#17-خطة-مذاكرة-مقترحة-10-12-يوم-ساعة-ونص-لساعتين-في-اليوم">17) خطة مذاكرة مقترحة (10–12 يوم — ساعة ونص لساعتين في اليوم)</a></li>
+<li class="toc-l2"><a href="#18-المصادر">18) المصادر</a></li></ul>
+      <a class="toc-videos" href="#videos">🎥 فيديوهات الشرح</a>
+    </aside>
+    <article class="content" id="content"><h1 id="إلكترونيات-Electric-Electronic-Circuits-⚡"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="electronics:إلكترونيات-Electric-Electronic-Circuits-⚡" aria-label="تمت مذاكرة هذا القسم"></label> إلكترونيات — Electric &amp; Electronic Circuits ⚡</h1><blockquote>
+<p>ملخص شرح مبسط وشامل لمادة إلكترونيات — سنة أولى FCAI
+المصدر: كل ملفات فولدر «إلكترونيات» على Google Drive (143 ملف) — الكتاب الجامعي
+«Electric &amp; Electronic Circuits: Fundamental» تأليف أ.د. أحمد عبد الحافظ (جامعة أسيوط، 2022)،
+والمحاضرات والشيتات وبنوك الأسئلة وامتحانات الميد والفاينل (2019–2025).
+القائمون بالتدريس: أ.د/ أحمد عبد المالك عبد الحافظ، أ.د/ حمدي أحمد محمد زيدان،
+د/ شيماء عدلي، د/ ريهام رمضان، د/ علاء فرح، د/ محمود.
+الكتابان المرجعيان: Nilsson &amp; Riedel (الطبعة 10) و Alexander &amp; Sadiku (الطبعة 4).</p>
+</blockquote>
+<hr>
+<section class="videos" id="videos"><h2>🎥 فيديوهات شرح</h2><p class="muted">فيديوهات من يوتيوب تقدر تشوفها من هنا على طول — اختار الفيديو وابدأ.</p><div class="video-grid"><figure class="video"><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/eRRB-fYKykE" title="ما هي قوانين كيرشوف للتيار والجهد KCL و KVL؟ شرح بالعربي مع مثال محلول" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div><figcaption><strong>ما هي قوانين كيرشوف للتيار والجهد KCL و KVL؟ شرح بالعربي مع مثال محلول</strong><span>م. عماد مهدي (si-manual)</span><span class="v-topic">قوانين كيرشوف</span></figcaption></figure><figure class="video"><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/q-C2jH5LHj4" title="Norton's Theorem Explained Step by Step | GATE 2027 RA" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div><figcaption><strong>Norton's Theorem Explained Step by Step | GATE 2027 RA</strong><span>Locked In Labs</span><span class="v-topic">ثيفينين ونورتون</span></figcaption></figure></div></section><p class="yt-search">مش لاقي اللي بتدور عليه؟ <a href="https://www.youtube.com/results?search_query=%D8%B4%D8%B1%D8%AD%20%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%D8%A7%D8%AA" target="_blank" rel="noopener">ابحث على يوتيوب عن شرح إلكترونيات</a></p><h2 id="1-خريطة-المادة-الترتيب-المنطقي-للمذاكرة"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="electronics:1-خريطة-المادة-الترتيب-المنطقي-للمذاكرة" aria-label="تمت مذاكرة هذا القسم"></label> 1) خريطة المادة — الترتيب المنطقي للمذاكرة</h2><table>
+<thead>
+<tr>
+<th>الترتيب</th>
+<th>الشابتر</th>
+<th>الموضوع</th>
+<th>الامتحان اللي بييجي فيه</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><strong>Ch 1</strong></td>
+<td>العناصر والخصائص: تيار، جهد، قدرة، طاقة، R و L و C، كود ألوان المقاومات، مصادر مثالية وعملية، موصلات وأشباه موصلات وعوازل</td>
+<td>Mid 1 + Final</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Ch 2</strong></td>
+<td>القوانين الأساسية: توالي وتوازي، نجمة/دلتا، أوم، مقسّم الجهد والتيار، كيرشوف، Mesh و Nodal</td>
+<td>Mid 1 (الأساس كله) + Final</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Ch 3</strong></td>
+<td>نظريات الدوائر: التراكب، ثيفينين، نورتون، أقصى قدرة</td>
+<td>Mid 1 + Final</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Ch 4</strong></td>
+<td>أساسيات AC: الموجة الجيبية، المتوسط، RMS، سلوك R و L و C في AC، المعاوقة</td>
+<td>Mid 2 + Final</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Ch 5</strong></td>
+<td>تحليل الطور (Phasors): دوائر RLC توالي وتوازي، الرنين، ثيفينين/نورتون في AC</td>
+<td>Mid 2 + Final</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Ch 6</strong></td>
+<td>القدرة في AC: فعالة/غير فعالة/ظاهرية/مركبة، معامل القدرة وتحسينه</td>
+<td>Mid 2 + Final</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Ch 7</strong></td>
+<td>الدايود والترانزستور: PN junction، المقوّمات، BJT كمكبّر وكمفتاح</td>
+<td>Final</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Ch 8</strong></td>
+<td>مضخم العمليات Op-Amp: المثالي، العاكس وغير العاكس، الجامع، الفرقي</td>
+<td>Final</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>إضافي</strong></td>
+<td>أنظمة الأعداد (ثنائي/ثماني/ست عشري) والجبر البولياني والبوابات المنطقية</td>
+<td>Final (أسئلة MCQ)</td>
+</tr>
+</tbody></table>
+<p><strong>المنطق:</strong> DC الأول (شباتر 1–3) وبعدين AC (شباتر 4–6) وبعدين الإلكترونيات (شباتر 7–8).
+الأنظمة العددية والجبر البولياني موضوع مستقل — ذاكره في أي وقت قبل الفاينل.</p>
+<blockquote>
+<p>⚠️ <strong>تنبيه مهم جداً (من صورة «1 تنبيه مهم» في الدرايف):</strong> امتحانات الميد بتاعة كلية
+هندسة موجودة في الدرايف لأنهم <strong>نفس المنهج ونفس محتوى الامتحان</strong>، لكن أهم فرق إن
+<strong>امتحان كلية حاسبات بيكون كله MCQ — مفيش مقالي</strong>. يعني ذاكر مسائل هندسة للفهم،
+لكن درّب نفسك على صيغة الاختيار من متعدد.</p>
+</blockquote>
+<hr>
+<details class="inventory"><summary><span id="2-الملفات-اللي-اتراجعت-وكل-ملف-استفدنا-منه-بإيه"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="electronics:2-الملفات-اللي-اتراجعت-وكل-ملف-استفدنا-منه-بإيه" aria-label="تمت مذاكرة هذا القسم"></label> 2) الملفات اللي اتراجعت — وكل ملف استفدنا منه بإيه</span> <span class="inv-hint">جدول المصادر — اضغط لعرضه</span></summary><div class="inv-body"></div></details><h3 id="أ-الشباتر-الأساسية-نص-كامل-اتقرأت-كلها"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="electronics:أ-الشباتر-الأساسية-نص-كامل-اتقرأت-كلها" aria-label="تمت مذاكرة هذا القسم"></label> أ) الشباتر الأساسية (نص كامل — اتقرأت كلها)</h3><table>
+<thead>
+<tr>
+<th>الملف</th>
+<th>المحتوى المستفاد</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Chapter_1_.pdf</code> + <code>Chapter_1.pdf</code> (نسختان من شابتر 1)</td>
+<td>كل مفاهيم شابتر 1 + 24 مسألة تدريبية</td>
+</tr>
+<tr>
+<td><code>Chapter_2.pdf</code> + <code>Ch.2.pdf</code></td>
+<td>توالي/توازي، نجمة/دلتا، أوم، كيرشوف، Mesh/Nodal + مسائل</td>
+</tr>
+<tr>
+<td><code>Chapter 3.pdf</code> + <code>Ch.3.pdf Theorems</code></td>
+<td>التراكب وثيفينين ونورتون وأقصى قدرة + أمثلة محلولة بالأرقام</td>
+</tr>
+<tr>
+<td><code>Chapter_4.pdf</code> + <code>Ch.4 AC circuits</code></td>
+<td>تعريفات AC، المتوسط وRMS، سلوك العناصر، المعاوقة + 15 مسألة</td>
+</tr>
+<tr>
+<td><code>Chapter 5.pdf</code> + <code>Chapter 5</code> (نسخة)</td>
+<td>Phasors، RLC توالي/توازي، رنين، ثيفينين AC + مسائل</td>
+</tr>
+<tr>
+<td><code>chapter_8.pdf</code> + <code>Chapter_6.pdf</code></td>
+<td>Op-Amp (ش8) والقدرة ومعامل القدرة (ش6)</td>
+</tr>
+<tr>
+<td><code>Chapter_6.pdf</code> + <code>chapter 6.pdf</code></td>
+<td>القدرة اللحظية والمركبة ومعامل القدرة والتحسين بالمكثف</td>
+</tr>
+<tr>
+<td><code>Chapter_7.pdf</code> + <code>ch_7_حاسبات.pdf</code></td>
+<td>الدايود والترانزستور والمكبرات + أمثلة محلولة</td>
+</tr>
+<tr>
+<td><code>chapter8.pdf</code></td>
+<td>Op-Amp كامل (من كتاب Nilsson) + أمثلة تصميم</td>
+</tr>
+<tr>
+<td><code>DC Baiscs.pdf</code> / <code>AC Basics</code></td>
+<td>سلايدات أساسيات DC وAC (ممسوحة — مضمونها مكرر في ش1 وش4)</td>
+</tr>
+<tr>
+<td><code>Circuit theorems</code> / <code>Nodal and Mesh analysis.pdf</code> / <code>Problems on Nodal and Mesh.pdf</code></td>
+<td>ملخصات مركزة للنظريات والتحليل العقدي والشبكي (ممسوحة — مضمونها في ش2 وش3)</td>
+</tr>
+<tr>
+<td><code>Transistor</code></td>
+<td>سلايدات الترانزستور (ممسوحة — مضمونها في ش7)</td>
+</tr>
+<tr>
+<td><code>Introduction.pdf</code></td>
+<td>مقدمة الكتاب</td>
+</tr>
+<tr>
+<td><code>Title.pdf</code></td>
+<td>غلاف الكتاب وفهرسه — منه تأكدنا من أسماء الشباتر وترتيبها</td>
+</tr>
+<tr>
+<td><code>CD Material Electronics 1st year IT - أهلية.pdf</code> + <code>CD Material ... عام.pdf</code> (د. حمدي)</td>
+<td><strong>الكتاب الكامل 223 صفحة</strong> (نفس الشباتر 1–8) — مرجع شامل</td>
+</tr>
+<tr>
+<td><code>Prof. Mahrous.pdf</code> (469 صفحة، ممسوح)</td>
+<td>مرجع إضافي بنفس المنهج</td>
+</tr>
+</tbody></table>
+<h3 id="ب-الملخصات-والشيتات"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="electronics:ب-الملخصات-والشيتات" aria-label="تمت مذاكرة هذا القسم"></label> ب) الملخصات والشيتات</h3><table>
+<thead>
+<tr>
+<th>الملف</th>
+<th>المستفاد</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>ملخص Chapter 1 كامل</code> / <code>ملخص Chapter 2 كامل</code> / <code>ملخص Chapter 3 كامل</code></td>
+<td>ملخصات مركزة للشباتر 1–3 (ممسوحة — مضمونها مغطى من الشباتر نفسها)</td>
+</tr>
+<tr>
+<td><code>Chapter 1 شرح و شيت</code></td>
+<td>شرح ش1 + شيت</td>
+</tr>
+<tr>
+<td><code>sheet 1.pdf</code> + <code>sheet 1 answers.pdf</code> + <code>sheet 1 &amp;&amp; answers.pdf</code></td>
+<td>شيت 1 = مسائل ش1 (تيار/شحنة/طاقة/مقاومة/كود ألوان)</td>
+</tr>
+<tr>
+<td><code>sheet 2.pdf</code> + <code>sheet 2 answers.pdf</code> + <code>sheet 2 &amp;&amp; answers.pdf</code></td>
+<td>شيت 2 = مسائل ش2 (كيرشوف/Mesh/Nodal)</td>
+</tr>
+<tr>
+<td><code>sheet 3.pdf</code></td>
+<td>شيت 3 = مسائل النظريات</td>
+</tr>
+<tr>
+<td><code>sheet 4</code> + <code>sheet 4 &amp;&amp; answers (ac).pdf</code></td>
+<td>شيت 4 = مسائل AC</td>
+</tr>
+<tr>
+<td><code>Sheet 5 answers</code></td>
+<td>إجابات شيت 5</td>
+</tr>
+<tr>
+<td><code>section 1 AC circuits.pdf</code></td>
+<td>سكشن AC</td>
+</tr>
+<tr>
+<td><code>Sheet_Electronics__</code></td>
+<td>ملخص Floyd عن الدايودات وتطبيقاتها: نماذج الدايود، المقومات، PIV، التموج، الفلاتر، المنظمات، المحددات والمثبتات، مضاعفات الجهد + أسئلة صح/خطأ واختيار من متعدد</td>
+</tr>
+<tr>
+<td><code>Diode_Sheet_Answers.pdf</code></td>
+<td>إجابات شيت الدايود</td>
+</tr>
+<tr>
+<td><code>Transistor_Sheet_Electroincs_أهلية</code> + <code>sheet transistor_حاسبات عام</code></td>
+<td>شيتات الترانزستور (BJT: انحياز، β، خط الحمل، مكبر، مفتاح)</td>
+</tr>
+<tr>
+<td><code>Electric_Circuits_Sheet_1..4.pdf</code> (د. حمدي)</td>
+<td>4 شيتات منظمة: أساسيات، عناصر، تحليل، AC</td>
+</tr>
+<tr>
+<td><code>Formative Assessment-01.pdf</code> (د. حمدي)</td>
+<td>تقييم تكويني</td>
+</tr>
+</tbody></table>
+<h3 id="ج-بنوك-الأسئلة"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="electronics:ج-بنوك-الأسئلة" aria-label="تمت مذاكرة هذا القسم"></label> ج) بنوك الأسئلة</h3><table>
+<thead>
+<tr>
+<th>الملف</th>
+<th>المستفاد</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Circuits Test Bank</code> + <code>Circuits test bank (1).pdf</code> + <code>Circuits Test bank &amp;&amp; Answers.pdf</code></td>
+<td>بنك أسئلة MCQ شامل (تيار/شحنة، مقاومة، Req، جهد عقدي، ثيفينين...)</td>
+</tr>
+<tr>
+<td><code>Test bank answers.pdf</code> + <code>Another test bank answer.pdf</code></td>
+<td>إجابات البنوك</td>
+</tr>
+<tr>
+<td><code>بنك اسئلة اعداد دكتور احمد عبدالمالك.pdf</code></td>
+<td>بنك أسئلة د. أحمد عبد المالك</td>
+</tr>
+<tr>
+<td><code>بنك اسئله &quot;2&quot; متجاوب على أول 3 شباتر</code></td>
+<td>بنك مجاب على ش1–3</td>
+</tr>
+<tr>
+<td><code>تيست بنك الكترونكس.pdf</code></td>
+<td>بنك إلكترونيات عام</td>
+</tr>
+<tr>
+<td><code>اجابات أسئلة Chapter 3</code> / <code>اجابات أسئلة Chapter 4</code></td>
+<td>إجابات أسئلة ش3 وش4</td>
+</tr>
+<tr>
+<td><code>Revision ANS.pdf</code> (د. حافظ)</td>
+<td>مراجعة DC بصيغة MCQ مجابة</td>
+</tr>
+<tr>
+<td><code>Electric_Circuits_Quiz_1.pdf</code> (د. حمدي)</td>
+<td>كويز 1 (20 درجة): اتفاقية الإشارة السلبية، عابر المكثف، طاقة الملف، كود ألوان 5 نطاقات</td>
+</tr>
+</tbody></table>
+<h3 id="د-الامتحانات-ميد-وفاينل"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="electronics:د-الامتحانات-ميد-وفاينل" aria-label="تمت مذاكرة هذا القسم"></label> د) الامتحانات (ميد وفاينل)</h3><table>
+<thead>
+<tr>
+<th>الملف</th>
+<th>المستفاد</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Midterm #1 #2022..2025</code> + الإجابات</td>
+<td>ميد 1 كل سنة: DC كامل</td>
+</tr>
+<tr>
+<td><code>Midterm #2 #2022..2025</code> + الإجابات</td>
+<td>ميد 2 كل سنة: AC كامل</td>
+</tr>
+<tr>
+<td><code>Midterm Exam 2021</code> + <code>2021 Midterms.pdf</code> + الحلول</td>
+<td>ميد 2021 (Google Form MCQ)</td>
+</tr>
+<tr>
+<td><code>Midterm Answers 2021 &amp; 2022</code></td>
+<td>إجابات ميد 2021/2022</td>
+</tr>
+<tr>
+<td><code>midterm Circuit Exam 2023 Aref+Alaa.pdf</code></td>
+<td>ميد 2023</td>
+</tr>
+<tr>
+<td><code>Mid 2023 أهلية_solution.pdf</code></td>
+<td>حل ميد 2023 (أهلية)</td>
+</tr>
+<tr>
+<td><code>Final 2019-Final 2020.pdf</code> + الإجابات</td>
+<td>فاينل 2019 و2020</td>
+</tr>
+<tr>
+<td><code>Final 2021_Final 2022.pdf</code> + إجابات 2021/2022</td>
+<td>فاينل 2021 و2022</td>
+</tr>
+<tr>
+<td><code>Final Exam 2023</code> (Google Form، 50 درجة)</td>
+<td>فاينل 2023 MCQ — شامل كل المنهج</td>
+</tr>
+<tr>
+<td><code>Final 2024.pdf</code> + <code>Final 2024 answer.pdf</code></td>
+<td>فاينل 2024</td>
+</tr>
+</tbody></table>
+<h3 id="هـ-المحاضرات"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="electronics:هـ-المحاضرات" aria-label="تمت مذاكرة هذا القسم"></label> هـ) المحاضرات</h3><table>
+<thead>
+<tr>
+<th>الملف</th>
+<th>المستفاد</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Lecture 1 circuit.pdf</code> + <code>Lecture 1</code> + نسخة</td>
+<td>محاضرة 1: عناصر ومفاهيم أساسية</td>
+</tr>
+<tr>
+<td><code>Lecture 2.pdf</code> (د. ريهام)</td>
+<td>محاضرة 2: المقاومات وكود الألوان</td>
+</tr>
+<tr>
+<td><code>Lecture 3.pdf</code> (د. ريهام)</td>
+<td>محاضرة 3: قوانين كيرشوف</td>
+</tr>
+<tr>
+<td><code>Lecture 4.pdf</code></td>
+<td>محاضرة 4</td>
+</tr>
+<tr>
+<td><code>Lecture 5/5b/5c</code> + <code>Lecture 5 circuit 1st 2023</code> (د. محمود ود. ريهام)</td>
+<td>محاضرة 5: Mesh/Nodal/Theorems — و<code>Lecture 5</code> (د. علاء فرح، 39 شريحة) فيها أمثلة Mesh وNodal وSupermesh وSupernode وحل MATLAB</td>
+</tr>
+<tr>
+<td><code>Lecture 6/6b</code> + <code>Lecture 6 circuit 1st 2023</code></td>
+<td>محاضرة 6: نظريات</td>
+</tr>
+<tr>
+<td><code>Lecture 7.pdf</code> + <code>Lecture 7 circuit 1st 2023</code> (د. ريهام)</td>
+<td>محاضرة 7: مراجعة MCQ على AC</td>
+</tr>
+<tr>
+<td><code>Lecture 8/8b</code> + <code>Lecture 8 circuit 1st 2023</code> (د. محمود)</td>
+<td>محاضرة 8: قدرة + دايودات</td>
+</tr>
+<tr>
+<td><code>Lecture 9.pdf</code></td>
+<td>محاضرة 9: مقومات وفلاتر</td>
+</tr>
+<tr>
+<td><code>Lecture 10/10b/10c</code></td>
+<td>محاضرة 10 (صور — مضمونها مراجعة)</td>
+</tr>
+<tr>
+<td><code>IT101_IT_Lecture 1+2+3 / 4+5+6 / 7 / 8+9+10</code></td>
+<td>محاضرات IT101: أساسيات حاسبات (هاردوير/سوفتوير/إنترنت) — <strong>مش إلكترونيات</strong>، بس موجودة في الفولدر</td>
+</tr>
+<tr>
+<td><code>The Number Systems.pptx</code> (36 شريحة)</td>
+<td>أنظمة الأعداد كاملة: تحويلات، عمليات، عدد الخانات</td>
+</tr>
+<tr>
+<td><code>Boolean Algebra and Circuits.pptx</code> (نسختان)</td>
+<td>الجبر البولياني: القوانين، دي مورجان، البوابات، Half Adder، جدول الحقيقة</td>
+</tr>
+<tr>
+<td><code>Basic Rules</code></td>
+<td>قواعد أساسية (ممسوح)</td>
+</tr>
+</tbody></table>
+<h3 id="و-ملفات-لم-يُستخرج-نصها-ولماذا"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="electronics:و-ملفات-لم-يُستخرج-نصها-ولماذا" aria-label="تمت مذاكرة هذا القسم"></label> و) ملفات لم يُستخرج نصها — ولماذا</h3><ul>
+<li><strong>5 فيديوهات MP4</strong> (<code>Chapter 2.mp4</code>، <code>chapter 3.mp4</code>، <code>Chapter 4.mp4</code>، <code>Chapter 5.mp4</code>، <code>Chapter 6.mp4</code>) + اختصار <code>فديو شرح Chapter 4</code>: فيديو لا يمكن تفريغه نصياً — سُجّلت عناوينها كمرجع للشرح (ش2–ش6).</li>
+<li><strong>صورة «1 تنبيه مهم 1.png»</strong>: اتقرأت بالعين — فيها التنبيه عن MCQ (انظر قسم 1).</li>
+<li><strong>صورة «Electronics MidTerm 6 Tests»</strong>: غلاف فيه QR code لاختبارات تفاعلية (6 اختبارات ميد، أسئلة د. أحمد عبد المالك، تصحيح تلقائي) — الاختبارات نفسها أونلاين مش ملف.</li>
+<li><strong>الكتب الكبيرة (لم تُنزَّل)</strong>: <code>Nilsson 10.pdf</code>، <code>Alexander &amp; Sadiku 4.pdf</code>، <code>Solutions Nilsson 10.pdf</code>، <code>Solutions Alexander &amp; Sadiku 4.pdf</code>، <code>Electrical_Circuit_Theory_and_Technology_2E.pdf</code> — كتب مرجعية ضخمة؛ محتواها مغطى أصلاً من شباتر الكتاب الجامعي (وشابتر 8 مأخوذ من Nilsson حرفياً).</li>
+<li><strong>ملفات ممسوحة ضوئياً (صور) لم ينجح استخراج نصها آلياً</strong>: الملخصات (ش1–3)، <code>DC Baiscs.pdf</code>، <code>AC Basics</code>، <code>Circuit theorems</code>، <code>Nodal and Mesh analysis.pdf</code>، <code>Transistor</code>، <code>chapter6_alt.pdf</code>، <code>ch7_alt.pdf</code>، معظم إجابات الميد والفاينل المكتوبة بخط اليد، <code>sheet 4</code>، <code>sheet 5 answers</code>، <code>sheet1/2 answers</code>، <code>testbank2_ch1_3</code>، <code>testbank_electronics</code>، <code>answers_ch3/ch4</code>، <code>prof_mahrous.pdf</code>، <code>file5.pdf</code>، <code>Basic Rules</code>، <code>chapter5_alt.pdf</code>، <code>midterm_exam_2022</code>، <code>final_2024</code>، <code>midterms_2021</code>. السبب: لا يوجد Tesseract على الجهاز، وOCR البديل (RapidOCR) كان بطيئاً جداً (~30–60 ثانية للصفحة) وجودته رديئة على السلايدات المصوّرة. <strong>لكن مضمونها غير ضائع</strong>: كل موضوع فيها موجود بنص نظيف في الشباتر أو الشيتات أو الامتحانات النصية — والملخص ده مبني على النسخ النصية الكاملة دي.</li>
+</ul>
+<blockquote>
+<p><strong>إجمالي التغطية: 143 ملف — اتنزّل واتفحص 130 ملف (كل الـ PDFs والـ PPTX والصور)،
+واتقرأ نصياً بالكامل ~70 ملف، والباقي ممسوح/فيديو/كتب مرجعية وسُجّل مضمونه من النسخ المطابقة.</strong></p>
+</blockquote>
+<hr>
+<hr>
+<h2 id="3-شابتر-1-العناصر-والخصائص-Elements-and-Properties"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="electronics:3-شابتر-1-العناصر-والخصائص-Elements-and-Properties" aria-label="تمت مذاكرة هذا القسم"></label> 3) شابتر 1 — العناصر والخصائص (Elements and Properties)</h2><h3 id="3-1-التيار-والجهد-الفكرة-من-الأول"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="electronics:3-1-التيار-والجهد-الفكرة-من-الأول" aria-label="تمت مذاكرة هذا القسم"></label> 3.1 التيار والجهد — الفكرة من الأول</h3><ul>
+<li><strong>التيار (Current, I):</strong> حركة الشحنة خلال موصل. <code>I = dQ/dt</code>، ولو التيار ثابت: <code>I = Q/t</code> يعني <code>Q = I·t</code>.
+الوحدة: أمبير (A)، والشحنة كولوم (C). <strong>التيار بيتقاس «خلال» عنصر</strong> — الأميتر بيتوصل <strong>على التوالي</strong> مع العنصر.</li>
+<li><strong>الجهد (Voltage, V):</strong> الشغل المبذول لنقل وحدة شحنة بين نقطتين: <code>V = dW/dQ</code>. الوحدة: فولت (V).
+<strong>الجهد بيتقاس «عبر» عنصر</strong> — الفولتميتر بيتوصل <strong>على التوازي</strong>.</li>
+<li><strong>مثال محلول (من الكتاب):</strong> شحنة 80 C عدّت نقطة في 20 ثانية → <code>I = 80/20 = 4 A</code>.</li>
+<li><strong>اتجاه التيار:</strong> التيار الاصطلاحي (Conventional) بيمشي من الموجب للسالب،
+أما الإلكترونات فعلياً بتمشي من السالب للموجب. في كل الحسابات بنستخدم الاصطلاحي.</li>
+<li><strong>اتفاقية الإشارة السلبية (Passive Sign Convention):</strong> لو التيار داخل من الطرف الموجب للجهد،
+العنصر <strong>بيمتص</strong> قدرة <code>P = V·I</code> (موجبة). لو التيار خارج من الطرف الموجب، العنصر <strong>بيولّد</strong> قدرة (P سالبة كامتصاص).
+دي نقطة بتيجي في الكويزات — ركّز فيها.</li>
+</ul>
+<h3 id="3-2-مصادر-DC"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="electronics:3-2-مصادر-DC" aria-label="تمت مذاكرة هذا القسم"></label> 3.2 مصادر DC</h3><p>مصادر التيار المستمر: البطاريات، مولدات DC، الخلايا الشمسية، خلايا الوقود، AC بعد تقويمه (Rectified AC).</p>
+<ul>
+<li><strong>مصدر جهد مثالي (Ideal voltage source):</strong> بيحافظ على جهده ثابت مهما كان الحمل أو التيار — مقاومته الداخلية صفر.</li>
+<li><strong>مصدر جهد عملي (Practical):</strong> ليه مقاومة داخلية صغيرة <code>r</code> — الجهد على أطرافه بيقل لما التيار يزيد.
+كل ما <code>r</code> أصغر، المصدر أقرب للمثالي.</li>
+<li><strong>مصدر تيار مثالي:</strong> بيدي تيار ثابت مهما كان الجهد عليه. مصدر التيار هو «الثنائي» (dual) لمصدر الجهد.</li>
+<li><strong>قاعدة مهمة:</strong> مصادر جهد مختلفة القيمة <strong>ممنوع</strong> تتوصل على التوازي مباشرة،
+ومصادر تيار مختلفة <strong>ممنوع</strong> تتوصل على التوالي (إلا لو نفس القيمة والقطبية).</li>
+</ul>
+<h3 id="3-3-تصنيف-المواد"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="electronics:3-3-تصنيف-المواد" aria-label="تمت مذاكرة هذا القسم"></label> 3.3 تصنيف المواد</h3><table>
+<thead>
+<tr>
+<th>النوع</th>
+<th>السلوك</th>
+<th>أمثلة</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>موصلات Conductors</strong></td>
+<td>إلكترونات حرة كتير، مقاومة صغيرة</td>
+<td>نحاس، فضة، ألومنيوم، ذهب</td>
+</tr>
+<tr>
+<td><strong>أشباه موصلات Semiconductors</strong></td>
+<td>بين الموصل والعازل؛ مقاومتها <strong>بتقل</strong> مع الحرارة (عكس المعدن)</td>
+<td>سيليكون، جرمانيوم، زرنيخيد الجاليوم</td>
+</tr>
+<tr>
+<td><strong>عوازل Insulators</strong></td>
+<td>مفيش إلكترونات حرة</td>
+<td>زجاج، بلاستيك، مطاط، خشب، هواء</td>
+</tr>
+</tbody></table>
+<ul>
+<li><strong>النحاس</strong> هو المعيار العالمي (IACS = 58 MS/m). <strong>الفضة</strong> أعلى توصيلاً بـ 6% لكن غالية.
+<strong>الألومنيوم</strong> 61% من توصيل النحاس لنفس المقطع لكن أخف وأرخص — مستخدم في خطوط النقل.
+عيوبه: بيكوّن طبقة أكسيد عازلة، وبيتمدد حرارياً أكتر، وبيـ«يزحف» (creep) تحت الحمل — فالوصلات بتفك.</li>
+<li><strong>المقاومية (ρ):</strong> فضة 1.59×10⁻⁸، نحاس 1.68×10⁻⁸، ألومنيوم 2.82×10⁻⁸ Ω·m عند 20°C.
+والتوصيلية σ = 1/ρ.</li>
+<li><strong>التطعيم (Doping):</strong> إضافة ذرات خماسية التكافؤ (فوسفور/زرنيخ/أنتيمون) → نوع <strong>N</strong> (إلكترونات أغلبية)،
+أو ثلاثية التكافؤ (بورون/جاليوم/إنديوم) → نوع <strong>P</strong> (فجوات holes أغلبية).
+السيليكون عنده 4 إلكترونات تكافؤ — وده أساس الدايود والترانزستور (شابتر 7).</li>
+</ul>
+<h3 id="3-4-العناصر-السلبية-R-و-L-و-C-جدول-المقارنة-الأهم-في-الشابتر"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="electronics:3-4-العناصر-السلبية-R-و-L-و-C-جدول-المقارنة-الأهم-في-الشابتر" aria-label="تمت مذاكرة هذا القسم"></label> 3.4 العناصر السلبية R و L و C — جدول المقارنة الأهم في الشابتر</h3><table>
+<thead>
+<tr>
+<th>العنصر</th>
+<th>العلاقة V–I</th>
+<th>الطاقة المخزنة</th>
+<th>سلوكه في DC المستقر</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>مقاومة R</strong></td>
+<td><code>V = I·R</code></td>
+<td>مفيش تخزين — القدرة بتتبدد حرارة: <code>P = V·I = I²R = V²/R</code></td>
+<td>مقاومة عادية</td>
+</tr>
+<tr>
+<td><strong>ملف L (هنري H)</strong></td>
+<td><code>V = L·di/dt</code> ، <code>i = (1/L)∫v dt + i(0)</code></td>
+<td>في المجال المغناطيسي: <code>W = ½·L·i²</code></td>
+<td><strong>دائرة قصر (Short)</strong> لأن di/dt = 0 → V = 0</td>
+</tr>
+<tr>
+<td><strong>مكثف C (فاراد F)</strong></td>
+<td><code>I = C·dv/dt</code> ، <code>v = (1/C)∫i dt + v(0)</code></td>
+<td>في المجال الكهربي: <code>W = ½·C·v²</code></td>
+<td><strong>دائرة مفتوحة (Open)</strong> لأن dv/dt = 0 → I = 0</td>
+</tr>
+</tbody></table>
+<ul>
+<li><strong>مثال محلول (من الكتاب):</strong> دائرة DC فيها مكثف ومقاومة 5Ω — المكثف open circuit → مفيش تيار خالص → <code>I = 0</code>.</li>
+<li><strong>مقاومة سلك:</strong> <code>R = ρ·L/A</code> — بتزيد مع الطول والمقاومية، وبتقل مع مساحة المقطع.
+مثال: سلك نيكروم طوله 220 cm وقطره 0.56 mm وρ = 110×10⁻⁸ → احسب المساحة <code>A = πd²/4</code> وبعدين <code>R</code>.</li>
+<li><strong>كود ألوان المقاومات:</strong> النطاقات بتتقرأ من الشمال لليمين، ونطاق السماحية (الأوسع) على اليمين.
+أسود 0، بني 1، أحمر 2، برتقالي 3، أصفر 4، أخضر 5، أزرق 6، بنفسجي 7، رمادي 8، أبيض 9.
+ذهبي = سماحية ±5%، فضي = ±10%. مثال: أصفر-بنفسجي-أحمر = 47×10² = <strong>4700 Ω = 4.7 kΩ</strong>.
+مثال من المراجعة: أحمر-أسود-أحمر (3 نطاقات) = 20×10² = 2 kΩ بسماحية ±20% → المدى 1.6–2.4 kΩ.
+<strong>كويز 1 سأل عن مقاومة 5 نطاقات:</strong> أخضر-أزرق-أسود-أحمر-بني = 560×10² = 56 kΩ، بني = ±1% → المدى 55.44–56.56 kΩ.
+(قيمة مقاسة 5.72 kΩ تبقى <strong>خارج</strong> السماحية — انتبه للوحدات!)</li>
+</ul>
+<h3 id="3-5-القدرة-والطاقة"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="electronics:3-5-القدرة-والطاقة" aria-label="تمت مذاكرة هذا القسم"></label> 3.5 القدرة والطاقة</h3><ul>
+<li><strong>القدرة:</strong> <code>P = V·I</code> (واط). <strong>الطاقة:</strong> <code>W = ∫P dt</code>، والقدرة هي معدل تغير الطاقة <code>P = dW/dt</code>.</li>
+<li><strong>أمثلة محلولة:</strong> عنصر بيبدد 100 W وبيمر فيه 10 A → <code>V = P/I = 10 V</code>، <code>R = V/I = 1 Ω</code>.
+لمبة بتسحب 0.5 A على 230 V → <code>P = 230×0.5 = 115 W</code>.</li>
+<li><strong>حسابات فواتير الكهرباء (بتتكرر في المسائل):</strong> الطاقة بالكيلوواط-ساعة kWh = (القدرة بالواط × الساعات)/1000.
+مثال: لمبة 7.5 W شغالة 8 ساعات = 0.06 kWh في الليلة؛ في السنة 21.9 kWh؛ بسعر 13 سنت → حوالي 2.85 دولار/سنة.
+ولو اتبدلت بلمبة LED 0.5 W التوفير السنوي = الفرق في الاستهلاك × السعر.</li>
+<li><strong>طاقة العناصر:</strong> المقاومة بتبدد بس (<code>I²R</code> خسائر حرارية لا رجعة فيها)،
+الملف والمكثف <strong>بيخزنوا</strong> وبيرجعوا الطاقة للدائرة لما المصدر يتشال.</li>
+</ul>
+<h3 id="3-6-مسائل-شابتر-1-اللي-لازم-تعرف-تحلها-من-الشيت-والكتاب"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="electronics:3-6-مسائل-شابتر-1-اللي-لازم-تعرف-تحلها-من-الشيت-والكتاب" aria-label="تمت مذاكرة هذا القسم"></label> 3.6 مسائل شابتر 1 اللي لازم تعرف تحلها (من الشيت والكتاب)</h3><ol>
+<li><code>I = Q/t</code> و <code>Q = I·t</code> و <code>V = W/Q</code> (شحنة/تيار/جهد/شغل).</li>
+<li><code>R = V/I</code> من قانون أوم + <code>R = ρL/A</code> لمقاومة سلك من مادته وأبعاده (نحاس/فضة/ألومنيوم/حديد).</li>
+<li><code>P = VI = I²R = V²/R</code> وطاقة الأجهزة <code>W = P·t</code> وتكلفتها.</li>
+<li>كود الألوان + السماحية والمدى (min/max).</li>
+<li>التيار في دائرة DC فيها مكثف (صفر) أو ملف (قصر).</li>
+<li>طاقة الملف <code>½Li²</code> والمكثف <code>½Cv²</code> (مثال: ملف 1 mH فيه 100 A → <code>W = ½×0.001×10000 = 5 J</code>؛
+مكثف اتشحن من 50V لـ 100V وطاقته 7.5 J → <code>C = 2W/(V₂²−V₁²) = 2×7.5/(10000−2500) = 2 mF</code>).</li>
+</ol>
+<hr>
+<h2 id="4-شابتر-2-القوانين-الأساسية-Fundamental-Laws"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="electronics:4-شابتر-2-القوانين-الأساسية-Fundamental-Laws" aria-label="تمت مذاكرة هذا القسم"></label> 4) شابتر 2 — القوانين الأساسية (Fundamental Laws)</h2><h3 id="4-1-التوالي-والتوازي-القواعد-الذهبية"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="electronics:4-1-التوالي-والتوازي-القواعد-الذهبية" aria-label="تمت مذاكرة هذا القسم"></label> 4.1 التوالي والتوازي — القواعد الذهبية</h3><p><strong>توالي (Series):</strong> نفس التيار في كل العناصر، والجهود بتتجمع.</p>
+<ul>
+<li><code>R_eq = R₁ + R₂ + … + Rₙ</code> — مثال: 1k + 2k + 6k = <strong>9 kΩ</strong>.</li>
+<li><code>L_eq = L₁ + L₂ + …</code> (من غير اقتران مغناطيسي).</li>
+<li><code>1/C_eq = 1/C₁ + 1/C₂ + …</code> — المكثف المكافئ <strong>أصغر</strong> من أصغر مكثف.</li>
+<li>مصادر الجهد على التوالي بتتجمع (مع مراعاة القطبية)، ومصادر التيار على التوالي لازم تكون متساوية.</li>
+</ul>
+<p><strong>توازي (Parallel):</strong> نفس الجهد على كل العناصر، والتيارات بتتجمع.</p>
+<ul>
+<li><code>1/R_eq = 1/R₁ + 1/R₂ + …</code> — ولمقاومتين: <code>R_eq = (R₁·R₂)/(R₁+R₂)</code>.</li>
+<li><code>1/L_eq = 1/L₁ + 1/L₂ + …</code> — الملف المكافئ أصغر من أصغر ملف.</li>
+<li><code>C_eq = C₁ + C₂ + …</code> — المكثف المكافئ أكبر من أكبر مكثف.</li>
+<li>مصادر الجهد المتساوية بس اللي تتوصل على التوازي؛ مصادر التيار على التوازي بتتجمع جبرياً.</li>
+</ul>
+<p><strong>حيلة سريعة:</strong> مقاومات متساوية <code>n</code> على التوازي → <code>R_eq = R/n</code>. ومقاومة صغيرة على التوازي مع كبيرة → المكافئ قريب من الصغيرة.</p>
+<h3 id="4-2-مقسّم-الجهد-ومقسّم-التيار"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="electronics:4-2-مقسّم-الجهد-ومقسّم-التيار" aria-label="تمت مذاكرة هذا القسم"></label> 4.2 مقسّم الجهد ومقسّم التيار</h3><ul>
+<li><strong>مقسّم الجهد (VDR)</strong> — لمقاومتين على التوالي مع مصدر Vs:
+<code>V₁ = Vs·R₁/(R₁+R₂)</code> ، <code>V₂ = Vs·R₂/(R₁+R₂)</code> — وعموماً <code>Vᵢ = Vs·Rᵢ/ΣR</code>.
+الجهد الأكبر بيروح للمقاومة الأكبر.</li>
+<li><strong>مقسّم التيار (CDR)</strong> — لمقاومتين على التوازي مع تيار كلي I:
+<code>I₁ = I·R₂/(R₁+R₂)</code> ، <code>I₂ = I·R₁/(R₁+R₂)</code> — <strong>لاحظ التبديل!</strong> التيار الأكبر بيروح للمقاومة الأصغر.</li>
+</ul>
+<h3 id="4-3-قانون-أوم-وقوانين-كيرشوف"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="electronics:4-3-قانون-أوم-وقوانين-كيرشوف" aria-label="تمت مذاكرة هذا القسم"></label> 4.3 قانون أوم وقوانين كيرشوف</h3><ul>
+<li><strong>أوم:</strong> <code>V = I·R</code> — العلاقة V–I للمقاومة خط مستقيم ميله R.</li>
+<li><strong>KVL (قانون الجهد):</strong> مجموع الجهود حول أي حلقة مغلقة = صفر. أو: مجموع جهود الصعود = مجموع جهود الهبوط.</li>
+<li><strong>KCL (قانون التيار):</strong> مجموع التيارات الداخلة لعقدة = مجموع التيارات الخارجة منها (المجموع الجبري = صفر).</li>
+<li><strong>تحويل المصادر (Source Transformation):</strong> مصدر جهد Vs على التوالي مع R يكافئ مصدر تيار <code>Is = Vs/R</code> على التوازي مع نفس R — والعكس. <strong>بشرط</strong> وجود المقاومة؛ مصدر جهد مثالي لوحده مينفعش يتحول لمصدر تيار.</li>
+</ul>
+<h3 id="4-4-تحويل-نجمة-دلتا-Star-Delta"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="electronics:4-4-تحويل-نجمة-دلتا-Star-Delta" aria-label="تمت مذاكرة هذا القسم"></label> 4.4 تحويل نجمة/دلتا (Star–Delta)</h3><ul>
+<li>نجمة → دلتا: <code>R₁₂ = R₁ + R₂ + R₁R₂/R₃</code> (وهكذا بالتبديل الدوري).</li>
+<li>دلتا → نجمة: <code>R₁ = R₁₂·R₃₁/(R₁₂+R₂₃+R₃₁)</code> (وهكذا).</li>
+<li><strong>مثال محلول:</strong> نجمة 100، 200، 300 Ω → دلتا: R₁₂ = 100+200+100×200/300 = <strong>366.7 Ω</strong>،
+R₂₃ = 200+300+200×300/100 = <strong>1100 Ω</strong>، R₃₁ = 300+100+300×100/200 = <strong>550 Ω</strong>.</li>
+<li><strong>حالة خاصة:</strong> لو مقاومات الدلتا متساوية (RΔ) → النجمة <code>RY = RΔ/3</code>، والعكس <code>RΔ = 3·RY</code>.</li>
+</ul>
+<h3 id="4-5-تحليل-الشبكات-Mesh-Analysis-تيارات-الحلقات"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="electronics:4-5-تحليل-الشبكات-Mesh-Analysis-تيارات-الحلقات" aria-label="تمت مذاكرة هذا القسم"></label> 4.5 تحليل الشبكات Mesh Analysis (تيارات الحلقات)</h3><p><strong>الخطوات:</strong></p>
+<ol>
+<li>حوّل مصادر التيار لمصادر جهد لو أمكن.</li>
+<li>ادّي كل Mesh تيار (يفضل كلهم في نفس الاتجاه — عقارب الساعة).</li>
+<li>اكتب معادلات KVL لكل Mesh.</li>
+<li>حل المعادلات الآنية (تعويض/كرامر/مصفوفات). عدد المعادلات = عدد الـ Meshes.</li>
+</ol>
+<p><strong>الكتابة بالتفتيش (Inspection):</strong> المصفوفة R متماثلة:</p>
+<ul>
+<li><code>Rᵢᵢ</code> (القطر) = مجموع مقاومات الـ Mesh رقم i.</li>
+<li><code>Rᵢⱼ</code> (خارج القطر) = <strong>سالب</strong> مجموع المقاومات المشتركة بين Mesh i و j.</li>
+<li>الطرف الأيمن = مجموع مصادر الجهد في الـ Mesh (موجب لو الصعود في اتجاه التيار).</li>
+</ul>
+<p><strong>Supermesh:</strong> لو مصدر تيار مثالي بين Meshين → اكتب معادلة واحدة تجمع الـ Meshين (متجاهلاً مصدر التيار)،
+وزوّد <strong>معادلة قيد</strong>: الفرق بين تياري الـ Meshين = قيمة مصدر التيار.
+مثال من الكتاب: مصدر 10V مع Supermesh — المعادلات: <code>3I₁ − I₂ − I₃ = 0</code>، و <code>−2I₁ + I₂ + 2I₃ = 1</code>، والقيد <code>I₂ − I₃ = 1</code>،
+والتيار اللي بيورّده المصدر هو I₂.</p>
+<p><strong>مثال محلول كامل (من الكتاب):</strong> دائرة 3 Meshes — الحل: <code>I₁ = 5 A</code> (تيار المصدر)، <code>I₂ = 2 A</code>، <code>I₃ = 1 A</code>،
+والتيار في المقاومة المشتركة بين 1 و2 = <code>I₁ − I₂ = 3 A</code>، وبين 2 و3 = <code>I₂ − I₃ = 1 A</code>.
+<strong>القاعدة:</strong> التيار في عنصر مشترك بين Meshين = الفرق بين تياريهما.</p>
+<h3 id="4-6-تحليل-العقد-Nodal-Analysis-جهود-العقد"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="electronics:4-6-تحليل-العقد-Nodal-Analysis-جهود-العقد" aria-label="تمت مذاكرة هذا القسم"></label> 4.6 تحليل العقد Nodal Analysis (جهود العقد)</h3><p><strong>الخطوات:</strong></p>
+<ol>
+<li>حوّل مصادر الجهد لمصادر تيار لو أمكن.</li>
+<li>اختر عقدة مرجعية (أرضي، جهدها صفر) وسمِّ باقي العقد V₁, V₂...</li>
+<li>اكتب KCL عند كل عقدة (افترض كل التيارات خارجة من العقدة).</li>
+<li>حل المعادلات. عدد المعادلات = عدد العقد − 1 (من غير المرجعية).</li>
+</ol>
+<p><strong>الكتابة بالتفتيش:</strong> مصفوفة التوصيلية G متماثلة (G = 1/R):</p>
+<ul>
+<li><code>Gᵢᵢ</code> = مجموع التوصيليات المتصلة مباشرة بالعقدة i.</li>
+<li><code>Gᵢⱼ</code> = <strong>سالب</strong> مجموع التوصيليات بين العقدتين i و j.</li>
+<li>الطرف الأيمن = مجموع مصادر التيار الداخلة للعقدة.</li>
+</ul>
+<p><strong>Supernode:</strong> لو مصدر جهد مثالي بين عقدتين → اجمع معادلتي KCL للعقدتين في معادلة واحدة (متجاهلاً مصدر الجهد)،
+وزوّد <strong>معادلة قيد</strong>: الفرق بين جهدي العقدتين = قيمة مصدر الجهد.
+مثال من الكتاب: 3 عقد + مصدر جهد 2V بين عقدتين → معادلات: <code>2V₁ − V₂ − V₃ = 10</code>، و<code>−V₁ + V₂ + V₃ = 0</code> (Supernode)، والقيد <code>V₂ − V₃ = 2</code>.</p>
+<p><strong>مثال محلول كامل (من الكتاب):</strong> مصدر 30V و4 مقاومات 10Ω — بالـ Nodal: العقدة 1 جهدها = جهد المصدر = 30V (بالتفتيش)،
+والعقدة 2: <code>(V₂−30)/10 + V₂/10 + V₂/10 = 0</code> → <strong>V₂ = 10 V</strong>، والتيارات: <code>I_R1 = (30−10)/10 = 2 A</code>،
+<code>I_R2 = 30/10 = 3 A</code>، <code>I_R3 = I_R4 = 1 A</code>، وتيار المصدر = 2+3 = <strong>5 A</strong>.
+<strong>نفس المسألة</strong> مطلوب حلها بالـ Mesh وبتقليل الدائرة (Circuit Reduction) — قارن بين الطرق التلاتة.</p>
+<h3 id="4-7-متى-تستخدم-Mesh-ومتى-Nodal"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="electronics:4-7-متى-تستخدم-Mesh-ومتى-Nodal" aria-label="تمت مذاكرة هذا القسم"></label> 4.7 متى تستخدم Mesh ومتى Nodal؟</h3><ul>
+<li>الدائرة فيها مصادر جهد كتير → <strong>Mesh</strong> أسهل.</li>
+<li>الدائرة فيها مصادر تيار كتير → <strong>Nodal</strong> أسهل.</li>
+<li>عدد الـ Meshes أقل من عدد العقد − 1 → Mesh. والعكس → Nodal.</li>
+<li><strong>اتزان القدرة (Power Balance):</strong> بعد الحل دايماً اتأكد إن مجموع القدرة الممتصة = مجموع القدرة المولّدة —
+وده سؤال ثابت في الميد (ميد 1 2023 سأل عنه في سؤالي Nodal وMesh): حدد كل مصدر بيورّد ولا بيمتص.</li>
+</ul>
+<h3 id="4-8-مسائل-شابتر-2-من-الكتاب-والشيتات"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="electronics:4-8-مسائل-شابتر-2-من-الكتاب-والشيتات" aria-label="تمت مذاكرة هذا القسم"></label> 4.8 مسائل شابتر 2 (من الكتاب والشيتات)</h3><ul>
+<li>مقاومة مكافئة لدوائر توالي/توازي مختلطة + تيار كل فرع + هبوط الجهد على كل مقاومة.</li>
+<li>مسائل KVL/KCL لإيجاد تيارات الفروع (أشكال 4–6 في الكتاب).</li>
+<li>Loop current و Nodal voltage لدوائر 3 حلقات/3 عقد (أشكال 7–10).</li>
+<li>مسائل ثيفينين/نورتون/تراكب على نفس الدوائر (أشكال 11–12) — جسر لشابتر 3.</li>
+</ul>
+<hr>
+<h2 id="5-شابتر-3-نظريات-الدوائر-Circuit-Theorems"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="electronics:5-شابتر-3-نظريات-الدوائر-Circuit-Theorems" aria-label="تمت مذاكرة هذا القسم"></label> 5) شابتر 3 — نظريات الدوائر (Circuit Theorems)</h2><h3 id="5-1-مبدأ-التراكب-Superposition"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="electronics:5-1-مبدأ-التراكب-Superposition" aria-label="تمت مذاكرة هذا القسم"></label> 5.1 مبدأ التراكب Superposition</h3><p><strong>الفكرة:</strong> في دائرة خطية فيها كذا مصدر مستقل، الاستجابة (تيار أو جهد) في أي فرع =
+مجموع الاستجابات اللي كل مصدر يعملها لوحده.</p>
+<p><strong>الخطوات:</strong></p>
+<ol>
+<li>فعّل مصدر واحد بس، و«اطفِ» الباقي: <strong>مصدر الجهد ← دائرة قصر (سلك)</strong>، <strong>مصدر التيار ← دائرة مفتوحة</strong>.</li>
+<li>احسب الاستجابة المطلوبة.</li>
+<li>كرر لكل مصدر، وبعدين <strong>اجمع</strong> الاستجابات (مع الإشارة حسب الاتجاه).</li>
+</ol>
+<p><strong>⚠️ أهم تحذير في الشابتر:</strong> التراكب <strong>مينفعش</strong> يطبق على القدرة مباشرة!
+القدرة بتتناسب مع مربع التيار/الجهد — فمينفعش تجمع قدرات كل مصدر لوحده.
+الصح: اجمع التيارات (أو الجهود) بالتراكب الأول، وبعدين احسب القدرة من الناتج الكلي <code>P = I²R</code> أو <code>V²/R</code>.</p>
+<p><strong>مثال محلول كامل (من الكتاب):</strong> التيار في مقاومة 20Ω في دائرة فيها مصدر 20V ومصدر تيار 4A:</p>
+<ul>
+<li>بالمصدر 20V لوحده (مصدر التيار مفتوح): تحليل عقدي → <code>V₁ = 12 V</code> → <code>I₁ = 12/(10+20) = 0.4 A</code>.</li>
+<li>بمصدر التيار 4A لوحده (مصدر الجهد قصر): المقاومة المكافئة يسار الطرفين = 40/3 Ω، وبمقسّم التيار → <code>I₂ = 1.6 A</code>.</li>
+<li>المجموع: <code>I = 0.4 + 1.6 = 2 A</code>. ✅</li>
+</ul>
+<h3 id="5-2-ثيفينين-Thevenin-النظرية-الأهم-في-المادة"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="electronics:5-2-ثيفينين-Thevenin-النظرية-الأهم-في-المادة" aria-label="تمت مذاكرة هذا القسم"></label> 5.2 ثيفينين Thevenin — النظرية الأهم في المادة</h3><p><strong>الفكرة:</strong> أي دائرة خطية — مهما كانت معقدة — ممكن تتبسط من ناحية طرفين (a–b) إلى:
+<strong>مصدر جهد واحد Vth على التوالي مع مقاومة واحدة Rth</strong>، والحمل RL بيتوصل عليهم.</p>
+<p><strong>الخطوات:</strong></p>
+<ol>
+<li><strong>شيل الحمل</strong> RL من الدائرة (سيب الطرفين a–b مفتوحين).</li>
+<li><strong>Vth</strong> = الجهد بين a و b وهما مفتوحان (بأي طريقة تحليل: أوم/كيرشوف/Nodal/Mesh).</li>
+<li><strong>Rth</strong> = المقاومة المكافئة من ناحية a–b بعد ما <strong>تطفي المصادر</strong>: مصدر الجهد ← قصر، مصدر التيار ← فتح.
+(لو فيه مصادر معتمدة، استخدم طريقة جهد الاختبار أو Isc/Vth).</li>
+<li>رجّع الحمل: التيار فيه <code>I_L = Vth / (Rth + RL)</code>، والجهد عليه <code>V_L = Vth · RL/(Rth + RL)</code>.</li>
+</ol>
+<p><strong>مثال محلول (من الكتاب):</strong> دائرة ببطاريتين ومقاومات، الحمل 2Ω:</p>
+<ul>
+<li>Vth = <strong>11.2 V</strong>، وRth = R₁ وR₃ على التوازي = <strong>0.8 Ω</strong>.</li>
+<li>بالحمل 2Ω: <code>V_R2 = 8 V</code>، <code>I = 4 A</code> — نفس الناتج بأي طريقة تحليل تانية. ✅</li>
+<li><strong>الميزة الحقيقية:</strong> لو غيّرت RL لأي قيمة، مش محتاج تعيد التحليل كله — عوّض في الدائرة المكافئة البسيطة بس.</li>
+</ul>
+<h3 id="5-3-نورتون-Norton-الوجه-التاني-لثيفينين"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="electronics:5-3-نورتون-Norton-الوجه-التاني-لثيفينين" aria-label="تمت مذاكرة هذا القسم"></label> 5.3 نورتون Norton — الوجه التاني لثيفينين</h3><p><strong>الفكرة:</strong> نفس الدائرة تتبسط إلى <strong>مصدر تيار واحد IN على التوازي مع مقاومة RN</strong> (وRN = Rth نفسها).</p>
+<p><strong>الخطوات:</strong></p>
+<ol>
+<li>شيل الحمل RL.</li>
+<li><strong>IN</strong> = التيار اللي يمر في <strong>سلك قصر</strong> بين a و b (عكس ثيفينين اللي كان دائرة مفتوحة).</li>
+<li><strong>RN</strong> = نفس حساب Rth بالظبط (اطفِ المصادر واحسب المقاومة المكافئة).</li>
+<li>رجّع الحمل: <code>I_L = IN · RN/(RN + RL)</code> بمقسّم التيار.</li>
+</ol>
+<p><strong>مثال محلول (من الكتاب):</strong> نفس دائرة ثيفينين: تيار القصر = 7A + 7A = <strong>IN = 14 A</strong>، وRN = <strong>0.8 Ω</strong>،
+وبالحمل 2Ω نفس النتيجة: 8V و4A. ✅</p>
+<p><strong>التحويل بين ثيفينين ونورتون (Source Transformation):</strong>
+<code>Vth = IN · Rth</code> و <code>Rth = RN</code> — التحويل فوري ومباشر.</p>
+<h3 id="5-4-أقصى-نقل-للقدرة-Maximum-Power-Transfer"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="electronics:5-4-أقصى-نقل-للقدرة-Maximum-Power-Transfer" aria-label="تمت مذاكرة هذا القسم"></label> 5.4 أقصى نقل للقدرة Maximum Power Transfer</h3><p><strong>القاعدة:</strong> الحمل بياخد أقصى قدرة لما مقاومته <strong>تساوي</strong> مقاومة ثيفينين: <strong><code>RL = Rth</code></strong>.
+وأقصى قدرة = <code>Pmax = Vth² / (4·Rth)</code>.</p>
+<p><strong>مثال محلول (من الكتاب):</strong> Vth = 11.2V وRth = 0.8Ω → عند RL = 0.8Ω:
+<code>Pmax = (11.2)²/(4×0.8) = 39.2 W</code>. لو RL = 0.5Ω أو 1.1Ω القدرة بتقل في الحالتين. ✅
+<strong>تطبيقات:</strong> مطابقة المعاوقة في الراديو والهوائيات، والإنفرترات الشمسية، والسيارات الكهربائية.</p>
+<p><strong>⚠️ تنبيه مهم:</strong> أقصى قدرة <strong>≠</strong> أقصى كفاءة! عند نقل أقصى قدرة الكفاءة 50% بس (نص القدرة بتضيع في Rth).
+عشان كده في توزيع الكهرباء بنصمم مولد بمقاومة داخلية صغيرة جداً مقارنة بالحمل — الكفاءة أهم من أقصى قدرة.
+ونفس الفكرة في مكبرات الصوت عالية الجودة (damping factor 100–1000).</p>
+<h3 id="5-5-مسائل-شابتر-3-اللي-بتتكرر-في-الامتحانات"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="electronics:5-5-مسائل-شابتر-3-اللي-بتتكرر-في-الامتحانات" aria-label="تمت مذاكرة هذا القسم"></label> 5.5 مسائل شابتر 3 اللي بتتكرر في الامتحانات</h3><ul>
+<li>أوجد I_L في حمل معين باستخدام ثيفينين مرة ونورتون مرة (نفس الدائرة — ميد 1 2023 سأل كده).</li>
+<li>أوجد RL اللي تمتص أقصى قدرة + قيمة Pmax.</li>
+<li>أوجد التيار i باستخدام التراكب في دائرة بمصدرين.</li>
+<li><strong>نصيحة امتحان:</strong> لو السؤال سأل عن الحمل بقيم مختلفة (RL = 10، 15، 20 Ω) — دي إشارة واضحة إن الحل بثيفينين/نورتون مش بـ Mesh.</li>
+</ul>
+<hr>
+<h2 id="6-شابتر-4-أساسيات-التيار-المتردد-AC-Fundamentals"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="electronics:6-شابتر-4-أساسيات-التيار-المتردد-AC-Fundamentals" aria-label="تمت مذاكرة هذا القسم"></label> 6) شابتر 4 — أساسيات التيار المتردد AC Fundamentals</h2><h3 id="6-1-يعني-إيه-AC"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="electronics:6-1-يعني-إيه-AC" aria-label="تمت مذاكرة هذا القسم"></label> 6.1 يعني إيه AC؟</h3><ul>
+<li><strong>DC:</strong> تيار ثابت الاتجاه والقيمة (بطارية).</li>
+<li><strong>AC:</strong> تيار بيعكس اتجاهه دورياً — الشكل المعتاد <strong>موجة جيبية (Sine wave)</strong>،
+وهي اللي بتوصل الكهرباء للبيوت والمصانع.</li>
+<li><strong>الموجة الجيبية العامة:</strong> <code>v(t) = Vm·sin(ωt + φ)</code> حيث:<ul>
+<li><code>Vm</code> = القيمة العظمى (Peak/Amplitude)</li>
+<li><code>ω = 2πf = 2π/T</code> = التردد الزاوي (rad/s)</li>
+<li><code>f = 1/T</code> = التردد (Hz)، و<code>T</code> = الزمن الدوري (ثانية)</li>
+<li><code>φ</code> = زاوية الطور (Phase) — إزاحة الموجة عن المرجع</li>
+<li><code>Vpp = 2·Vm</code> = القيمة من قمة لقمة (Peak-to-Peak)</li>
+<li>ملحوظة: <code>cos(ωt) = sin(ωt + 90°)</code> — جيب التمام هو جيب متقدم 90°.</li>
+</ul>
+</li>
+<li><strong>مصطلحات:</strong> القيمة اللحظية (Instantaneous) = قيمة الموجة في لحظة معينة (بحروف صغيرة v, i)،
+القيمة العظمى (Peak)، الدورة (Cycle) = جزء الموجة في زمن دوري واحد،
+الموجة الدورية (Periodic) = بتتكرر بنفس الشكل بعد كل T.</li>
+</ul>
+<h3 id="6-2-القيمة-المتوسطة-Average-Value"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="electronics:6-2-القيمة-المتوسطة-Average-Value" aria-label="تمت مذاكرة هذا القسم"></label> 6.2 القيمة المتوسطة Average Value</h3><ul>
+<li>المتوسط على دورة كاملة لموجة جيبية = <strong>صفر</strong> (النص الموجب بيلغي النص السالب).</li>
+<li><strong>موجة مقوّمة كاملة (Full-wave rectified):</strong> <code>Vavg = 2·Vm/π ≈ 0.637·Vm</code>.</li>
+<li><strong>موجة مقوّمة نصف موجة (Half-wave rectified):</strong> <code>Vavg = Vm/π ≈ 0.318·Vm</code> (نص القيمة اللي فاتت).</li>
+<li>المقوم الجسري (Bridge) بيستخدم 4 دايودات، ونصف الموجة بيستخدم دايود واحد (شابتر 7 هيفصّل ده).</li>
+</ul>
+<h3 id="6-3-القيمة-الفعالة-RMS-الأهم-في-الشابتر"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="electronics:6-3-القيمة-الفعالة-RMS-الأهم-في-الشابتر" aria-label="تمت مذاكرة هذا القسم"></label> 6.3 القيمة الفعالة RMS — الأهم في الشابتر</h3><p><strong>التعريف:</strong> قيمة الـ DC اللي تنتج نفس التأثير الحراري (نفس القدرة) في مقاومة زي الـ AC ده.
+<code>Vrms = √( (1/T)∫₀ᵀ v²(t) dt )</code> — جذر متوسط المربعات.</p>
+<p><strong>للموجة الجيبية:</strong></p>
+<ul>
+<li><code>Vrms = Vm/√2 ≈ 0.707·Vm</code> ، <code>Irms = Im/√2</code></li>
+<li>والعكس: <code>Vm = √2·Vrms</code></li>
+</ul>
+<p><strong>أمثلة رقمية مهمة:</strong></p>
+<ul>
+<li>كهرباء البيوت 230V (في مصر 220V) دي <strong>قيمة RMS</strong>. على الأوسيلوسكوب هتظهر <code>230×√2 = 325.3 V</code> قمة.
+والملتيميتر بيقيس RMS، والأوسيلوسكوب بيقيس Peak — فرّق بينهم في الامتحان!</li>
+<li>مثال: <code>i(t) = 70.7·sin(520t + 30°)</code> → ω = 520 → <code>f = 520/(2π) = 82.76 Hz</code>، و<code>Irms = 70.7/√2 = 50 A</code>. (سؤال ميد 2 2023)</li>
+<li>مثال: <code>i(t) = 200·sin(314t + 60°)</code> → Im = 200 A، و<code>f = 314/(2π) = 50 Hz</code>. (سؤال ميد 2 2023)</li>
+<li>مثال: موجة جيبية RMS = 14 mA → القمة <code>Im = 14×√2 ≈ 19.8 mA</code> → والقمة-للقمة <code>≈ 39.6 mA</code>. (سؤال ميد 2 2023)</li>
+<li>متوسط نصف دورة لموجة قمتها 40V = <code>0.637×40 = 25.46 V</code>. (سؤال ميد 2 2023)</li>
+<li>موجتان: واحدة بتعبر الصفر الصاعد عند 15° والتانية عند 55° → فرق الطور = <strong>40°</strong>. (سؤال ميد 2 2023)</li>
+</ul>
+<h3 id="6-4-سلوك-العناصر-السلبية-في-AC-جدول-الحفظ"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="electronics:6-4-سلوك-العناصر-السلبية-في-AC-جدول-الحفظ" aria-label="تمت مذاكرة هذا القسم"></label> 6.4 سلوك العناصر السلبية في AC — جدول الحفظ</h3><table>
+<thead>
+<tr>
+<th>العنصر</th>
+<th>العلاقة بين الجهد والتيار</th>
+<th>في التردد الصفري (DC)</th>
+<th>في التردد العالي</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>مقاومة R</strong></td>
+<td>الجهد والتيار <strong>في نفس الطور (In phase)</strong></td>
+<td>نفس القيمة R</td>
+<td>نفس القيمة R</td>
+</tr>
+<tr>
+<td><strong>ملف L</strong></td>
+<td><strong>التيار يتأخر عن الجهد بـ 90°</strong> (Current lags)</td>
+<td><strong>قصر Short</strong> (XL = 0)</td>
+<td><strong>مفتوح Open</strong> (XL = ∞)</td>
+</tr>
+<tr>
+<td><strong>مكثف C</strong></td>
+<td><strong>التيار يتقدم على الجهد بـ 90°</strong> (Current leads)</td>
+<td><strong>مفتوح Open</strong> (XC = ∞)</td>
+<td><strong>قصر Short</strong> (XC = 0)</td>
+</tr>
+</tbody></table>
+<p><strong>المفاعلة (Reactance):</strong></p>
+<ul>
+<li>مفاعلة حثية: <code>XL = ωL = 2πfL</code> (Ω) — بتزيد مع التردد.</li>
+<li>مفاعلة سعوية: <code>XC = 1/(ωC) = 1/(2πfC)</code> (Ω) — بتقل مع التردد.</li>
+<li>مثال: مصدر 220V/60Hz على مفاعلة حثية 20Ω → <code>Irms = 220/20 = 11 A</code>. (سؤال فاينل 2023)</li>
+<li>مثال من مسائل ش4: لو XL = 20Ω والدائرة فيها 3 ملفات 10mH — على التوالي: L الكلي 30mH → <code>f = XL/(2πL)</code>؛
+وعلى التوازي: L الكلي = 10/3 mH → التردد مختلف. احسب الحالتين.</li>
+</ul>
+<h3 id="6-5-المعاوقة-Impedance-والسماحية-Admittance"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="electronics:6-5-المعاوقة-Impedance-والسماحية-Admittance" aria-label="تمت مذاكرة هذا القسم"></label> 6.5 المعاوقة Impedance والسماحية Admittance</h3><ul>
+<li><strong>المعاوقة:</strong> <code>Z = R + jX</code> حيث X موجب للملف (+jXL) وسالب للمكثف (−jXC).<ul>
+<li>المقدار: <code>|Z| = √(R² + X²)</code>، والطور: <code>φ = arctan(X/R)</code>.</li>
+<li><code>|ZR| = R</code> ، <code>|ZL| = ωL</code> ، <code>|ZC| = 1/(ωC)</code>.</li>
+</ul>
+</li>
+<li><strong>السماحية:</strong> <code>Y = 1/Z = G + jB</code> (سيمنز S)، حيث G التوصيلية وB القبولية (Susceptance).<ul>
+<li><code>G = R/(R²+X²)</code> ، <code>B = −X/(R²+X²)</code> — بتيجي بضرب البسط والمقام في المرافق المركب.</li>
+</ul>
+</li>
+<li><strong>الرنين (Resonance):</strong> لما <code>XL = XC</code> → الدائرة في حالة رنين: التيار في نفس طور الجهد،
+و<code>|Z|</code> أصغر ما يمكن في التوالي (التيار أقصى) وأكبر ما يمكن في التوازي (التيار أقل).<ul>
+<li>دائرة رنين توالي = <strong>دائرة قابلة (Acceptor)</strong>، ودائرة رنين توازي = <strong>دائرة رافضة (Rejecter)</strong>.</li>
+<li>تردد الرنين: <code>f₀ = 1/(2π√(LC))</code>.</li>
+</ul>
+</li>
+<li>في دائرة RLC توالي: مجموع جهود العناصر (كمحصلة طورية) = جهد المصدر.
+وفي التوازي: مجموع تيارات الفروع (كمحصلة طورية) = تيار المصدر.</li>
+</ul>
+<h3 id="6-6-مسائل-شابتر-4-من-الكتاب"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="electronics:6-6-مسائل-شابتر-4-من-الكتاب" aria-label="تمت مذاكرة هذا القسم"></label> 6.6 مسائل شابتر 4 (من الكتاب)</h3><ul>
+<li>احسب T وf وعدد الدورات والقمة والقمة-للقمة من رسم موجة.</li>
+<li>حوّل بين التردد والزمن الدوري (25 Hz ↔ 0.04 s، 35 MHz، 55 kHz، 1 Hz...).</li>
+<li>موجة بتكمل 80 دورة في 24 ms → <code>T = 24/80 = 0.3 ms</code>، <code>f = 3333 Hz</code>.</li>
+<li>موجة ترددها 20 Hz — 5 دورات تاخد <code>5/20 = 0.25 s</code>.</li>
+<li>احسب متوسط وقيم RMS لموجات مختلفة (جيبية ومستطيلة ومثلثية).</li>
+<li>اكتب معادلات جيبية من قيم RMS وتردد معطيين (60 Hz، طور صفر): مثال 1.414V RMS → <code>v(t) = 2·sin(377t)</code> V.</li>
+</ul>
+<hr>
+<h2 id="7-شابتر-5-تحليل-الطور-Phasor-Analysis"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="electronics:7-شابتر-5-تحليل-الطور-Phasor-Analysis" aria-label="تمت مذاكرة هذا القسم"></label> 7) شابتر 5 — تحليل الطور Phasor Analysis</h2><h3 id="7-1-يعني-إيه-Phasor"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="electronics:7-1-يعني-إيه-Phasor" aria-label="تمت مذاكرة هذا القسم"></label> 7.1 يعني إيه Phasor؟</h3><p>جمع موجتين جيبيتين مختلفتي الطور في المجال الزمني صعب. الحل: نمثّل كل موجة جيبية
+بـ <strong>متجه دوّار (Phasor)</strong> فيه المقدار (القيمة الفعالة أو القمة) والزاوية (الطور) بس — والتردد ثابت ومعروف.
+بعد كده كل الحسابات بتبقى <strong>جبر مركب</strong> عادي: جمع وطرح وضرب وقسمة أعداد مركبة.</p>
+<p><strong>القاعدة:</strong> <code>v(t) = Vm·cos(ωt + θ)</code> ←→ الطور <code>V = (Vm/√2)∠θ</code> (بقيم RMS) أو <code>Vm∠θ</code> (بقيم القمة).</p>
+<ul>
+<li>التحويل بين الصيغ: مستطيلة <code>a + jb</code> ↔ قطبية <code>r∠θ</code> حيث <code>r = √(a²+b²)</code> و<code>θ = arctan(b/a)</code>.</li>
+<li>الجمع والطرح: بالصيغة المستطيلة. الضرب والقسمة: بالصيغة القطبية (اضرب المقادير واجمع الزوايا / اقسم المقادير واطرح الزوايا).</li>
+</ul>
+<h3 id="7-2-دوائر-RLC-على-التوالي"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="electronics:7-2-دوائر-RLC-على-التوالي" aria-label="تمت مذاكرة هذا القسم"></label> 7.2 دوائر RLC على التوالي</h3><ul>
+<li>المعاوقة الكلية: <code>Z = R + j(XL − XC)</code>، و<code>|Z| = √(R² + (XL−XC)²)</code>، و<code>φ = arctan((XL−XC)/R)</code>.</li>
+<li>التيار: <code>I = V/Z</code> — ولو XL &gt; XC الدائرة حثية (التيار متأخر)، ولو XC &gt; XL الدائرة سعوية (التيار متقدم).</li>
+<li>جهود العناصر: <code>VR = I·R</code> (في طور التيار)، <code>VL = I·XL</code> (متقدم 90° على التيار)، <code>VC = I·XC</code> (متأخر 90° عن التيار).</li>
+<li><strong>مثلث المعاوقة (Impedance Triangle):</strong> R أفقي، X عمودي، وZ هو الوتر — ومنه <code>cos φ = R/|Z|</code>.</li>
+<li><strong>مثلث الجهد:</strong> نفس الفكرة بجهود العناصر.</li>
+<li><strong>الرنين في التوالي:</strong> عند <code>XL = XC</code> → <code>Z = R</code> (أصغر قيمة) → التيار أقصى قيمة، والجهد والتيار في نفس الطور.</li>
+</ul>
+<p><strong>مثال محلول (من الكتاب):</strong> دائرة RLC توالي — احسب المعاوقة والتيار ومعامل القدرة وارسم مخطط الطور للجهد.
+الخطوات: احسب XL وXC من التردد، بعدين Z، بعدين I = V/Z، بعدين VR وVL وVC، واتأكد إن <code>V = √(VR² + (VL−VC)²)</code>.</p>
+<h3 id="7-3-دوائر-RLC-على-التوازي-وهنا-السماحية-أسهل"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="electronics:7-3-دوائر-RLC-على-التوازي-وهنا-السماحية-أسهل" aria-label="تمت مذاكرة هذا القسم"></label> 7.3 دوائر RLC على التوازي — وهنا السماحية أسهل</h3><ul>
+<li>في التوازي الجهد واحد على كل الفروع، والتيارات بتتجمع كمحصلة طورية.</li>
+<li><strong>استخدم السماحية Y بدل المعاوقة:</strong> <code>Y = G + jB</code> حيث <code>G = 1/R</code>، و<code>BL = 1/XL</code> (سالب في Y)، و<code>BC = 1/XC</code> (موجب في Y).
+يعني: <code>Y = G + j(BC − BL)</code>، و<code>Z = 1/Y</code>.</li>
+<li><strong>مثلث السماحية (Admittance Triangle):</strong> G أفقي، B عمودي، وY هو الوتر.</li>
+<li>التيارات: <code>IR = V/R</code> (في طور الجهد)، <code>IL = V/XL</code> (متأخر 90°)، <code>IC = V/XC</code> (متقدم 90°)،
+والتيار الكلي <code>IS = √(IR² + (IC−IL)²)</code>.</li>
+</ul>
+<p><strong>مثال محلول 1 (من الكتاب):</strong> مقاومة 1kΩ وملف 142mH ومكثف 160µF على التوازي على مصدر 240V/60Hz.
+احسب: XL = 2π×60×0.142 ≈ 53.5Ω، وXC = 1/(2π×60×160µ) ≈ 16.6Ω، وبعدين Y من G وB، وبعدين Z = 1/Y، وIS = V×Y.</p>
+<p><strong>مثال محلول 2 (من الكتاب):</strong> مقاومة 50Ω وملف 20mH ومكثف 5µF على التوازي على مصدر 50V/100Hz.
+المطلوب: التيار الكلي، تيار كل فرع، المعاوقة الكلية، زاوية الطور، ورسم مثلثي التيار والسماحية (12 خطوة بالترتيب).</p>
+<h3 id="7-4-ثيفينين-ونورتون-في-دوائر-AC"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="electronics:7-4-ثيفينين-ونورتون-في-دوائر-AC" aria-label="تمت مذاكرة هذا القسم"></label> 7.4 ثيفينين ونورتون في دوائر AC</h3><p>نفس خطوات DC بالظبط — بس <strong>المقاومات بتتبدل بمعاوقات (Z)</strong> والتيارات والجهود بتبقى <strong>Phasors</strong>:</p>
+<ul>
+<li>Vth = جهد الدائرة المفتوحة (Phasor)، وZth = المعاوقة المكافئة بعد إطفاء المصادر.</li>
+<li><strong>طريقة تانية لـ Zth مع المصادر المعتمدة:</strong> (1) احسب Vth وIsc (تيار القصر) → <code>Zth = Vth/Isc</code>؛
+(2) أو طبّق جهد اختبار على الطرفين وقيس التيار الداخل → <code>Zth = V_test/I_test</code>.</li>
+<li><strong>ملحوظة مهمة:</strong> الدائرة المكافئة صالحة <strong>لتردد واحد بس</strong> — لأن المفاعلات بتعتمد على التردد.</li>
+<li>والتحويل بين ثيفينين ونورتون في AC زي DC: <code>Vth = IN·Zth</code>.</li>
+</ul>
+<p><strong>مسائل شابتر 5 (من الكتاب):</strong></p>
+<ol>
+<li>أوجد المعاوقة المكافئة عند f = 0، 50، 100، 1000 Hz والتيار في كل حالة لمصدر 110V (دائرة RLC توالي).
+— لاحظ: عند f = 0 الملف قصر والمكثف مفتوح!</li>
+<li>دائرة AC فيها مصدر 220V/50Hz — أوجد التيار الكلي، وتيار كل عنصر، وحلها بقوانين كيرشوف،
+وبعدين بثيفينين وبنورتون للمقاومة 20Ω (نفس الدائرة بـ 4 طرق — قارن النتائج).</li>
+<li>أسئلة تقرير قصيرة في آخر الشابتر: نظام التأريض في المستشفيات، وليه الكابلات ليها طبقتين عزل.</li>
+</ol>
+<hr>
+<h2 id="8-شابتر-6-القدرة-في-دوائر-AC-ومعامل-القدرة"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="electronics:8-شابتر-6-القدرة-في-دوائر-AC-ومعامل-القدرة" aria-label="تمت مذاكرة هذا القسم"></label> 8) شابتر 6 — القدرة في دوائر AC ومعامل القدرة</h2><h3 id="8-1-القدرة-اللحظية-Instantaneous-Power"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="electronics:8-1-القدرة-اللحظية-Instantaneous-Power" aria-label="تمت مذاكرة هذا القسم"></label> 8.1 القدرة اللحظية Instantaneous Power</h3><p><code>p(t) = v(t)·i(t)</code> — بتتذبذب مع الزمن. متوسطها على دورة كاملة هو <strong>القدرة الفعالة P</strong>.</p>
+<h3 id="8-2-أنواع-القدرة-احفظ-الفروق-دي-كويس"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="electronics:8-2-أنواع-القدرة-احفظ-الفروق-دي-كويس" aria-label="تمت مذاكرة هذا القسم"></label> 8.2 أنواع القدرة — احفظ الفروق دي كويس</h3><table>
+<thead>
+<tr>
+<th>النوع</th>
+<th>الرمز</th>
+<th>الوحدة</th>
+<th>التعريف</th>
+<th>ملحوظة</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>قدرة فعالة (حقيقية) Active/Real</strong></td>
+<td>P</td>
+<td>واط (W)</td>
+<td><code>P = Vrms·Irms·cos φ</code> — القدرة اللي بتتحول لشغل أو حرارة فعلاً</td>
+<td>اللي بتدفع فاتورته</td>
+</tr>
+<tr>
+<td><strong>قدرة غير فعالة Reactive</strong></td>
+<td>Q</td>
+<td>فولت-أمبير غير فعال (VAR)</td>
+<td><code>Q = Vrms·Irms·sin φ</code> — قدرة بتتخزن وتترجع بين المصدر والملف/المكثف</td>
+<td>مبتعملش شغل، لكنها ضرورية لعمل الملفات والمحولات</td>
+</tr>
+<tr>
+<td><strong>قدرة ظاهرية Apparent</strong></td>
+<td>S</td>
+<td>فولت-أمبير (VA)</td>
+<td><code>S = Vrms·Irms = √(P² + Q²)</code></td>
+<td>اللي المصدر «شايفه» — وبيتحدد عليها حجم المحولات والكابلات</td>
+</tr>
+<tr>
+<td><strong>قدرة مركبة Complex</strong></td>
+<td>S</td>
+<td>VA</td>
+<td><code>S = P + jQ = V·I*</code> (حيث I* مرافق التيار)</td>
+<td>الصيغة العامة اللي بتجمع الاتنين</td>
+</tr>
+</tbody></table>
+<ul>
+<li><strong>ملف نقي:</strong> P = 0، وQ موجب (+): <code>Q_L = Vrms·Irms</code> — بياخد VARs (Lagging).</li>
+<li><strong>مكثف نقي:</strong> P = 0، وQ سالب (−): <code>Q_C = −Vrms·Irms</code> — بيدي VARs (Leading).</li>
+<li><strong>مقاومة نقية:</strong> Q = 0، وS = P.</li>
+<li><strong>مثلث القدرة (Power Triangle):</strong> P أفقي، Q عمودي، وS هو الوتر، والزاوية بين P وS هي زاوية معامل القدرة φ.
+<code>S = √(P²+Q²)</code> و<code>kVA = √(kW² + kVAR²)</code>.</li>
+<li><strong>تشبيه سريع (من الكتاب — Lays Chips and Beer):</strong> البيرة نفسها = القدرة الفعالة P (اللي بتشربها فعلاً)،
+والرغوة = القدرة غير الفعالة Q (موجودة في الكوب لكن مش بتتشرب)، والكوب كله = القدرة الظاهرية S.</li>
+</ul>
+<h3 id="8-3-معامل-القدرة-Power-Factor-3-تعريفات-لنفس-الحاجة"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="electronics:8-3-معامل-القدرة-Power-Factor-3-تعريفات-لنفس-الحاجة" aria-label="تمت مذاكرة هذا القسم"></label> 8.3 معامل القدرة Power Factor — 3 تعريفات لنفس الحاجة</h3><ol>
+<li><code>cos φ</code> = جيب تمام الزاوية بين الجهد والتيار.</li>
+<li><code>cos φ = R/|Z|</code> = المقاومة على المعاوقة.</li>
+<li><code>cos φ = P/S</code> = القدرة الفعالة على الظاهرية = kW/kVA.</li>
+</ol>
+<ul>
+<li><strong>حثي (Lagging):</strong> التيار متأخر عن الجهد — معظم الأحمال الصناعية (مواتير، محولات).</li>
+<li><strong>سعوي (Leading):</strong> التيار متقدم على الجهد — المكثفات.</li>
+<li>معامل القدرة = 1 يعني حمل مقاوم نقي (أحسن حالة). معامل قدرة منخفض يعني تيار أكبر لنفس القدرة → خسائر أكبر في الكابلات.</li>
+<li>في دوائر 3 فاز: <code>cos φ = P/(√3·VL·IL)</code>.</li>
+</ul>
+<h3 id="8-4-تحسين-معامل-القدرة-بالمكثف-الثابت-Static-Capacitor"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="electronics:8-4-تحسين-معامل-القدرة-بالمكثف-الثابت-Static-Capacitor" aria-label="تمت مذاكرة هذا القسم"></label> 8.4 تحسين معامل القدرة بالمكثف الثابت Static Capacitor</h3><p><strong>الفكرة:</strong> معظم الأحمال حثية (تيار متأخر). لو وصلت <strong>مكثف على التوازي</strong> مع الحمل،
+المكثف بيسحب تيار متقدم بيعادل (يلغي) المركبة المتأخرة من تيار الحمل —
+فالتيار الكلي يقل، وزاوية φ تصغر، ومعامل القدرة يتحسن، <strong>من غير ما تتغير القدرة الفعالة P</strong>.</p>
+<p><strong>الخطوات (بتتكرر في الامتحانات):</strong></p>
+<ol>
+<li>من P وcos φ₁ القديم: احسب <code>Q₁ = P·tan φ₁</code> و<code>S₁ = P/cos φ₁</code> و<code>I₁ = S₁/V</code>.</li>
+<li>من cos φ₂ المطلوب: احسب <code>Q₂ = P·tan φ₂</code>.</li>
+<li>القدرة غير الفعالة اللي لازم المكثف يوفّرها: <code>Qc = Q₁ − Q₂</code> (بالـ VAR).</li>
+<li>سعة المكثف: <code>C = Qc/(ω·V²)</code> حيث <code>ω = 2πf</code> وV هي جهد المصدر (RMS).</li>
+<li>التيار الجديد: <code>I₂ = (P/V)/cos φ₂</code> — هتلاقيه <strong>أصغر</strong> من I₁.</li>
+</ol>
+<p><strong>مثال من ميد 2 2025 (سؤال 4 — مهم جداً):</strong>
+3 أحمال على التوازي على مصدر 250V/60Hz:</p>
+<ul>
+<li>حمل 1: مقاومة 120Ω على التوالي مع مفاعلة حثية 35Ω.</li>
+<li>حمل 2: مقاومة 80Ω على التوالي مع مفاعلة سعوية 60Ω.</li>
+<li>حمل 3: حمل حثي نقي بمفاعلة 25Ω.
+المطلوب: (أ) القدرة المركبة S₁ وS₂ وS₃ لكل حمل، (ب) القدرة المركبة الكلية والتيار الكلي ومعامل القدرة الكلي،
+(ج) سعة مكثف (بالـ kVAR وبالـ µF) يتحط على التوازي لتحسين معامل القدرة إلى <strong>0.95 متأخر</strong>، (د) التيار الكلي الجديد.
+وسؤال 5 كمّل عليها: نفس الأحمال متغذية من خط معاوقته <code>0.01 + j0.08 Ω</code> — أوجد جهد المصدر RMS،
+والقدرة الفعالة وغير الفعالة في الخط، والقدرة اللي بيوردها المصدر، وكفاءة الخط <code>η = P_load/P_supply × 100%</code>.</li>
+</ul>
+<p><strong>مزايا المكثف الثابت:</strong> خسائر قليلة، مفيش أجزاء متحركة، صيانة قليلة، خفيف وسهل التركيب، مش محتاج أساس.
+<strong>عيوبه:</strong> عمره 8–10 سنوات، تشغيله/فصله مع تغير الحمل بيعمل زيادات مفاجئة (switching surges)،
+زيادة الجهد عن المقنن بتتلفه، وتصليحه بعد التلف مكلف.</p>
+<hr>
+<h2 id="9-شابتر-7-الدايود-والترانزستور-PN-Diodes-and-Transistors"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="electronics:9-شابتر-7-الدايود-والترانزستور-PN-Diodes-and-Transistors" aria-label="تمت مذاكرة هذا القسم"></label> 9) شابتر 7 — الدايود والترانزستور (PN, Diodes and Transistors)</h2><h3 id="9-1-وصلة-PN-والانحياز"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="electronics:9-1-وصلة-PN-والانحياز" aria-label="تمت مذاكرة هذا القسم"></label> 9.1 وصلة PN والانحياز</h3><ul>
+<li><strong>N-type:</strong> تطعيم بخماسي التكافؤ → إلكترونات أغلبية (majority)، والفجوات أقلية (minority).</li>
+<li><strong>P-type:</strong> تطعيم بثلاثي التكافؤ → فجوات أغلبية، والإلكترونات أقلية.</li>
+<li><strong>الدايود = وصلة PN:</strong> الأنود (P) والكاثود (N). السهم في الرمز بيشير لاتجاه التيار المسموح.</li>
+<li><strong>انحياز أمامي (Forward bias):</strong> <code>V_anode &gt; V_cathode</code> → الدايود بيوصّل، والجهد عليه شبه ثابت (~0.7V للسيليكون).</li>
+<li><strong>انحياز عكسي (Reverse bias):</strong> <code>V_anode &lt; V_cathode</code> → الدايود مبيوصّلش (تيار تسرب ضئيل &lt; µA) لحد جهد الانهيار.</li>
+<li><strong>معادلة الدايود (Ebers–Moll):</strong> <code>I = Is·(e^(eV/kT) − 1)</code> حيث Is تيار التشبع العكسي،
+وعند حرارة الغرفة <code>kT/e = 25.3 mV</code> → <code>I ≈ Is·e^(39V)</code> في الانحياز الأمامي.
+المقاومة الديناميكية الأمامية: <code>r_d = (kT/e)/I = 25/I</code> Ω (حيث I بالملي أمبير).</li>
+<li><strong>نماذج الدايود (من ملخص Floyd):</strong><ul>
+<li>المثالي: قصر في الأمامي، مفتوح في العكسي، <code>V_F = 0</code>.</li>
+<li>العملي: جهد ثابت <code>V_F = 0.7V</code> (سيليكون) في الأمامي.</li>
+<li>الكامل: 0.7V + مقاومة ديناميكية صغيرة.</li>
+</ul>
+</li>
+</ul>
+<h3 id="9-2-المقوّمات-Rectifiers-أهم-تطبيقات-الدايود"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="electronics:9-2-المقوّمات-Rectifiers-أهم-تطبيقات-الدايود" aria-label="تمت مذاكرة هذا القسم"></label> 9.2 المقوّمات Rectifiers — أهم تطبيقات الدايود</h3><table>
+<thead>
+<tr>
+<th>النوع</th>
+<th>عدد الدايودات</th>
+<th>متوسط جهد الخرج</th>
+<th>تردد الخرج</th>
+<th>PIV على كل دايود</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>نصف موجة Half-wave</strong></td>
+<td>1</td>
+<td><code>Vavg = Vp/π ≈ 0.318·Vp</code></td>
+<td>= تردد الدخل f</td>
+<td><code>PIV = Vp(in)</code></td>
+</tr>
+<tr>
+<td><strong>موجة كاملة بملف وسطي Center-tapped</strong></td>
+<td>2</td>
+<td><code>Vavg = 2Vp/π ≈ 0.637·Vp</code></td>
+<td>2f</td>
+<td><code>PIV = 2·Vp(out) + 0.7</code></td>
+</tr>
+<tr>
+<td><strong>موجة كاملة جسري Bridge</strong></td>
+<td>4</td>
+<td><code>Vavg = 2Vp/π ≈ 0.637·Vp</code></td>
+<td>2f</td>
+<td><code>PIV = Vp(out) + 0.7</code></td>
+</tr>
+</tbody></table>
+<ul>
+<li>الخرج القمّي: نصف موجة: <code>Vp(out) = Vp(in) − 0.7</code>؛ وسطي: <code>Vout = Vsec/2 − 0.7</code>؛ جسري: <code>Vp(out) = Vp(sec) − 1.4</code> (دايودان بيوصّلوا في كل نصف دورة).</li>
+<li><strong>مثال محلول (من الكتاب):</strong> موجة مربعة 10V من قمة لقمة على دايود مثالي ومقاومة 100Ω:
+خرج القمة <code>vom = 5 V</code>، ومتوسط الخرج <code>vo_avg = 2.5 V</code>، وتيار القمة <code>Im = 5/100 = 50 mA</code>،
+ومتوسط التيار <code>25 mA</code>، وأقصى جهد عكسي على الدايود <code>5 V</code>.</li>
+<li><strong>مثال محلول 2:</strong> مخرج مكمّل ±15V متوسط — جهد الثانوي المطلوب <code>Vs = 24.66 V</code> لكل نصف،
+يعني 49.32V على الثانوي كله، وPIV لكل دايود = <code>2Vs − 0.7 = 48.6 V</code> — وللأمان اختر دايود PIV ≈ 1.5×48.6 ≈ <strong>73 V</strong>.</li>
+<li><strong>مكثف التنعيم (Smoothing Capacitor):</strong> بيقلل التموج (Ripple) في الخرج.<ul>
+<li>جهد التموج من قمة لقمة: <code>Vr(pp) ≈ Ip(rect)/(f·RL·C)</code> — بيقل كل ما C تكبر أو RL تكبر.</li>
+<li>معامل التموج: <code>r = Vr(pp)/VDC</code>.</li>
+<li>جهد الخرج DC: <code>VDC ≈ Vp(rect)·(1 − 1/(2·f·RL·C))</code>.</li>
+<li>قاعدة عملية: اختر <code>RC &gt; 1/(60Hz) = 16.6 ms</code> (مثال: R = 100Ω وC = 100µF).</li>
+<li><strong>أسئلة صح/خطأ (Floyd):</strong> مكثف أصغر ← تموج أكبر ✅؛ الخرج دايماً فيه تموج ✅؛ تردد خرج الموجة الكاملة = ضعف الدخل ✅.</li>
+</ul>
+</li>
+<li><strong>المنظمات (Regulators):</strong> تنظيم الخط <code>Line regulation = (ΔVout/ΔVin)×100%</code>،
+وتنظيم الحمل <code>Load regulation = ((V_NL − V_FL)/V_FL)×100%</code>.</li>
+<li><strong>المحددات والمثبتات (Limiters/Clippers &amp; Clampers):</strong> المحدد بيقص جزء من الموجة فوق/تحت مستوى معين،
+والمثبت بيضيف مستوى DC للموجة من غير ما يغير شكلها.
+مثال من الكتاب: دائرة قص بدايودين — لو <code>Vd ≈ 0.7V</code> و<code>V₁ = 0.5V</code> و<code>V₂ = 0.25V</code> →
+الدايود الأول بيوصّل لما <code>Vin &gt; 1.2V</code> والتاني لما <code>Vin &lt; −0.95V</code>.</li>
+<li><strong>مضاعفات الجهد (Voltage Multipliers):</strong> دايودات + مكثفات — المضاعف (Doubler) بيضاعف جهد الدخل تقريباً.</li>
+<li><strong>أنواع الدايودات:</strong> عادي (Junction)، LED (باعث للضوء)، فوتودايود (بيمتص الضوء ويدي تيار)،
+شوتكي (سريع، جهد تشغيل منخفض)، زينر (بيشتغل في الانحياز العكسي لتثبيت الجهد)، فاراكتور (سعته بتتغير مع الجهد)، تونل.</li>
+<li><strong>خط الحمل (Load Line):</strong> في دائرة دايود بسيطة <code>Vin = Vd + Id·R</code> → <code>Id = Vin/R − Vd/R</code> — خط مستقيم،
+وتقاطعه مع منحنى الدايود بيدي نقطة التشغيل الفعلية (Vd, Id).
+مثال: <code>Vd = 0 → Id = 10 mA</code>، و<code>Vd = 1V → Id = 0</code>.</li>
+</ul>
+<h3 id="9-3-الترانزستور-ثنائي-القطبية-BJT"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="electronics:9-3-الترانزستور-ثنائي-القطبية-BJT" aria-label="تمت مذاكرة هذا القسم"></label> 9.3 الترانزستور ثنائي القطبية BJT</h3><ul>
+<li><strong>البنية:</strong> 3 مناطق مطعمة (باعث Emitter، قاعدة Base، مجمّع Collector) بينها وصلتا PN.
+النوعان: <strong>npn</strong> و<strong>pnp</strong>. السهم في الرمز على الباعث وبيشير لاتجاه التيار الاصطلاحي.</li>
+<li><strong>شرط التشغيل الصحيح (كمكبّر):</strong> وصلة القاعدة-باعث <strong>انحياز أمامي</strong>، ووصلة القاعدة-مجمّع <strong>انحياز عكسي</strong>.</li>
+<li><strong>العلاقات الأساسية:</strong><ul>
+<li><code>IC = β_DC · IB</code> حيث β (بيتا) بين 20 و200 غالباً.</li>
+<li><code>α_DC = IC/IE ≈ 1</code>، و<code>IE = IC + IB</code>، و<code>α = β/(β+1)</code>.</li>
+<li>جهد الباعث: <code>VE = VB − 0.7V</code>، وتيار الباعث: <code>IE = VE/RE</code>.</li>
+<li>جهد المجمّع: <code>VC = VCC − IC·RC</code>، و<code>VCE = VC − VE</code>، و<code>VCB = VCE − VBE</code>.</li>
+</ul>
+</li>
+<li><strong>الانحياز بمقسّم الجهد (Voltage Divider Bias):</strong> الأكثر استخداماً — جهد القاعدة بيتحكم في تيار القاعدة،
+وتيار القاعدة بيتحكم في تياري الباعث والمجمّع.</li>
+<li><strong>مناطق التشغيل:</strong><ul>
+<li><strong>القطع (Cutoff):</strong> وصلة BE مش منحازة أمامياً → <code>IC ≈ 0</code> و<code>VCE ≈ VCC</code> — الترانزستور «مفتاح مفتوح».</li>
+<li><strong>التشبع (Saturation):</strong> تيار قاعدة كافي لأقصى تيار مجمّع → <code>VCE ≈ 0.2V</code> — الترانزستور «مفتاح مقفول».</li>
+<li><strong>النشطة (Active):</strong> بين القطع والتشبع — منطقة التكبير.</li>
+</ul>
+</li>
+<li><strong>الترانزستور كمفتاح:</strong> بيشتغل بالتناوب بين القطع والتشبع — دائرة قدرة منخفضة (0–5V) بتتحكم في دائرة قدرة عالية (30–240V).
+<strong>دايود الطيران الحر (Flywheel/Freewheeling Diode):</strong> لازم مع الحمل الحثي (موتور/ريلاي) —
+لما الترانزستور يقفل، المجال المغناطيسي بينهار وبيولّد جهد عكسي ضخم (مئات/آلاف الفولت) ممكن يتلف الترانزستور.
+الدايود بيتوصل عكسياً على الحمل وبيوفّر مسار آمن للتيار لحد ما يتلاشى.</li>
+<li><strong>المكبر Class A:</strong> الترانزستور بيوصّل طول الدورة (360°) — بيشتغل في المنطقة النشطة بين التشبع والقطع،
+وخط الحمل (DC Load Line) بيترسم على منحنيات المجمّع.<ul>
+<li>مكبر الباعث المشترك (CE): كسب الجهد <code>Av ≈ −RC/RE</code> (الإشارة السالبة = انقلاب الطور 180°).</li>
+<li><strong>مكثف تجاوز الباعث (Emitter Bypass Capacitor):</strong> بيمرر الإشارة للأرضي وبيقلل معاوقة الباعث —
+فالكسب بيزيد وبيثبت جهد الباعث.</li>
+<li>مكبر المجمّع المشترك (Common Collector / Emitter Follower): كسب جهد ≈ 1، ومعاوقة دخل عالية وخرج منخفضة.</li>
+</ul>
+</li>
+<li><strong>المكبر Class B:</strong> الترانزستور بيوصّل نص الدورة (180°) بس — أكفأ من Class A،
+وبيتركب في دائرة <strong>Push-Pull</strong> (ترانزستوران) عشان يعيد إنتاج الموجة كاملة.
+<strong>تشوه العبور (Crossover Distortion):</strong> المنطقة الميتة حوالين الصفر — وبيتلغي بانحياز الترانزستورين فوق القطع بشوية.</li>
+<li><strong>أسئلة شيت الترانزستور (Floyd):</strong> معادلات <code>VCE = VCC − IC·RC</code>، و<code>VCB = VCE − VBE</code>،
+وحساب IB وIC وIE وVCE من VCC وVBB وRB وβ، وتحديد إذا كان الترانزستور مشبع ولا لأ،
+وكسب الجهد من إشارة دخل 50mV ومعاوقة باعث <code>r&#39;e = 10Ω</code>.</li>
+</ul>
+<hr>
+<h2 id="10-شابتر-8-مضخم-العمليات-Op-Amp"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="electronics:10-شابتر-8-مضخم-العمليات-Op-Amp" aria-label="تمت مذاكرة هذا القسم"></label> 10) شابتر 8 — مضخم العمليات Op-Amp</h2><h3 id="10-1-إيه-هو-الـ-Op-Amp"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="electronics:10-1-إيه-هو-الـ-Op-Amp" aria-label="تمت مذاكرة هذا القسم"></label> 10.1 إيه هو الـ Op-Amp؟</h3><p>مضخم عمليات (Operational Amplifier) — دائرة متكاملة (IC) بتضخم فرق الجهد بين دخلين.
+بنتعامل معاه كـ <strong>صندوق أسود</strong>: مش مهم تركيبه الداخلي، المهم سلوك أطرافه.
+أشهر مثال: 741 (Fairchild 1968) — 8 أطراف.</p>
+<p><strong>الأطراف المهمة (5):</strong></p>
+<ul>
+<li>الدخل العاكس (−) Inverting input، والدخل غير العاكس (+) Noninverting input.</li>
+<li>الخرج (Output) — في رأس المثلث في الرمز.</li>
+<li>التغذية الموجبة (+Vcc) والسالبة (−Vcc) — دايماً بره المثلث.</li>
+</ul>
+<p><strong>معادلة الخرج:</strong> <code>vo = A·(vp − vn)</code> حيث A هو الكسب (Gain) — كبير جداً (مئات الآلاف).</p>
+<h3 id="10-2-الـ-Op-Amp-المثالي-قيدان-ذهبيان"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="electronics:10-2-الـ-Op-Amp-المثالي-قيدان-ذهبيان" aria-label="تمت مذاكرة هذا القسم"></label> 10.2 الـ Op-Amp المثالي — قيدان ذهبيان</h3><ol>
+<li><strong>قيد الجهد (Virtual Short):</strong> في المنطقة الخطية: <code>vn = vp</code> — الدخلان في نفس الجهد.</li>
+<li><strong>قيد التيار (Virtual Open):</strong> <code>in = ip = 0</code> — مفيش تيار بيدخل الدخلين (لأن معاوقة الدخل لا نهائية).</li>
+</ol>
+<p><strong>+ قيد تالت عملي:</strong> الخرج مينفعش يتعدى جهد التغذية: <code>−Vcc ≤ vo ≤ +Vcc</code> —
+لو الحساب طلع بره المدى ده، الـ Op-Amp <strong>بيتشبع (Saturates)</strong> وvo بيثبت على ±Vcc.
+<strong>دايماً اتأكد من التشبع بعد كل حل!</strong></p>
+<p><strong>مثال 8.1 (من الكتاب):</strong> Op-Amp مثالي بتغذية ±10V:</p>
+<ul>
+<li>(أ) <code>va = 1V</code> و<code>vb = 0V</code> → <code>vo = −4 V</code> (داخل ±10V → خطي ✅).</li>
+<li>(ب) <code>va = 1V</code> و<code>vb = 2V</code> → <code>vo = 6 V</code> (خطي ✅).</li>
+<li>(ج) لو <code>va = 1.5V</code> — أوجد مدى vb اللي يخلي المضخم في المنطقة الخطية: من معادلة vo كدالة في vb،
+واشتراط <code>−10 ≤ vo ≤ 10</code>.</li>
+</ul>
+<h3 id="10-3-الدوائر-الأساسية-احفظ-معادلات-الكسب-دي"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="electronics:10-3-الدوائر-الأساسية-احفظ-معادلات-الكسب-دي" aria-label="تمت مذاكرة هذا القسم"></label> 10.3 الدوائر الأساسية — احفظ معادلات الكسب دي</h3><table>
+<thead>
+<tr>
+<th>الدائرة</th>
+<th>معادلة الخرج</th>
+<th>الكسب</th>
+<th>ملحوظة</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>غير عاكس Noninverting</strong></td>
+<td><code>vo = (1 + Rf/Rs)·vs</code></td>
+<td><code>A = 1 + Rf/Rs</code> (موجب، ≥ 1)</td>
+<td>الدخل على (+)؛ الخرج في نفس طور الدخل</td>
+</tr>
+<tr>
+<td><strong>عاكس Inverting</strong></td>
+<td><code>vo = −(Rf/Rs)·vs</code></td>
+<td><code>A = −Rf/Rs</code></td>
+<td>الدخل على (−) عبر Rs؛ الخرج معكوس الطور 180°</td>
+</tr>
+<tr>
+<td><strong>جامع Summing</strong></td>
+<td><code>vo = −Rf·(v₁/R₁ + v₂/R₂ + …)</code></td>
+<td>—</td>
+<td>لو كل المقاومات متساوية وRf = Rs: <code>vo = −(v₁+v₂+…)</code></td>
+</tr>
+<tr>
+<td><strong>فرقي Difference</strong></td>
+<td><code>vo = (Rf/R₁)·(v₂ − v₁)</code> (لو <code>Rf/R₁ = R₄/R₃</code>)</td>
+<td><code>A = Rf/R₁</code></td>
+<td>بيضخم <strong>الفرق</strong> بين الدخلين وبيلغي المشترك</td>
+</tr>
+</tbody></table>
+<p><strong>أمثلة تصميم (من الكتاب):</strong></p>
+<ul>
+<li><strong>مثال 8.2:</strong> صمم مضخم غير عاكس بكسب 6: <code>1 + Rf/Rs = 6</code> → <code>Rf/Rs = 5</code> — اختر <code>Rf = 10 kΩ</code> → <code>Rs = 2 kΩ</code>. ✅</li>
+<li><strong>مثال:</strong> صمم مضخم عاكس بكسب 12 بتغذية ±15V: <code>Rf/Rs = 12</code> — اختر <code>Rs = 1 kΩ</code> و<code>Rf = 12 kΩ</code>. ✅
+واتأكد: لو <code>vs = 1V</code> → <code>vo = −12V</code> (داخل ±15V ✅)؛ ولو <code>vs = 2V</code> → <code>vo = −24V</code> → <strong>تشبع عند −15V</strong> ⚠️.</li>
+<li><strong>مثال:</strong> صمم مضخم فرقي بيضخم الفرق بكسب 8: <code>Rf/R₁ = 8</code> — اختر القيم المناسبة مع مراعاة شرط تطابق النسبتين.</li>
+</ul>
+<p><strong>طريقة الحل العامة لأي دائرة Op-Amp مثالي:</strong></p>
+<ol>
+<li>افترض إنه في المنطقة الخطية → <code>vn = vp</code> و<code>in = ip = 0</code>.</li>
+<li>اكتب KCL عند عقدة الدخل العاكس (والغير عاكس لو محتاج).</li>
+<li>حل لـ vo.</li>
+<li><strong>اتأكد إن vo داخل مدى التغذية</strong> — لو بره، الخرج = ±Vcc (تشبع) وأعد التفكير.</li>
+</ol>
+<hr>
+<h2 id="11-أنظمة-الأعداد-والجبر-البولياني-من-الـ-PPTX-والمحاضرات"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="electronics:11-أنظمة-الأعداد-والجبر-البولياني-من-الـ-PPTX-والمحاضرات" aria-label="تمت مذاكرة هذا القسم"></label> 11) أنظمة الأعداد والجبر البولياني (من الـ PPTX والمحاضرات)</h2><h3 id="11-1-أنظمة-الأعداد-Number-Systems"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="electronics:11-1-أنظمة-الأعداد-Number-Systems" aria-label="تمت مذاكرة هذا القسم"></label> 11.1 أنظمة الأعداد Number Systems</h3><table>
+<thead>
+<tr>
+<th>النظام</th>
+<th>الأساس</th>
+<th>الرموز</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>عشري Decimal</td>
+<td>10</td>
+<td>0–9</td>
+</tr>
+<tr>
+<td>ثنائي Binary</td>
+<td>2</td>
+<td>0، 1</td>
+</tr>
+<tr>
+<td>ثماني Octal</td>
+<td>8</td>
+<td>0–7</td>
+</tr>
+<tr>
+<td>ست عشري Hexadecimal</td>
+<td>16</td>
+<td>0–9، A–F</td>
+</tr>
+</tbody></table>
+<ul>
+<li><strong>MSB</strong> = الخانة الأهم (الشمال)، <strong>LSB</strong> = الخانة الأقل (اليمين).</li>
+<li><strong>من عشري لأي نظام:</strong> اقسم العدد الصحيح على الأساس وخد البواقي (من تحت لفوق)،
+واضرب الكسر في الأساس وخد الأجزاء الصحيحة (من فوق لتحت).
+مثال: <code>(357)₁₀ = (101100101)₂</code>، و<code>(95)₁₀ = (5F)₁₆</code>، و<code>(247)₁₀ = (367)₈</code>، و<code>(0.65625)₁₀ = (0.10101)₂</code>.</li>
+<li><strong>من أي نظام لعشري:</strong> اضرب كل خانة في وزنها (الأساس مرفوع لأس موضعها) واجمع.
+مثال: <code>(1101.101)₂ = 13.625₁₀</code>، و<code>(5F.8)₁₆ = 95.5₁₀</code>، و<code>(6327.400)₈ = 3287.5₁₀</code>.</li>
+<li><strong>ثماني ↔ ثنائي:</strong> كل خانة ثمانية = 3 بتات. مثال: <code>(736.514)₈ = (111011110.101001100)₂</code>.</li>
+<li><strong>ست عشري ↔ ثنائي:</strong> كل خانة ست عشرية = 4 بتات. مثال: <code>(2F.9A)₁₆ = (00101111.10011010)₂</code>.</li>
+<li><strong>ثماني ↔ ست عشري:</strong> حوّل لثنائي الأول وبعدين جمّع.</li>
+<li><strong>عدد الخانات اللازم لتمثيل عدد n في أساس b:</strong> <code>⌈log_b(n+1)⌉</code>.
+مثال: 98 في الثنائي → <code>⌈log₂(99)⌉ = ⌈6.6⌉ = 7</code> بتات؛ وفي الثماني → 3 خانات.</li>
+<li><strong>عمليات ثنائية:</strong> الجمع (1+1 = 10 مع حمل 1)، والضرب (زي العشري بس بالأصفار والوحايد).</li>
+<li><strong>نقطة فخ:</strong> التحويل المباشر بين نظامين مينفعش إلا لو النظامين قوى لنفس الأساس (2 و8 و16)؛
+مثال: <code>(11111111)₂ → (?)₅</code> غير صحيح بالتجميع المباشر — لازم تمر على العشري.</li>
+</ul>
+<h3 id="11-2-الجبر-البولياني-والبوابات-المنطقية-Boolean-Algebra"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="electronics:11-2-الجبر-البولياني-والبوابات-المنطقية-Boolean-Algebra" aria-label="تمت مذاكرة هذا القسم"></label> 11.2 الجبر البولياني والبوابات المنطقية Boolean Algebra</h3><p><strong>القوانين الأساسية:</strong></p>
+<ul>
+<li>تبديلي: <code>A+B = B+A</code> ، <code>AB = BA</code></li>
+<li>تجميعي: <code>A+(B+C) = (A+B)+C</code></li>
+<li>توزيعي: <code>A(B+C) = AB + AC</code></li>
+<li><strong>دي مورجان (الأهم):</strong> <code>(A+B)&#39; = A&#39;·B&#39;</code> و<code>(A·B)&#39; = A&#39; + B&#39;</code> — «اكسر الخط وغيّر الإشارة».</li>
+<li>هويات: <code>A+0 = A</code>، <code>A+1 = 1</code>، <code>A·0 = 0</code>، <code>A·1 = A</code>، <code>A+A&#39; = 1</code>، <code>A·A&#39; = 0</code>، <code>A+A = A</code>.</li>
+</ul>
+<p><strong>البوابات:</strong></p>
+<table>
+<thead>
+<tr>
+<th>البوابة</th>
+<th>المعادلة</th>
+<th>الوصف</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>NOT</td>
+<td><code>X = A&#39;</code></td>
+<td>عكس</td>
+</tr>
+<tr>
+<td>AND</td>
+<td><code>X = AB</code></td>
+<td>1 لما الكل 1</td>
+</tr>
+<tr>
+<td>OR</td>
+<td><code>X = A+B</code></td>
+<td>1 لما أي واحد 1</td>
+</tr>
+<tr>
+<td>NAND</td>
+<td><code>X = (AB)&#39;</code></td>
+<td>عكس AND</td>
+</tr>
+<tr>
+<td>NOR</td>
+<td><code>X = (A+B)&#39;</code></td>
+<td>عكس OR</td>
+</tr>
+<tr>
+<td>XOR</td>
+<td><code>X = A⊕B</code></td>
+<td>1 لما الدخلان مختلفان</td>
+</tr>
+</tbody></table>
+<p><strong>من جدول الحقيقة للتعبير البولياني (SOP):</strong>
+خد الصفوف اللي الخرج فيها 1، واكتب حد لكل صف (المتغير كما هو لو 1، ومكمل لو 0)، واجمع الحدود بـ OR.
+<strong>مثال محلول (من الـ PPTX):</strong> جدول X وY وZ — الخرج 1 في الصفوف (0,0,1) و(1,0,0) و(1,1,0):
+<code>F = X&#39;Y&#39;Z + XY&#39;Z&#39; + XYZ&#39;</code> — وبالتجميع: <code>= X&#39;Y&#39;Z + XZ&#39;(Y&#39;+Y) = X&#39;Y&#39;Z + XZ&#39;</code>.</p>
+<p><strong>Half Adder (الجامع النصفي):</strong> بيجمع بت واحد + بت واحد: المجموع <code>S = A⊕B</code>، والحمل <code>C = AB</code>.</p>
+<hr>
+<h2 id="12-أسئلة-تدريبية-بإجاباتها-من-الشيتات-والامتحانات-الفعلية"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="electronics:12-أسئلة-تدريبية-بإجاباتها-من-الشيتات-والامتحانات-الفعلية" aria-label="تمت مذاكرة هذا القسم"></label> 12) أسئلة تدريبية بإجاباتها (من الشيتات والامتحانات الفعلية)</h2><blockquote>
+<p>كل سؤال هنا مأخوذ من ملفات المادة — حاول تحله قبل ما تبص على الإجابة.</p>
+</blockquote>
+<h3 id="أ-أساسيات-ش1"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="electronics:أ-أساسيات-ش1" aria-label="تمت مذاكرة هذا القسم"></label> أ) أساسيات (ش1)</h3><ol>
+<li><strong>شحنة 300 C عدّت موصل في نص دقيقة (30 ثانية). التيار؟</strong>
+<code>I = Q/t = 300/30 = 10 A</code>. ✅</li>
+<li><strong>منشار كهربائي موتوره 11 A على 110 V. مقاومته؟</strong>
+<code>R = V/I = 110/11 = 10 Ω</code>. ✅</li>
+<li><strong>لمبة LED على 220V وقدرتها 30W. تيارها؟</strong>
+<code>I = P/V = 30/220 = 0.136 A = 136 mA</code> (التقريب في الاختيارات 137 mA). ✅</li>
+<li><strong>لنقل شحنة 5 C بين نقطتين بُذل شغل 200 J. فرق الجهد؟</strong>
+<code>V = W/Q = 200/5 = 40 V</code>. ✅</li>
+<li><strong>ملف 1 mH فيه تيار 100 A. الطاقة المخزنة؟</strong>
+<code>W = ½Li² = 0.5×0.001×10000 = 5 J</code>. ✅</li>
+<li><strong>مكثف اتشحن من 50V لـ 100V والطاقة 7.5 J. سعته؟</strong>
+<code>C = 2W/(V₂²−V₁²) = 15/(10000−2500) = 2 mF</code>. ✅</li>
+<li><strong>تيار 10 A لمدة دقيقة. الشحنة؟</strong> <code>Q = I·t = 10×60 = 600 C</code>. ✅</li>
+<li><strong>المقاومة عكس المقاومية؟</strong> لا — <strong>التوصيلية (Conductivity)</strong> هي عكس المقاومية. والمقاومة عكس <strong>التوصيلية (Conductance)</strong>.</li>
+</ol>
+<h3 id="ب-دوائر-DC-ش2-ش3"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="electronics:ب-دوائر-DC-ش2-ش3" aria-label="تمت مذاكرة هذا القسم"></label> ب) دوائر DC (ش2–ش3)</h3><ol start="9">
+<li><strong>مقاومتان 6Ω و8Ω على التوالي على مصدر 12V. التيار الكلي؟</strong>
+<code>R_eq = 14Ω</code> → <code>I = 12/14 ≈ 0.857 A</code>. وعلى التوازي: <code>R_eq = 48/14 ≈ 3.43Ω</code> → <code>I = 12/3.43 ≈ 3.5 A</code>. ✅</li>
+<li><strong>مصدر 48V ومقاومتان 6.4Ω و3.9Ω على التوالي. التيار وهبوط الجهد على كل مقاومة؟</strong>
+<code>R_eq = 10.3Ω</code> → <code>I = 48/10.3 ≈ 4.66 A</code> → <code>V₁ = 4.66×6.4 ≈ 29.8 V</code>، <code>V₂ = 4.66×3.9 ≈ 18.2 V</code>. ✅</li>
+<li><strong>مقاومة 6Ω تستقبل أقصى قدرة — قيمة Rth؟</strong> <code>Rth = 6 Ω</code> (أقصى قدرة لما RL = Rth). ✅</li>
+<li><strong>مصدر 24V مثالي على مقاومة 330Ω — بعدين المقاومة اتبدلت بعنصر بيمتص 0.96W وجهده 12V. التيار الداخل للطرف الموجب؟</strong>
+<code>I = P/V = 0.96/12 = 0.08 A = 80 mA</code>، والمقاومة المكافئة <code>R = V/I = 12/0.08 = 150 Ω</code>، والعنصر <strong>بيمتص</strong> (P موجبة باتفاقية الإشارة السلبية). ✅ (كويز 1)</li>
+<li><strong>مكثف 8µF وجهده الابتدائي 3V، والتيار الداخل <code>i(t) = 2e^(−500t) mA</code>. احسب الشحنة عند t=0 والجهد v(t) والجهد لما t→∞.</strong>
+<code>q(0) = C·v(0) = 8µ×3 = 24 µC</code>. و<code>v(t) = v(0) + (1/C)∫₀ᵗ i dt = 3 + (1/8µ)·∫2e^(−500t)mA dt = 3 + 0.5(1−e^(−500t)) = 3.5 − 0.5e^(−500t) V</code>.
+ولما <code>t→∞</code>: <code>v = 3.5 V</code>. ✅ (كويز 1)</li>
+<li><strong>ملف 40mH والتيار فيه <code>i(t) = 3cos(250t) A</code>. احسب v(t) والطاقة المخزنة وأقصى طاقة.</strong>
+<code>v = L·di/dt = 0.04×3×(−250)·sin(250t) = −30·sin(250t) V</code>.
+<code>w(t) = ½Li² = 0.5×0.04×9cos²(250t) = 0.18·cos²(250t) J</code>، وأقصى طاقة = <strong>0.18 J</strong>. ✅ (كويز 1)</li>
+</ol>
+<h3 id="ج-AC-ش4-ش6"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="electronics:ج-AC-ش4-ش6" aria-label="تمت مذاكرة هذا القسم"></label> ج) AC (ش4–ش6)</h3><ol start="15">
+<li><strong>موجة جيبية قمتها 13V. القمة-للقمة؟</strong> <code>26 V</code>. ✅</li>
+<li><strong>موجة جيبية RMS = 14 mA. القمة-للقمة؟</strong> <code>14×√2×2 ≈ 39.6 mA</code>. ✅</li>
+<li><strong>موجة sine بتعدي 10 دورات في 20µs. الزمن الدوري؟</strong> <code>T = 20/10 = 2 µs</code>. ✅</li>
+<li><strong>متوسط موجة جيبية قمتها 12V على دورة كاملة؟</strong> <code>0 V</code>. ✅ (متوسط نصف دورة = 7.64V)</li>
+<li><strong>تيار <code>i(t) = 200·sin(314t+60°)</code> A. القيمة العظمى والتردد؟</strong> <code>Im = 200 A</code>، <code>f = 314/(2π) = 50 Hz</code>. ✅</li>
+<li><strong>مكثف في دائرة AC — جهده يتأخر عن تياره بكام درجة؟</strong> <strong>90°</strong>. ✅ (فاينل 2023)</li>
+<li><strong>مصدر 220V/60Hz على مفاعلة حثية 20Ω. تيار RMS؟</strong> <code>I = 220/20 = 11 A</code>. ✅ (فاينل 2023)</li>
+<li><strong>مقاومات 20 و30 و10 Ω على التوالي. المقاومة الكلية؟</strong> <code>60 Ω</code>. ✅ (فاينل 2023)</li>
+</ol>
+<h3 id="د-إلكترونيات-ش7-ش8"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="electronics:د-إلكترونيات-ش7-ش8" aria-label="تمت مذاكرة هذا القسم"></label> د) إلكترونيات (ش7–ش8)</h3><ol start="23">
+<li><strong>الترانزستور BJT ليه 3 أطراف: المجمّع والباعث و...؟</strong> <strong>القاعدة (Base)</strong>. ✅ (فاينل 2023)</li>
+<li><strong>أشباه الموصلات عناصر من المجموعة رقم كام في الجدول الدوري؟</strong> <strong>الرابعة</strong>. ✅ (فاينل 2023)</li>
+<li><strong>واحد من أنواع الدايود: LED / IGBT / MOSFET / GTO؟</strong> <strong>LED</strong>. ✅ (فاينل 2023)</li>
+<li><strong>حامل الشحنة الأقلية في النوع P هو...؟</strong> <strong>الإلكترونات</strong>. ✅ (فاينل 2023)</li>
+<li><strong>الدايود في الدائرة بيوصّل لمدة كام درجة من الدورة؟</strong> في مقوم نصف الموجة: <strong>180°</strong>. ✅ (فاينل 2023)</li>
+<li><strong>مصباحان 15Ω و10Ω على التوالي على 100V — لو المصباح الأول اتحرق (بقى مفتوح)، قدرة التاني؟</strong> <strong>0 W</strong> (الدائرة اتفتحت ومفيش تيار). ✅ (فاينل 2023)</li>
+</ol>
+<h3 id="هـ-أسئلة-صح-خطأ-من-ملخص-Floyd-الدايودات"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="electronics:هـ-أسئلة-صح-خطأ-من-ملخص-Floyd-الدايودات" aria-label="تمت مذاكرة هذا القسم"></label> هـ) أسئلة صح/خطأ (من ملخص Floyd — الدايودات)</h3><table>
+<thead>
+<tr>
+<th>العبارة</th>
+<th>الحكم</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>منطقتا الدايود هما الأنود والمجمّع</td>
+<td>❌ (الأنود والكاثود)</td>
+</tr>
+<tr>
+<td>الدايود بيوصّل في الاتجاهين بنفس السهولة</td>
+<td>❌</td>
+</tr>
+<tr>
+<td>الدايود بيوصّل لما يكون منحاز أمامياً</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>في الانحياز العكسي الدايود المثالي بيظهر كماس كهربائي (قصر)</td>
+<td>❌ (بيظهر كدائرة مفتوحة)</td>
+</tr>
+<tr>
+<td>المقوم نصف الموجة بيتكون من دايود واحد</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>تردد خرج نصف الموجة ضعف تردد الدخل</td>
+<td>❌ (نفس التردد — دي الموجة الكاملة)</td>
+</tr>
+<tr>
+<td>الدايود في مقوم نصف الموجة بيوصّل نص الدورة</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>PIV يعني Peak Inverse Voltage</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>المقوم الجسري بيستخدم 4 دايودات</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>في المقوم الجسري دايودان بيوصّلوا في كل نصف دورة</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>مكثف أصغر ← تموج أكبر</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>المحدد (Limiter) هو نفسه القاص (Clipper)</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>مضاعفات الجهد بتستخدم دايودات ومكثفات</td>
+<td>✅</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="13-أنماط-الامتحانات-المواضيع-الأكثر-تكراراً"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="electronics:13-أنماط-الامتحانات-المواضيع-الأكثر-تكراراً" aria-label="تمت مذاكرة هذا القسم"></label> 13) أنماط الامتحانات — المواضيع الأكثر تكراراً</h2><h3 id="ميد-1-DC-شباتر-1-3-من-امتحانات-2021-2025"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="electronics:ميد-1-DC-شباتر-1-3-من-امتحانات-2021-2025" aria-label="تمت مذاكرة هذا القسم"></label> ميد 1 (DC — شباتر 1–3) — من امتحانات 2021–2025</h3><table>
+<thead>
+<tr>
+<th>الموضوع</th>
+<th>تكراره</th>
+<th>شكل السؤال</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>المقاومة المكافئة Rab لدوائر مختلطة</td>
+<td>كل سنة تقريباً</td>
+<td>احسب Rab (شكل فيه مقاومات توالي/توازي)</td>
+</tr>
+<tr>
+<td>تحليل Nodal + اتزان القدرة</td>
+<td>2023، 2024</td>
+<td>أوجد التيارات، واتأكد من اتزان القدرة، وحدد كل مصدر بيورّد ولا بيمتص</td>
+</tr>
+<tr>
+<td>تحليل Mesh + اتزان القدرة</td>
+<td>2023، 2024</td>
+<td>نفس الفكرة بطريقة الحلقات</td>
+</tr>
+<tr>
+<td>ثيفينين + أقصى قدرة</td>
+<td>كل سنة تقريباً</td>
+<td>أوجد الدائرة المكافئة عند a–b، وRL لأقصى قدرة، وقيمة Pmax</td>
+</tr>
+<tr>
+<td>تراكب / نورتون</td>
+<td>بيتكرر</td>
+<td>أوجد تيار حمل معين بالطريقة المطلوبة</td>
+</tr>
+<tr>
+<td>أساسيات ش1 (Q/I/V/P/R، كود ألوان)</td>
+<td>في صيغة MCQ</td>
+<td>أسئلة مباشرة بالأرقام (مراجعة د. حافظ)</td>
+</tr>
+<tr>
+<td>جهد عقدي / تيار حلقي من بنك الأسئلة</td>
+<td>في صيغة MCQ</td>
+<td>اختيارات بأرقام قريبة من بعض — لازم تحسب صح</td>
+</tr>
+</tbody></table>
+<p><strong>صيغة الميد في حاسبات: MCQ بالكامل</strong> (Google Forms في 2021 و2023). امتحانات هندسة (ميد 1 و2 بتاعة د. حافظ)
+نفس المنهج ونفس الأفكار بس بصيغة مقالية — استخدمها للتدريب على الحل، وبعدين درّب نفسك تختار الإجابة بسرعة.</p>
+<h3 id="ميد-2-AC-شباتر-4-6-من-امتحانات-2022-2025"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="electronics:ميد-2-AC-شباتر-4-6-من-امتحانات-2022-2025" aria-label="تمت مذاكرة هذا القسم"></label> ميد 2 (AC — شباتر 4–6) — من امتحانات 2022–2025</h3><table>
+<thead>
+<tr>
+<th>الموضوع</th>
+<th>تكراره</th>
+<th>شكل السؤال</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>تعريفات AC (صح/خطأ + MCQ)</td>
+<td>2023 (15 سؤال MCQ)</td>
+<td>دوري، لحظي، قمة، متوسط، طور، تقديم/تأخير</td>
+</tr>
+<tr>
+<td>متوسط وRMS لموجات</td>
+<td>كل سنة</td>
+<td>احسب المتوسط وRMS لموجة مرسومة</td>
+</tr>
+<tr>
+<td><code>v(t) = Vm·sin(ωt+φ)</code> — استخراج f وRMS</td>
+<td>2023، 2025</td>
+<td>من المعادلة طلّع التردد والقيمة الفعالة</td>
+</tr>
+<tr>
+<td>المعاوقة المكافئة Z</td>
+<td>كل سنة</td>
+<td>أوجد Z والتيار (توالي/توازي RLC)</td>
+</tr>
+<tr>
+<td>الرنين — قيمة L اللي تخلي التيار في نفس طور الجهد</td>
+<td>2025</td>
+<td><code>XL = XC</code> → حل لـ L</td>
+</tr>
+<tr>
+<td>ثيفينين في AC</td>
+<td>2025</td>
+<td>الدائرة المكافئة عند A–B (Phasors)</td>
+</tr>
+<tr>
+<td>القدرة المركبة لأحمال متوازية + تحسين معامل القدرة</td>
+<td>2025 (سؤال كبير)</td>
+<td>S لكل حمل، الكلي، سعة المكثف لـ 0.95، التيار الجديد</td>
+</tr>
+<tr>
+<td>كفاءة خط النقل</td>
+<td>2025</td>
+<td><code>η = P_load/P_supply</code> مع معاوقة الخط</td>
+</tr>
+</tbody></table>
+<h3 id="فاينل-كل-المنهج-من-امتحانات-2019-2024"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="electronics:فاينل-كل-المنهج-من-امتحانات-2019-2024" aria-label="تمت مذاكرة هذا القسم"></label> فاينل (كل المنهج) — من امتحانات 2019–2024</h3><ul>
+<li><strong>فاينل 2023 (Google Form، 50 درجة، ساعتان):</strong> MCQ شامل — لمبات على التوالي، BJT، مفاعلة حثية،
+مجموعة أشباه الموصلات، أقصى قدرة، جهد خرج Op-Amp، أنواع الدايود، تأخر جهد المكثف 90°،
+مقاومات توالي، زاوية توصيل الدايود 180°، حاملات الأقلية في P-type.</li>
+<li><strong>فاينل 2019–2022:</strong> مزيج من MCQ ومسائل — DC + AC + دايودات + ترانزستور + Op-Amp + أنظمة أعداد.</li>
+<li><strong>الخلاصة:</strong> الفاينل بيغطي <strong>كل حاجة</strong> — مفيش شابتر «مش مهم». بس الوزن الأكبر للـ DC والـ AC
+(لأنهم أساس كل حاجة)، والدايود/الترانزستور/الأوب-أمب بأسئلة مباشرة أكتر.</li>
+</ul>
+<h3 id="توزيع-المذاكرة-المقترح-حسب-وزن-الامتحان"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="electronics:توزيع-المذاكرة-المقترح-حسب-وزن-الامتحان" aria-label="تمت مذاكرة هذا القسم"></label> توزيع المذاكرة المقترح حسب وزن الامتحان</h3><table>
+<thead>
+<tr>
+<th>الجزء</th>
+<th>الوزن التقريبي</th>
+<th>الأولوية</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ش2 (كيرشوف/Mesh/Nodal)</td>
+<td>⭐⭐⭐⭐⭐</td>
+<td>الأعلى — أساس كل المسائل</td>
+</tr>
+<tr>
+<td>ش3 (ثيفينين/نورتون/تراكب/أقصى قدرة)</td>
+<td>⭐⭐⭐⭐⭐</td>
+<td>الأعلى — بييجي في ميد 1 وفاينل</td>
+</tr>
+<tr>
+<td>ش4+ش5 (AC + Phasors + RLC + رنين)</td>
+<td>⭐⭐⭐⭐⭐</td>
+<td>الأعلى — ميد 2 كله</td>
+</tr>
+<tr>
+<td>ش6 (قدرة + معامل قدرة)</td>
+<td>⭐⭐⭐⭐</td>
+<td>عالي — سؤال كبير ثابت في ميد 2</td>
+</tr>
+<tr>
+<td>ش1 (أساسيات)</td>
+<td>⭐⭐⭐⭐</td>
+<td>عالي في MCQ</td>
+</tr>
+<tr>
+<td>ش7 (دايود + ترانزستور)</td>
+<td>⭐⭐⭐⭐</td>
+<td>عالي في الفاينل</td>
+</tr>
+<tr>
+<td>ش8 (Op-Amp)</td>
+<td>⭐⭐⭐</td>
+<td>متوسط — معادلات كسب مباشرة</td>
+</tr>
+<tr>
+<td>أنظمة أعداد + بوليان</td>
+<td>⭐⭐⭐</td>
+<td>متوسط — أسئلة MCQ مباشرة</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="14-أخطاء-شائعة-تجنبها"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="electronics:14-أخطاء-شائعة-تجنبها" aria-label="تمت مذاكرة هذا القسم"></label> 14) أخطاء شائعة — تجنبها</h2><ol>
+<li><strong>الخلط بين التوالي والتوازي في المكثفات والملفات:</strong> المكثف على التوالي بيتحسب زي المقاومة على التوازي
+(والعكس)، والملف زي المقاومة بالظبط. احفظ الجدول في 4.1.</li>
+<li><strong>مقسّم التيار معكوس:</strong> في CDR بتضرب في <strong>المقاومة التانية</strong> مش اللي انت عايز تيارها.</li>
+<li><strong>التراكب على القدرة:</strong> مينفعش تجمع قدرات — اجمع التيار الأول وبعدين احسب القدرة.</li>
+<li><strong>نسيان إطفاء المصادر عند حساب Rth:</strong> مصدر الجهد ← قصر، مصدر التيار ← فتح. نسيان الخطوة دي = Rth غلط.</li>
+<li><strong>الخلط بين Vrms وVm:</strong> في مسائل القدرة والمعاوقة استخدم <strong>RMS</strong>؛ وفي <code>v(t)</code> المعادلة فيها <strong>Vm</strong>.
+التحويل: <code>Vm = √2·Vrms</code>.</li>
+<li><strong>إشارة X في المعاوقة:</strong> الملف <code>+jXL</code> والمكثف <code>−jXC</code> — لو بدلتهم، زاوية الطور ومعامل القدرة هيتقلبوا.</li>
+<li><strong>نسيان التشبع في Op-Amp:</strong> بعد ما تحسب vo، اتأكد إنه داخل ±Vcc — لو بره، الإجابة هي ±Vcc مش الرقم المحسوب.</li>
+<li><strong>Vth هو جهد الدائرة المفتوحة، وIN هو تيار القصر:</strong> متبدلش بينهم.</li>
+<li><strong>في Nodal:</strong> المعادلة عند العقدة = مجموع (V العقدة − V الجارة)/R = التيار الداخل. إشارة واحدة غلط بتبوظ كل الحل.</li>
+<li><strong>في Supermesh/Supernode:</strong> متنساش <strong>معادلة القيد</strong> — من غيرها المعادلات أقل من المجاهيل.</li>
+<li><strong>وحدات:</strong> mA وµF وmH وkΩ — حوّل للوحدات الأساسية قبل التعويض (خصوصاً في <code>XC = 1/(2πfC)</code> و<code>XL = 2πfL</code>).</li>
+<li><strong>كود الألوان:</strong> اقرأ من الشمال لليمين، ونطاق السماحية على اليمين (الأوسع) — متقرأش بالعكس.</li>
+<li><strong>متوسط الموجة الجيبية الكاملة = صفر</strong> — لكن متوسط <strong>نصف الدورة</strong> = 0.637·Vm، ومتوسط المقومة الكاملة = 0.637·Vm.</li>
+<li><strong>التيار في المكثف في DC المستقر = صفر، وفي الملف الجهد = صفر</strong> — مش العكس.</li>
+</ol>
+<hr>
+<h2 id="15-مصطلحات-إنجليزي-عربي-احفظها"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="electronics:15-مصطلحات-إنجليزي-عربي-احفظها" aria-label="تمت مذاكرة هذا القسم"></label> 15) مصطلحات إنجليزي/عربي — احفظها</h2><table>
+<thead>
+<tr>
+<th>English</th>
+<th>عربي</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Current / Voltage / Resistance</td>
+<td>تيار / جهد / مقاومة</td>
+</tr>
+<tr>
+<td>Charge / Power / Energy</td>
+<td>شحنة / قدرة / طاقة</td>
+</tr>
+<tr>
+<td>Conductance (G = 1/R)</td>
+<td>توصيلية</td>
+</tr>
+<tr>
+<td>Impedance (Z) / Admittance (Y)</td>
+<td>معاوقة / سماحية</td>
+</tr>
+<tr>
+<td>Reactance (XL / XC) / Susceptance (B)</td>
+<td>مفاعلة / قبولية</td>
+</tr>
+<tr>
+<td>Resistor / Inductor / Capacitor</td>
+<td>مقاومة / ملف (محث) / مكثف</td>
+</tr>
+<tr>
+<td>Series / Parallel</td>
+<td>توالي / توازي</td>
+</tr>
+<tr>
+<td>Node / Mesh / Branch / Loop</td>
+<td>عقدة / حلقة (شبكة) / فرع / مسار مغلق</td>
+</tr>
+<tr>
+<td>Kirchhoff&#39;s Voltage Law (KVL) / Current Law (KCL)</td>
+<td>قانون كيرشوف للجهد / للتيار</td>
+</tr>
+<tr>
+<td>Mesh Analysis / Nodal Analysis</td>
+<td>تحليل الحلقات / تحليل العقد</td>
+</tr>
+<tr>
+<td>Supermesh / Supernode</td>
+<td>حلقة فائقة / عقدة فائقة</td>
+</tr>
+<tr>
+<td>Superposition / Thevenin / Norton</td>
+<td>التراكب / ثيفينين / نورتون</td>
+</tr>
+<tr>
+<td>Maximum Power Transfer</td>
+<td>أقصى نقل للقدرة</td>
+</tr>
+<tr>
+<td>Source Transformation</td>
+<td>تحويل المصادر</td>
+</tr>
+<tr>
+<td>Star (Y) / Delta (Δ)</td>
+<td>نجمة / دلتا</td>
+</tr>
+<tr>
+<td>Alternating Current (AC) / Direct Current (DC)</td>
+<td>تيار متردد / تيار مستمر</td>
+</tr>
+<tr>
+<td>Sinusoid / Amplitude / Frequency / Period / Phase</td>
+<td>موجة جيبية / سعة / تردد / زمن دوري / طور</td>
+</tr>
+<tr>
+<td>Peak / Peak-to-Peak / RMS / Average</td>
+<td>قمة / قمة-للقمة / فعال (جذر متوسط المربعات) / متوسط</td>
+</tr>
+<tr>
+<td>Phasor</td>
+<td>طور (متجه دوار)</td>
+</tr>
+<tr>
+<td>Resonance / Resonant Frequency</td>
+<td>رنين / تردد الرنين</td>
+</tr>
+<tr>
+<td>Active Power (P) / Reactive Power (Q) / Apparent Power (S)</td>
+<td>قدرة فعالة / غير فعالة / ظاهرية</td>
+</tr>
+<tr>
+<td>Power Factor (cos φ) / Leading / Lagging</td>
+<td>معامل القدرة / متقدم / متأخر</td>
+</tr>
+<tr>
+<td>Diode / Anode / Cathode</td>
+<td>دايود / أنود / كاثود</td>
+</tr>
+<tr>
+<td>Forward Bias / Reverse Bias / Breakdown</td>
+<td>انحياز أمامي / انحياز عكسي / انهيار</td>
+</tr>
+<tr>
+<td>Rectifier (Half-wave / Full-wave / Bridge)</td>
+<td>مقوّم (نصف موجة / موجة كاملة / جسري)</td>
+</tr>
+<tr>
+<td>Peak Inverse Voltage (PIV)</td>
+<td>أقصى جهد عكسي</td>
+</tr>
+<tr>
+<td>Ripple / Filter / Regulator</td>
+<td>تموج / مرشح (فلتر) / منظم</td>
+</tr>
+<tr>
+<td>Clipper (Limiter) / Clamper</td>
+<td>قاص (محدد) / مثبت</td>
+</tr>
+<tr>
+<td>Zener Diode / LED / Photodiode / Schottky</td>
+<td>دايود زينر / ثنائي باعث للضوء / فوتودايود / شوتكي</td>
+</tr>
+<tr>
+<td>BJT (npn / pnp) / Emitter / Base / Collector</td>
+<td>ترانزستور ثنائي القطبية / باعث / قاعدة / مجمّع</td>
+</tr>
+<tr>
+<td>Beta (β) / Alpha (α) / Bias / Cutoff / Saturation / Active Region</td>
+<td>بيتا / ألفا / انحياز / قطع / تشبع / منطقة نشطة</td>
+</tr>
+<tr>
+<td>Load Line / Q-Point</td>
+<td>خط الحمل / نقطة التشغيل</td>
+</tr>
+<tr>
+<td>Common-Emitter (CE) Amplifier / Gain</td>
+<td>مكبر الباعث المشترك / كسب</td>
+</tr>
+<tr>
+<td>Class A / Class B / Push-Pull / Crossover Distortion</td>
+<td>فئة أ / فئة ب / دفع-سحب / تشوه العبور</td>
+</tr>
+<tr>
+<td>Flywheel (Freewheeling) Diode</td>
+<td>دايود الطيران الحر</td>
+</tr>
+<tr>
+<td>Operational Amplifier (Op-Amp)</td>
+<td>مضخم العمليات</td>
+</tr>
+<tr>
+<td>Inverting / Noninverting / Summing / Difference Amplifier</td>
+<td>مضخم عاكس / غير عاكس / جامع / فرقي</td>
+</tr>
+<tr>
+<td>Saturation (Op-Amp) / Virtual Short / Virtual Ground</td>
+<td>تشبع / قصر افتراضي / أرضي افتراضي</td>
+</tr>
+<tr>
+<td>Number Systems: Binary / Octal / Hexadecimal</td>
+<td>أنظمة الأعداد: ثنائي / ثماني / ست عشري</td>
+</tr>
+<tr>
+<td>Boolean Algebra / Logic Gate / Truth Table</td>
+<td>جبر بولياني / بوابة منطقية / جدول الحقيقة</td>
+</tr>
+<tr>
+<td>De Morgan&#39;s Theorem / Half Adder</td>
+<td>نظرية دي مورجان / الجامع النصفي</td>
+</tr>
+<tr>
+<td>Ideal Source / Practical Source / Internal Resistance</td>
+<td>مصدر مثالي / مصدر عملي / مقاومة داخلية</td>
+</tr>
+<tr>
+<td>Passive Sign Convention</td>
+<td>اتفاقية الإشارة السلبية</td>
+</tr>
+<tr>
+<td>Doping / N-type / P-type / PN Junction</td>
+<td>تطعيم / نوع N / نوع P / وصلة PN</td>
+</tr>
+<tr>
+<td>Semiconductor / Conductor / Insulator</td>
+<td>شبه موصل / موصل / عازل</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="16-مواضيع-بحث-على-يوتيوب-للفهم-ابحث-بالعناوين-دي-بدون-روابط-مخترعة"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="electronics:16-مواضيع-بحث-على-يوتيوب-للفهم-ابحث-بالعناوين-دي-بدون-روابط-مخترعة" aria-label="تمت مذاكرة هذا القسم"></label> 16) مواضيع بحث على يوتيوب للفهم (ابحث بالعناوين دي — بدون روابط مخترعة)</h2><blockquote>
+<p>دور على العناوين دي على يوتيوب، واختار الفيديوهات الأعلى تقييماً والأحدث. الفيديوهات الأصلية
+في الدرايف (<code>Chapter 2.mp4</code> حتى <code>Chapter 6.mp4</code> + <code>فديو شرح Chapter 4</code>) بتغطي ش2–ش6 بالعربي.</p>
+</blockquote>
+<p><strong>بالعربي (ابحث بالعربي):</strong></p>
+<ul>
+<li>«شرح قانون كيرشوف KVL KCL مع أمثلة» — ش2</li>
+<li>«شرح Mesh Analysis و Nodal Analysis خطوة بخطوة» — ش2</li>
+<li>«شرح نظرية ثيفينين ونورتون Thevenin Norton» — ش3</li>
+<li>«شرح Superposition theorem» — ش3</li>
+<li>«شرح RMS و Average value للموجة الجيبية» — ش4</li>
+<li>«شرح Phasor analysis دوائر RLC» — ش5</li>
+<li>«شرح Power Factor وتحسين معامل القدرة بالمكثفات» — ش6</li>
+<li>«شرح الدايود والمقومات Half wave Full wave Bridge rectifier» — ش7</li>
+<li>«شرح الترانزستور BJT والانحياز وخط الحمل» — ش7</li>
+<li>«شرح Op-Amp المضخم العاكس وغير العاكس» — ش8</li>
+<li>«شرح تحويلات أنظمة الأعداد ثنائي ثماني ست عشري» — أنظمة الأعداد</li>
+<li>«شرح الجبر البولياني ودي مورجان» — بوليان</li>
+</ul>
+<p><strong>بالإنجليزي (للفهم الأعمق — قنوات مشهورة في المجال):</strong></p>
+<ul>
+<li>«Nodal Analysis» و«Mesh Analysis» — قناة Organic Chemistry Tutor / The Organic Chemistry Tutor</li>
+<li>«Thevenin Equivalent Circuit» — قناة All About Electronics / Neso Academy</li>
+<li>«Phasor diagram RLC circuit» — قناة Neso Academy</li>
+<li>«Power factor correction explained» — قناة The Engineering Mindset</li>
+<li>«How does a diode work / bridge rectifier» — قناة GreatScott! / ElectroBOOM</li>
+<li>«BJT transistor explained» — قناة All About Electronics</li>
+<li>«Op-Amp inverting non-inverting amplifier» — قناة Neso Academy / EEVblog</li>
+<li>«AC circuits resonance» — قناة Khan Academy / Professor Dave Explains</li>
+</ul>
+<p><strong>أدوات تفاعلية (مش فيديو):</strong></p>
+<ul>
+<li>محاكي دوائر أونلاين زي Falstad Circuit Simulator وEveryCircuit — جرّب بنفسك دوائر التوالي والتوازي
+والمقومات والـ Op-Amp وشوف التيار والجهد بيتغيروا إزاي.</li>
+<li>الاختبارات التفاعلية في الدرايف (QR code «Elec. mid 6 tests» — أسئلة د. أحمد عبد المالك، تصحيح تلقائي).</li>
+</ul>
+<hr>
+<h2 id="17-خطة-مذاكرة-مقترحة-10-12-يوم-ساعة-ونص-لساعتين-في-اليوم"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="electronics:17-خطة-مذاكرة-مقترحة-10-12-يوم-ساعة-ونص-لساعتين-في-اليوم" aria-label="تمت مذاكرة هذا القسم"></label> 17) خطة مذاكرة مقترحة (10–12 يوم — ساعة ونص لساعتين في اليوم)</h2><table>
+<thead>
+<tr>
+<th>اليوم</th>
+<th>الموضوع</th>
+<th>اللي تعمله</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>ش1</td>
+<td>اقرأ الملخص ده + حل مسائل الشيت 1 + أسئلة المراجعة (د. حافظ)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>ش2 (توالي/توازي/أوم/كيرشوف)</td>
+<td>حل 5 مسائل مقاومة مكافئة + مقسم جهد/تيار + نجمة/دلتا</td>
+</tr>
+<tr>
+<td>3</td>
+<td>ش2 (Mesh/Nodal)</td>
+<td>حل مسألة Mesh ومسألة Nodal + Supermesh وSupernode + اتزان قدرة</td>
+</tr>
+<tr>
+<td>4</td>
+<td>ش3</td>
+<td>حل مسألة تراكب + ثيفينين + نورتون + أقصى قدرة (نفس الدائرة بالطرق كلها)</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>مراجعة ميد 1</strong></td>
+<td>حل ميد 1 2023 + ميد 1 2024 كاملين (بتوقيت) + بنك الأسئلة ش1–3</td>
+</tr>
+<tr>
+<td>6</td>
+<td>ش4</td>
+<td>تعريفات + متوسط + RMS + سلوك العناصر + مسائل ش4</td>
+</tr>
+<tr>
+<td>7</td>
+<td>ش5</td>
+<td>Phasors + RLC توالي/توازي + رنين + ثيفينين AC</td>
+</tr>
+<tr>
+<td>8</td>
+<td>ش6</td>
+<td>أنواع القدرة + معامل القدرة + تحسينه (حل سؤال ميد 2 2025 كامل)</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>مراجعة ميد 2</strong></td>
+<td>حل ميد 2 2023 + ميد 2 2025 كاملين (بتوقيت) + أسئلة MCQ بتاعة ميد 2 2023</td>
+</tr>
+<tr>
+<td>10</td>
+<td>ش7</td>
+<td>دايود + مقومات + PIV + تموج + BJT (انحياز/كسب/مفتاح) + شيت الترانزستور</td>
+</tr>
+<tr>
+<td>11</td>
+<td>ش8 + أعداد + بوليان</td>
+<td>معادلات كسب Op-Amp + تصميم + تحويلات الأعداد + دي مورجان + Half Adder</td>
+</tr>
+<tr>
+<td>12</td>
+<td><strong>مراجعة فاينل</strong></td>
+<td>حل فاينل 2023 + فاينل 2024 + بنك الأسئلة الكامل + أسئلة صح/خطأ Floyd</td>
+</tr>
+</tbody></table>
+<p><strong>نصايح عامة:</strong></p>
+<ul>
+<li>كل مسألة تحلها بإيدك (مش قراءة بس) — الامتحان MCQ لكن الحل السريع بإيدك هو اللي بيفرق.</li>
+<li>اعمل ورقة قوانين واحدة (A4) فيها كل معادلات الملخص ده — راجعها كل يوم قبل النوم.</li>
+<li>أكتر 3 حاجات بتتكرر في كل امتحان: <strong>المقاومة المكافئة، ثيفينين + أقصى قدرة، ومعامل القدرة</strong> — أتقنهم.</li>
+<li>في الـ MCQ: لو شكيت بين إجابتين، استبعد المستحيل الأول (وحدات غلط، إشارة غلط، قيمة غير منطقية).</li>
+</ul>
+<hr>
+<h2 id="18-المصادر"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="electronics:18-المصادر" aria-label="تمت مذاكرة هذا القسم"></label> 18) المصادر</h2><ol>
+<li>الكتاب الجامعي: أحمد عبد الحافظ، «Electric &amp; Electronic Circuits: Fundamental»، جامعة أسيوط، 2022 (شباتر 1–8 + CD Material).</li>
+<li>Nilsson &amp; Riedel، «Electric Circuits» الطبعة 10 (مرجع ش8 والمسائل) — وحلولها.</li>
+<li>Alexander &amp; Sadiku، «Fundamentals of Electric Circuits» الطبعة 4 (مرجع) — وحلولها.</li>
+<li>Floyd، «Electronic Devices» (ملخص الدايودات والترانزستور — الشيتات والأسئلة).</li>
+<li>محاضرات د. ريهام، د. محمود، د. علاء فرح، د. حمدي زيدان، د. أحمد عبد المالك (2023).</li>
+<li>بنوك الأسئلة وإجاباتها، وشيتات 1–5، وشيتات د. حمدي 1–4، وكويز 1، ومراجعة د. حافظ.</li>
+<li>امتحانات ميد 1 و2 (2021–2025) وفاينل (2019–2024).</li>
+<li>عروض Number Systems وBoolean Algebra (PPTX).</li>
+</ol>
+<blockquote>
+<p><em>آخر تحديث للملخص: 2026-11-30 — مبني على قراءة كل ملفات فولدر «إلكترونيات» (143 ملف) على Google Drive.</em>
+<em>الملخص مكتوب بأسلوب مبسط من عندي — مش نسخ حرفي من الكتاب — والأمثلة المحلولة بالأرقام مأخوذة من الكتاب والشيتات والامتحانات.</em></p>
+</blockquote>
+</article>
+  </div>
+  <button id="toTop" title="ارجع لفوق">↑</button>
+</main>
+<footer class="site-footer">
+  <p>موقع مذاكرة شخصي — الشرح تلخيص مبسط من ملفات منهج FCAI سنة أولى (784 ملف). بالتوفيق والامتياز 🎓</p>
+</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1786 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ماث 1 | FCAI — موقع المذاكرة</title>
+<meta name="description" content="شرح مبسط لكل مواد سنة أولى FCAI — كل الأفكار والنقاط محللة بأسلوب بسيط مع أمثلة وأسئلة امتحانات وفيديوهات.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body data-subject="math1">
+<header class="topbar">
+  <a class="brand" href="../index.html">📚 <span>FCAI</span> موقع المذاكرة</a>
+  <div class="top-actions">
+    <button id="fontMinus" title="تصغير الخط">أ−</button>
+    <button id="fontPlus" title="تكبير الخط">أ+</button>
+    <button id="themeBtn" title="تغيير المظهر">🌓 المظهر</button>
+  </div>
+</header>
+
+<main class="subject-page">
+  <nav class="crumbs"><a href="../index.html">الرئيسية</a> ← ماث 1</nav>
+  <div class="subject-head" style="--sc:#0891b2">
+    <h1>ماث 1</h1>
+    <p class="en">Math 1 — التفاضل والتكامل</p>
+    <p class="sub-desc">الدوال، النهايات والاتصال، الاشتقاق وتطبيقاته، التكامل بأنواعه.</p>
+    <div class="progress-wrap"><div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div><span id="progressText"></span></div>
+  </div>
+  <div class="layout">
+    <aside class="toc" id="toc">
+      <h3>فهرس المادة</h3>
+      <ul><li class="toc-l1"><a href="#ماث-1-Math-I-تفاضل-وتكامل-ملخص-المذاكرة-الشامل">ماث 1 — Math I (تفاضل وتكامل) | ملخص المذاكرة الشامل</a></li>
+<li class="toc-l2"><a href="#1-خريطة-المذاكرة-بالترتيب-المنطقي">1) خريطة المذاكرة بالترتيب المنطقي</a></li>
+<li class="toc-l2"><a href="#2-الشابتر-الأول-المجموعات-والأعداد-الحقيقية-والمتباينات">2) الشابتر الأول: المجموعات والأعداد الحقيقية والمتباينات</a></li>
+<li class="toc-l3"><a href="#2-1-يعني-إيه-مجموعة">2.1 يعني إيه مجموعة؟</a></li>
+<li class="toc-l3"><a href="#2-2-مجموعات-الأعداد">2.2 مجموعات الأعداد</a></li>
+<li class="toc-l3"><a href="#2-3-مجموعات-خاصة-لازم-تعرفها">2.3 مجموعات خاصة لازم تعرفها</a></li>
+<li class="toc-l3"><a href="#2-4-العمليات-على-المجموعات-ارسمها-في-دماغك-بدوائر-فين-Venn">2.4 العمليات على المجموعات (ارسمها في دماغك بدوائر فين Venn)</a></li>
+<li class="toc-l3"><a href="#2-5-المتباينات-حلّها-خطوة-بخطوة">2.5 المتباينات — حلّها خطوة بخطوة</a></li>
+<li class="toc-l2"><a href="#3-الشابتر-الثاني-الدوال-Functions">3) الشابتر الثاني: الدوال Functions</a></li>
+<li class="toc-l3"><a href="#3-1-الأساسيات">3.1 الأساسيات</a></li>
+<li class="toc-l3"><a href="#3-2-أنواع-الدوال">3.2 أنواع الدوال</a></li>
+<li class="toc-l3"><a href="#3-3-جبر-الدوال">3.3 جبر الدوال</a></li>
+<li class="toc-l3"><a href="#3-4-تصنيف-الدوال">3.4 تصنيف الدوال</a></li>
+<li class="toc-l3"><a href="#3-5-الدوال-المثلثية-لازم-تحفظها">3.5 الدوال المثلثية — لازم تحفظها</a></li>
+<li class="toc-l3"><a href="#3-6-الدوال-الأسية-واللوغاريتمية">3.6 الدوال الأسية واللوغاريتمية</a></li>
+<li class="toc-l3"><a href="#3-7-الدوال-الزائدية-Hyperbolic-شابتر-صغير-بس-بييجي">3.7 الدوال الزائدية (Hyperbolic) — شابتر صغير بس بييجي</a></li>
+<li class="toc-l2"><a href="#4-الشابتر-الثالث-النهايات-والاتصال-Limits-Continuity">4) الشابتر الثالث: النهايات والاتصال Limits &amp; Continuity</a></li>
+<li class="toc-l3"><a href="#4-1-يعني-إيه-نهاية">4.1 يعني إيه نهاية؟</a></li>
+<li class="toc-l3"><a href="#4-2-خواص-النهايات-بتسمح-لك-تفكك-المسألة">4.2 خواص النهايات (بتسمح لك تفكك المسألة)</a></li>
+<li class="toc-l3"><a href="#4-3-النهايات-اليمنى-واليسرى">4.3 النهايات اليمنى واليسرى</a></li>
+<li class="toc-l3"><a href="#4-4-طرق-حساب-النهايات-عدّة-الشغل-احفظها-بالترتيب">4.4 طرق حساب النهايات — «عدّة الشغل» (احفظها بالترتيب)</a></li>
+<li class="toc-l3"><a href="#4-5-الاتصال-Continuity">4.5 الاتصال Continuity</a></li>
+<li class="toc-l3"><a href="#4-6-قاعدة-لوبيتال-L-Hôpital">4.6 قاعدة لوبيتال L'Hôpital</a></li>
+<li class="toc-l2"><a href="#5-الشابتر-الرابع-الاشتقاق-Derivatives">5) الشابتر الرابع: الاشتقاق Derivatives</a></li>
+<li class="toc-l3"><a href="#5-1-تعريف-المشتقة-الفكرة-قبل-القواعد">5.1 تعريف المشتقة — الفكرة قبل القواعد</a></li>
+<li class="toc-l3"><a href="#5-2-قواعد-الاشتقاق-الأساسية">5.2 قواعد الاشتقاق الأساسية</a></li>
+<li class="toc-l3"><a href="#5-3-قاعدة-السلسلة-Chain-Rule-أهم-قاعدة-في-الشابتر">5.3 قاعدة السلسلة Chain Rule — أهم قاعدة في الشابتر</a></li>
+<li class="toc-l3"><a href="#5-4-الاشتقاق-الضمني-Implicit-Differentiation">5.4 الاشتقاق الضمني Implicit Differentiation</a></li>
+<li class="toc-l3"><a href="#5-5-الاشتقاق-البارامتري-Parametric-Differentiation">5.5 الاشتقاق البارامتري Parametric Differentiation</a></li>
+<li class="toc-l3"><a href="#5-6-مشتقات-الدوال-المثلثية-احفظها-زي-اسمك">5.6 مشتقات الدوال المثلثية (احفظها زي اسمك)</a></li>
+<li class="toc-l3"><a href="#5-7-مشتقات-المثلثية-العكسية">5.7 مشتقات المثلثية العكسية</a></li>
+<li class="toc-l3"><a href="#5-8-مشتقات-الأسية-واللوغاريتمية">5.8 مشتقات الأسية واللوغاريتمية</a></li>
+<li class="toc-l3"><a href="#5-9-مشتقات-الدوال-الزائدية-والعكسية-الزائدية">5.9 مشتقات الدوال الزائدية والعكسية الزائدية</a></li>
+<li class="toc-l3"><a href="#5-10-المشتقات-العليا-Higher-order-derivatives">5.10 المشتقات العليا Higher-order derivatives</a></li>
+<li class="toc-l3"><a href="#5-11-أمثلة-محلولة-من-الكتاب-نماذج-امتحان">5.11 أمثلة محلولة من الكتاب (نماذج امتحان)</a></li>
+<li class="toc-l2"><a href="#6-الشابتر-الخامس-تطبيقات-الاشتقاق">6) الشابتر الخامس: تطبيقات الاشتقاق</a></li>
+<li class="toc-l3"><a href="#6-1-المماس-والعمودي-تطبيق-مباشر-بييجي-كتير">6.1 المماس والعمودي (تطبيق مباشر — بييجي كتير)</a></li>
+<li class="toc-l3"><a href="#6-2-التقريب-الخطي-Linear-Approximation">6.2 التقريب الخطي Linear Approximation</a></li>
+<li class="toc-l3"><a href="#6-3-النقاط-الحرجة-والعظمى-والصغرى-المحلية">6.3 النقاط الحرجة والعظمى والصغرى المحلية</a></li>
+<li class="toc-l2"><a href="#7-الشابتر-السادس-التكامل-غير-المحدود-Integral">7) الشابتر السادس: التكامل غير المحدود Integral</a></li>
+<li class="toc-l3"><a href="#7-1-الفكرة-التكامل-عكس-الاشتقاق">7.1 الفكرة: التكامل عكس الاشتقاق</a></li>
+<li class="toc-l3"><a href="#7-2-قواعد-التكامل-الأساسية-من-ملخص-القوانين-الكتاب">7.2 قواعد التكامل الأساسية (من ملخص القوانين + الكتاب)</a></li>
+<li class="toc-l3"><a href="#7-3-التعويض-Substitution-أول-ما-تشوف-دالة-×-مشتقتها">7.3 التعويض (Substitution) — أول ما تشوف دالة × مشتقتها</a></li>
+<li class="toc-l3"><a href="#7-4-التعامل-مع-sin²-و-cos²-وحاصل-ضرب-المثلثيات">7.4 التعامل مع `sin²` و `cos²` وحاصل ضرب المثلثيات</a></li>
+<li class="toc-l3"><a href="#7-5-التكامل-بالتجزيئ-Integration-by-Parts">7.5 التكامل بالتجزيئ Integration by Parts</a></li>
+<li class="toc-l2"><a href="#8-الشابتر-السابع-التكامل-المحدود-Definite-Integral">8) الشابتر السابع: التكامل المحدود Definite Integral</a></li>
+<li class="toc-l3"><a href="#8-1-التعريف-والفكرة">8.1 التعريف والفكرة</a></li>
+<li class="toc-l3"><a href="#8-2-خواص-التكامل-المحدود-احفظها-بتتكرر-في-الامتحان">8.2 خواص التكامل المحدود (احفظها — بتتكرر في الامتحان)</a></li>
+<li class="toc-l3"><a href="#8-3-أمثلة-محلولة-من-الكتاب">8.3 أمثلة محلولة (من الكتاب)</a></li>
+<li class="toc-l3"><a href="#8-4-المساحة-تحت-المنحنى-Area-under-Curves">8.4 المساحة تحت المنحنى Area under Curves</a></li>
+<li class="toc-l3"><a href="#8-5-حجوم-أجسام-الدوران-Volumes-of-Solids-of-Revolution">8.5 حجوم أجسام الدوران Volumes of Solids of Revolution</a></li>
+<li class="toc-l2"><a href="#9-مواضيع-إضافية-في-كتاب-العام-فقط-MATH111-9-فصول-د-أسامة-راشد">9) مواضيع إضافية في كتاب العام فقط (MATH111 — 9 فصول، د. أسامة راشد)</a></li>
+<li class="toc-l3"><a href="#9-1-مسائل-الأمثلية-Optimization-من-تطبيقات-الاشتقاق-كتاب-العام-Ch5">9.1 مسائل الأمثلية Optimization (من تطبيقات الاشتقاق — كتاب العام Ch5)</a></li>
+<li class="toc-l3"><a href="#9-2-السرعة-والتسارع-كتاب-العام-Ch5">9.2 السرعة والتسارع (كتاب العام Ch5)</a></li>
+<li class="toc-l3"><a href="#9-3-الهندسة-التحليلية-القطوع-المخروطية-كتاب-العام-Ch6">9.3 الهندسة التحليلية — القطوع المخروطية (كتاب العام Ch6)</a></li>
+<li class="toc-l3"><a href="#9-4-طرق-تكامل-إضافية-كتاب-العام-Ch8-والكسور-الجزئية-مشروحة-عربي-في-كتاب-الزراعة">9.4 طرق تكامل إضافية (كتاب العام Ch8 — والكسور الجزئية مشروحة عربي في كتاب الزراعة)</a></li>
+<li class="toc-l3"><a href="#9-5-النظرية-الأساسية-اشتقاق-تكامل-بحد-علوي-متغير-FTC-Part-1">9.5 النظرية الأساسية — اشتقاق تكامل بحد علوي متغير (FTC Part 1)</a></li>
+<li class="toc-l3"><a href="#9-6-طول-القوس-ومساحة-السطح-الدوراني-كتاب-العام-Ch9">9.6 طول القوس ومساحة السطح الدوراني (كتاب العام Ch9)</a></li>
+<li class="toc-l3"><a href="#9-7-إضافات-صغيرة-من-السكاشن-وشرح-الدكاترة-تدخل-في-كل-الفصول">9.7 إضافات صغيرة من السكاشن وشرح الدكاترة (تدخل في كل الفصول)</a></li>
+<li class="toc-l2"><a href="#10-أسئلة-تدريبية-مع-إجاباتها-من-الكتاب-والتمارين">10) أسئلة تدريبية مع إجاباتها (من الكتاب والتمارين)</a></li>
+<li class="toc-l3"><a href="#Ch1-مجموعات-ومتباينات">Ch1 — مجموعات ومتباينات</a></li>
+<li class="toc-l3"><a href="#Ch2-دوال">Ch2 — دوال</a></li>
+<li class="toc-l3"><a href="#Ch3-نهايات-واتصال">Ch3 — نهايات واتصال</a></li>
+<li class="toc-l3"><a href="#Ch4-اشتقاق">Ch4 — اشتقاق</a></li>
+<li class="toc-l3"><a href="#Ch5-تطبيقات">Ch5 — تطبيقات</a></li>
+<li class="toc-l3"><a href="#Ch6-تكامل">Ch6 — تكامل</a></li>
+<li class="toc-l3"><a href="#Ch7-تكامل-محدود-ومساحات-وحجوم">Ch7 — تكامل محدود ومساحات وحجوم</a></li>
+<li class="toc-l2"><a href="#11-مصطلحات-إنجليزي-↔-عربي">11) مصطلحات إنجليزي ↔ عربي</a></li>
+<li class="toc-l2"><a href="#12-مصادر-تعليمية-مقترحة-على-يوتيوب-ابحث-بالعناوين-دي">12) مصادر تعليمية مقترحة على يوتيوب (ابحث بالعناوين دي)</a></li>
+<li class="toc-l2"><a href="#13-أنماط-الامتحانات-من-بنوك-الأسئلة-والامتحانات-السابقة">13) أنماط الامتحانات (من بنوك الأسئلة والامتحانات السابقة)</a></li>
+<li class="toc-l3"><a href="#نظام-التقييم-الرسمي-من-شرائح-2026-2027-جامعة-أسيوط-الأهلية">نظام التقييم الرسمي (من شرائح 2026–2027، جامعة أسيوط الأهلية)</a></li>
+<li class="toc-l3"><a href="#توزيع-أسئلة-بنك-د-أسامة-498-سؤالاً-العمود-الفقري-للمراجعة">توزيع أسئلة بنك د. أسامة (498 سؤالاً — العمود الفقري للمراجعة)</a></li>
+<li class="toc-l3"><a href="#المواضيع-الأكثر-تكراراً-بالترتيب">المواضيع الأكثر تكراراً (بالترتيب)</a></li>
+<li class="toc-l3"><a href="#الميد-مقابل-الفاينل-مؤكد-من-الامتحانات-نفسها">الميد مقابل الفاينل (مؤكد من الامتحانات نفسها)</a></li>
+<li class="toc-l3"><a href="#أسئلة-مكررة-حرفياً-عبر-السنين-أولوية-قصوى-للمراجعة">أسئلة مكررة حرفياً عبر السنين — أولوية قصوى للمراجعة</a></li>
+<li class="toc-l3"><a href="#⚠️-تنبيهات-تسمية-في-ملفات-الامتحانات-عشان-متتلخبطش">⚠️ تنبيهات تسمية في ملفات الامتحانات (عشان متتلخبطش)</a></li>
+<li class="toc-l3"><a href="#خطة-المراجعة-من-البنوك-مرتبة-بالأولوية">خطة المراجعة من البنوك (مرتبة بالأولوية)</a></li>
+<li class="toc-l2"><a href="#14-سجل-الملفات-التي-راجعتها-77-ملفاً">14) سجل الملفات التي راجعتها (77 ملفاً)</a></li>
+<li class="toc-l3"><a href="#الكورس-الكامل-المرجع-الأساسي">الكورس الكامل (المرجع الأساسي)</a></li>
+<li class="toc-l3"><a href="#ملخصات-وشيتات-12-ملفاً">ملخصات وشيتات (12 ملفاً)</a></li>
+<li class="toc-l3"><a href="#بنوك-وأسئلة-29-ملفاً-1013-صفحة-تحليل-كامل">بنوك وأسئلة (29 ملفاً — 1013 صفحة — تحليل كامل)</a></li>
+<li class="toc-l3"><a href="#ميدات-وفاينلات-سابقة-17-ملفاً-تحليل-كامل">ميدات وفاينلات سابقة (17 ملفاً — تحليل كامل)</a></li>
+<li class="toc-l3"><a href="#كتاب-الجامعة-والمحاضرات-وشرح-الدكاترة-22-ملفاً-1815-صفحة-تحليل-كامل">كتاب الجامعة والمحاضرات وشرح الدكاترة (22 ملفاً — 1815 صفحة — تحليل كامل)</a></li></ul>
+      <a class="toc-videos" href="#videos">🎥 فيديوهات الشرح</a>
+    </aside>
+    <article class="content" id="content"><h1 id="ماث-1-Math-I-تفاضل-وتكامل-ملخص-المذاكرة-الشامل"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:ماث-1-Math-I-تفاضل-وتكامل-ملخص-المذاكرة-الشامل" aria-label="تمت مذاكرة هذا القسم"></label> ماث 1 — Math I (تفاضل وتكامل) | ملخص المذاكرة الشامل</h1><blockquote>
+<p>ملخص مبسط بالعربي المصري من كل ملفات مادة ماث 1 على درايف FCAI (77 ملف).
+الهدف: تفهم كل فكرة ببساطة وتقفل المادة بامتياز — مش تحفظ.
+المنهج 7 شباتر من كتاب الكلية (2025–2026): مجموعات ومتباينات → دوال → نهايات واتصال →
+اشتقاق → تطبيقات الاشتقاق → تكامل غير محدود → تكامل محدود وتطبيقاته.
+الشرح هنا بأسلوبي الخاص وتلخيصي — مش نسخ حرفي من الكتاب.</p>
+</blockquote>
+<hr>
+<section class="videos" id="videos"><h2>🎥 فيديوهات شرح</h2><p class="muted">فيديوهات من يوتيوب تقدر تشوفها من هنا على طول — اختار الفيديو وابدأ.</p><div class="video-grid"><figure class="video"><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/BDU7g-IB4LA" title="تحديد نوع عدم الاتصال عند نقطة" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div><figcaption><strong>تحديد نوع عدم الاتصال عند نقطة</strong><span>أحمد الديني</span><span class="v-topic">النهايات والاتصال</span></figcaption></figure><figure class="video"><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/FHwCu3c1gLk" title="التكامل بالتعويض خطوة بخطوة على السبورة | رياضيات الصف الثاني عشر العلمي" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div><figcaption><strong>التكامل بالتعويض خطوة بخطوة على السبورة | رياضيات الصف الثاني عشر العلمي</strong><span>منارة التعلم الرقمي</span><span class="v-topic">التكامل بالتعويض</span></figcaption></figure></div></section><p class="yt-search">مش لاقي اللي بتدور عليه؟ <a href="https://www.youtube.com/results?search_query=%D8%B4%D8%B1%D8%AD%20%D9%85%D8%A7%D8%AB%201" target="_blank" rel="noopener">ابحث على يوتيوب عن شرح ماث 1</a></p><h2 id="1-خريطة-المذاكرة-بالترتيب-المنطقي"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:1-خريطة-المذاكرة-بالترتيب-المنطقي" aria-label="تمت مذاكرة هذا القسم"></label> 1) خريطة المذاكرة بالترتيب المنطقي</h2><table>
+<thead>
+<tr>
+<th>الترتيب</th>
+<th>الشابتر</th>
+<th>الفكرة في سطر</th>
+<th>الأهمية في الامتحان</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Ch1: المجموعات والأعداد الحقيقية والمتباينات</td>
+<td>لغة الرياضيات: مجموعات وعمليات عليها + حل المتباينات والقيمة المطلقة</td>
+<td>أساس — بييجي في الميد سؤال أو اتنين</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Ch2: الدوال Functions</td>
+<td>يعني إيه دالة، مجال ومدى، أنواع الدوال، التركيب، العكسية، المثلثية والأسية واللوغاريتمية والزائدية</td>
+<td>أساس كل اللي بعده — لازم يتفهم كويس</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Ch3: النهايات والاتصال Limits &amp; Continuity</td>
+<td>النهاية يعني إيه، حسابها، النهايات عند اللانهاية، الاتصال وأنواع عدم الاتصال، لوبيتال</td>
+<td><strong>الأكثر تكراراً في الميد</strong></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Ch4: الاشتقاق Derivatives</td>
+<td>تعريف المشتقة وقواعد الاشتقاق كلها + ضمني وبارامتري + مشتقات عليا</td>
+<td><strong>قلب المادة — بييجي في الميد والفاينل</strong></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Ch5: تطبيقات الاشتقاق</td>
+<td>مماس وعمودي، تقريب خطي، نقاط حرجة وعظمى وصغرى محلية</td>
+<td>بييجي في الفاينل دايماً</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Ch6: التكامل غير المحدود Integral</td>
+<td>عكس الاشتقاق + كل قواعد التكامل + التكامل بالتجزيئ</td>
+<td><strong>الأكثر تكراراً في الفاينل</strong></td>
+</tr>
+<tr>
+<td>7</td>
+<td>Ch7: التكامل المحدود Definite Integral</td>
+<td>خواص التكامل المحدود + مساحات + حجوم أجسام الدوران</td>
+<td>بييجي في الفاينل دايماً</td>
+</tr>
+</tbody></table>
+<p><strong>خطة مذاكرة مقترحة (10–14 يوم):</strong> يوم لكل شابتر من 1 لـ 3 (3 أيام) + يومين للاشتقاق (Ch4) + يوم لتطبيقاته (Ch5) + يومين للتكامل (Ch6) + يوم للتكامل المحدود (Ch7) + 3 أيام حل بنوك وامتحانات سابقة + مراجعة القوانين ليلة الامتحان.</p>
+<hr>
+<h2 id="2-الشابتر-الأول-المجموعات-والأعداد-الحقيقية-والمتباينات"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:2-الشابتر-الأول-المجموعات-والأعداد-الحقيقية-والمتباينات" aria-label="تمت مذاكرة هذا القسم"></label> 2) الشابتر الأول: المجموعات والأعداد الحقيقية والمتباينات</h2><h3 id="2-1-يعني-إيه-مجموعة"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:2-1-يعني-إيه-مجموعة" aria-label="تمت مذاكرة هذا القسم"></label> 2.1 يعني إيه مجموعة؟</h3><p>مجموعة = تجميعة عناصر مختلفة عن بعضها. <code>{1, 2, 3}</code> مجموعة، لكن <code>{1, 1, 3}</code> مش مجموعة لأن الـ 1 متكررة.</p>
+<ul>
+<li>المجموعات بنرمز لها بحروف كبيرة <code>A, B, C</code>، والعناصر بحروف صغيرة <code>x, y, z</code>.</li>
+<li><code>x ∈ A</code> يعني x عنصر في A، و <code>x ∉ A</code> يعني مش عنصر فيها.</li>
+<li><strong>طريقتان لكتابة المجموعة:</strong><ul>
+<li><strong>السرد (Roster):</strong> نكتب العناصر نفسها: <code>A = {1, 2, 3, 4}</code>.</li>
+<li><strong>الوصف (Set-builder):</strong> نكتب الشرط: <code>A = {x : x ∈ N, x &lt; 5}</code> يعني كل الأعداد الطبيعية الأصغر من 5.</li>
+<li>مثال: <code>{1, 4, 9, 16, 25, 36}</code> بالوصف = <code>{x : x = n², n ∈ N, 1 ≤ n ≤ 6}</code>.</li>
+</ul>
+</li>
+</ul>
+<h3 id="2-2-مجموعات-الأعداد"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:2-2-مجموعات-الأعداد" aria-label="تمت مذاكرة هذا القسم"></label> 2.2 مجموعات الأعداد</h3><ul>
+<li><strong>N</strong> الطبيعية: 1, 2, 3, ... — <strong>Z</strong> الصحيحة: ..., ‎−2, ‎−1, 0, 1, 2, ... — <strong>Q</strong> النسبية (كسور) — <strong>R</strong> الحقيقية — <strong>I</strong> غير النسبية (زي √2 و π).</li>
+<li>العلاقة: <code>N ⊂ Z ⊂ Q ⊂ R</code>، و <code>R = Q ∪ I</code>.</li>
+</ul>
+<h3 id="2-3-مجموعات-خاصة-لازم-تعرفها"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:2-3-مجموعات-خاصة-لازم-تعرفها" aria-label="تمت مذاكرة هذا القسم"></label> 2.3 مجموعات خاصة لازم تعرفها</h3><ul>
+<li><strong>المجموعة الشاملة U:</strong> كل العناصر اللي بنتكلم عنها.</li>
+<li><strong>المجموعة الخالية ∅ = { }:</strong> مفيهاش أي عنصر.</li>
+<li><strong>المفردة (Singleton):</strong> فيها عنصر واحد بس، زي <code>{2}</code>.</li>
+<li><strong>المنتهية / غير المنتهية:</strong> حسب عدد عناصرها.</li>
+<li><strong>العدد الأصلي (Cardinality):</strong> عدد عناصر المجموعة، بنكتبه <code>n(A)</code> أو <code>|A|</code>.</li>
+<li><strong>جزئية (Subset):</strong> <code>A ⊆ B</code> يعني كل عنصر في A موجود في B.</li>
+<li><strong>جزئية فعلية (Proper subset):</strong> <code>A ⊂ B</code> يعني A جزئية من B بس مش بتساويها.</li>
+<li><strong>متساويتان:</strong> <code>A = B</code> لو <code>A ⊆ B</code> و <code>B ⊆ A</code>.</li>
+<li><strong>متكافئتان (Equivalent):</strong> <code>A ↔ B</code> لو ليهم نفس عدد العناصر بس مش نفس العناصر. مثال: <code>{a, e, i, o, u}</code> و <code>{1, 2, 3, 4, 5}</code> متكافئتان (5 عناصر) لكن مش متساويتين.</li>
+<li><strong>مجموعة القوى (Power set):</strong> مجموعة كل المجموعات الجزئية من A، بنرمز لها <code>P(A)</code>. لو <code>n(A) = n</code> فـ <code>n(P(A)) = 2ⁿ</code>.<ul>
+<li>مثال: <code>A = {1, 2, 3}</code> → <code>P(A) = {∅, {1}, {2}, {3}, {1,2}, {1,3}, {2,3}, A}</code> وعددها <code>2³ = 8</code>.</li>
+<li>⚠️ غلطة شائعة: ∅ جزئية من أي مجموعة، و ∅ عنصر في P(A) — لكن ∅ ≠ {∅}.</li>
+</ul>
+</li>
+</ul>
+<h3 id="2-4-العمليات-على-المجموعات-ارسمها-في-دماغك-بدوائر-فين-Venn"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:2-4-العمليات-على-المجموعات-ارسمها-في-دماغك-بدوائر-فين-Venn" aria-label="تمت مذاكرة هذا القسم"></label> 2.4 العمليات على المجموعات (ارسمها في دماغك بدوائر فين Venn)</h3><table>
+<thead>
+<tr>
+<th>العملية</th>
+<th>الرمز</th>
+<th>المعنى</th>
+<th>مثال</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>اتحاد</td>
+<td><code>A ∪ B</code></td>
+<td>عناصر في A <strong>أو</strong> B (أو الاتنين)</td>
+<td><code>{1,2} ∪ {2,3} = {1,2,3}</code></td>
+</tr>
+<tr>
+<td>تقاطع</td>
+<td><code>A ∩ B</code></td>
+<td>عناصر في A <strong>و</strong> B معاً</td>
+<td><code>{1,2} ∩ {2,3} = {2}</code></td>
+</tr>
+<tr>
+<td>فرق</td>
+<td><code>A − B</code></td>
+<td>عناصر في A ومش في B</td>
+<td><code>{1,2} − {2,3} = {1}</code></td>
+</tr>
+<tr>
+<td>متممة</td>
+<td><code>Aᶜ</code></td>
+<td>كل عناصر U اللي مش في A = <code>U − A</code></td>
+<td></td>
+</tr>
+<tr>
+<td>فرق متماثل</td>
+<td><code>A Δ B</code></td>
+<td>عناصر في واحدة بس مش في الاتنين = <code>(A−B) ∪ (B−A)</code></td>
+<td></td>
+</tr>
+<tr>
+<td>حاصل ديكارتي</td>
+<td><code>A × B</code></td>
+<td>كل الأزواج المرتبة <code>(a, b)</code></td>
+<td>لو <code>n(A)=3, n(B)=2</code> فعدد الأزواج = 6</td>
+</tr>
+</tbody></table>
+<p><strong>قوانين دي مورجان (مهمة وبتتكرر):</strong></p>
+<ul>
+<li><code>(A ∪ B)ᶜ = Aᶜ ∩ Bᶜ</code> — متممة الاتحاد = تقاطع المتممات.</li>
+<li><code>(A ∩ B)ᶜ = Aᶜ ∪ Bᶜ</code> — متممة التقاطع = اتحاد المتممات.</li>
+<li>وبالعربي: «مش (ده أو ده)» = «مش ده ومش ده».</li>
+</ul>
+<p><strong>مثال محلول (من الكتاب):</strong> لو <code>A = {x : x ∈ N, 2 &lt; x &lt; 10} = {3,...,9}</code> و <code>B = {1,...,6}</code> و <code>C = {x : x ∈ N, 0 &lt; x ≤ 5} = {1,...,5}</code>:</p>
+<ul>
+<li><code>A ∩ B = {3,4,5,6}</code> ، <code>A ∪ C = {1,...,9}</code> ، <code>B − C = {6}</code> ، <code>A ∩ (B − C) = {6}</code>.</li>
+</ul>
+<h3 id="2-5-المتباينات-حلّها-خطوة-بخطوة"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:2-5-المتباينات-حلّها-خطوة-بخطوة" aria-label="تمت مذاكرة هذا القسم"></label> 2.5 المتباينات — حلّها خطوة بخطوة</h3><p><strong>القواعد الذهبية:</strong></p>
+<ol>
+<li>لو ضربت أو قسمت طرفي المتباينة في عدد <strong>سالب</strong>، اقلب إشارة المتباينة (<code>&lt;</code> تبقى <code>&gt;</code>).</li>
+<li>المتباينة التربيعية: حلّلها لعوامل، وحدّد إشارة كل فترة بين الجذور (جدول الإشارات).</li>
+<li>القيمة المطلقة:<ul>
+<li><code>|x| &lt; a ⟺ −a &lt; x &lt; a</code> (بين قيمتين).</li>
+<li><code>|x| &gt; a ⟺ x &gt; a أو x &lt; −a</code> (برّه القيمتين).</li>
+<li><code>|x − a| = x − a لو x ≥ a ، و = −(x − a) لو x &lt; a</code>.</li>
+</ul>
+</li>
+</ol>
+<p><strong>أمثلة محلولة (من الكتاب):</strong></p>
+<ul>
+<li><code>3x − 2 &gt; 4 ⟹ 3x &gt; 6 ⟹ x &gt; 2 ⟹ x ∈ (2, ∞)</code>.</li>
+<li><code>x² − 5x + 6 ≤ 0 ⟹ (x−2)(x−3) ≤ 0 ⟹ x ∈ [2, 3]</code> (بين الجذرين لأن الإشارة ≤ 0 والبارابولا لفوق).</li>
+<li><code>x³ + 7x² + 12x &gt; 0 ⟹ x(x+3)(x+4) &gt; 0 ⟹ x ∈ (−4, −3) ∪ (0, ∞)</code>.</li>
+<li><code>|x + 1| − 2 ≤ 1 ⟹ |x + 1| ≤ 3 ⟹ −3 ≤ x + 1 ≤ 3 ⟹ x ∈ [−4, 2]</code>.</li>
+<li><code>|x − 2| + 3 &gt; 7 ⟹ |x − 2| &gt; 4 ⟹ x &gt; 6 أو x &lt; −2 ⟹ x ∈ (−∞, −2) ∪ (6, ∞)</code>.</li>
+<li><code>|x − 5| / |x + 4| ≤ 2</code> → ربّع الطرفين: <code>(x−5)² ≤ 4(x+4)²</code> → <code>x² + 14x + 13 ≥ 0</code> → <code>(x+1)(x+13) ≥ 0</code> → <code>x ∈ (−∞, −13] ∪ [−1, ∞)</code> (انتبه: المقام <code>x ≠ −4</code>).</li>
+<li><code>7 ≤ |x| + 4 &lt; 10 ⟹ 3 ≤ |x| &lt; 6 ⟹ x ∈ [−6, −3] ∪ [3, 6]</code>.</li>
+<li><code>|2x − 1| + |x + 4| &lt; 9</code> → قسّم خط الأعداد عند النقط الحرجة <code>x = 1/2</code> و <code>x = −4</code> وحل في كل فترة.</li>
+</ul>
+<p>⚠️ <strong>أخطاء شائعة في Ch1:</strong> نسيان قلب الإشارة عند الضرب في سالب؛ نسيان استبعاد قيم بتصفّر المقام؛ الخلط بين ∅ و {∅}؛ الخلط بين الجزئية والانتماء (<code>{1} ∈ A</code> غلط، الصح <code>{1} ⊆ A</code> أو <code>1 ∈ A</code>).</p>
+<hr>
+<h2 id="3-الشابتر-الثاني-الدوال-Functions"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:3-الشابتر-الثاني-الدوال-Functions" aria-label="تمت مذاكرة هذا القسم"></label> 3) الشابتر الثاني: الدوال Functions</h2><h3 id="3-1-الأساسيات"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:3-1-الأساسيات" aria-label="تمت مذاكرة هذا القسم"></label> 3.1 الأساسيات</h3><ul>
+<li><strong>الدالة f: X → Y</strong> بتربط كل عنصر <code>x</code> في المجال (Domain) بعنصر واحد بس <code>y = f(x)</code> في المدى (Range).</li>
+<li><strong>المجال:</strong> كل قيم x اللي الدالة معرّفة عندها. <strong>المدى:</strong> كل قيم y اللي بتطلع فعلاً.</li>
+<li><strong>اختبار الخط الرأسي:</strong> أي خط رأسي يقطع المنحنى في نقطة واحدة بس → دي دالة. لو قطع في نقطتين → مش دالة.</li>
+<li><strong>إزاي تجيب المجال؟</strong> استبعد: (1) قيم بتصفّر المقام، (2) قيم بتخلي ما تحت الجذر التربيعي سالب، (3) قيم بتخلي ما داخل اللوغاريتم ≤ 0.<ul>
+<li>مثال: <code>f(x) = √(x − 1)</code> مجالها <code>x ≥ 1</code>؛ <code>f(x) = 1/(x − 2)</code> مجالها <code>x ≠ 2</code>؛ <code>f(x) = ln(x)</code> مجالها <code>x &gt; 0</code>.</li>
+</ul>
+</li>
+</ul>
+<h3 id="3-2-أنواع-الدوال"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:3-2-أنواع-الدوال" aria-label="تمت مذاكرة هذا القسم"></label> 3.2 أنواع الدوال</h3><ul>
+<li><strong>كثيرة الحدود (Polynomial):</strong> زي <code>x³ − 2x + 1</code>. درجتها = أكبر أس.</li>
+<li><strong>الجذرية (Root):</strong> زي <code>√x</code> و <code>∛x</code>.</li>
+<li><strong>الكسرية (Rational):</strong> قسمة كثيرتي حدود، زي <code>(x+1)/(x−2)</code>.</li>
+<li><strong>القيمة المطلقة (Modulus):</strong> <code>|x| = x لو x ≥ 0، و −x لو x &lt; 0</code>. رسمها حرف V.</li>
+<li><strong>الدالة الثابتة:</strong> <code>f(x) = c</code>، رسمها خط أفقي.</li>
+</ul>
+<h3 id="3-3-جبر-الدوال"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:3-3-جبر-الدوال" aria-label="تمت مذاكرة هذا القسم"></label> 3.3 جبر الدوال</h3><p>لو <code>f</code> و <code>g</code> دالتين:</p>
+<ul>
+<li><code>(f + g)(x) = f(x) + g(x)</code> ، <code>(f − g)(x) = f(x) − g(x)</code> ، <code>(fg)(x) = f(x)·g(x)</code> ، <code>(f/g)(x) = f(x)/g(x)</code> بشرط <code>g(x) ≠ 0</code>.</li>
+<li>المجال المشترك = تقاطع المجالين (وفي القسمة استبعد كمان أصفار المقام).</li>
+<li><strong>التركيب (Composition):</strong> <code>(f ∘ g)(x) = f(g(x))</code> — ابدأ من جوه لبرّه. الترتيب مهم: <code>f∘g ≠ g∘f</code> غالباً.<ul>
+<li>مثال من الكتاب: لو <code>f(x) = 2x + 1</code> و <code>(f ∘ g)(x) = x³</code> فـ <code>g(x) = (x³ − 1)/2</code>.</li>
+<li>ولو <code>g(x) = √(1 − 2x)</code> و <code>(f ∘ g)(x) = x²</code> فـ <code>f(x) = (1 − x²)/2</code> (لأن <code>g(x)² = 1 − 2x</code>).</li>
+</ul>
+</li>
+</ul>
+<h3 id="3-4-تصنيف-الدوال"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:3-4-تصنيف-الدوال" aria-label="تمت مذاكرة هذا القسم"></label> 3.4 تصنيف الدوال</h3><ul>
+<li><strong>زوجية (Even):</strong> <code>f(−x) = f(x)</code> — متماثلة حول محور y (زي <code>x²</code> و <code>cos x</code>).</li>
+<li><strong>فردية (Odd):</strong> <code>f(−x) = −f(x)</code> — متماثلة حول نقطة الأصل (زي <code>x³</code> و <code>sin x</code>).</li>
+<li><strong>دورية (Periodic):</strong> فيه عدد <code>T &gt; 0</code> بحيث <code>f(x + T) = f(x)</code> لكل x. دورة <code>sin</code> و <code>cos</code> هي <code>2π</code>، ودورة <code>tan</code> هي <code>π</code>.</li>
+<li><strong>متباينة (Injective / one-to-one):</strong> كل y ليها x واحدة بس. <strong>شاملة (Surjective / onto):</strong> المدى = المجال المقابل كله. <strong>تقابلية (Bijective):</strong> الاتنين معاً — ودي بس اللي ليها دالة عكسية.</li>
+<li><strong>الدالة العكسية:</strong> لو <code>y = f(x)</code> فالعكسية <code>x = f⁻¹(y)</code>. عشان تجيبها: بدّل x و y وحل. رسم العكسية = انعكاس الرسم حول الخط <code>y = x</code>.<ul>
+<li>مثال: <code>f(x) = 2x + 3</code> → العكسية <code>f⁻¹(x) = (x − 3)/2</code>.</li>
+<li>⚠️ الدالة لازم تكون تقابلية (one-to-one) عشان يبقى ليها عكسية. <code>x²</code> على كل R ملهاش عكسية، لكن على <code>[0, ∞)</code> ليها: <code>√x</code>.</li>
+</ul>
+</li>
+</ul>
+<h3 id="3-5-الدوال-المثلثية-لازم-تحفظها"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:3-5-الدوال-المثلثية-لازم-تحفظها" aria-label="تمت مذاكرة هذا القسم"></label> 3.5 الدوال المثلثية — لازم تحفظها</h3><ul>
+<li><strong>الدائرة المثلثية (Unit Circle):</strong> لأي زاوية θ: النقطة على الدائرة <code>(cos θ, sin θ)</code> — يعني الإحداثي x = قيمة cos، والإحداثي y = قيمة sin، و <code>tan θ = y/x = sin θ / cos θ</code>.</li>
+<li><strong>قيم الزوايا المشهورة:</strong></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>θ</th>
+<th>0</th>
+<th>30° (π/6)</th>
+<th>45° (π/4)</th>
+<th>60° (π/3)</th>
+<th>90° (π/2)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>sin</td>
+<td>0</td>
+<td>1/2</td>
+<td>√2/2</td>
+<td>√3/2</td>
+<td>1</td>
+</tr>
+<tr>
+<td>cos</td>
+<td>1</td>
+<td>√3/2</td>
+<td>√2/2</td>
+<td>1/2</td>
+<td>0</td>
+</tr>
+<tr>
+<td>tan</td>
+<td>0</td>
+<td>1/√3</td>
+<td>1</td>
+<td>√3</td>
+<td>غير معرّفة</td>
+</tr>
+</tbody></table>
+<ul>
+<li><strong>إشارات الدوال في الأرباع:</strong> الربع الأول كله موجب؛ الثاني sin موجب؛ الثالث tan موجب؛ الرابع cos موجب. (احفظها: «كل — جيب — ظل — جيب تمام» أو All–Sin–Tan–Cos).</li>
+<li><strong>المتطابقات الأساسية:</strong><ul>
+<li><code>sin²x + cos²x = 1</code> ، <code>1 + tan²x = sec²x</code> ، <code>cot²x + 1 = csc²x</code>.</li>
+<li>الزاوية المتممة: <code>sin(π/2 − θ) = cos θ</code> ، <code>cos(π/2 − θ) = sin θ</code> ، <code>tan(π/2 − θ) = cot θ</code>.</li>
+<li>مجموع/فرق زاويتين: <code>sin(A ± B) = sin A cos B ± cos A sin B</code> ، <code>cos(A ± B) = cos A cos B ∓ sin A sin B</code> ، <code>tan(A ± B) = (tan A ± tan B)/(1 ∓ tan A tan B)</code>.</li>
+<li>ضعف الزاوية: <code>sin 2x = 2 sin x cos x</code> ، <code>cos 2x = cos²x − sin²x = 2cos²x − 1 = 1 − 2sin²x</code> ، <code>tan 2x = 2tan x/(1 − tan²x)</code>.</li>
+<li>نصف الزاوية: <code>cos²x = (1 + cos 2x)/2</code> ، <code>sin²x = (1 − cos 2x)/2</code> — <strong>دول مهمين جداً في التكامل</strong>.</li>
+<li>حاصل الضرب لمجموع: <code>sin A sin B = ½[cos(A−B) − cos(A+B)]</code> ، <code>cos A cos B = ½[cos(A−B) + cos(A+B)]</code> ، <code>sin A cos B = ½[sin(A−B) + sin(A+B)]</code>.</li>
+<li>المجموع لحاصل ضرب: <code>sin A ± sin B = 2 sin((A±B)/2) cos((A∓B)/2)</code> ، <code>cos A + cos B = 2 cos((A+B)/2) cos((A−B)/2)</code> ، <code>cos A − cos B = −2 sin((A+B)/2) sin((A−B)/2)</code>.</li>
+</ul>
+</li>
+<li><strong>الدوال المثلثية العكسية:</strong> <code>sin⁻¹x</code> مجالها <code>[−1, 1]</code> ومداها <code>[−π/2, π/2]</code>؛ <code>cos⁻¹x</code> مجالها <code>[−1, 1]</code> ومداها <code>[0, π]</code>؛ <code>tan⁻¹x</code> مجالها كل R ومداها <code>(−π/2, π/2)</code>.</li>
+</ul>
+<h3 id="3-6-الدوال-الأسية-واللوغاريتمية"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:3-6-الدوال-الأسية-واللوغاريتمية" aria-label="تمت مذاكرة هذا القسم"></label> 3.6 الدوال الأسية واللوغاريتمية</h3><ul>
+<li><strong>الأسية:</strong> <code>f(x) = aˣ</code> (a &gt; 0, a ≠ 1). <code>eˣ</code> هي الحالة الخاصة بالأساس e ≈ 2.718. <code>e⁰ = 1</code>، و <code>eˣ</code> بتكبر بسرعة.</li>
+<li><strong>اللوغاريتمية:</strong> <code>log_a(x)</code> هي عكس <code>aˣ</code>. <code>ln x = log_e x</code> (الطبيعي)، و <code>log x = log₁₀ x</code>.</li>
+<li><strong>قوانين اللوغاريتم (احفظها — بتتكرر في الاشتقاق والتكامل):</strong><ul>
+<li><code>ln(xy) = ln x + ln y</code> ، <code>ln(x/y) = ln x − ln y</code> ، <code>ln(xⁿ) = n ln x</code> ، <code>ln(1) = 0</code> ، <code>ln(e) = 1</code> ، <code>e^(ln x) = x</code> ، <code>ln(eˣ) = x</code>.</li>
+<li>تغيير الأساس: <code>log_a x = ln x / ln a</code>.</li>
+</ul>
+</li>
+<li>⚠️ <code>ln(x)</code> معرّفة بس لـ <code>x &gt; 0</code>؛ و <code>ln|x|</code> بتظهر في التكامل عشان نغطي السالب.</li>
+</ul>
+<h3 id="3-7-الدوال-الزائدية-Hyperbolic-شابتر-صغير-بس-بييجي"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:3-7-الدوال-الزائدية-Hyperbolic-شابتر-صغير-بس-بييجي" aria-label="تمت مذاكرة هذا القسم"></label> 3.7 الدوال الزائدية (Hyperbolic) — شابتر صغير بس بييجي</h3><ul>
+<li>التعريف من الأسية: <code>sinh x = (eˣ − e⁻ˣ)/2</code> ، <code>cosh x = (eˣ + e⁻ˣ)/2</code> ، <code>tanh x = sinh x / cosh x</code>.</li>
+<li><strong>المتطابقة الأساسية:</strong> <code>cosh²x − sinh²x = 1</code> (لاحظ الإشارة ناقص — عكس المثلثية!).</li>
+<li><code>1 − tanh²x = sech²x</code> ، <code>coth²x − 1 = csch²x</code>.</li>
+<li>ضعف الزاوية: <code>sinh 2x = 2 sinh x cosh x</code> ، <code>cosh 2x = cosh²x + sinh²x = 2cosh²x − 1 = 1 + 2sinh²x</code>.</li>
+<li>نصف الزاوية: <code>cosh²x = (cosh 2x + 1)/2</code> ، <code>sinh²x = (cosh 2x − 1)/2</code>.</li>
+<li><strong>العكسية:</strong> <code>sinh⁻¹x = ln(x + √(x²+1))</code> (مجالها كل R)، <code>cosh⁻¹x = ln(x + √(x²−1))</code> (لـ x ≥ 1)، <code>tanh⁻¹x = ½ ln((1+x)/(1−x))</code> (لـ |x| &lt; 1).</li>
+<li>⚠️ متلخبطش: مشتقة <code>sinh</code> هي <code>cosh</code> (موجبة)، ومشتقة <code>cosh</code> هي <code>sinh</code> — مفيش إشارات سالبة زي sin/cos.</li>
+</ul>
+<hr>
+<h2 id="4-الشابتر-الثالث-النهايات-والاتصال-Limits-Continuity"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:4-الشابتر-الثالث-النهايات-والاتصال-Limits-Continuity" aria-label="تمت مذاكرة هذا القسم"></label> 4) الشابتر الثالث: النهايات والاتصال Limits &amp; Continuity</h2><h3 id="4-1-يعني-إيه-نهاية"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:4-1-يعني-إيه-نهاية" aria-label="تمت مذاكرة هذا القسم"></label> 4.1 يعني إيه نهاية؟</h3><p><code>lim (x→a) f(x) = L</code> معناها: لما x تقرّب من a (من غير ما تساويها)، قيمة f(x) بتقرّب من L.</p>
+<ul>
+<li><strong>النهاية مش لازم تساوي قيمة الدالة عند النقطة!</strong> الدالة ممكن تكون مش معرّفة عند a أصلاً والنهاية موجودة.</li>
+<li>مثال: <code>lim (x→3) (x² − 9)/(x − 3)</code>: عند x=3 المقام صفر، لكن بعد التحليل <code>(x−3)(x+3)/(x−3) = x + 3</code> → النهاية = 6.</li>
+</ul>
+<h3 id="4-2-خواص-النهايات-بتسمح-لك-تفكك-المسألة"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:4-2-خواص-النهايات-بتسمح-لك-تفكك-المسألة" aria-label="تمت مذاكرة هذا القسم"></label> 4.2 خواص النهايات (بتسمح لك تفكك المسألة)</h3><ul>
+<li>نهاية المجموع = مجموع النهايات، ونهاية الضرب = ضرب النهايات، ونهاية القسمة = قسمة النهايات (لو نهاية المقام ≠ 0).</li>
+<li>نهاية الثابت = الثابت نفسه. <code>lim (x→a) x = a</code>. و <code>lim (x→a) [f(x)]ⁿ = [lim f(x)]ⁿ</code>.</li>
+<li>لو <code>f(x) ≤ g(x) ≤ h(x)</code> ونهايتي f و h متساويتين = L، فنهاية g = L — دي <strong>نظرية الساندويتش (Squeeze)</strong>.<ul>
+<li>أشهر تطبيق: <code>lim (x→0) sin x / x = 1</code>، و <code>lim (x→∞) x·sin(1/x) = 1</code> (لأن <code>sin(1/x)</code> محصورة بين −1 و 1 و <code>x·...</code> — لا، الصح: <code>x sin(1/x) = sin(1/x)/(1/x)</code> → 1).</li>
+</ul>
+</li>
+</ul>
+<h3 id="4-3-النهايات-اليمنى-واليسرى"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:4-3-النهايات-اليمنى-واليسرى" aria-label="تمت مذاكرة هذا القسم"></label> 4.3 النهايات اليمنى واليسرى</h3><ul>
+<li><code>lim (x→a⁺) f(x)</code>: لما x تقرّب من a من اليمين (قيم أكبر من a). <code>lim (x→a⁻)</code>: من الشمال.</li>
+<li><strong>النهاية موجودة ⟺ النهايتين اليمنى واليسرى موجودتين ومتساويتين.</strong></li>
+<li>ده مهم جداً مع القيمة المطلقة والدوال المعرّفة بأجزاء (piecewise) — لازم تحسب كل جهة لوحدها.</li>
+<li>مثال من الكتاب: <code>f(x) = |x|/x</code> عند 0: من اليمين = 1، من الشمال = −1 → النهاية غير موجودة.</li>
+</ul>
+<h3 id="4-4-طرق-حساب-النهايات-عدّة-الشغل-احفظها-بالترتيب"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:4-4-طرق-حساب-النهايات-عدّة-الشغل-احفظها-بالترتيب" aria-label="تمت مذاكرة هذا القسم"></label> 4.4 طرق حساب النهايات — «عدّة الشغل» (احفظها بالترتيب)</h3><p>لما تعوّض مباشرة ويطلع شكل غير معرّف، جرّب بالترتيب:</p>
+<ol>
+<li><strong>التعويض المباشر:</strong> لو طلع عدد → خلصت.</li>
+<li><strong>التحليل (Factoring):</strong> حلّل البسط والمقام واختصر العامل المشترك. (أشهر حالة: <code>0/0</code> مع كثيرات حدود — زي <code>(x²−9)/(x−3)</code>).</li>
+<li><strong>الضرب في المرافق (Conjugate):</strong> لو فيه جذور، اضرب في المرافق. مثال: <code>lim (x→0) (√(x²+4) − 2)/x²</code> — اضرب في <code>(√(x²+4)+2)</code> → يطلع <code>1/(√(x²+4)+2)</code> → النهاية = 1/4.</li>
+<li><strong>القسمة على أعلى أس (لنهايات ∞):</strong> لـ <code>x → ±∞</code> اقسم البسط والمقام على أعلى قوة لـ x. النتيجة تعتمد على الدرجات: لو درجة البسط &lt; المقام → 0؛ لو متساويتين → نسبة معاملي أعلى حد؛ لو البسط أكبر → ±∞.<ul>
+<li>مثال: <code>lim (x→∞) √(9x²+4)/(3−2x) = −3/2</code> (لاحظ: <code>√(x²) = |x|</code>، ولما <code>x → −∞</code> فـ <code>|x| = −x</code> — <strong>غلطة مشهورة بتضيّع الإشارة!</strong>).</li>
+<li>مثال: <code>lim (x→∞) (√(x²−4) − x) = 0</code> (اضرب في المرافق: <code>(−4)/(√(x²−4)+x)</code> → 0).</li>
+</ul>
+</li>
+<li><strong>النهايات المثلثية المشهورة:</strong><ul>
+<li><code>lim (x→0) sin x / x = 1</code> ، <code>lim (x→0) tan x / x = 1</code> ، <code>lim (x→0) (1 − cos x)/x = 0</code> ، <code>lim (x→0) (1 − cos x)/x² = 1/2</code>.</li>
+<li>وعموماً: <code>lim (x→0) sin(ax)/bx = a/b</code>، و <code>lim (x→0) (1 − cos ax)/x² = a²/2</code>.</li>
+<li>مثال: <code>lim (x→0) (sin 5x − 3x)/tan 2x = (5 − 3)/2 = 1</code>.</li>
+</ul>
+</li>
+<li><strong>النهايات الأسية واللوغاريتمية:</strong><ul>
+<li><code>lim (x→0) (eˣ − 1)/x = 1</code> ، <code>lim (x→0) ln(1+x)/x = 1</code> ، <code>lim (x→∞) (1 + 1/x)ˣ = e</code>.</li>
+</ul>
+</li>
+<li><strong>لوبيتال (L&#39;Hôpital) — شوف 4.6.</strong></li>
+</ol>
+<h3 id="4-5-الاتصال-Continuity"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:4-5-الاتصال-Continuity" aria-label="تمت مذاكرة هذا القسم"></label> 4.5 الاتصال Continuity</h3><p>الدالة <code>f</code> <strong>متصلة عند a</strong> لو تحققت 3 شروط معاً:</p>
+<ol>
+<li><code>f(a)</code> معرّفة (موجودة).</li>
+<li><code>lim (x→a) f(x)</code> موجودة.</li>
+<li>النهاية = قيمة الدالة: <code>lim (x→a) f(x) = f(a)</code>.</li>
+</ol>
+<p>لو شرط واحد بس اتكسر → الدالة غير متصلة عند a.</p>
+<p><strong>أنواع عدم الاتصال (Discontinuities):</strong></p>
+<ul>
+<li><strong>قابلة للإزالة (Removable):</strong> النهاية موجودة بس ≠ قيمة الدالة (أو الدالة مش معرّفة). مثال: <code>(x²−9)/(x−3)</code> عند 3 — ممكن «نصلّحها» بإعادة تعريف <code>f(3) = 6</code>.</li>
+<li><strong>قفزة (Jump):</strong> النهاية اليمنى ≠ اليسرى. مثال من الكتاب: دالة بتساوي <code>−1/2</code> شمال 3 و <code>1/2</code> يمين 3 و <code>f(3) = 5</code> → قفزة عند 3.</li>
+<li><strong>لانهائية (Infinite):</strong> النهاية = ±∞ (زي <code>1/x</code> عند 0).</li>
+<li>مثال من الكتاب: <code>f(x) = x لو |x| &lt; 3، و 3 لو |x| ≥ 3</code> — متصلة عند 3 (النهايتين وقيمة الدالة كلهم = 3)، لكن عند −3 قفزة (اليمين −3 والشمال 3).</li>
+</ul>
+<p><strong>نظريات الاتصال:</strong></p>
+<ul>
+<li>مجموع وحاصل ضرب وقسمة (بمقام ≠ 0) دوال متصلة → متصل. وتركيب دوال متصلة → متصل.</li>
+<li>كل كثيرات الحدود متصلة على كل R. والدوال المثلثية والأسية واللوغاريتمية متصلة على مجالها.</li>
+<li><strong>إزاي تجيب a, b, k اللي يخلوا دالة piecewise متصلة؟</strong> ساوِ النهاية اليمنى باليسرى بقيمة الدالة عند كل نقطة وصل — وحل المعادلات (مثال 6 في الكتاب).</li>
+</ul>
+<h3 id="4-6-قاعدة-لوبيتال-L-Hôpital"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:4-6-قاعدة-لوبيتال-L-Hôpital" aria-label="تمت مذاكرة هذا القسم"></label> 4.6 قاعدة لوبيتال L&#39;Hôpital</h3><p>لو <code>lim (x→a) f(x)/g(x)</code> طلع شكل غير معيّن <code>0/0</code> أو <code>∞/∞</code>، فـ:</p>
+<blockquote>
+<p><code>lim f(x)/g(x) = lim f&#39;(x)/g&#39;(x)</code> (اشتق البسط والمقام — <strong>مش قاعدة القسمة!</strong>)</p>
+</blockquote>
+<ul>
+<li>ممكن تكررها أكتر من مرة لحد ما يطلع شكل معيّن.</li>
+<li><strong>الأشكال غير المعيّنة:</strong> <code>0/0</code> ، <code>∞/∞</code> ، <code>0·∞</code> ، <code>∞ − ∞</code> ، <code>0⁰</code> ، <code>1^∞</code> ، <code>∞⁰</code>.</li>
+<li>تحويل الأشكال: <code>0·∞</code> حوّلها لقسمة (<code>f·g = f/(1/g)</code>)؛ <code>∞ − ∞</code> وحّد المقامات أو اضرب في المرافق؛ <code>1^∞</code> و <code>0⁰</code> و <code>∞⁰</code> خد ln الطرفين (لو <code>y = f^g</code> فـ <code>ln y = g·ln f</code>).</li>
+<li>مثال: <code>lim (x→0) x²/sin x</code> → <code>0/0</code> → لوبيتال: <code>2x/cos x</code> → 0.</li>
+<li>مثال: <code>lim (x→1⁺) (1/(x−1) − 1/ln x)</code> → <code>∞ − ∞</code> → وحّد: <code>(ln x − (x−1))/((x−1)ln x)</code> → لوبيتال مرتين → <code>−1/2</code>.</li>
+<li>⚠️ <strong>غلطات لوبيتال المشهورة:</strong> تستخدمها من غير ما تتأكد إن الشكل <code>0/0</code> أو <code>∞/∞</code>؛ تطبق قاعدة قسمة المشتقات غلط؛ تنسى إنها بتتطبق على النهاية مش على الدالة نفسها.</li>
+</ul>
+<hr>
+<h2 id="5-الشابتر-الرابع-الاشتقاق-Derivatives"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:5-الشابتر-الرابع-الاشتقاق-Derivatives" aria-label="تمت مذاكرة هذا القسم"></label> 5) الشابتر الرابع: الاشتقاق Derivatives</h2><h3 id="5-1-تعريف-المشتقة-الفكرة-قبل-القواعد"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:5-1-تعريف-المشتقة-الفكرة-قبل-القواعد" aria-label="تمت مذاكرة هذا القسم"></label> 5.1 تعريف المشتقة — الفكرة قبل القواعد</h3><blockquote>
+<p><code>f&#39;(x) = lim (h→0) [f(x+h) − f(x)] / h</code></p>
+</blockquote>
+<p>يعني: معدّل التغيّر اللحظي — ميل المماس للمنحنى عند النقطة.</p>
+<ul>
+<li>رموز المشتقة: <code>f&#39;(x)</code> أو <code>dy/dx</code> أو <code>y&#39;</code> أو <code>Df</code>.</li>
+<li><strong>المماس (Tangent):</strong> ميله <code>m = f&#39;(a)</code>، ومعادلته <code>y − f(a) = f&#39;(a)(x − a)</code>.</li>
+<li><strong>العمودي (Normal):</strong> ميله <code>−1/f&#39;(a)</code> (عمودي على المماس)، ومعادلته <code>y − f(a) = −(x − a)/f&#39;(a)</code>.</li>
+<li><strong>الاتصال والاشتقاق:</strong> لو الدالة قابلة للاشتقاق عند نقطة → فهي متصلة عندها. <strong>والعكس مش صحيح!</strong><ul>
+<li>مثال الكتاب: <code>f(x) = |x|</code> متصلة عند 0 لكن مش قابلة للاشتقاق عند 0 (الميل من اليمين 1 ومن الشمال −1 — فيه «سنّة»/corner).</li>
+<li>أي دالة فيها قيمة مطلقة أو جذر عند نقطة الصفر أو «سنّة» في الرسم → اشتبه في عدم الاشتقاق هناك.</li>
+</ul>
+</li>
+</ul>
+<h3 id="5-2-قواعد-الاشتقاق-الأساسية"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:5-2-قواعد-الاشتقاق-الأساسية" aria-label="تمت مذاكرة هذا القسم"></label> 5.2 قواعد الاشتقاق الأساسية</h3><table>
+<thead>
+<tr>
+<th>القاعدة</th>
+<th>الصيغة</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ثابت</td>
+<td><code>(c)&#39; = 0</code></td>
+</tr>
+<tr>
+<td>القوة (Power)</td>
+<td><code>(xⁿ)&#39; = n·xⁿ⁻¹</code></td>
+</tr>
+<tr>
+<td>ثابت × دالة</td>
+<td><code>(c·f)&#39; = c·f&#39;</code></td>
+</tr>
+<tr>
+<td>المجموع/الفرق</td>
+<td><code>(f ± g)&#39; = f&#39; ± g&#39;</code></td>
+</tr>
+<tr>
+<td><strong>حاصل الضرب</strong></td>
+<td><code>(f·g)&#39; = f·g&#39; + g·f&#39;</code> — «الأول × مشتقة التاني + التاني × مشتقة الأول»</td>
+</tr>
+<tr>
+<td><strong>القسمة</strong></td>
+<td><code>(f/g)&#39; = (g·f&#39; − f·g&#39;) / g²</code> — «المقام × مشتقة البسط − البسط × مشتقة المقام، على المقام تربيع»</td>
+</tr>
+<tr>
+<td><strong>الجذر</strong></td>
+<td><code>(√f)&#39; = f&#39; / (2√f)</code></td>
+</tr>
+<tr>
+<td><strong>السلسلة (Chain)</strong></td>
+<td>لو <code>y = (f(x))ⁿ</code> فـ <code>y&#39; = n(f(x))ⁿ⁻¹ · f&#39;(x)</code> — «اشتق برّه واضرب في مشتقة جوّه»</td>
+</tr>
+</tbody></table>
+<h3 id="5-3-قاعدة-السلسلة-Chain-Rule-أهم-قاعدة-في-الشابتر"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:5-3-قاعدة-السلسلة-Chain-Rule-أهم-قاعدة-في-الشابتر" aria-label="تمت مذاكرة هذا القسم"></label> 5.3 قاعدة السلسلة Chain Rule — أهم قاعدة في الشابتر</h3><p>لو <code>y = f(g(x))</code> فـ <code>dy/dx = f&#39;(g(x)) · g&#39;(x)</code>.</p>
+<ul>
+<li>بالعربي: اشتق الدالة الخارجية زي ما هي، وبعدين اضرب في مشتقة اللي جوّه. وكررها لو فيه تداخل أكتر من طبقة.</li>
+<li>مثال: <code>y = sin(x² + 1)</code> → <code>y&#39; = cos(x²+1) · 2x</code>.</li>
+<li>مثال: <code>y = (3x² − 5)⁴</code> → <code>y&#39; = 4(3x²−5)³ · 6x = 24x(3x²−5)³</code>.</li>
+<li>⚠️ أشهر غلطة في الامتحان كله: نسيان الضرب في مشتقة اللي جوّه.</li>
+</ul>
+<h3 id="5-4-الاشتقاق-الضمني-Implicit-Differentiation"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:5-4-الاشتقاق-الضمني-Implicit-Differentiation" aria-label="تمت مذاكرة هذا القسم"></label> 5.4 الاشتقاق الضمني Implicit Differentiation</h3><p>لما y مش معزولة (زي <code>y³ = x³y + y² − 6</code> أو <code>x² + y² = 25</code>):</p>
+<ol>
+<li>اشتق الطرفين بالنسبة لـ x، وكل ما تشتق حد فيه y اضرب في <code>y&#39;</code> (سلسلة).</li>
+<li>جمّع حدود <code>y&#39;</code> في طرف، وحل المعادلة لـ <code>y&#39;</code>.</li>
+</ol>
+<ul>
+<li>مثال: <code>x² + y² = 25</code> → <code>2x + 2y·y&#39; = 0</code> → <code>y&#39; = −x/y</code>.</li>
+<li>مثال: <code>e^(x+y) = ...</code> — نفس الفكرة مع الأسية.</li>
+</ul>
+<h3 id="5-5-الاشتقاق-البارامتري-Parametric-Differentiation"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:5-5-الاشتقاق-البارامتري-Parametric-Differentiation" aria-label="تمت مذاكرة هذا القسم"></label> 5.5 الاشتقاق البارامتري Parametric Differentiation</h3><p>لو <code>x = x(t)</code> و <code>y = y(t)</code> فـ <code>dy/dx = (dy/dt) / (dx/dt)</code>.</p>
+<ul>
+<li>مثال من الكتاب: <code>x = tanh⁻¹ t</code> و <code>y = e^t</code> → <code>dx/dt = 1/(1−t²)</code> و <code>dy/dt = e^t</code> → <code>dy/dx = e^t(1 − t²)</code>.</li>
+<li>⚠️ لازم تقسم مشتقة y على مشتقة x — مش العكس.</li>
+</ul>
+<h3 id="5-6-مشتقات-الدوال-المثلثية-احفظها-زي-اسمك"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:5-6-مشتقات-الدوال-المثلثية-احفظها-زي-اسمك" aria-label="تمت مذاكرة هذا القسم"></label> 5.6 مشتقات الدوال المثلثية (احفظها زي اسمك)</h3><table>
+<thead>
+<tr>
+<th>الدالة</th>
+<th>مشتقتها</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>sin f</code></td>
+<td><code>cos f · f&#39;</code></td>
+</tr>
+<tr>
+<td><code>cos f</code></td>
+<td><code>−sin f · f&#39;</code></td>
+</tr>
+<tr>
+<td><code>tan f</code></td>
+<td><code>sec² f · f&#39;</code></td>
+</tr>
+<tr>
+<td><code>cot f</code></td>
+<td><code>−csc² f · f&#39;</code></td>
+</tr>
+<tr>
+<td><code>sec f</code></td>
+<td><code>sec f · tan f · f&#39;</code></td>
+</tr>
+<tr>
+<td><code>csc f</code></td>
+<td><code>−csc f · cot f · f&#39;</code></td>
+</tr>
+</tbody></table>
+<p>احفظها كأزواج: sin↔cos (مع سالب عند cos)، tan↔sec²، cot↔−csc²، sec↔sec·tan، csc↔−csc·cot.</p>
+<ul>
+<li>وكل واحدة فيهم فيها <code>· f&#39;</code> في الآخر (سلسلة) — متنساهاش.</li>
+</ul>
+<h3 id="5-7-مشتقات-المثلثية-العكسية"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:5-7-مشتقات-المثلثية-العكسية" aria-label="تمت مذاكرة هذا القسم"></label> 5.7 مشتقات المثلثية العكسية</h3><table>
+<thead>
+<tr>
+<th>الدالة</th>
+<th>مشتقتها</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>sin⁻¹ f</code></td>
+<td><code>f&#39; / √(1 − f²)</code></td>
+</tr>
+<tr>
+<td><code>cos⁻¹ f</code></td>
+<td><code>−f&#39; / √(1 − f²)</code></td>
+</tr>
+<tr>
+<td><code>tan⁻¹ f</code></td>
+<td><code>f&#39; / (1 + f²)</code></td>
+</tr>
+<tr>
+<td><code>cot⁻¹ f</code></td>
+<td><code>−f&#39; / (1 + f²)</code></td>
+</tr>
+<tr>
+<td><code>sec⁻¹ f</code></td>
+<td><code>f&#39; / (f·√(f² − 1))</code></td>
+</tr>
+<tr>
+<td><code>csc⁻¹ f</code></td>
+<td><code>−f&#39; / (f·√(f² − 1))</code></td>
+</tr>
+</tbody></table>
+<p>لاحظ النمط: sin و cos نفس المقام بإشارة مختلفة، tan و cot نفس المقام بإشارة مختلفة، sec و csc نفس المقام بإشارة مختلفة.</p>
+<h3 id="5-8-مشتقات-الأسية-واللوغاريتمية"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:5-8-مشتقات-الأسية-واللوغاريتمية" aria-label="تمت مذاكرة هذا القسم"></label> 5.8 مشتقات الأسية واللوغاريتمية</h3><table>
+<thead>
+<tr>
+<th>الدالة</th>
+<th>مشتقتها</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>e^f</code></td>
+<td><code>e^f · f&#39;</code></td>
+</tr>
+<tr>
+<td><code>a^f</code></td>
+<td><code>a^f · f&#39; · ln a</code></td>
+</tr>
+<tr>
+<td><code>ln f</code></td>
+<td><code>f&#39; / f</code></td>
+</tr>
+<tr>
+<td><code>log_a f</code></td>
+<td><code>f&#39; / (f · ln a)</code></td>
+</tr>
+</tbody></table>
+<ul>
+<li><code>d/dx (ln x) = 1/x</code> — أبسط مشتقة وأكتر واحدة بتتكرر.</li>
+<li><strong>الاشتقاق اللوغاريتمي:</strong> لو الدالة فيها أس متغير (زي <code>y = xˣ</code> أو <code>y = x^sin x</code>) خد ln الطرفين الأول: <code>ln y = x ln x</code> ثم اشتق ضمنياً → <code>y&#39;/y = ln x + 1</code> → <code>y&#39; = xˣ(ln x + 1)</code>.</li>
+</ul>
+<h3 id="5-9-مشتقات-الدوال-الزائدية-والعكسية-الزائدية"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:5-9-مشتقات-الدوال-الزائدية-والعكسية-الزائدية" aria-label="تمت مذاكرة هذا القسم"></label> 5.9 مشتقات الدوال الزائدية والعكسية الزائدية</h3><table>
+<thead>
+<tr>
+<th>الدالة</th>
+<th>مشتقتها</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>sinh f</code></td>
+<td><code>cosh f · f&#39;</code></td>
+</tr>
+<tr>
+<td><code>cosh f</code></td>
+<td><code>sinh f · f&#39;</code></td>
+</tr>
+<tr>
+<td><code>tanh f</code></td>
+<td><code>sech² f · f&#39;</code></td>
+</tr>
+<tr>
+<td><code>coth f</code></td>
+<td><code>−csch² f · f&#39;</code></td>
+</tr>
+<tr>
+<td><code>sech f</code></td>
+<td><code>−sech f · tanh f · f&#39;</code></td>
+</tr>
+<tr>
+<td><code>csch f</code></td>
+<td><code>−csch f · coth f · f&#39;</code></td>
+</tr>
+</tbody></table>
+<ul>
+<li>لاحظ: زي المثلثية بس <strong>من غير إشارات سالبة عند sinh/cosh</strong> (مشتقة sinh موجبة cosh).</li>
+<li>العكسية الزائدية: <code>(sinh⁻¹ f)&#39; = f&#39;/√(f²+1)</code> ، <code>(cosh⁻¹ f)&#39; = f&#39;/√(f²−1)</code> ، <code>(tanh⁻¹ f)&#39; = f&#39;/(1−f²)</code>.</li>
+</ul>
+<h3 id="5-10-المشتقات-العليا-Higher-order-derivatives"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:5-10-المشتقات-العليا-Higher-order-derivatives" aria-label="تمت مذاكرة هذا القسم"></label> 5.10 المشتقات العليا Higher-order derivatives</h3><ul>
+<li><code>f&#39;&#39;(x)</code> = مشتقة المشتقة الأولى، <code>f&#39;&#39;&#39;(x)</code>، وهكذا. رمزها <code>d²y/dx²</code> و <code>dⁿy/dxⁿ</code>.</li>
+<li>مثال: <code>y = x⁵ + 5ˣ</code> → <code>y&#39; = 5x⁴ + 5ˣ ln 5</code> → <code>y&#39;&#39; = 20x³ + 5ˣ (ln 5)²</code>.</li>
+<li>انتبه: مشتقة <code>sin x</code> بتتكرر كل 4 مرات: <code>sin → cos → −sin → −cos → sin ...</code> — مفيدة في المسائل اللي بتطلب <code>f⁽ⁿ⁾</code>.</li>
+</ul>
+<h3 id="5-11-أمثلة-محلولة-من-الكتاب-نماذج-امتحان"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:5-11-أمثلة-محلولة-من-الكتاب-نماذج-امتحان" aria-label="تمت مذاكرة هذا القسم"></label> 5.11 أمثلة محلولة من الكتاب (نماذج امتحان)</h3><ul>
+<li><code>y = x·sin⁻¹x + cos⁻¹(sin x)</code> → اشتق حد حد: <code>sin⁻¹x + x/√(1−x²) − ...</code> (انتبه: مشتقة <code>cos⁻¹(sin x)</code> = <code>−cos x/√(1−sin²x) = −cos x/|cos x|</code>).</li>
+<li><code>y = tan⁻¹(ln x) + ln(tan⁻¹ x)</code> → الأول: <code>(1/x)/(1+(ln x)²)</code>، التاني: <code>(1/(1+x²))/tan⁻¹x</code>.</li>
+<li><code>y = x⁵ + 5ˣ</code> → <code>y&#39; = 5x⁴ + 5ˣ ln 5</code> (متغلطش وتقول <code>5x⁴</code> للحد التاني!).</li>
+<li><code>e^(x+y) = sinh⁻¹(sin x)</code> → اشتق ضمنياً: <code>e^(x+y)(1 + y&#39;) = cos x/√(1−sin²x)</code>.</li>
+</ul>
+<hr>
+<h2 id="6-الشابتر-الخامس-تطبيقات-الاشتقاق"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:6-الشابتر-الخامس-تطبيقات-الاشتقاق" aria-label="تمت مذاكرة هذا القسم"></label> 6) الشابتر الخامس: تطبيقات الاشتقاق</h2><h3 id="6-1-المماس-والعمودي-تطبيق-مباشر-بييجي-كتير"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:6-1-المماس-والعمودي-تطبيق-مباشر-بييجي-كتير" aria-label="تمت مذاكرة هذا القسم"></label> 6.1 المماس والعمودي (تطبيق مباشر — بييجي كتير)</h3><ul>
+<li>عند نقطة <code>(a, f(a))</code>: ميل المماس <code>m = f&#39;(a)</code>.</li>
+<li>معادلة المماس: <code>y − f(a) = f&#39;(a)(x − a)</code>.</li>
+<li>معادلة العمودي: <code>y − f(a) = −(x − a)/f&#39;(a)</code> (لو <code>f&#39;(a) ≠ 0</code>).</li>
+<li>مثال من الكتاب: أوجد معادلتي المماس والعمودي لمنحنى عند نقطة معطاة — الخطوات: (1) احسب <code>f(a)</code>، (2) احسب <code>f&#39;(x)</code> ثم <code>f&#39;(a)</code>، (3) عوّض في المعادلتين.</li>
+<li>⚠️ لو <code>f&#39;(a) = 0</code> فالمماس أفقي (<code>y = f(a)</code>) والعمودي رأسي (<code>x = a</code>). ولو المشتقة غير موجودة عند النقطة، مفيش مماس وحيد.</li>
+</ul>
+<h3 id="6-2-التقريب-الخطي-Linear-Approximation"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:6-2-التقريب-الخطي-Linear-Approximation" aria-label="تمت مذاكرة هذا القسم"></label> 6.2 التقريب الخطي Linear Approximation</h3><p>الفكرة: قرب النقطة <code>x = c</code>، المنحنى شبه مستقيم — فممكن تقدّر قيمة الدالة بخط المماس:</p>
+<blockquote>
+<p><code>f(x) ≈ p(x) = f(c) + f&#39;(c)(x − c)</code> (لـ x قريبة من c)</p>
+</blockquote>
+<ul>
+<li>مثال من الكتاب: <code>f(x) = ∛x</code> عند <code>c = 1</code>. <code>f&#39;(x) = (1/3)x^(−2/3)</code> → <code>f&#39;(1) = 1/3</code> → <code>p(x) = 1 + (x−1)/3 = x/3 + 2/3</code> → <code>∛1.1 ≈ 1.1/3 + 2/3 = 1.0333</code> (القيمة الحقيقية ≈ 1.0323 — قريبة جداً!).</li>
+<li>مثال: <code>f(x) = x⁴ − 2x² + 6x</code> عند <code>c = 2</code>؛ و <code>f(x) = √(x²+8)</code> عند <code>c = −1</code>؛ و <code>f(x) = sin⁻¹x</code> عند <code>c = 0</code> — نفس الخطوات التلاتة.</li>
+<li><strong>امتى تستخدمه؟</strong> لما يطلب «قدّر» قيمة زي <code>√1.1</code> أو <code>sin(0.1)</code> من غير آلة حاسبة. اختر c قريبة وسهلة الحساب.</li>
+</ul>
+<h3 id="6-3-النقاط-الحرجة-والعظمى-والصغرى-المحلية"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:6-3-النقاط-الحرجة-والعظمى-والصغرى-المحلية" aria-label="تمت مذاكرة هذا القسم"></label> 6.3 النقاط الحرجة والعظمى والصغرى المحلية</h3><ul>
+<li><strong>النقطة الحرجة (Critical point):</strong> نقطة <code>c</code> في المجال عندها <code>f&#39;(c) = 0</code> أو <code>f&#39;(c)</code> غير موجودة.</li>
+<li><strong>اختبار المشتقة الأولى:</strong> شوف إشارة <code>f&#39;</code> قبل وبعد النقطة الحرجة:<ul>
+<li>من (−) لـ (+) → <strong>صغرى محلية</strong> (المنحنى نزل وبعدين طلع).</li>
+<li>من (+) لـ (−) → <strong>عظمى محلية</strong> (طلع وبعدين نزل).</li>
+<li>نفس الإشارة على الناحيتين → لا عظمى ولا صغرى (نقطة انقلاب/ثبات).</li>
+</ul>
+</li>
+<li><strong>اختبار المشتقة الثانية:</strong> عند نقطة حرجة <code>f&#39;(c) = 0</code>:<ul>
+<li>لو <code>f&#39;&#39;(c) &gt; 0</code> → صغرى محلية (المنحنى مقعّر لفوق ∪).</li>
+<li>لو <code>f&#39;&#39;(c) &lt; 0</code> → عظمى محلية (مقعّر لتحت ∩).</li>
+<li>لو <code>f&#39;&#39;(c) = 0</code> → الاختبار مش حاسم — ارجع للمشتقة الأولى.</li>
+</ul>
+</li>
+<li>مثال من الكتاب: <code>f(x) = x⁴ − 18x² + 3</code> → <code>f&#39;(x) = 4x³ − 36x = 4x(x² − 9)</code> → نقاط حرجة <code>x = 0, ±3</code> → <code>f&#39;&#39;(x) = 12x² − 36</code> → <code>f&#39;&#39;(0) = −36 &lt; 0</code> → عظمى محلية عند 0، و <code>f&#39;&#39;(±3) = 72 &gt; 0</code> → صغرى محلية عند ±3.</li>
+<li>مثال: <code>f(x) = x³ − 12x² + 9x − 4</code> → <code>f&#39;(x) = 3x² − 24x + 9 = 3(x² − 8x + 3)</code> → حل المعادلة التربيعية للنقاط الحرجة، وبعدين اختبر بالمشتقة التانية.</li>
+<li>⚠️ <strong>غلطة شائعة:</strong> النقطة الحرجة مش معناها عظمى/صغرى بالضرورة — لازم تختبر. و <code>f&#39;(c) = 0</code> مش الشرط الوحيد: النقط اللي المشتقة مش موجودة عندها (زي <code>|x|</code> عند 0) نقط حرجة برضه.</li>
+</ul>
+<hr>
+<h2 id="7-الشابتر-السادس-التكامل-غير-المحدود-Integral"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:7-الشابتر-السادس-التكامل-غير-المحدود-Integral" aria-label="تمت مذاكرة هذا القسم"></label> 7) الشابتر السادس: التكامل غير المحدود Integral</h2><h3 id="7-1-الفكرة-التكامل-عكس-الاشتقاق"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:7-1-الفكرة-التكامل-عكس-الاشتقاق" aria-label="تمت مذاكرة هذا القسم"></label> 7.1 الفكرة: التكامل عكس الاشتقاق</h3><ul>
+<li><strong>المشتقة العكسية (Anti-derivative):</strong> لو <code>F&#39;(x) = f(x)</code> فـ <code>F</code> مشتقة عكسية لـ <code>f</code>.</li>
+<li><strong>التكامل غير المحدود:</strong> <code>∫ f(x) dx = F(x) + C</code> — و <code>C</code> ثابت التكامل (لازم تكتبه! المشتقة العكسية مش وحيدة: أي ثابت زيادة بيمشي).</li>
+<li>⚠️ <strong>نسيان +C غلطة بتخصم درجات</strong> — اكتبها دايماً في التكامل غير المحدود.</li>
+<li>الخواص: <code>∫ [f ± g] dx = ∫f dx ± ∫g dx</code> ، و <code>∫ c·f dx = c·∫ f dx</code>.</li>
+</ul>
+<h3 id="7-2-قواعد-التكامل-الأساسية-من-ملخص-القوانين-الكتاب"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:7-2-قواعد-التكامل-الأساسية-من-ملخص-القوانين-الكتاب" aria-label="تمت مذاكرة هذا القسم"></label> 7.2 قواعد التكامل الأساسية (من ملخص القوانين + الكتاب)</h3><p><strong>أولاً: قواعد القوى والدوال البسيطة:</strong></p>
+<ul>
+<li><code>∫ xⁿ dx = xⁿ⁺¹/(n+1) + C</code> (لـ <code>n ≠ −1</code>) — أهم قاعدة.</li>
+<li><code>∫ dx/x = ln|x| + C</code> (دي حالة <code>n = −1</code>).</li>
+<li><code>∫ eˣ dx = eˣ + C</code> ، <code>∫ aˣ dx = aˣ/ln a + C</code>.</li>
+<li><code>∫ dx = x + C</code> ، <code>∫ c dx = cx + C</code>.</li>
+</ul>
+<p><strong>ثانياً: القواعد المركّبة (لاحظ النمط: الدالة × مشتقتها):</strong></p>
+<ul>
+<li><code>∫ (f(x))ⁿ · f&#39;(x) dx = (f(x))ⁿ⁺¹/(n+1) + C</code> (n ≠ −1) — «أس زائد واحد على الأس الجديد».</li>
+<li><code>∫ f&#39;(x)/f(x) dx = ln|f(x)| + C</code> — «مشتقة اللي تحت على اللي تحت = لوغاريتم اللي تحت».</li>
+<li><code>∫ f&#39;(x)/√f(x) dx = 2√f(x) + C</code>.</li>
+<li><code>∫ e^(f(x)) · f&#39;(x) dx = e^(f(x)) + C</code>.</li>
+<li><code>∫ a^(f(x)) · f&#39;(x) dx = a^(f(x))/ln a + C</code>.</li>
+</ul>
+<p><strong>ثالثاً: تكاملات بتطلع دوال عكسية مثلثية:</strong></p>
+<ul>
+<li><code>∫ f&#39;(x)/(a² + (f(x))²) dx = (1/a) tan⁻¹(f(x)/a) + C</code>.</li>
+<li><code>∫ f&#39;(x)/√(a² − (f(x))²) dx = sin⁻¹(f(x)/a) + C</code>.</li>
+<li><code>∫ f&#39;(x)/(f(x)√((f(x))² − a²)) dx = (1/a) sec⁻¹(f(x)/a) + C</code>.</li>
+</ul>
+<p><strong>رابعاً: تكاملات الدوال المثلثية:</strong></p>
+<ul>
+<li><code>∫ sin f · f&#39; dx = −cos f + C</code> ، <code>∫ cos f · f&#39; dx = sin f + C</code>.</li>
+<li><code>∫ sec² f · f&#39; dx = tan f + C</code> ، <code>∫ csc² f · f&#39; dx = −cot f + C</code>.</li>
+<li><code>∫ sec f · tan f · f&#39; dx = sec f + C</code> ، <code>∫ csc f · cot f · f&#39; dx = −csc f + C</code>.</li>
+<li><code>∫ tan f · f&#39; dx = −ln|cos f| + C = ln|sec f| + C</code>.</li>
+<li><code>∫ cot f · f&#39; dx = ln|sin f| + C</code>.</li>
+<li><code>∫ sec f · f&#39; dx = ln|sec f + tan f| + C</code> ، <code>∫ csc f · f&#39; dx = ln|csc f − cot f| + C</code>.</li>
+</ul>
+<p><strong>خامساً: تكاملات الدوال الزائدية:</strong></p>
+<ul>
+<li><code>∫ sinh x dx = cosh x + C</code> ، <code>∫ cosh x dx = sinh x + C</code>.</li>
+<li><code>∫ sech²x dx = tanh x + C</code> ، <code>∫ csch²x dx = −coth x + C</code>.</li>
+<li><code>∫ sech x tanh x dx = −sech x + C</code> ، <code>∫ csch x coth x dx = −csch x + C</code>.</li>
+</ul>
+<p><strong>سادساً: تكاملات جذرية مشهورة (بتتكرر في التمارين):</strong></p>
+<ul>
+<li><code>∫ dx/√(a² − x²) = sin⁻¹(x/a) + C</code>.</li>
+<li><code>∫ dx/(a² + x²) = (1/a) tan⁻¹(x/a) + C</code>.</li>
+<li><code>∫ dx/√(x² + a²) = ln|x + √(x²+a²)| + C = sinh⁻¹(x/a) + C</code>.</li>
+<li><code>∫ dx/√(x² − a²) = ln|x + √(x²−a²)| + C = cosh⁻¹(x/a) + C</code>.</li>
+</ul>
+<h3 id="7-3-التعويض-Substitution-أول-ما-تشوف-دالة-×-مشتقتها"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:7-3-التعويض-Substitution-أول-ما-تشوف-دالة-×-مشتقتها" aria-label="تمت مذاكرة هذا القسم"></label> 7.3 التعويض (Substitution) — أول ما تشوف دالة × مشتقتها</h3><ul>
+<li>لو لقيت <code>∫ f(g(x))·g&#39;(x) dx</code> حط <code>u = g(x)</code> → <code>du = g&#39;(x) dx</code> → التكامل يبقى <code>∫ f(u) du</code> — أبسط بكتير.</li>
+<li>مثال: <code>∫ x·cos(x²+1) dx</code> — حط <code>u = x²+1</code> → <code>du = 2x dx</code> → <code>= (1/2)∫ cos u du = (1/2) sin(x²+1) + C</code>.</li>
+<li>مثال: <code>∫ dx/(x ln x)</code> — حط <code>u = ln x</code> → <code>du = dx/x</code> → <code>= ∫ du/u = ln|ln x| + C</code>.</li>
+<li>مثال: <code>∫ e^(tan⁻¹x)/(x²+1) dx</code> — حط <code>u = tan⁻¹x</code> → <code>du = dx/(x²+1)</code> → <code>= e^(tan⁻¹x) + C</code>.</li>
+<li>مثال: <code>∫ dx/(cos²x √(2 tan x + 5))</code> — حط <code>u = 2 tan x + 5</code> → <code>du = 2 sec²x dx</code> → <code>= ∫ du/(2√u) = √u + C</code>.</li>
+<li><strong>إزاي تعرف إنها تعويض؟</strong> دور على «دالة ومشتقتها» في نفس المسألة — لو لقيتهم، دي تعويض.</li>
+</ul>
+<h3 id="7-4-التعامل-مع-sin²-و-cos²-وحاصل-ضرب-المثلثيات"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:7-4-التعامل-مع-sin²-و-cos²-وحاصل-ضرب-المثلثيات" aria-label="تمت مذاكرة هذا القسم"></label> 7.4 التعامل مع <code>sin²</code> و <code>cos²</code> وحاصل ضرب المثلثيات</h3><ul>
+<li><code>∫ cos²x dx</code>: استخدم <code>cos²x = (1 + cos 2x)/2</code> → <code>= x/2 + sin 2x/4 + C</code>.</li>
+<li><code>∫ sin²x dx</code>: استخدم <code>sin²x = (1 − cos 2x)/2</code> → <code>= x/2 − sin 2x/4 + C</code>.</li>
+<li><code>∫ tan²x dx</code>: استخدم <code>tan²x = sec²x − 1</code> → <code>= tan x − x + C</code>.</li>
+<li><code>∫ sin 5x cos 3x dx</code>: حوّل لحاصل جمع: <code>sin A cos B = ½[sin(A−B) + sin(A+B)]</code> → <code>= ½∫(sin 2x + sin 8x) dx</code>.</li>
+<li><code>∫ sin 2x sin 7x dx</code> و <code>∫ cos 2x cos 5x dx</code> — نفس الفكرة بمتطابقات حاصل الضرب.</li>
+<li><code>∫ cosh²x dx</code> و <code>∫ tanh²x dx</code> و <code>∫ sinh 4x sinh 3x dx</code> — نفس الفكرة بالمتطابقات الزائدية (<code>cosh²x = (cosh 2x + 1)/2</code>، <code>tanh²x = 1 − sech²x</code>).</li>
+</ul>
+<h3 id="7-5-التكامل-بالتجزيئ-Integration-by-Parts"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:7-5-التكامل-بالتجزيئ-Integration-by-Parts" aria-label="تمت مذاكرة هذا القسم"></label> 7.5 التكامل بالتجزيئ Integration by Parts</h3><blockquote>
+<p><code>∫ u dv = u·v − ∫ v du</code></p>
+</blockquote>
+<ul>
+<li><strong>امتى تستخدمه؟</strong> لما التكامل حاصل ضرب دالتين من «نوعين مختلفين» (كثيرة حدود × أسية/مثلثية/لوغاريتمية)، ومفيش تعويض نافع.</li>
+<li><strong>اختيار u و dv (قاعدة LIATE — بالترتيب ده اختار u):</strong><ul>
+<li><strong>L</strong>ogarithmic (لوغاريتم) → <strong>I</strong>nverse trig (عكسية مثلثية) → <strong>A</strong>lgebraic (كثيرة حدود) → <strong>T</strong>rigonometric (مثلثية) → <strong>E</strong>xponential (أسية).</li>
+<li>يعني: لو عندك <code>x·eˣ</code> خد <code>u = x</code> (جبرية قبل الأسية)؛ ولو عندك <code>ln x</code> خد <code>u = ln x</code> و <code>dv = dx</code>.</li>
+</ul>
+</li>
+<li><strong>أمثلة محلولة:</strong><ul>
+<li><code>∫ x·eˣ dx</code>: <code>u = x, dv = eˣdx</code> → <code>v = eˣ</code> → <code>= x·eˣ − ∫ eˣ dx = eˣ(x − 1) + C</code>.</li>
+<li><code>∫ ln x dx</code>: <code>u = ln x, dv = dx</code> → <code>= x ln x − ∫ dx = x ln x − x + C</code>.</li>
+<li><code>∫ x·tan⁻¹x dx</code>: <code>u = tan⁻¹x, dv = x dx</code> → <code>v = x²/2</code> → <code>= (x²/2)tan⁻¹x − (1/2)∫ x²/(1+x²) dx</code> → كمّل: <code>x²/(1+x²) = 1 − 1/(1+x²)</code> → <code>= (x²/2)tan⁻¹x − x/2 + (1/2)tan⁻¹x + C</code>.</li>
+<li><code>∫ eˣ·sin x dx</code>: بالتجزيئ مرتين — التكامل بيرجع نفسه، فتجمّعه في طرف وتحل معادلة.</li>
+</ul>
+</li>
+<li>⚠️ <strong>غلطات التجزيئ:</strong> اختيار u غلط (بيصعّب التكامل بدل ما يسهّله)؛ نسيان إن <code>v</code> هي تكامل <code>dv</code> (مش مشتقتها)؛ إشارة السالب في الصيغة.</li>
+</ul>
+<hr>
+<h2 id="8-الشابتر-السابع-التكامل-المحدود-Definite-Integral"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:8-الشابتر-السابع-التكامل-المحدود-Definite-Integral" aria-label="تمت مذاكرة هذا القسم"></label> 8) الشابتر السابع: التكامل المحدود Definite Integral</h2><h3 id="8-1-التعريف-والفكرة"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:8-1-التعريف-والفكرة" aria-label="تمت مذاكرة هذا القسم"></label> 8.1 التعريف والفكرة</h3><ul>
+<li><code>∫[a→b] f(x) dx = F(b) − F(a)</code> — دي <strong>النظرية الأساسية للتفاضل والتكامل (Fundamental Theorem)</strong>. يعني: كامل غير محدود، وبعدين عوّض بالحدين واطرح. (وبتتكتب <code>[F(x)]ₐᵇ</code>.)</li>
+<li>التكامل المحدود = <strong>عدد</strong> (مش دالة)، ومفيش +C فيه.</li>
+<li>هندسياً: المساحة (بالإشارة) بين المنحنى ومحور x من a لـ b.</li>
+</ul>
+<h3 id="8-2-خواص-التكامل-المحدود-احفظها-بتتكرر-في-الامتحان"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:8-2-خواص-التكامل-المحدود-احفظها-بتتكرر-في-الامتحان" aria-label="تمت مذاكرة هذا القسم"></label> 8.2 خواص التكامل المحدود (احفظها — بتتكرر في الامتحان)</h3><ol>
+<li><code>∫[a→a] f(x) dx = 0</code>.</li>
+<li><code>∫[a→b] f(x) dx = −∫[b→a] f(x) dx</code> (قلب الحدود بيقلب الإشارة).</li>
+<li><code>∫[a→b] f(x) dx = ∫[a→c] f(x) dx + ∫[c→b] f(x) dx</code> (تقسيم الفترة — مهمة جداً مع القيمة المطلقة).</li>
+<li><code>∫[a→b] c·f(x) dx = c·∫[a→b] f(x) dx</code>.</li>
+<li><code>∫[a→b] [f ± g] dx = ∫f ± ∫g</code>.</li>
+<li><strong>الدوال الزوجية والفردية على فترة متماثلة <code>[−a, a]</code>:</strong><ul>
+<li>لو <code>f</code> زوجية: <code>∫[−a→a] f(x) dx = 2∫[0→a] f(x) dx</code>.</li>
+<li>لو <code>f</code> فردية: <code>∫[−a→a] f(x) dx = 0</code>.</li>
+<li>مثال: <code>∫[−π/2→π/2] 2π(sin³x + x⁵) dx = 0</code> لأن اللي جوّه دالة فردية!</li>
+<li>مثال: <code>∫[−π/2→π/2] (tan⁷x − x²) dx</code> — الـ <code>tan⁷x</code> فردية → صفر، و <code>−x²</code> زوجية → <code>= −2∫[0→π/2] x² dx</code>.</li>
+</ul>
+</li>
+<li><code>∫[a→b] f(x) dx = ∫[a→b] f(a + b − x) dx</code> (خاصية الانعكاس — أحياناً بتسهّل المسألة).</li>
+</ol>
+<h3 id="8-3-أمثلة-محلولة-من-الكتاب"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:8-3-أمثلة-محلولة-من-الكتاب" aria-label="تمت مذاكرة هذا القسم"></label> 8.3 أمثلة محلولة (من الكتاب)</h3><ul>
+<li><code>∫[0→1] x·eˣ dx</code> بالتجزيئ: <code>= [x·eˣ]₀¹ − ∫[0→1] eˣ dx = e − (e − 1) = 1</code>.</li>
+<li><code>∫[1→2] ln x dx</code> بالتجزيئ: <code>= [x ln x]₁² − ∫[1→2] dx = 2 ln 2 − 1</code>.</li>
+<li><code>∫[0→1] dx/(3−x) = −[ln(3−x)]₀¹ = ln 3 − ln 2 = ln(3/2)</code>.</li>
+<li><code>∫[0→1] dx/√(1−x²) = [sin⁻¹x]₀¹ = π/2</code>.</li>
+<li><code>∫[0→6] dx/(36+x²) = (1/6)[tan⁻¹(x/6)]₀⁶ = (1/6)(π/4) = π/24</code>.</li>
+</ul>
+<h3 id="8-4-المساحة-تحت-المنحنى-Area-under-Curves"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:8-4-المساحة-تحت-المنحنى-Area-under-Curves" aria-label="تمت مذاكرة هذا القسم"></label> 8.4 المساحة تحت المنحنى Area under Curves</h3><ul>
+<li>المساحة بين منحنى <code>y = f(x)</code> ومحور x من a لـ b: <code>A = ∫[a→b] |f(x)| dx</code> — القيمة المطلقة مهمة عشان المساحة موجبة دايماً (التكامل العادي بيدي «مساحة بالإشارة»).</li>
+<li>المساحة بين منحنيين <code>y = f(x)</code> (فوق) و <code>y = g(x)</code> (تحت): <code>A = ∫[a→b] [f(x) − g(x)] dx</code> — حيث a و b نقط تقاطع المنحنيين.</li>
+<li><strong>الخطوات:</strong> (1) ارسم أو تخيّل المنحنيين، (2) هات نقط التقاطع (ساوِ المعادلتين)، (3) حدد مين فوق ومين تحت في الفترة، (4) كامل الفرق.</li>
+<li>مثال من التمارين: مساحة بين <code>y = tan⁷x − x²</code>... لا — مثال: <code>∫ (tan⁷x − x²) dx</code> من <code>−π/2</code> لـ <code>π/2</code> (شوف خاصية الفردية فوق).</li>
+<li>⚠️ <strong>غلطة شائعة:</strong> تكامل الفرق من غير ما تتأكد مين فوق — لو المنحنيين بيتبدلوا لازم تقسّم الفترة عند نقطة التقاطع.</li>
+</ul>
+<h3 id="8-5-حجوم-أجسام-الدوران-Volumes-of-Solids-of-Revolution"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:8-5-حجوم-أجسام-الدوران-Volumes-of-Solids-of-Revolution" aria-label="تمت مذاكرة هذا القسم"></label> 8.5 حجوم أجسام الدوران Volumes of Solids of Revolution</h3><p>الفكرة: لما تلّف منطقة حول محور، بتتكون «شرايح» دائرية — حجم كل شريحة <code>π·(نصف القطر)²·(سمك)</code>، واجمعهم بالتكامل.</p>
+<p><strong>الدوران حول محور x:</strong></p>
+<ul>
+<li>منطقة تحت <code>y = f(x)</code> من a لـ b: <code>V = π∫[a→b] [f(x)]² dx</code>.</li>
+<li>منطقة بين منحنيين (washer): <code>V = π∫[a→b] ([f(x)]² − [g(x)]²) dx</code> — الخارجي تربيع ناقص الداخلي تربيع.</li>
+<li>مثال من الكتاب: <code>f(x) = √x</code> على <code>[1, 4]</code> حول محور x: <code>V = π∫[1→4] x dx = π[x²/2]₁⁴ = π(16−1)/2 = 15π/2</code>.</li>
+</ul>
+<p><strong>الدوران حول محور y:</strong></p>
+<ul>
+<li>منطقة يمين <code>x = g(y)</code> من c لـ d: <code>V = π∫[c→d] [g(y)]² dy</code>.</li>
+<li>بين منحنيين: <code>V = π∫[c→d] ([x₁(y)]² − [x₂(y)]²) dy</code>.</li>
+<li>مثال من الكتاب: <code>g(y) = √(4 − y)</code> على <code>[0, 4]</code> حول محور y: <code>V = π∫[0→4] (4 − y) dy = π[4y − y²/2]₀⁴ = 8π</code>.</li>
+</ul>
+<p>⚠️ <strong>غلطات الحجوم:</strong> تنسى الـ π؛ تربّع نصف القطر غلط (لازم <code>(f(x))²</code> مش <code>f(x²)</code>)؛ تلخبط بين dx و dy — لو الدوران حول محور y لازم التكامل بالنسبة لـ y؛ في الـ washer تنسى تطرح الداخلي.</p>
+<hr>
+<h2 id="9-مواضيع-إضافية-في-كتاب-العام-فقط-MATH111-9-فصول-د-أسامة-راشد"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:9-مواضيع-إضافية-في-كتاب-العام-فقط-MATH111-9-فصول-د-أسامة-راشد" aria-label="تمت مذاكرة هذا القسم"></label> 9) مواضيع إضافية في كتاب العام فقط (MATH111 — 9 فصول، د. أسامة راشد)</h2><blockquote>
+<p>⚠️ <strong>تنبيه مهم عن نسختين للمنهج:</strong> ملفات الدرايف فيها كتابان مختلفان:</p>
+<ul>
+<li><strong>كتاب الأهلية (224 صفحة، 7 فصول — د. عاطف):</strong> هو اللي اتبنى عليه الشرح في الأقسام 2–8 فوق، وهو المعتمد فعلياً لطلبة FCAI الأهلية حسب شرائح 2026–2027. فيه قاعدة لوبيتال، ومفيهوش المواضيع اللي تحت دي.</li>
+<li><strong>كتاب العام (428 صفحة، 9 فصول — د. أسامة راشد، MATH111):</strong> أشمل، ويضيف المواضيع دي. لو أنت في برنامج العام (مش الأهلية) فالمواضيع دي <strong>مقررة عليك</strong> — ولو أنت أهلية فهي «زيادة للفهم» ومش هتيجي في امتحانك، بس مفيدة.</li>
+<li>وانتبه: ملف «Math 1 (Dr Sayed Attea)» مش كتاب FCAI أصلاً — ده كتاب رياضيات عامة لكلية الزراعة؛ المحددات والمصفوفات اللي فيه <strong>خارج منهج ماث 1</strong> تماماً.</li>
+</ul>
+</blockquote>
+<h3 id="9-1-مسائل-الأمثلية-Optimization-من-تطبيقات-الاشتقاق-كتاب-العام-Ch5"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:9-1-مسائل-الأمثلية-Optimization-من-تطبيقات-الاشتقاق-كتاب-العام-Ch5" aria-label="تمت مذاكرة هذا القسم"></label> 9.1 مسائل الأمثلية Optimization (من تطبيقات الاشتقاق — كتاب العام Ch5)</h3><ul>
+<li>الفكرة: أوجد أكبر/أصغر قيمة لدالة في موقف حقيقي (مساحة، حجم، تكلفة...).</li>
+<li>الخطوات: (1) اكتب الدالة المطلوب تحسينها بمتغير واحد (استخدم شرط المسألة للتخلص من المتغيرات الزيادة)، (2) اشتق وساوِ بالصفر → النقاط الحرجة، (3) اختبر بالمشتقة التانية أو الأولى، (4) اتأكد من أطراف الفترة لو المسألة على فترة مغلقة.</li>
+<li>مثال مشهور: مستطيل محيطه ثابت — أكبر مساحة لما يكون مربعاً. وصندوق مفتوح من ورقة مربعة — اقطع مربعات من الأركان بحيث الحجم أكبر ما يمكن.</li>
+</ul>
+<h3 id="9-2-السرعة-والتسارع-كتاب-العام-Ch5"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:9-2-السرعة-والتسارع-كتاب-العام-Ch5" aria-label="تمت مذاكرة هذا القسم"></label> 9.2 السرعة والتسارع (كتاب العام Ch5)</h3><ul>
+<li>لو <code>s(t)</code> موضع جسم، فالسرعة <code>v(t) = s&#39;(t)</code> والتسارع <code>a(t) = v&#39;(t) = s&#39;&#39;(t)</code>.</li>
+<li>الجسم بيتحرك للأمام لما <code>v &gt; 0</code>، وبيتباطأ لما <code>v</code> و <code>a</code> إشارتين مختلفتين.</li>
+</ul>
+<h3 id="9-3-الهندسة-التحليلية-القطوع-المخروطية-كتاب-العام-Ch6"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:9-3-الهندسة-التحليلية-القطوع-المخروطية-كتاب-العام-Ch6" aria-label="تمت مذاكرة هذا القسم"></label> 9.3 الهندسة التحليلية — القطوع المخروطية (كتاب العام Ch6)</h3><ul>
+<li><strong>القطع المكافئ Parabola:</strong> <code>y² = 4ax</code> أو <code>x² = 4ay</code> — البؤرة والدليل والرأس.</li>
+<li><strong>القطع الناقص Ellipse:</strong> <code>x²/a² + y²/b² = 1</code> — المحوران الأكبر والأصغر والبؤرتان.</li>
+<li><strong>القطع الزائد Hyperbola:</strong> <code>x²/a² − y²/b² = 1</code> — المقاربان (asymptotes) <code>y = ±(b/a)x</code>.</li>
+<li>دي هندسة تحليلية خالصة (معادلات ورسوم) — مش موجودة إطلاقاً في كتاب الأهلية.</li>
+</ul>
+<h3 id="9-4-طرق-تكامل-إضافية-كتاب-العام-Ch8-والكسور-الجزئية-مشروحة-عربي-في-كتاب-الزراعة"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:9-4-طرق-تكامل-إضافية-كتاب-العام-Ch8-والكسور-الجزئية-مشروحة-عربي-في-كتاب-الزراعة" aria-label="تمت مذاكرة هذا القسم"></label> 9.4 طرق تكامل إضافية (كتاب العام Ch8 — والكسور الجزئية مشروحة عربي في كتاب الزراعة)</h3><ul>
+<li><strong>التكاملات المثلثية:</strong> زي <code>∫ sin^m x cos^n x dx</code> — لو m فردية احتفظ بـ sin واحدة وحوّل الباقي لـ cos؛ ولو n فردية العكس؛ ولو الاتنين زوجيين استخدم صيغ نصف الزاوية.</li>
+<li><strong>التعويض المثلثي (Trig substitution):</strong><ul>
+<li><code>√(a² − x²)</code> → حط <code>x = a sin θ</code>.</li>
+<li><code>√(a² + x²)</code> → حط <code>x = a tan θ</code>.</li>
+<li><code>√(x² − a²)</code> → حط <code>x = a sec θ</code>.</li>
+</ul>
+</li>
+<li><strong>الكسور الجزئية (Partial fractions):</strong> لتكامل كسر <code>P(x)/Q(x)</code> — حلّل المقام لعوامل:<ul>
+<li>عوامل خطية مختلفة: <code>1/((x−1)(x+2)) = A/(x−1) + B/(x+2)</code>.</li>
+<li>عوامل خطية مكررة: <code>1/(x−1)²</code> → <code>A/(x−1) + B/(x−1)²</code>.</li>
+<li>عوامل تربيعية: <code>(Ax+B)/(x²+1)</code>.</li>
+<li>وبعدين كامل كل حد لوحده (لوغاريتمات و tan⁻¹).</li>
+</ul>
+</li>
+<li><strong>التكاملات غير الحقيقية (Improper integrals):</strong> تكامل على فترة لانهائية أو دالة غير محدودة — بيتعامل كنهاية: <code>∫[a→∞] f(x) dx = lim (b→∞) ∫[a→b] f(x) dx</code>، ولو النهاية موجودة ومنتهية يبقى التكامل «متقارب».</li>
+</ul>
+<h3 id="9-5-النظرية-الأساسية-اشتقاق-تكامل-بحد-علوي-متغير-FTC-Part-1"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:9-5-النظرية-الأساسية-اشتقاق-تكامل-بحد-علوي-متغير-FTC-Part-1" aria-label="تمت مذاكرة هذا القسم"></label> 9.5 النظرية الأساسية — اشتقاق تكامل بحد علوي متغير (FTC Part 1)</h3><ul>
+<li>لو <code>F(x) = ∫[a→x] f(t) dt</code> فـ <code>F&#39;(x) = f(x)</code>.</li>
+<li>ولو الحد العلوي دالة: <code>d/dx ∫[a→g(x)] f(t) dt = f(g(x))·g&#39;(x)</code> (سلسلة!).</li>
+<li>مثال (سؤال 150 في البنك): <code>d/dx ∫[−2→x] t³ dt = x³</code>.</li>
+<li>دي فكرة امتحانية متكررة في البنوك — احفظها.</li>
+</ul>
+<h3 id="9-6-طول-القوس-ومساحة-السطح-الدوراني-كتاب-العام-Ch9"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:9-6-طول-القوس-ومساحة-السطح-الدوراني-كتاب-العام-Ch9" aria-label="تمت مذاكرة هذا القسم"></label> 9.6 طول القوس ومساحة السطح الدوراني (كتاب العام Ch9)</h3><ul>
+<li><strong>طول منحنى</strong> <code>y = f(x)</code> من a لـ b: <code>L = ∫[a→b] √(1 + (f&#39;(x))²) dx</code>.<ul>
+<li>مثال من البنك: طول منحنى <code>y = tan x</code> بين نقطتين — بيتكرر في b04 و b28.</li>
+</ul>
+</li>
+<li><strong>مساحة سطح دوراني</strong> حول محور x: <code>S = 2π∫[a→b] f(x)√(1 + (f&#39;(x))²) dx</code>.</li>
+</ul>
+<h3 id="9-7-إضافات-صغيرة-من-السكاشن-وشرح-الدكاترة-تدخل-في-كل-الفصول"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:9-7-إضافات-صغيرة-من-السكاشن-وشرح-الدكاترة-تدخل-في-كل-الفصول" aria-label="تمت مذاكرة هذا القسم"></label> 9.7 إضافات صغيرة من السكاشن وشرح الدكاترة (تدخل في كل الفصول)</h3><ul>
+<li><strong>معادلة الدائرة:</strong> مركز <code>(h, k)</code> ونصف قطر r: <code>(x−h)² + (y−k)² = r²</code>. ومعادلة الخط بميل m ويمر بنقطة: <code>y − y₁ = m(x − x₁)</code> — أسئلة مباشرة متكررة في بنك Ch1.</li>
+<li><strong>المسافة ونقطة المنتصف:</strong> المسافة بين <code>(x₁,y₁)</code> و <code>(x₂,y₂)</code> = <code>√((x₂−x₁)² + (y₂−y₁)²)</code>، والمنتصف = <code>((x₁+x₂)/2, (y₁+y₂)/2)</code>.</li>
+<li><strong>حل <code>|a| ≤ |b|</code> بالتربيع:</strong> ربّع الطرفين → حلّل الفرق → خط أعداد (طريقة متكررة في سكاشن Ch1).</li>
+<li><strong>حيلة <code>∫csc x dx</code>:</strong> اضرب في <code>(csc x − cot x)/(csc x − cot x)</code> → البسط يبقى مشتقة المقام → <code>= ln|csc x − cot x| + C</code>.</li>
+<li><strong>الحدس الهندسي للمشتقة (د. أسامة):</strong> ميل القاطع <code>m = (y₁−y₀)/(x₁−x₀)</code>، ولما النقطتين يقربوا من بعض (h→0) ميل القاطع بيبقى ميل المماس = المشتقة. افهمها كده: المشتقة = ميل المماس.</li>
+<li><strong>اختبار الخط الأفقي للأحادية:</strong> الدالة one-to-one لو أي خط أفقي يقطع رسمها مرة واحدة بس.</li>
+<li>⚠️ <strong>تصحيح خطأ على سبورة د. سيد:</strong> في شرح التجزيئ مكتوب <code>∫₀¹ x²eˣ dx = e − 1</code>، والصحيح <strong><code>e − 2</code></strong> (لأن <code>∫x²eˣ dx = eˣ(x² − 2x + 2)</code> → عند 1 = e، وعند 0 = 2 → الفرق e − 2). متعتمدش الناتج المكتوب على السبورة.</li>
+</ul>
+<hr>
+<h2 id="10-أسئلة-تدريبية-مع-إجاباتها-من-الكتاب-والتمارين"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:10-أسئلة-تدريبية-مع-إجاباتها-من-الكتاب-والتمارين" aria-label="تمت مذاكرة هذا القسم"></label> 10) أسئلة تدريبية مع إجاباتها (من الكتاب والتمارين)</h2><blockquote>
+<p>حلّها بنفسك الأول، وبعدين قارن بالإجابة. دي نماذج من نفس نوع أسئلة البنوك والامتحانات.</p>
+</blockquote>
+<h3 id="Ch1-مجموعات-ومتباينات"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:Ch1-مجموعات-ومتباينات" aria-label="تمت مذاكرة هذا القسم"></label> Ch1 — مجموعات ومتباينات</h3><ol>
+<li>حل <code>x² − 6x − 16 ≥ 0</code>.
+<strong>الحل:</strong> <code>(x+2)(x−8) ≥ 0</code> → <code>x ∈ (−∞, −2] ∪ [8, ∞)</code>.</li>
+<li>حل <code>|2x + 1| − 3 ≤ 12</code> و <code>8 &lt; |2x + 1| − 3</code>.
+<strong>الحل:</strong> الأولى: <code>|2x+1| ≤ 15</code> → <code>−8 ≤ x ≤ 7</code>. التانية: <code>|2x+1| &gt; 11</code> → <code>x &gt; 5</code> أو <code>x &lt; −6</code>. والمطلوب الاتنين معاً: <code>x ∈ [−8, −6) ∪ (5, 7]</code>.</li>
+<li>لو <code>A = {1, 2, 3}</code>، اكتب <code>P(A)</code> وعدد عناصرها.
+<strong>الحل:</strong> <code>P(A) = {∅, {1}, {2}, {3}, {1,2}, {1,3}, {2,3}, {1,2,3}}</code> — 8 عناصر (<code>2³</code>).</li>
+</ol>
+<h3 id="Ch2-دوال"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:Ch2-دوال" aria-label="تمت مذاكرة هذا القسم"></label> Ch2 — دوال</h3><ol start="4">
+<li>هات مجال <code>f(x) = √(x−1)/(x−2)</code>.
+<strong>الحل:</strong> محتاج <code>x − 1 ≥ 0</code> و <code>x − 2 ≠ 0</code> → المجال <code>[1, 2) ∪ (2, ∞)</code>.</li>
+<li>هل <code>f(x) = x³ − x</code> زوجية أم فردية؟
+<strong>الحل:</strong> <code>f(−x) = −x³ + x = −f(x)</code> → فردية.</li>
+<li>هات عكسية <code>f(x) = (2x − 1)/3</code>.
+<strong>الحل:</strong> <code>y = (2x−1)/3</code> → <code>x = (3y+1)/2</code> → <code>f⁻¹(x) = (3x+1)/2</code>.</li>
+</ol>
+<h3 id="Ch3-نهايات-واتصال"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:Ch3-نهايات-واتصال" aria-label="تمت مذاكرة هذا القسم"></label> Ch3 — نهايات واتصال</h3><ol start="7">
+<li><code>lim (x→3) (x² − 9)/(x − 3) = ؟</code>
+<strong>الحل:</strong> <code>= lim (x+3) = 6</code>.</li>
+<li><code>lim (x→0) (1 − cos x)/x² = ؟</code>
+<strong>الحل:</strong> <code>= 1/2</code> (من المتطابقة <code>1 − cos x = 2sin²(x/2)</code> أو لوبيتال مرتين).</li>
+<li><code>lim (x→∞) (3x² + 5x − 6)/(x⁴ + x² + 1) = ؟</code>
+<strong>الحل:</strong> درجة البسط أقل → <code>0</code>.</li>
+<li><code>lim (x→0) sin 5x / tan 2x = ؟</code>
+<strong>الحل:</strong> <code>= (5/2)·(sin 5x/5x)·(2x/tan 2x) → 5/2</code>.</li>
+<li>هل <code>f(x) = (x²−4)/(x−2)</code> لـ <code>x ≠ 2</code> و <code>f(2) = 3</code> متصلة عند 2؟
+<strong>الحل:</strong> النهاية = 4 ≠ قيمة الدالة 3 → غير متصلة (قابلة للإزالة — لو عرّفنا <code>f(2) = 4</code> تبقى متصلة).</li>
+</ol>
+<h3 id="Ch4-اشتقاق"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:Ch4-اشتقاق" aria-label="تمت مذاكرة هذا القسم"></label> Ch4 — اشتقاق</h3><ol start="12">
+<li>اشتق <code>y = (x² + 1)³·sin x</code>.
+<strong>الحل:</strong> حاصل ضرب: <code>y&#39; = 3(x²+1)²·2x·sin x + (x²+1)³·cos x = (x²+1)²[6x sin x + (x²+1) cos x]</code>.</li>
+<li>اشتق <code>y = ln(x² + 1)</code>.
+<strong>الحل:</strong> <code>y&#39; = 2x/(x²+1)</code>.</li>
+<li>اشتق <code>y = xˣ</code>.
+<strong>الحل:</strong> <code>ln y = x ln x</code> → <code>y&#39;/y = ln x + 1</code> → <code>y&#39; = xˣ(ln x + 1)</code>.</li>
+<li>أوجد <code>dy/dx</code> لو <code>x² + y² = 25</code> عند النقطة <code>(3, 4)</code>.
+<strong>الحل:</strong> <code>y&#39; = −x/y</code> → عند النقطة <code>= −3/4</code> (ميل المماس). معادلة المماس: <code>y − 4 = −(3/4)(x − 3)</code>.</li>
+</ol>
+<h3 id="Ch5-تطبيقات"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:Ch5-تطبيقات" aria-label="تمت مذاكرة هذا القسم"></label> Ch5 — تطبيقات</h3><ol start="16">
+<li>أوجد النقاط الحرجة لـ <code>f(x) = x³ − 3x²</code> وحدد نوعها.
+<strong>الحل:</strong> <code>f&#39;(x) = 3x² − 6x = 3x(x−2)</code> → حرجة عند <code>x = 0, 2</code>. <code>f&#39;&#39;(x) = 6x − 6</code> → <code>f&#39;&#39;(0) = −6 &lt; 0</code> → عظمى محلية <code>f(0) = 0</code>؛ <code>f&#39;&#39;(2) = 6 &gt; 0</code> → صغرى محلية <code>f(2) = −4</code>.</li>
+<li>قدّر <code>√1.1</code> بالتقريب الخطي لـ <code>f(x) = √x</code> عند <code>c = 1</code>.
+<strong>الحل:</strong> <code>p(x) = 1 + (x−1)/2</code> → <code>√1.1 ≈ 1.05</code> (الحقيقية 1.0488).</li>
+</ol>
+<h3 id="Ch6-تكامل"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:Ch6-تكامل" aria-label="تمت مذاكرة هذا القسم"></label> Ch6 — تكامل</h3><ol start="18">
+<li><code>∫ (3x² + 2x − 5) dx = ؟</code>
+<strong>الحل:</strong> <code>x³ + x² − 5x + C</code>.</li>
+<li><code>∫ x·e^(x²) dx = ؟</code>
+<strong>الحل:</strong> تعويض <code>u = x²</code> → <code>= (1/2)e^(x²) + C</code>.</li>
+<li><code>∫ tan x dx = ؟</code>
+<strong>الحل:</strong> <code>= −ln|cos x| + C = ln|sec x| + C</code>.</li>
+<li><code>∫ ln x dx = ؟</code>
+<strong>الحل:</strong> بالتجزيئ <code>u = ln x</code> → <code>= x ln x − x + C</code>.</li>
+<li><code>∫ dx/(x² + 9) = ؟</code>
+<strong>الحل:</strong> <code>= (1/3)tan⁻¹(x/3) + C</code>.</li>
+</ol>
+<h3 id="Ch7-تكامل-محدود-ومساحات-وحجوم"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:Ch7-تكامل-محدود-ومساحات-وحجوم" aria-label="تمت مذاكرة هذا القسم"></label> Ch7 — تكامل محدود ومساحات وحجوم</h3><ol start="23">
+<li><code>∫[0→1] x² dx = ؟</code>
+<strong>الحل:</strong> <code>= [x³/3]₀¹ = 1/3</code>.</li>
+<li><code>∫[−1→1] x³ dx = ؟</code>
+<strong>الحل:</strong> <code>= 0</code> (دالة فردية على فترة متماثلة).</li>
+<li>احسب حجم الجسم الناتج من دوران <code>y = √x</code> على <code>[1, 4]</code> حول محور x.
+<strong>الحل:</strong> <code>V = π∫[1→4] x dx = 15π/2</code>.</li>
+</ol>
+<hr>
+<h2 id="11-مصطلحات-إنجليزي-↔-عربي"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:11-مصطلحات-إنجليزي-↔-عربي" aria-label="تمت مذاكرة هذا القسم"></label> 11) مصطلحات إنجليزي ↔ عربي</h2><table>
+<thead>
+<tr>
+<th>English</th>
+<th>العربي</th>
+<th>English</th>
+<th>العربي</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Set</td>
+<td>مجموعة</td>
+<td>Domain</td>
+<td>المجال</td>
+</tr>
+<tr>
+<td>Subset</td>
+<td>مجموعة جزئية</td>
+<td>Range</td>
+<td>المدى</td>
+</tr>
+<tr>
+<td>Union / Intersection</td>
+<td>اتحاد / تقاطع</td>
+<td>Even / Odd function</td>
+<td>دالة زوجية / فردية</td>
+</tr>
+<tr>
+<td>Complement</td>
+<td>المتممة</td>
+<td>Periodic function</td>
+<td>دالة دورية</td>
+</tr>
+<tr>
+<td>Power set</td>
+<td>مجموعة القوى</td>
+<td>Inverse function</td>
+<td>الدالة العكسية</td>
+</tr>
+<tr>
+<td>Inequality</td>
+<td>متباينة</td>
+<td>Composition</td>
+<td>تركيب الدوال</td>
+</tr>
+<tr>
+<td>Absolute value</td>
+<td>القيمة المطلقة</td>
+<td>Limit</td>
+<td>النهاية</td>
+</tr>
+<tr>
+<td>Function</td>
+<td>دالة</td>
+<td>Continuity</td>
+<td>الاتصال</td>
+</tr>
+<tr>
+<td>Polynomial</td>
+<td>كثيرة حدود</td>
+<td>Discontinuity</td>
+<td>عدم الاتصال</td>
+</tr>
+<tr>
+<td>Rational function</td>
+<td>دالة كسرية</td>
+<td>Removable / Jump discontinuity</td>
+<td>عدم اتصال قابل للإزالة / قفزة</td>
+</tr>
+<tr>
+<td>Exponential</td>
+<td>أسية</td>
+<td>Squeeze theorem</td>
+<td>نظرية الساندويتش</td>
+</tr>
+<tr>
+<td>Logarithmic</td>
+<td>لوغاريتمية</td>
+<td>L&#39;Hôpital&#39;s rule</td>
+<td>قاعدة لوبيتال</td>
+</tr>
+<tr>
+<td>Hyperbolic</td>
+<td>زائدية</td>
+<td>Derivative</td>
+<td>المشتقة</td>
+</tr>
+<tr>
+<td>Trigonometric</td>
+<td>مثلثية</td>
+<td>Tangent line / Normal line</td>
+<td>المماس / العمودي</td>
+</tr>
+<tr>
+<td>Identity</td>
+<td>متطابقة</td>
+<td>Chain rule</td>
+<td>قاعدة السلسلة</td>
+</tr>
+<tr>
+<td>Implicit differentiation</td>
+<td>الاشتقاق الضمني</td>
+<td>Parametric differentiation</td>
+<td>الاشتقاق البارامتري</td>
+</tr>
+<tr>
+<td>Higher-order derivative</td>
+<td>مشتقة عليا</td>
+<td>Critical point</td>
+<td>نقطة حرجة</td>
+</tr>
+<tr>
+<td>Local maximum / minimum</td>
+<td>عظمى / صغرى محلية</td>
+<td>Linear approximation</td>
+<td>التقريب الخطي</td>
+</tr>
+<tr>
+<td>Integral / Antiderivative</td>
+<td>التكامل / المشتقة العكسية</td>
+<td>Definite / Indefinite integral</td>
+<td>تكامل محدود / غير محدود</td>
+</tr>
+<tr>
+<td>Integration by parts</td>
+<td>التكامل بالتجزيئ</td>
+<td>Substitution</td>
+<td>التعويض</td>
+</tr>
+<tr>
+<td>Area under curve</td>
+<td>المساحة تحت المنحنى</td>
+<td>Solid of revolution</td>
+<td>جسم الدوران</td>
+</tr>
+<tr>
+<td>Fundamental theorem of calculus</td>
+<td>النظرية الأساسية للتفاضل والتكامل</td>
+<td>Washer method</td>
+<td>طريقة الحلقات (الغسّالة)</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="12-مصادر-تعليمية-مقترحة-على-يوتيوب-ابحث-بالعناوين-دي"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:12-مصادر-تعليمية-مقترحة-على-يوتيوب-ابحث-بالعناوين-دي" aria-label="تمت مذاكرة هذا القسم"></label> 12) مصادر تعليمية مقترحة على يوتيوب (ابحث بالعناوين دي)</h2><blockquote>
+<p>بدون روابط مخترعة — دي مواضيع بحث؛ اكتب العنوان في بحث يوتيوب وهتلاقي شروحات عربية وإنجليزية كتير.</p>
+</blockquote>
+<p><strong>بالعربي (ابحث كده):</strong></p>
+<ul>
+<li>«شرح النهايات والاتصال تفاضل وتكامل» — للأساس قبل أي حاجة.</li>
+<li>«قواعد الاشتقاق كاملة» + «الاشتقاق الضمني والبارامتري».</li>
+<li>«قاعدة لوبيتال L&#39;Hôpital شرح».</li>
+<li>«التكامل بالتعويض والتكامل بالتجزيئ».</li>
+<li>«حجوم الأجسام الدورانية».</li>
+<li>«النقاط الحرجة والعظمى والصغرى».</li>
+</ul>
+<p><strong>بالإنجليزي (أقوى للفهم العميق):</strong></p>
+<ul>
+<li><strong>Professor Leonard</strong> — سلسلة Calculus 1 كاملة (شرح بطيء وواضح، وأمثلة كتير).</li>
+<li><strong>Khan Academy</strong> — «Limits and continuity» و «Derivatives» و «Integration».</li>
+<li><strong>The Organic Chemistry Tutor</strong> — فيديوهات مركزة لكل موضوع: «Limits», «Derivatives», «Integration by Parts», «Volumes of Revolution».</li>
+<li><strong>3Blue1Brown — Essence of Calculus</strong> — للفهم البصري العميق (ليه المشتقة والتكامل بيشتغلوا كده).</li>
+<li><strong>PatrickJMT</strong> — حل مسائل قصيرة وسريعة لكل قاعدة.</li>
+</ul>
+<p><strong>نصيحة استخدام:</strong> اتفرج على الفيديو بعد ما تقرأ الملخص — مش قبله. وقّف الفيديو وحل المسألة بنفسك قبل ما تشوف الحل.</p>
+<hr>
+<h2 id="13-أنماط-الامتحانات-من-بنوك-الأسئلة-والامتحانات-السابقة"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:13-أنماط-الامتحانات-من-بنوك-الأسئلة-والامتحانات-السابقة" aria-label="تمت مذاكرة هذا القسم"></label> 13) أنماط الامتحانات (من بنوك الأسئلة والامتحانات السابقة)</h2><h3 id="نظام-التقييم-الرسمي-من-شرائح-2026-2027-جامعة-أسيوط-الأهلية"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:نظام-التقييم-الرسمي-من-شرائح-2026-2027-جامعة-أسيوط-الأهلية" aria-label="تمت مذاكرة هذا القسم"></label> نظام التقييم الرسمي (من شرائح 2026–2027، جامعة أسيوط الأهلية)</h3><ul>
+<li>شفوي وحضور: <strong>15 درجة</strong> — كويز: <strong>10 درجات</strong> (الأسبوع الرابع) — ميدتيرم: <strong>25 درجة</strong> (الأسبوع السابع) — فاينل: <strong>50 درجة</strong>. المجموع 100.</li>
+<li>نمط الأسئلة في الشرائح والامتحانات: <strong>اختيار من متعدد (MCQ)</strong> بإجابات محددة بدوائر، مع أسئلة «صح/غلط» ومسائل محلولة.</li>
+</ul>
+<h3 id="توزيع-أسئلة-بنك-د-أسامة-498-سؤالاً-العمود-الفقري-للمراجعة"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:توزيع-أسئلة-بنك-د-أسامة-498-سؤالاً-العمود-الفقري-للمراجعة" aria-label="تمت مذاكرة هذا القسم"></label> توزيع أسئلة بنك د. أسامة (498 سؤالاً — العمود الفقري للمراجعة)</h3><table>
+<thead>
+<tr>
+<th>القسم</th>
+<th align="right">عدد الأسئلة</th>
+<th>القسم</th>
+<th align="right">عدد الأسئلة</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1.1 المجموعات</td>
+<td align="right">44</td>
+<td>3 النهايات والاتصال</td>
+<td align="right"><strong>149</strong></td>
+</tr>
+<tr>
+<td>1.2 الأعداد والقيمة المطلقة</td>
+<td align="right">36</td>
+<td>4 المشتقات</td>
+<td align="right">43</td>
+</tr>
+<tr>
+<td>1.3 الإحداثيات</td>
+<td align="right">2</td>
+<td>5 تطبيقات المشتقات</td>
+<td align="right">18</td>
+</tr>
+<tr>
+<td>1.4 المعادلات والرسوم</td>
+<td align="right">5</td>
+<td>6 التكاملات</td>
+<td align="right">48</td>
+</tr>
+<tr>
+<td>1.5 المستقيمات</td>
+<td align="right">4</td>
+<td>7 تطبيقات التكامل</td>
+<td align="right">14</td>
+</tr>
+<tr>
+<td>2.1 المجال والمدى</td>
+<td align="right">36</td>
+<td></td>
+<td align="right"></td>
+</tr>
+<tr>
+<td>2.4 تصنيف الدوال</td>
+<td align="right">47</td>
+<td></td>
+<td align="right"></td>
+</tr>
+<tr>
+<td>2.5–2.6 الدوال المثلثية ومعكوساتها</td>
+<td align="right">52</td>
+<td></td>
+<td align="right"></td>
+</tr>
+</tbody></table>
+<h3 id="المواضيع-الأكثر-تكراراً-بالترتيب"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:المواضيع-الأكثر-تكراراً-بالترتيب" aria-label="تمت مذاكرة هذا القسم"></label> المواضيع الأكثر تكراراً (بالترتيب)</h3><ol>
+<li><strong>النهايات والاتصال — الأثقل بلا منازع (~30% من البنك):</strong> نهايات مثلثية (<code>sin</code>/<code>cos</code>) ونهايات عند ∞ في كل بنك تقريباً؛ أمثلة متكررة: <code>lim sin(x²/(π+x))</code> عند <code>x→π</code>، و <code>lim cos((πx²+1)/(x²+3))</code> عند ∞.</li>
+<li><strong>الدوال:</strong> مجال ومدى <code>tan</code>/<code>sec</code>/<code>csc</code>، وقيم مثلثية عكسية زي <code>cos(2sin⁻¹(3/5))</code>، ومجال <code>sin⁻¹((3−4x)/2)</code>؛ وبنك كامل لمجال الدوال (G2 في General Math — نحو 60 سؤالاً).</li>
+<li><strong>المشتقات وتطبيقاتها:</strong> قواعد الاشتقاق (أول 30 سؤالاً في التيست بانك)، المماس والعمودي، القيم العظمى/الصغرى والتقريب الخطي (بنك د. عاطف — 4 أسئلة مباشرة).</li>
+<li><strong>التكامل وتطبيقاته:</strong> تعويض وتجزئة وكسور جزئية، مساحة وحجم و<strong>طول منحنى</strong> (سؤال طول منحنى <code>y = tan x</code> متكرر)، وFTC باشتقاق تكامل بحد علوي متغير (سؤال 150: <code>d/dx ∫₋₂ˣ t³ dt</code>).</li>
+<li><strong>شابتر 1:</strong> مجموعات وقيمة مطلقة ومتباينات (44+36 سؤالاً + 25 تمريناً محلولاً في ملف القيمة المطلقة + 39 سؤالاً في بنك 1).</li>
+</ol>
+<h3 id="الميد-مقابل-الفاينل-مؤكد-من-الامتحانات-نفسها"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:الميد-مقابل-الفاينل-مؤكد-من-الامتحانات-نفسها" aria-label="تمت مذاكرة هذا القسم"></label> الميد مقابل الفاينل (مؤكد من الامتحانات نفسها)</h3><ul>
+<li><strong>الميد — أول 3 شباتر فقط، بلا استثناء:</strong> كل الميدات (2020–2021 بمجموعاتها الثلاث، 2022، 2023–2024، 2024–2025 أهلية) تقتصر على: ش1 الدوال (متباينات قيمة مطلقة، مجال ومدى، زوجية/فردية، دورية، حقن/تقابل، تركيب ومجاله، عكسية، مثلثية عكسية، معادلات خط ودائرة) + ش2 النهايات (مباشرة، لانهائية، مثلثية، انضغاط <code>x²cos(1/x)</code>، أحادية الجانب مع القيمة المطلقة، جذور) + ش3 الاتصال (دوال معرّفة بقطع — قيمة k اللي تخلي النهاية موجودة أو الدالة متصلة). <strong>لا مشتقات ولا تكاملات في أي ميد.</strong><ul>
+<li>الشكل: 25 سؤال MCQ × درجة = 25 درجة في ساعة واحدة (غالباً إلكتروني عبر Microsoft Forms). استثناء: ميد 2022 (توصيل Match + MCQ)، وميد الأهلية 2024–2025 أصعب نسبياً (أسئلة <code>[x]</code> أكبر عدد صحيح + معاملا اتصال + جدول المثلثية العكسية).</li>
+</ul>
+</li>
+<li><strong>الفاينل (2023 — النمط الحالي):</strong> 25 سؤال MCQ × نقطتين = 50 درجة في ساعتين عبر MS Forms، ويغطي <strong>المشتقات والتكاملات وتطبيقاتهما فقط</strong> — لا أسئلة نهايات أو دوال خالصة (النهايات تظهر فقط داخل تعريف المشتقة). التوزيع: تكامل ~40% (تجزئة <code>∫x²cos x</code> و <code>∫x eˣ</code> و <code>∫x sec²x</code>، تعويض <code>∫x²/e^{x³}</code>، <code>∫tan⁻¹x</code>، FTC، خواص الدوال الزوجية)، مشتقات ~30% (ضمنية <code>sin x = eʸ</code>، لوغاريتمية <code>x^{ln x}</code> و <code>(sin x)ˣ</code>، تعريف المشتقة كنهاية، قيم عظمى، خط نرمال، تقريب خطي)، تطبيقات تكامل ~20% (مساحات، حجوم دورانية، طول قوس، متوسط قيمة).<ul>
+<li>الاستثناء: فاينل 2017 مقالي (4 أسئلة بأجزاء، 50 درجة) شامل كل المنهج + أمثلية + قطع مكافئ — نمط قديم لا يمثل الفاينلات الحالية.</li>
+</ul>
+</li>
+<li><strong>أكتر الأفكار تكراراً في كل الامتحانات:</strong> النهايات عند اللانهاية (القسمة على أعلى أس + <code>√x² = |x|</code>)، لوبيتال، مشتقات المثلثية العكسية والزائدية، التكامل بالتجزيئ (LIATE)، خاصية الدوال الفردية/الزوجية في التكامل المحدود، وحجوم الدوران.</li>
+</ul>
+<h3 id="أسئلة-مكررة-حرفياً-عبر-السنين-أولوية-قصوى-للمراجعة"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:أسئلة-مكررة-حرفياً-عبر-السنين-أولوية-قصوى-للمراجعة" aria-label="تمت مذاكرة هذا القسم"></label> أسئلة مكررة حرفياً عبر السنين — أولوية قصوى للمراجعة</h3><p><strong>في الميد:</strong></p>
+<ul>
+<li><code>|x − 2| ≥ 7</code> ، و <code>(f+g)(4) = 7</code> لـ <code>√(x²+9)</code> و <code>√x</code> ، و <code>lim (2x²−x−1)/(x²−1) = 3/2</code> عند <code>x→1</code> (في كل ميدات 2020 + 2023–2024).</li>
+<li><code>lim x²cos(1/x) = 0</code> (انضغاط)، ومعكوس <code>tan(2x) − 1</code>، و <code>sin(2cos⁻¹x) = 2x√(1−x²)</code>.</li>
+<li>معادلة الدائرة مركز <code>(−1,5)</code> وتمر بـ <code>(1,2)</code>: <code>(x+1)² + (y−5)² = 13</code> — تكررت حرفياً 3 مرات.</li>
+<li>تركيب <code>x/(x+2)</code> مع <code>(x−1)/x</code>، و <code>lim (√(x+3) − √3)/x</code>.
+<strong>في الفاينل (2023 — نفس البنك في الفاينلات الثلاثة بترتيب مختلف):</strong></li>
+<li>القيمة العظمى لـ <code>x³ − 3x²</code> عند <code>x = 0</code>، والخط النرمال <code>x + 7y = 29</code> عند <code>(1,4)</code> ← <code>f′(1) = −1/7</code>.</li>
+<li><code>∫x eˣ dx = xeˣ − eˣ + C</code> ، و <code>∫₁² (x+1)/(x²+2x) dx</code> ، و <code>∫₀¹ tan⁻¹x dx = π/4 − ½ln 2</code>.</li>
+<li>مساحة القطعين <code>y = x²</code> و <code>y = 2x − x²</code>، و <code>sin x = eʸ ← dy/dx = cot x</code>.</li>
+<li>طول قوس <code>y = tan x</code>، و <code>lim [f(x) − f(2)]/(x − 2) = 0 ← f′(2) = 0</code>.</li>
+<li>FTC: <code>d/dx ∫ₓ⁻² √(1+t²) dt</code> و <code>d/dx ∫₂ˣ √(1+t²) dt</code>، و <code>∫₋₁¹ e^(−x²) dx</code> (دالة زوجية).
+<strong>بنك واحد مشترك:</strong> فاينلات 2023 الثلاثة (العام 4/1، الأهلية 22/1، وامتحان 4/1) من نفس البنك بترتيب مختلف؛ وميدات 2020 الثلاث مجموعات بنك واحد بقيم مختلفة؛ وe09/e17 بنك واحد (ميد أول 3 شباتر).</li>
+</ul>
+<h3 id="⚠️-تنبيهات-تسمية-في-ملفات-الامتحانات-عشان-متتلخبطش"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:⚠️-تنبيهات-تسمية-في-ملفات-الامتحانات-عشان-متتلخبطش" aria-label="تمت مذاكرة هذا القسم"></label> ⚠️ تنبيهات تسمية في ملفات الامتحانات (عشان متتلخبطش)</h3><ul>
+<li>ملفا «Test Group 3» و «Test Group 2» <strong>متبدلان</strong>: الأول يحوي امتحان Group 2 والعكس.</li>
+<li>ملف «Mid 2017 + Revisions» محتواه <strong>فاينل 30/12/2017 مقالي</strong> مش ميد.</li>
+<li>ملف «Ex-final» <strong>مش امتحان أصلاً</strong> — بنك تمارين 74 صفحة (مجموعات، أعداد مركبة، مصفوفات، احتمالات، ذات الحدين) أغلبها خارج منهج ماث 1.</li>
+<li>فاينل الأهلية موجود بنسختين: فارغة ومجابة (نفس الامتحان) — المجابة مرجع إجابات.</li>
+<li>الإجابات متوفرة: مطبوعة في ميد 2023–2024، ومختارة في فورم فاينل الأهلية، وحلول بخط اليد في فاينل 2023 والميدات.</li>
+</ul>
+<h3 id="خطة-المراجعة-من-البنوك-مرتبة-بالأولوية"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:خطة-المراجعة-من-البنوك-مرتبة-بالأولوية" aria-label="تمت مذاكرة هذا القسم"></label> خطة المراجعة من البنوك (مرتبة بالأولوية)</h3><ol>
+<li><strong>العمود الفقري:</strong> إجابات بنك د. أسامة الكامل (498 سؤالاً: سؤال + ترجمة عربي + حل خطوة بخطوة) مع نص البنك نفسه للبحث — ومذكرتا الشرح (سكاشن math1: 195 صفحة، 220+ مثالاً محلولاً؛ و Exercises: 165 صفحة) للفهم.</li>
+<li><strong>مراجعة سريعة قبل الامتحان:</strong> بنك مختلط شامل (111 سؤالاً) + General Math (نحو 100 سؤال) + بنك النهايات والاتصال + ملف القيمة المطلقة (25 تمريناً محلولاً).</li>
+<li><strong>احذف من الاعتبار:</strong> النسخ المكررة حرفياً (b07=b10، b13=b21، b18=b19=b20، b24=b26) — اكتفِ بنسخة واحدة من كل زوج.</li>
+<li>⚠️ <strong>تنبيه:</strong> ملفات «&amp; Answers» المقسّمة حسب الشابتر لا يظهر فيها مفتاح إجابة في النص المستخرج رغم العنوان — الاعتماد للإجابات على ملف الإجابات المشروحة (b28). وفي b28 نفسه 8 تنبيهات ⚠ لأخطاء مطبعية أو خيارات ناقصة في البنك الأصلي — متعتمدش على الخيارات الأصلية من غير مراجعة الحل المشروح.</li>
+</ol>
+<p><em>(تفصيل الامتحانات سؤال بسؤال — عدد الأسئلة ونوعها والمواضيع في كل ميد وفاينل — في سجل الملفات أدناه، والملخص الكامل في <code>raw/math1/exams/SUMMARY.md</code>.)</em></p>
+<hr>
+<details class="inventory"><summary><span id="14-سجل-الملفات-التي-راجعتها-77-ملفاً"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:14-سجل-الملفات-التي-راجعتها-77-ملفاً" aria-label="تمت مذاكرة هذا القسم"></label> 14) سجل الملفات التي راجعتها (77 ملفاً)</span> <span class="inv-hint">جدول المصادر — اضغط لعرضه</span></summary><div class="inv-body"></div></details><h3 id="الكورس-الكامل-المرجع-الأساسي"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:الكورس-الكامل-المرجع-الأساسي" aria-label="تمت مذاكرة هذا القسم"></label> الكورس الكامل (المرجع الأساسي)</h3><table>
+<thead>
+<tr>
+<th>الملف</th>
+<th>ما استفدت منه</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Math 1 Full Course.pdf (224 صفحة، نص كامل)</td>
+<td><strong>العمود الفقري للملخص كله</strong> — الشباتر السبعة بالتعريفات والنظريات والأمثلة والتمارين. منه اتاخدت خريطة المواضيع وكل القواعد والأمثلة المحلولة. وهو نفسه كتاب الأهلية (انظر L06/L10 أدناه).</td>
+</tr>
+</tbody></table>
+<h3 id="ملخصات-وشيتات-12-ملفاً"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:ملخصات-وشيتات-12-ملفاً" aria-label="تمت مذاكرة هذا القسم"></label> ملخصات وشيتات (12 ملفاً)</h3><table>
+<thead>
+<tr>
+<th>الملف</th>
+<th>الحالة</th>
+<th>ما استفدت منه</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ملخص قوانين التكامل.pdf (صفحتان، ممسوح بخط يد)</td>
+<td>قُرئ بصرياً بالكامل</td>
+<td>19 قاعدة تكامل مركّبة (f و f′) + التجزيئ — اتنقلت في §7.2</td>
+</tr>
+<tr>
+<td>ملخص قواعد الاشتقاق.pdf (صفحتان، ممسوح بخط يد)</td>
+<td>قُرئ بصرياً بالكامل</td>
+<td>قواعد الاشتقاق العامة + المثلثية + العكسية + الأسية/اللوغاريتمية — اتنقلت في §5</td>
+</tr>
+<tr>
+<td>شيتات ماث 1.pdf (9 صفحات، ممسوح)</td>
+<td>بلا نص مستخرج</td>
+<td>شيتات أسئلة — محتواها بيتغطى من البنوك</td>
+</tr>
+<tr>
+<td>دائرة قيم الدوال المثلثية للزوايا المتكررة.pdf (صفحة، صورة)</td>
+<td>قُرئ بصرياً بالكامل</td>
+<td>الدائرة المثلثية: (cos θ, sin θ) لكل الزوايا المشهورة + tan = y/x — اتنقلت في §3.5</td>
+</tr>
+<tr>
+<td>حل و ملاحظات على أول 4 شباتر ماث 1.pdf (ملف كبير ممسوح)</td>
+<td>بلا نص مستخرج</td>
+<td>حلول وملاحظات على Ch1–4 — بيتغطى محتواها من الكورس والبنوك</td>
+</tr>
+<tr>
+<td>Section Chapter 5.pdf (9 صفحات، ممسوح)</td>
+<td>بلا نص مستخرج</td>
+<td>سكشن تطبيقات الاشتقاق — محتواه في §6</td>
+</tr>
+<tr>
+<td>Section Chapter 4.pdf (8 صفحات، ممسوح)</td>
+<td>بلا نص مستخرج</td>
+<td>سكشن الاشتقاق — محتواه في §5</td>
+</tr>
+<tr>
+<td>Section Chapter 3.pdf (ممسوح)</td>
+<td>بلا نص مستخرج</td>
+<td>سكشن النهايات — محتواه في §4</td>
+</tr>
+<tr>
+<td>Section Chapter 2.pdf (15 ص، خط يد ممسوح)</td>
+<td>فُحص بصرياً</td>
+<td>6 مسائل مجال دالة محلولة بخطوط أعداد (جذور وكسور وجذور تكعيبية) — تمارين محلولة مثالية للمجال</td>
+</tr>
+<tr>
+<td>Section Chapter 1.pdf (10 ص، خط يد ممسوح)</td>
+<td>فُحص بصرياً</td>
+<td>إثبات أن √3 غير نسبي؛ 6 متباينات قيمة مطلقة مع رسم الحل؛ معادلات خطوط</td>
+</tr>
+<tr>
+<td>Integration Rules.pdf (11 ص، خط يد ممسوح)</td>
+<td>فُحص بصرياً</td>
+<td>37 قاعدة ومثال تكامل (قوة، 1/x، صيغ f′، أسس، لوغاريتمات) + مثال <code>∫tan²x dx = tan x − x + C</code> + حيلة الدالة الزوجية</td>
+</tr>
+<tr>
+<td>حل و ملاحظات على أول 3 شباتر ماث 1.pdf (27 ص، كراسة خط يد)</td>
+<td>فُحص بصرياً جزئياً</td>
+<td>حلول متباينات Ch1 (تربيع القيمة المطلقة، خطوط أعداد)، قانونا المسافة ونقطة المنتصف، جبر الدوال والتركيب في Ch2</td>
+</tr>
+</tbody></table>
+<h3 id="بنوك-وأسئلة-29-ملفاً-1013-صفحة-تحليل-كامل"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:بنوك-وأسئلة-29-ملفاً-1013-صفحة-تحليل-كامل" aria-label="تمت مذاكرة هذا القسم"></label> بنوك وأسئلة (29 ملفاً — 1013 صفحة — تحليل كامل)</h3><table>
+<thead>
+<tr>
+<th>الملف</th>
+<th>الصفحات</th>
+<th>الحالة</th>
+<th>المحتوى</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>مراجعة حل أمثلة مهمة تيست بانك - د. سيد</td>
+<td>5</td>
+<td>ممسوح</td>
+<td>أمثلة محلولة من التيست بانك — يحتاج قراءة بشرية</td>
+</tr>
+<tr>
+<td>سكاشن math1</td>
+<td>195</td>
+<td>نص كامل</td>
+<td><strong>مذكرة شرح + 220+ مثالاً محلولاً</strong> (8 أقسام: متباينات، دوال، نهايات، اتصال، اشتقاق، تطبيقات، تكامل، تطبيقات تكامل) + تجزئة وكسور جزئية واختزال</td>
+</tr>
+<tr>
+<td>حل أول 30 سؤال من التيست بانك (أسئلة الاشتقاق)</td>
+<td>8</td>
+<td>ممسوح</td>
+<td>30 حل اشتقاق بخط اليد — يحتاج قراءة بشرية</td>
+</tr>
+<tr>
+<td>بنك أسئلة د. أسامة (مهم للامتحانات)</td>
+<td>55</td>
+<td>نص كامل</td>
+<td><strong>البنك الكامل ~450+ سؤالاً</strong> اختياري + صح/غلط، من المجموعات حتى تطبيقات التكامل — بلا إجابات</td>
+</tr>
+<tr>
+<td>Some Exercises with their Answers</td>
+<td>28</td>
+<td>ممسوح</td>
+<td>تمارين بإجاباتها — يحتاج OCR/قراءة بشرية</td>
+</tr>
+<tr>
+<td>Solving Absolute Value Equations and Inequalities</td>
+<td>6</td>
+<td>نص جيد</td>
+<td>~25 تمريناً محلولاً بالإجابة (قيمة مطلقة خطية وغير خطية) — ممتاز لشابتر 1</td>
+</tr>
+<tr>
+<td>Questions bank Ch4+5+6+7 &amp; Answers</td>
+<td>8</td>
+<td>جزئي</td>
+<td>أسئلة 132–150: مشتقات، تطبيقات، تكامل محدد، FTC (بلا مفتاح إجابة ظاهر)</td>
+</tr>
+<tr>
+<td>Questions bank Ch3 &amp; Answers</td>
+<td>6</td>
+<td>جزئي</td>
+<td>أسئلة 111–131: نهايات مثلثية وعند ∞</td>
+</tr>
+<tr>
+<td>Questions bank Ch2 &amp; Answers</td>
+<td>10</td>
+<td>جزئي</td>
+<td>أسئلة 66–110: دوال، مجال/مدى tan/sec/csc</td>
+</tr>
+<tr>
+<td>Questions bank (Math I) تفاضل و تكامل</td>
+<td>8</td>
+<td>جزئي</td>
+<td><strong>مكرر من Ch4+5+6+7 حرفياً</strong></td>
+</tr>
+<tr>
+<td>Questions Bank on Derivation</td>
+<td>7</td>
+<td>جزئي</td>
+<td>~20 سؤالاً اختيارياً اشتقاق (مماس/عمودي)</td>
+</tr>
+<tr>
+<td>Questions Bank Math 1</td>
+<td>14</td>
+<td>جزئي</td>
+<td>~111 سؤالاً مختلطاً شاملاً (عكسية، قيم مثلثية عكسية، مساحة/حجم)</td>
+</tr>
+<tr>
+<td>Questions Bank Limits and Continuity</td>
+<td>5</td>
+<td>جزئي</td>
+<td>~31 سؤالاً نهايات واتصال</td>
+</tr>
+<tr>
+<td>Questions Bank 5 - Some Questions Ch7 &amp; Answers</td>
+<td>4</td>
+<td>جزئي جداً</td>
+<td>~20–25 سؤالاً تكامل</td>
+</tr>
+<tr>
+<td>Questions Bank 4 - تطبيقات على التفاضل</td>
+<td>1</td>
+<td>جزئي</td>
+<td>4 أسئلة فقط (د. عاطف): عظمى/صغرى على فترة + تقريب خطي</td>
+</tr>
+<tr>
+<td>Questions Bank 1</td>
+<td>5</td>
+<td>جزئي</td>
+<td>~39 سؤالاً: مجموعة حل متباينات/قيمة مطلقة</td>
+</tr>
+<tr>
+<td>Questions Bank (Math I)</td>
+<td>39</td>
+<td>نص كامل</td>
+<td><strong>النسخة المختصرة: أسئلة 1–150</strong> حتى سؤال FTC — بلا إجابات</td>
+</tr>
+<tr>
+<td>Questions Bank (Math I) without answers</td>
+<td>54</td>
+<td>نص كامل</td>
+<td>البنك الكامل ~445 سؤالاً بلا إجابات</td>
+</tr>
+<tr>
+<td>Questions Bank (Math I) without answers - Short</td>
+<td>55</td>
+<td>نص كامل</td>
+<td><strong>مكرر من السابق رغم الاسم</strong></td>
+</tr>
+<tr>
+<td>Questions Bank (Math I) without answers - Full</td>
+<td>54</td>
+<td>نص كامل</td>
+<td><strong>مكرر حرفياً</strong></td>
+</tr>
+<tr>
+<td>Questions Bank (Limits and Continuity of Functions)</td>
+<td>5</td>
+<td>جزئي</td>
+<td><strong>مكرر من بنك النهايات حرفياً</strong></td>
+</tr>
+<tr>
+<td>Misc Questions (null-14)</td>
+<td>6</td>
+<td>جزئي</td>
+<td>~15 سؤالاً اشتقاق متفرقاً (مماس/عمودي)</td>
+</tr>
+<tr>
+<td>Math 1 Question Bank Answers 1-60 (شرح الأفكار) - Amir Omran</td>
+<td>30</td>
+<td>ممسوح</td>
+<td><strong>الوحيد اللي بيشرح أفكار الإجابات</strong> لأول 60 سؤالاً — أولوية عالية للقراءة البشرية</td>
+</tr>
+<tr>
+<td>General Math Osama</td>
+<td>15</td>
+<td>نص جيد</td>
+<td>~100 سؤال عام: G1 نحو 42 (تصنيف دوال، نهايات، راديان) + G2 نحو 60 (مجال الدوال)</td>
+</tr>
+<tr>
+<td>اجابات بنك أسئلة د. أسامة (نسخة سابقة)</td>
+<td>39</td>
+<td>ممسوح</td>
+<td>يُرجح نسخة من البنك/الإجابات — يحتاج قراءة بشرية للتأكد</td>
+</tr>
+<tr>
+<td>General Math Osama.docx</td>
+<td>docx</td>
+<td>ناقص</td>
+<td><strong>نفس General Math PDF</strong> بصيغة Word (المعادلات ضاعت في الاستخراج)</td>
+</tr>
+<tr>
+<td>Exercises</td>
+<td>165</td>
+<td>نص كامل</td>
+<td>مذكرة شرح + 200+ مثالاً محلولاً بنفس أقسام السكاشن الثمانية</td>
+</tr>
+<tr>
+<td>اجابات بنك أسئلة د. أسامة كامل (أحدث نسخة - إجابات مشروحة)</td>
+<td>171</td>
+<td>جزئي</td>
+<td><strong>أهم ملف: 498 سؤالاً</strong> — سؤال + ترجمة عربي + حل خطوة بخطوة + 8 تنبيهات ⚠ لأخطاء مطبعية في الأصل</td>
+</tr>
+<tr>
+<td>Questions bank Ch1 &amp; Answers</td>
+<td>15</td>
+<td>نص جيد</td>
+<td>أسئلة 1–65: مجموعات، قيمة مطلقة، معادلة دائرة وخط</td>
+</tr>
+</tbody></table>
+<h3 id="ميدات-وفاينلات-سابقة-17-ملفاً-تحليل-كامل"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:ميدات-وفاينلات-سابقة-17-ملفاً-تحليل-كامل" aria-label="تمت مذاكرة هذا القسم"></label> ميدات وفاينلات سابقة (17 ملفاً — تحليل كامل)</h3><table>
+<thead>
+<tr>
+<th>الملف</th>
+<th>الامتحان</th>
+<th>الأسئلة</th>
+<th>النوع والحالة</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Final Math 1 (2022-2023)</td>
+<td>فاينل عام 4/1/2023</td>
+<td>25 MCQ × 2 = 50، ساعتان</td>
+<td>فورم MS Forms بلا إجابات؛ الأسئلة صور (قُرئ بصرياً) — مشتقات + تكاملات + تطبيقات</td>
+</tr>
+<tr>
+<td>Final Math 1 (2022-2023) - Answers</td>
+<td>حلول نفس الفاينل</td>
+<td>—</td>
+<td>17 ص حلول بخط اليد بنفس الترقيم (ملاحظات عربية في الهامش)</td>
+</tr>
+<tr>
+<td>Final 2022 أهلية</td>
+<td>فاينل أهلية 22/1/2023</td>
+<td>25 MCQ × 2 = 50، ساعتان</td>
+<td>فورم فارغ؛ نفس بنك فاينل العام بترتيب مختلف</td>
+</tr>
+<tr>
+<td>Final 2022 أهلية - Answers</td>
+<td>نفس فاينل الأهلية مجاباً</td>
+<td>25 MCQ</td>
+<td>نسخة طالب مجابة (إجابات مختارة + حلول بخط اليد) — مرجع إجابات</td>
+</tr>
+<tr>
+<td>Exam 4-1-2023 د. محمد عادل و د. أسامة راشد</td>
+<td>امتحان 4/1/2023</td>
+<td>25 MCQ</td>
+<td>فورم؛ نفس بنك الفاينل</td>
+</tr>
+<tr>
+<td>Ex-final</td>
+<td>—</td>
+<td>—</td>
+<td>⚠️ <strong>مش امتحان</strong>: بنك تمارين 74 ص (مجموعات، مركبة، مصفوفات، احتمالات، ذات الحدين) — أغلبها خارج المنهج</td>
+</tr>
+<tr>
+<td>Test Group 3</td>
+<td>ميد 2020-2021 (المحتوى: Group 2!)</td>
+<td>25 MCQ، ساعة، 25 درجة</td>
+<td>⚠️ الاسم والمحتوى متبدلان مع الملف التالي؛ + حلول بخط اليد</td>
+</tr>
+<tr>
+<td>Test Group 2</td>
+<td>ميد 2020-2021 (المحتوى: Group 3!)</td>
+<td>25 MCQ، ساعة، 25 درجة</td>
+<td>⚠️ متبدل مع السابق؛ + حلول بخط اليد</td>
+</tr>
+<tr>
+<td>Mid 2022 - Some Questions on first 3 chapters</td>
+<td>ميد 2022</td>
+<td>25 سؤالاً (توصيل Match + MCQ)</td>
+<td>+ حلول بخط اليد؛ يؤكد أن الميد أول 3 شباتر فقط</td>
+</tr>
+<tr>
+<td>Mid 2017 + Revisions</td>
+<td>⚠️ المحتوى: فاينل 30/12/2017</td>
+<td>4 أسئلة مقالية، 50 درجة، ساعتان</td>
+<td>مقالي شامل (دوال + نهايات + مشتقات + تكاملات + أمثلية + قطع مكافئ) + مراجعة بخط اليد</td>
+</tr>
+<tr>
+<td>Mid 1st term الأهلية with Answers (2024-2025)</td>
+<td>ميد أهلية 2024-2025</td>
+<td>~10 أسئلة + مراجعة، 60 دقيقة، 25 درجة</td>
+<td>أصعب نسبياً: <code>[x]</code> أكبر عدد صحيح، معاملا اتصال، جدول مثلثية عكسية + حلول بخط اليد</td>
+</tr>
+<tr>
+<td>Mid 1st term (2023-2024)</td>
+<td>ميد 2023-2024</td>
+<td>25 MCQ مع الإجابات مطبوعة، ساعة</td>
+<td>نص كامل مستخرج — أفضل ميد للتدريب الذاتي</td>
+</tr>
+<tr>
+<td>Mid 1st term (2020-2021)</td>
+<td>ميد Group 1 (ممسوح + حلول)</td>
+<td>25 MCQ</td>
+<td>نفس امتحان Math (I) Mid G1 أدناه — القيمة المضافة الحلول المكتوبة</td>
+</tr>
+<tr>
+<td>Math (I) Mid G3</td>
+<td>ميد Group 3 (2020-2021)</td>
+<td>25 MCQ، ساعة، 25 درجة</td>
+<td>نص كامل مستخرج</td>
+</tr>
+<tr>
+<td>Math (I) Mid G2</td>
+<td>ميد Group 2 (2020-2021)</td>
+<td>25 MCQ، ساعة، 25 درجة</td>
+<td>نص كامل مستخرج</td>
+</tr>
+<tr>
+<td>Math (I) Mid G1</td>
+<td>ميد Group 1 (2020-2021)</td>
+<td>25 MCQ، ساعة، 25 درجة</td>
+<td>نص كامل مستخرج</td>
+</tr>
+<tr>
+<td>Exam 26-11-2022 د. أسامة راشد</td>
+<td>امتحان 26/11/2022</td>
+<td>25 سؤالاً (توصيل + MCQ)</td>
+<td>فورم؛ نفس بنك ميد 2022</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>9 من 17 ملفاً ممسوحة بلا نص — استُخرجت بـ OCR (Tesseract) + قراءة بصرية للصفحات المفتاحية؛ ملفات الـ OCR محفوظة بجانب الـ PDF.</p>
+</blockquote>
+<h3 id="كتاب-الجامعة-والمحاضرات-وشرح-الدكاترة-22-ملفاً-1815-صفحة-تحليل-كامل"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="math1:كتاب-الجامعة-والمحاضرات-وشرح-الدكاترة-22-ملفاً-1815-صفحة-تحليل-كامل" aria-label="تمت مذاكرة هذا القسم"></label> كتاب الجامعة والمحاضرات وشرح الدكاترة (22 ملفاً — 1815 صفحة — تحليل كامل)</h3><table>
+<thead>
+<tr>
+<th>الملف</th>
+<th>الصفحات</th>
+<th>الحالة</th>
+<th>المحتوى</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>كتاب الشرح للعام (د. أسامة راشد، MATH111)</td>
+<td>414</td>
+<td>نص كامل</td>
+<td>9 فصول: أعداد ومتباينات، دوال، نهايات واتصال، مشتقات، تطبيقات (قصوى + سرعة + أمثلية)، هندسة تحليلية (قطوع مخروطية)، تكامل، طرق تكامل (تجزئة + improper)، تكامل محدد (مساحات + حجوم + طول قوس)</td>
+</tr>
+<tr>
+<td>كتاب الشرح للأهلية (Math 1 by Dr Atef)</td>
+<td>224</td>
+<td>نص كامل</td>
+<td><strong>7 فصول — الكتاب المعتمد للأهلية</strong>: بلا قطوع مخروطية وبلا improper وبلا أمثلية، لكن مع لوبيتال + المماس والعمودي كقسم مستقل</td>
+</tr>
+<tr>
+<td>Math 1 Book</td>
+<td>428</td>
+<td>نص كامل</td>
+<td><strong>نفس كتاب العام لكن أكمل</strong>: فصل طرق التكامل فيه 6 أقسام (تجزئة، تعويض، تكاملات مثلثية، تعويض مثلثي، كسور جزئية، improper) — <strong>اعتمده مرجعاً للعام بدلاً من النسخة الأقصر</strong></td>
+</tr>
+<tr>
+<td>المحاضرة الثانية - هندسة برمجيات</td>
+<td>75</td>
+<td>نص جزئي</td>
+<td>شرائح رسمية 2026–2027: <strong>نظام التقييم (شفوي 15 + كويز 10 أسبوع 4 + ميد 25 أسبوع 7 + فاينل 50)</strong> + Ch1 وCh2 بـ MCQ</td>
+</tr>
+<tr>
+<td>المحاضرة الثالثة</td>
+<td>105</td>
+<td>نص جزئي</td>
+<td>جبر الدوال ومجالاتها + دوال مثلثية + MCQ بإجابات محددة (نمط أسئلة الامتحان)</td>
+</tr>
+<tr>
+<td>Math 1-1 Lectures</td>
+<td>224</td>
+<td>نص كامل</td>
+<td><strong>نسخة مطابقة حرفياً لكتاب الأهلية (md5 متطابق) — تكرار</strong></td>
+</tr>
+<tr>
+<td>سبورة شرح ماث 1 د. علي صديق (Limits)</td>
+<td>12</td>
+<td>صور سبورة</td>
+<td>تعريف النهاية بصرياً، يمينى/يسرى، ترشيد بالمرافق وبتعويض</td>
+</tr>
+<tr>
+<td>صور سبورة - المحاضرة الأولى في التكامل د. سيد عطية</td>
+<td>10</td>
+<td>صور سبورة</td>
+<td>12 قاعدة تكامل أساسية + تدريبات نمط f′(x)</td>
+</tr>
+<tr>
+<td>صور سبورة - التكامل بالتجزيئ د. سيد</td>
+<td>7</td>
+<td>صور سبورة</td>
+<td>تكامل محدد + تجزئة مرتين — ⚠️ الناتج المكتوب <code>e−1</code> والصحيح <code>e−2</code></td>
+</tr>
+<tr>
+<td>Math 1 (Dr Sayed Attea)</td>
+<td>146</td>
+<td>نص كامل</td>
+<td>⚠️ <strong>كتاب رياضيات عامة لكلية الزراعة — مش FCAI</strong>: يفيد شرحه العربي للتفاضل والتكامل والكسور الجزئية (3 حالات)، لكن <strong>المحددات والمصفوفات فيه خارج المنهج</strong></td>
+</tr>
+<tr>
+<td>صور سبورة - تطبيقات على الاشتقاق ودرس التكامل د. عاطف</td>
+<td>22</td>
+<td>صور شاشة</td>
+<td>مماس وعمودي + حيلة <code>∫csc x dx</code></td>
+</tr>
+<tr>
+<td>صور سبورة - الاشتقاق د. عاطف</td>
+<td>23</td>
+<td>صور شاشة</td>
+<td>قواعد الاشتقاق الخمس + حساب مشتقة عند نقطة</td>
+</tr>
+<tr>
+<td>Chapter 3 شرح د. أسامة - ملاحظات بخط اليد (Limits &amp; Continuity)</td>
+<td>10</td>
+<td>خط يد</td>
+<td>من ميل القاطع لتعريف المشتقة؛ مماس <code>x²</code> عند (3,9)؛ خواص النهايات؛ <code>lim sin x/x = 1</code></td>
+</tr>
+<tr>
+<td>Chapter 2 شرح د. أسامة - ملاحظات بخط اليد (Functions)</td>
+<td>16</td>
+<td>خط يد</td>
+<td>مخططات أسهم (دالة/ليست دالة)، مجال ومدى، one-to-one وإثباتها، تركيب ومجاله</td>
+</tr>
+<tr>
+<td>Chapter 1 شرح د. أسامة - ملاحظات بخط اليد</td>
+<td>5</td>
+<td>خط يد</td>
+<td>power set، متممة، منتهية/غير منتهية، القانون العام للتربيعية</td>
+</tr>
+<tr>
+<td>Chapter 3 شرح د. أسامة</td>
+<td>10</td>
+<td>صور كراسة</td>
+<td><strong>نفس ملاحظات Ch3 بخط اليد — تكرار</strong></td>
+</tr>
+<tr>
+<td>Chapter 2 شرح د. أسامة</td>
+<td>16</td>
+<td>صور كراسة</td>
+<td><strong>نفس ملاحظات Ch2 بخط اليد — تكرار</strong></td>
+</tr>
+<tr>
+<td>Chapter 1 شرح د. أسامة</td>
+<td>5</td>
+<td>صور كراسة</td>
+<td><strong>نفس ملاحظات Ch1 بخط اليد — تكرار</strong></td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>ملحوظة عن الملفات الممسوحة:</strong> ملفات كتير في المادة صور/مسح ضوئي بخط اليد (الملخصات والسكاشن وشرح الدكاترة) فـ <code>pdftotext</code> مش بيطلع منها نص. اللي كان قصير ومهم (ملخصا القوانين + الدائرة المثلثية) اتقرأ بصرياً صفحة صفحة واتنقل محتواه هنا، والملفات الطويلة الممسوحة اتفحصت من عينات صفحات محوّلة لصور. 5 ملفات من البنوك ممسوحة تماماً بلا نص (أهمها حلول أمير عمران المشروحة لأول 60 سؤالاً + تمارين بإجاباتها) — محتاجة قراءة بشرية أو OCR لاحقاً، ومحتواها التعليمي متغطى من الكورس الكامل والبنوك النصية.
+<strong>ملحوظة عن التكرارات:</strong> الدرايف فيه تكرارات كتير — نفس الكتاب أو البنك أو الكراسة بأسماء مختلفة (موثقة فوق). المحتوى الفريد الفعلي أقل من 77 ملفاً، وكل تكرار متسجّل عشان متذاكرش نفس الحاجة مرتين.</p>
+</blockquote>
+<hr>
+<p><em>آخر تحديث: 2026-11-30 — الملخص مكتمل: قراءة الكورس الكامل (224 صفحة) + الملخصات المقروءة بصرياً + تحليل كامل للبنوك (29 ملفاً، 1013 صفحة) والكتب والمحاضرات (22 ملفاً، 1815 صفحة) والامتحانات (17 ملفاً). إجمالي ما اتراجع: 77 ملفاً من 77.</em></p>
+</article>
+  </div>
+  <button id="toTop" title="ارجع لفوق">↑</button>
+</main>
+<footer class="site-footer">
+  <p>موقع مذاكرة شخصي — الشرح تلخيص مبسط من ملفات منهج FCAI سنة أولى (784 ملف). بالتوفيق والامتياز 🎓</p>
+</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>
