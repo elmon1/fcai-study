@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<script>try{var t=localStorage.getItem('fcai-theme');if(t&&t!=='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<title>بنك الأسئلة | FCAI — موقع المذاكرة v2</title>
+<meta name="description" content="مذاكرة مركزة لسنة أولى FCAI: دروس مركزة، أسئلة تفاعلية، بطاقات مراجعة، ومعلم مدمج — مع خطة فاينل بالأضعف أولاً.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/v2.css">
+<!--auto-render-->
+</head>
+<body data-subject="">
+<header class="topbar">
+  <a class="brand" href="index.html">📚 <span>FCAI</span> موقع المذاكرة <small style="color:var(--muted)">v2</small></a>
+  <div class="top-actions">
+    <button id="fontMinus" title="تصغير الخط">أ−</button>
+    <button id="fontPlus" title="تكبير الخط">أ+</button>
+    <button id="themeBtn" title="تغيير المظهر">🌓 المظهر</button>
+  </div>
+</header>
+
+<main class="quiz-wrap" id="quizApp">
+  <nav class="crumbs"><a href="index.html">الرئيسية</a> ← بنك الأسئلة</nav>
+  <h1>🧪 بنك الأسئلة التفاعلي</h1>
+  <p class="muted">أسئلة من الامتحانات والأمثلة وبنوك الأسئلة اللي في الملاحظات فعلاً — بإجابة فورية وشرح ليه الإجابة صح. الأسئلة الموسومة «سؤال مراجعة» متاخدة من عنوان الدرس مش من امتحان حرفي، والأسئلة اللي برسمة معاها SVG مرسوم بالكود.</p>
+  <div class="quiz-controls">
+    <label>النطاق
+      <select id="quizScope">
+        <option value="all">كل المواد</option>
+        <option value="weakest" selected>الأضعف أولاً (إلكترونيات + فيزياء 1)</option>
+        <option value="electronics">إلكترونيات</option>
+<option value="physics1">فيزياء 1</option>
+<option value="math1">ماث 1</option>
+<option value="math0">ماث زيرو</option>
+<option value="it-basics">أساسيات تكنولوجيا المعلومات</option>
+<option value="english1">لغة إنجليزية 1</option>
+<option value="ob">سلوكيات الهيئات</option>
+<option value="communication">التواصل الشخصي</option>
+<option value="scientific-thinking">التفكير العلمي</option>
+<option value="societal-issues">قضايا مجتمعية</option>
+<option value="islamic-culture">ثقافة إسلامية وعامة</option>
+<option value="drawing">الرسم باليد</option>
+      </select>
+    </label>
+    <label>نوع السؤال
+      <select id="quizType"><option value="all">الكل</option><option value="mcq">اختيار من متعدد</option><option value="tf">صح / خطأ</option></select>
+    </label>
+    <label>عدد الأسئلة
+      <select id="quizCount"><option value="10">10</option><option value="20" selected>20</option><option value="all">الكل</option></select>
+    </label>
+    <button type="button" class="ask-abd" id="quizStart">ابدأ الاختبار</button>
+  </div>
+  <p class="quiz-score" id="quizScore"></p>
+  <div class="quiz-card" id="quizCard"><p class="muted">اختار النطاق واضغط «ابدأ الاختبار».</p></div>
+</main>
+<footer class="site-footer">
+  <p>نسخة v2 — نموذج أولي للمراجعة (مش الموقع الحي). الشرح تلخيص مبسط من ملفات منهج FCAI سنة أولى. بالتوفيق والامتياز 🎓</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<script>try{var t=localStorage.getItem('fcai-theme');if(t&&t!=='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<title>مسار C++ | FCAI — موقع المذاكرة v2</title>
+<meta name="description" content="مذاكرة مركزة لسنة أولى FCAI: دروس مركزة، أسئلة تفاعلية، بطاقات مراجعة، ومعلم مدمج — مع خطة فاينل بالأضعف أولاً.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/v2.css">
+
+</head>
+<body data-subject="">
+<header class="topbar">
+  <a class="brand" href="../index.html">📚 <span>FCAI</span> موقع المذاكرة <small style="color:var(--muted)">v2</small></a>
+  <div class="top-actions">
+    <button id="fontMinus" title="تصغير الخط">أ−</button>
+    <button id="fontPlus" title="تكبير الخط">أ+</button>
+    <button id="themeBtn" title="تغيير المظهر">🌓 المظهر</button>
+  </div>
+</header>
+
+<main class="subject-page">
+  <nav class="crumbs"><a href="../index.html">الرئيسية</a> ← مسار C++</nav>
+  <div class="subject-head" style="--sc:#059669">
+    <h1>مسار C++ <span class="skill-badge">مهارة جديدة — مش من منهج الكلية</span></h1>
+    <p class="sub-desc">مسار عملي للمذاكرة الذاتية — كل درس فيه هدف وشرح بسيط وكود تجربه وتمرين.</p>
+  </div>
+  <article class="content" style="margin-top:22px"><h1>مسار C++ — من الصفر للبرمجة الحقيقية</h1>
+<blockquote>
+<p><strong>مهارة جديدة — مش من منهج الكلية.</strong> المسار ده ليك انت عشان تتعلم C++ لمنهج الكلية وللمسابقات. كل درس فيه: هدف، شرح بسيط، كود تجرّبه، وتمرين.</p>
+</blockquote>
+<h2>الدرس 1: أول برنامج — أهلاً بالعالم</h2>
+<p><strong>الهدف:</strong> تكتب وتشغّل أول برنامج C++ وتفهم أجزاءه.</p>
+<p>أي برنامج C++ بيبدأ من دالة اسمها <code>main</code> — دي نقطة البداية اللي الكمبيوتر بينفذ منها الكود سطر ورا سطر. الأمر <code>cout</code> بيطبع نص على الشاشة، و <code>&lt;&lt;</code> معناها «ابعت اللي بعدي للشاشة».</p>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    cout &lt;&lt; &quot;Hello, Mina!&quot; &lt;&lt; endl;
+    return 0;
+}
+</code></pre>
+<ul>
+<li><code>#include &lt;iostream&gt;</code> — بيجيب أدوات الطباعة والإدخال.</li>
+<li><code>using namespace std;</code> — عشان تكتب <code>cout</code> بدل <code>std::cout</code>.</li>
+<li><code>return 0;</code> — معناها البرنامج خلص من غير أخطاء.</li>
+</ul>
+<p><strong>تمرين:</strong> عدّل البرنامج يطبع اسمك وسنّك في سطرين. المخرجات المتوقعة:</p>
+<pre><code>Mina
+19
+</code></pre>
+<h2>الدرس 2: المتغيرات وأنواع البيانات</h2>
+<p><strong>الهدف:</strong> تخزّن قيم في متغيرات وتختار النوع الصح لكل قيمة.</p>
+<p>المتغير زي صندوق ليه اسم ونوع: <code>int</code> للأعداد الصحيحة، <code>double</code> للكسرية، <code>char</code> لحرف واحد، <code>bool</code> لصح/خطأ، <code>string</code> للنصوص (بتحتاج <code>#include &lt;string&gt;</code>).</p>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    int age = 19;
+    double gpa = 3.5;
+    char grade = &#39;A&#39;;
+    bool passed = true;
+    string name = &quot;Mina&quot;;
+
+    cout &lt;&lt; name &lt;&lt; &quot; is &quot; &lt;&lt; age &lt;&lt; &quot; years old.&quot; &lt;&lt; endl;
+    cout &lt;&lt; &quot;GPA: &quot; &lt;&lt; gpa &lt;&lt; &quot;, grade: &quot; &lt;&lt; grade &lt;&lt; endl;
+    return 0;
+}
+</code></pre>
+<p><strong>قاعدة ذهبية:</strong> اسم المتغير يوصف اللي جواه (<code>age</code> مش <code>x</code>)، ومتستخدمش متغير قبل ما تديله قيمة.</p>
+<p><strong>تمرين:</strong> اعمل متغيرات لطولك ووزنك واسمك، واطبع جملة واحدة بيهم. جرّب تغيّر قيمة <code>age</code> بعد الإعلان وشوف النتيجة.</p>
+<h2>الدرس 3: الإدخال والإخراج والعمليات الحسابية</h2>
+<p><strong>الهدف:</strong> تستقبل أرقام من المستخدم وتعمل عليها حسابات.</p>
+<p><code>cin &gt;&gt; x</code> معناها «خد قيمة من لوحة المفاتيح وحطها في x». العمليات: <code>+</code> <code>-</code> <code>*</code> <code>/</code> <code>%</code> (باقي القسمة). انتبه: قسمة عددين صحيحين في C++ بتدي عدد صحيح — <code>7 / 2</code> نتيجتها <code>3</code> مش <code>3.5</code>.</p>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    double length, width;
+    cout &lt;&lt; &quot;Enter length and width: &quot;;
+    cin &gt;&gt; length &gt;&gt; width;
+
+    double area = length * width;
+    double perimeter = 2 * (length + width);
+
+    cout &lt;&lt; &quot;Area = &quot; &lt;&lt; area &lt;&lt; endl;
+    cout &lt;&lt; &quot;Perimeter = &quot; &lt;&lt; perimeter &lt;&lt; endl;
+    return 0;
+}
+</code></pre>
+<p><strong>تمرين:</strong> اكتب برنامج يقرأ درجة مئوية ويحوّلها لفهرنهايت: <code>F = C * 9 / 5 + 32</code>. جرّب المدخل <code>100</code> — المخرجات المتوقعة <code>212</code>.</p>
+<h2>الدرس 4: الشروط — if و switch</h2>
+<p><strong>الهدف:</strong> تخلي البرنامج ياخد قرارات حسب القيمة.</p>
+<p>المقارنات: <code>==</code> يساوي، <code>!=</code> لا يساوي، <code>&gt;</code> <code>&lt;</code> <code>&gt;=</code> <code>&lt;=</code>. و <code>&amp;&amp;</code> معناها «و»، و <code>||</code> معناها «أو». انتبه للفخ المشهور: <code>=</code> للإسناد، و <code>==</code> للمقارنة — لو كتبت <code>if (x = 5)</code> هتدي x قيمة 5 بدل ما تقارنها.</p>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int score;
+    cout &lt;&lt; &quot;Enter score (0-100): &quot;;
+    cin &gt;&gt; score;
+
+    if (score &gt;= 90) {
+        cout &lt;&lt; &quot;Excellent!&quot; &lt;&lt; endl;
+    } else if (score &gt;= 60) {
+        cout &lt;&lt; &quot;Passed.&quot; &lt;&lt; endl;
+    } else {
+        cout &lt;&lt; &quot;Failed — try again.&quot; &lt;&lt; endl;
+    }
+    return 0;
+}
+</code></pre>
+<p><strong>تمرين:</strong> اكتب برنامج يقرأ عددين ويطبع الأكبر. لو متساويين يطبع <code>Equal</code>. جرّب المدخلات <code>7 7</code> و <code>3 9</code>.</p>
+<h2>الدرس 5: الحلقات — for و while</h2>
+<p><strong>الهدف:</strong> تكرر شغل من غير ما تكتب الكود 100 مرة.</p>
+<p><code>for</code> لما تكون عارف عدد التكرارات، و <code>while</code> لما التكرار يعتمد على شرط. الفخ المشهور: حلقة لا نهائية لما تنسى تزود العداد.</p>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n;
+    cout &lt;&lt; &quot;Enter n: &quot;;
+    cin &gt;&gt; n;
+
+    int sum = 0;
+    for (int i = 1; i &lt;= n; i++) {
+        sum += i;   // sum = sum + i
+    }
+    cout &lt;&lt; &quot;Sum 1..&quot; &lt;&lt; n &lt;&lt; &quot; = &quot; &lt;&lt; sum &lt;&lt; endl;
+    return 0;
+}
+</code></pre>
+<p><strong>تمرين 1:</strong> اطبع جدول الضرب للعدد اللي يدخله المستخدم (من 1 لـ 10).
+<strong>تمرين 2:</strong> اقرأ أرقام لحد ما المستخدم يدخل <code>0</code>، واطبع مجموع الأرقام اللي دخلها (من غير الصفر). استخدم <code>while</code>.</p>
+<h2>الدرس 6: المصفوفات و vector و string</h2>
+<p><strong>الهدف:</strong> تخزّن مجموعة قيم وتتعامل معاها بحلقة واحدة.</p>
+<p>المصفوفة <code>int a[5]</code> بتحجز 5 خانات مرقمة من <code>0</code> لـ <code>4</code> — الفخ المشهور: <code>a[5]</code> بره المصفوفة وغلط. الـ <code>vector</code> أحسن: حجمه بيتغير، و <code>push_back</code> بتضيف عنصر.</p>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+int main() {
+    vector&lt;int&gt; scores = {85, 90, 78, 92, 88};
+    int sum = 0, mx = scores[0];
+
+    for (int s : scores) {   // for-each: يعدي على كل عنصر
+        sum += s;
+        if (s &gt; mx) mx = s;
+    }
+
+    cout &lt;&lt; &quot;Average = &quot; &lt;&lt; (double)sum / scores.size() &lt;&lt; endl;
+    cout &lt;&lt; &quot;Max = &quot; &lt;&lt; mx &lt;&lt; endl;
+    return 0;
+}
+</code></pre>
+<p><strong>تمرين:</strong> اقرأ <code>n</code> ثم <code>n</code> درجة، واطبع المتوسط وأعلى درجة وأقل درجة. جرّب المدخل <code>3 80 90 70</code> — المتوقع: متوسط <code>80</code>، أعلى <code>90</code>، أقل <code>70</code>.</p>
+<h2>مشروع صغير: لعبة تخمين الرقم</h2>
+<p><strong>الهدف:</strong> تجمع كل اللي فات في برنامج واحد.</p>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;cstdlib&gt;
+#include &lt;ctime&gt;
+using namespace std;
+
+int main() {
+    srand(time(0));
+    int secret = rand() % 100 + 1;  // رقم من 1 لـ 100
+    int guess, tries = 0;
+
+    cout &lt;&lt; &quot;Guess the number (1-100):&quot; &lt;&lt; endl;
+    while (true) {
+        cin &gt;&gt; guess;
+        tries++;
+        if (guess == secret) {
+            cout &lt;&lt; &quot;Correct in &quot; &lt;&lt; tries &lt;&lt; &quot; tries!&quot; &lt;&lt; endl;
+            break;
+        } else if (guess &lt; secret) {
+            cout &lt;&lt; &quot;Higher...&quot; &lt;&lt; endl;
+        } else {
+            cout &lt;&lt; &quot;Lower...&quot; &lt;&lt; endl;
+        }
+    }
+    return 0;
+}
+</code></pre>
+<p><strong>تحدي إضافي:</strong> حدد عدد المحاولات بـ 7 محاولات بس — لو خلصوا يطبع الرقم الصح ويخلص البرنامج.</p>
+</article>
+  <button id="toTop" title="ارجع لفوق">↑</button>
+</main>
+<footer class="site-footer">
+  <p>نسخة v2 — نموذج أولي للمراجعة (مش الموقع الحي). الشرح تلخيص مبسط من ملفات منهج FCAI سنة أولى. بالتوفيق والامتياز 🎓</p>
+</footer>
+
+<script src="../assets/app.js"></script>
+</body>
+</html>

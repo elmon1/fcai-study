@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<script>try{var t=localStorage.getItem('fcai-theme');if(t&&t!=='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<title>مسار أساسيات ICPC | FCAI — موقع المذاكرة v2</title>
+<meta name="description" content="مذاكرة مركزة لسنة أولى FCAI: دروس مركزة، أسئلة تفاعلية، بطاقات مراجعة، ومعلم مدمج — مع خطة فاينل بالأضعف أولاً.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/v2.css">
+
+</head>
+<body data-subject="">
+<header class="topbar">
+  <a class="brand" href="../index.html">📚 <span>FCAI</span> موقع المذاكرة <small style="color:var(--muted)">v2</small></a>
+  <div class="top-actions">
+    <button id="fontMinus" title="تصغير الخط">أ−</button>
+    <button id="fontPlus" title="تكبير الخط">أ+</button>
+    <button id="themeBtn" title="تغيير المظهر">🌓 المظهر</button>
+  </div>
+</header>
+
+<main class="subject-page">
+  <nav class="crumbs"><a href="../index.html">الرئيسية</a> ← مسار أساسيات ICPC</nav>
+  <div class="subject-head" style="--sc:#059669">
+    <h1>مسار أساسيات ICPC <span class="skill-badge">مهارة جديدة — مش من منهج الكلية</span></h1>
+    <p class="sub-desc">مسار عملي للمذاكرة الذاتية — كل درس فيه هدف وشرح بسيط وكود تجربه وتمرين.</p>
+  </div>
+  <article class="content" style="margin-top:22px"><h1>مسار أساسيات ICPC — التجهيز للمسابقات</h1>
+<blockquote>
+<p><strong>مهارة جديدة — مش من منهج الكلية.</strong> المسار ده تجهيزك لدخول ICPC ومسابقات مشابهة بعد سنة. الأساس هنا: C++ + تفكير منظم + تدريب منتظم. متستعجلش — كل خطوة مبنية على اللي قبلها.</p>
+</blockquote>
+<h2>الخطوة 1: إزاي تقرأ مسألة</h2>
+<p><strong>الهدف:</strong> تفهم المطلوب قبل ما تكتب سطر كود واحد.</p>
+<p>أي مسألة مسابقات ليها 4 أجزاء: الوصف (القصة)، المدخلات (إيه اللي هيدخل للبرنامج)، المخرجات (إيه اللي لازم يطبع)، والأمثلة (أهم جزء — جرّب تفهم منها القاعدة). اقرأ الأمثلة الأول، وحلّها على ورق قبل الكود.</p>
+<p><strong>طريقة الشغل في أي مسألة:</strong></p>
+<ol>
+<li>اقرأ الوصف وحدد: المدخل إيه؟ والمخرج إيه؟</li>
+<li>بص على الأمثلة وخمّن القاعدة.</li>
+<li>فكر في الحالات الحدّية: صفر؟ رقم واحد؟ أكبر رقم ممكن؟</li>
+<li>بعدين اكتب الكود.</li>
+</ol>
+<p><strong>تمرين:</strong> مسألة «اجمع رقمين»: المدخل سطر فيه <code>a b</code>، والمخرج <code>a+b</code>. مثال: المدخل <code>3 5</code> والمخرج <code>8</code>. اكتب الحل بـ C++ وجرّبه على <code>100 200</code> (المتوقع <code>300</code>) وعلى <code>0 0</code> (المتوقع <code>0</code>).</p>
+<h2>الخطوة 2: الإدخال والإخراج السريع</h2>
+<p><strong>الهدف:</strong> برنامجك يقرأ آلاف الأرقام بسرعة من غير ما يعدّي الوقت المسموح.</p>
+<p>في المسابقات الوقت محدود (غالباً ثانية أو ثانيتين). السطران دول في أول <code>main</code> بيسرّعوا الإدخال والإخراج بشكل كبير:</p>
+<pre><code class="language-cpp">#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int n;
+    if (!(cin &gt;&gt; n)) return 0;
+    long long sum = 0;
+    for (int i = 0; i &lt; n; i++) {
+        long long x;
+        cin &gt;&gt; x;
+        sum += x;
+    }
+    cout &lt;&lt; sum &lt;&lt; &#39;\n&#39;;
+    return 0;
+}
+</code></pre>
+<ul>
+<li><code>ios::sync_with_stdio(false);</code> — بيفصل مزامنة C++ مع C فالإدخال يبقى أسرع.</li>
+<li><code>cin.tie(nullptr);</code> — بيلغي الربط بين <code>cin</code> و <code>cout</code>.</li>
+<li>استخدم <code>long long</code> لما المجموع ممكن يكبر (أكبر من 2 مليار)، و <code>&#39;\n&#39;</code> بدل <code>endl</code> (لأن <code>endl</code> بيعمل flush بطيء).</li>
+</ul>
+<p><strong>تمرين:</strong> اقرأ <code>n</code> ثم <code>n</code> رقم، واطبع أكبر رقم وأصغر رقم. جرّب المدخل <code>5 3 9 1 7 4</code> — المتوقع <code>9 1</code>.</p>
+<h2>الخطوة 3: التعقيد الزمني Big-O ببساطة</h2>
+<p><strong>الهدف:</strong> تعرف قبل ما تشغّل الكود: هل هيخلص في الوقت ولا لأ؟</p>
+<p>القاعدة العملية: الكمبيوتر بيعمل تقريباً 10^8 (مئة مليون) عملية بسيطة في الثانية. فلو عندك <code>n = 10^5</code>:</p>
+<ul>
+<li>حلقة واحدة <code>O(n)</code> = 10^5 عملية — سريع جداً.</li>
+<li>حلقتين متداخلتين <code>O(n²)</code> = 10^10 عملية — هياخد ~100 ثانية — <strong>مرفوض</strong>.</li>
+<li>ترتيب <code>O(n log n)</code> — سريع.</li>
+</ul>
+<p><strong>جدول سريع للحكم:</strong></p>
+<table>
+<thead>
+<tr>
+<th>حجم <code>n</code></th>
+<th>أقصى تعقيد مقبول</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>n ≤ 10</code></td>
+<td><code>O(n!)</code> ممكن</td>
+</tr>
+<tr>
+<td><code>n ≤ 20</code></td>
+<td><code>O(2^n)</code> ممكن</td>
+</tr>
+<tr>
+<td><code>n ≤ 10^3</code></td>
+<td><code>O(n²)</code></td>
+</tr>
+<tr>
+<td><code>n ≤ 10^5</code></td>
+<td><code>O(n log n)</code></td>
+</tr>
+<tr>
+<td><code>n ≤ 10^7</code></td>
+<td><code>O(n)</code></td>
+</tr>
+</tbody></table>
+<p><strong>تمرين:</strong> مسألة فيها <code>n</code> لحد <code>10^5</code> ومطلوب مجموع عناصر المصفوفة — حلقة واحدة تكفي. لو المطلوب كل زوجين <code>(i,j)</code> — ده <code>O(n²)</code> ومش هينفع لـ <code>n = 10^5</code>. فكر: إيه اللي يخلي الزوجين مش لازمين؟</p>
+<h2>الخطوة 4: القوة الغاشمة والتفكير قبل الكود</h2>
+<p><strong>الهدف:</strong> لما الحل الذكي مش واضح، جرّب كل الاحتمالات — بس بعد ما تحسب تكلفتها.</p>
+<p>القوة الغاشمة (Brute Force) يعني تجرّب كل الحلول الممكنة وتختار الصح. هي سلاح قوي لما <code>n</code> صغير، وفخ لما <code>n</code> كبير. قبل ما تكتبها اسأل نفسك: «كام احتمال؟» لو الاحتمالات بالملايين — ماشي. لو بالمليارات — فكر في حل أذكى.</p>
+<p><strong>مثال:</strong> عايز أكبر مجموع لثلاثة أعداد مختلفة من مصفوفة فيها <code>n = 100</code> رقم. عدد الثلاثيات = <code>100×99×98 / 6 ≈ 160,000</code> — قوة غاشمة بتلات حلقات متداخلة تخلص في لحظة. لو <code>n = 10^5</code> نفس الحل يبقى مستحيل — والحل الذكي: خد أكبر 3 أرقام بس.</p>
+<p><strong>تمرين:</strong> مصفوفة فيها <code>n ≤ 100</code> رقم، أوجد أكبر فرق بين أي رقمين (القيمة المطلقة). اكتبه بالقوة الغاشمة، وبعدين فكر: هل في حل أسرع؟ (تلميح: الفرق الأكبر بين أكبر رقم وأصغر رقم.)</p>
+<h2>الخطوة 5: الترتيب والـ STL</h2>
+<p><strong>الهدف:</strong> تستخدم أدوات C++ الجاهزة بدل ما تعيد اختراع العجلة.</p>
+<p>أهم أدوات STL في المسابقات:</p>
+<pre><code class="language-cpp">#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+int main() {
+    vector&lt;int&gt; a = {5, 2, 9, 1, 7};
+    sort(a.begin(), a.end());          // ترتيب تصاعدي: 1 2 5 7 9
+
+    set&lt;int&gt; s = {3, 1, 3, 2};         // عناصر مميزة مرتبة: 1 2 3
+    map&lt;string, int&gt; cnt;              // عداد بالاسم
+    cnt[&quot;mina&quot;]++;
+    cnt[&quot;mina&quot;]++;
+    // cnt[&quot;mina&quot;] == 2
+
+    cout &lt;&lt; a[0] &lt;&lt; &#39; &#39; &lt;&lt; a.back() &lt;&lt; &#39;\n&#39;;  // أصغر وأكبر عنصر بعد الترتيب
+    return 0;
+}
+</code></pre>
+<ul>
+<li><code>sort</code> — ترتيب <code>O(n log n)</code>.</li>
+<li><code>set</code> — عناصر مميزة ومرتبة، وبحث سريع.</li>
+<li><code>map</code> — قاموس: مفتاح ← قيمة (مثلاً عدّ تكرار كل كلمة).</li>
+</ul>
+<p><strong>تمرين:</strong> اقرأ <code>n</code> ثم <code>n</code> رقم، واطبع عدد الأرقام المختلفة. جرّب المدخل <code>6 1 2 2 3 1 4</code> — المتوقع <code>4</code>.</p>
+<h2>الخطوة 6: روتين التدريب الأسبوعي والمنصات</h2>
+<p><strong>الهدف:</strong> تدريب منتظم قليل أحسن من حماس يوم واحد.</p>
+<p><strong>الروتين المقترح بعد الفاينل (3 جلسات في الأسبوع، كل جلسة ساعة):</strong></p>
+<ul>
+<li><strong>جلسة 1 — تعلم:</strong> موضوع جديد (مثلاً: البحث الثنائي) + 3 مسائل سهلة عليه.</li>
+<li><strong>جلسة 2 — حل:</strong> 4-5 مسائل سهلة/متوسطة من غير شرح — درب نفسك على قراءة المسألة والتفكير.</li>
+<li><strong>جلسة 3 — مراجعة:</strong> راجع المسائل اللي معرفتش تحلها، واقرأ حلولها، وحلّها بنفسك تاني بعد يومين.</li>
+</ul>
+<p><strong>منصات التدريب (روابط حقيقية):</strong></p>
+<ul>
+<li><a href="https://codeforces.com/">Codeforces</a> — أهم منصة مسابقات، وفيها مسائل مرتبة بالصعوبة ومسابقات أسبوعية.</li>
+<li><a href="https://www.codechef.com/">CodeChef</a> — مسائل للمبتدئين ومسابقات شهرية.</li>
+<li><a href="https://www.hackerrank.com/">HackerRank</a> — تمارين مرتبة بالموضوع، مناسبة للبداية.</li>
+<li><a href="https://atcoder.jp/">AtCoder</a> — مسابقات يابانية بمسائل واضحة ومباشرة.</li>
+</ul>
+<p><strong>قاعدة:</strong> متحلّش مسألة صعبة وتسيبها — لو وقفت أكتر من 30 دقيقة، اقرأ تلميح أو حل، وافهمه، وحلّها بنفسك تاني. الفهم أهم من العدد.</p>
+</article>
+  <button id="toTop" title="ارجع لفوق">↑</button>
+</main>
+<footer class="site-footer">
+  <p>نسخة v2 — نموذج أولي للمراجعة (مش الموقع الحي). الشرح تلخيص مبسط من ملفات منهج FCAI سنة أولى. بالتوفيق والامتياز 🎓</p>
+</footer>
+
+<script src="../assets/app.js"></script>
+</body>
+</html>
