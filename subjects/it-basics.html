@@ -3,18 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>أساسيات تكنولوجيا المعلومات | FCAI — موقع المذاكرة</title>
-<meta name="description" content="شرح مبسط لكل مواد سنة أولى FCAI — كل الأفكار والنقاط محللة بأسلوب بسيط مع أمثلة وأسئلة امتحانات وفيديوهات.">
+<meta name="color-scheme" content="light">
+<script>try{var t=localStorage.getItem('fcai-theme');if(t&&t!=='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<title>أساسيات تكنولوجيا المعلومات | FCAI — موقع المذاكرة v2</title>
+<meta name="description" content="مذاكرة مركزة لسنة أولى FCAI: دروس مركزة، أسئلة تفاعلية، بطاقات مراجعة، ومعلم مدمج — مع خطة فاينل بالأضعف أولاً.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/v2.css">
 
 </head>
 <body data-subject="it-basics">
 <header class="topbar">
-  <a class="brand" href="../index.html">📚 <span>FCAI</span> موقع المذاكرة</a>
+  <a class="brand" href="../index.html">📚 <span>FCAI</span> موقع المذاكرة <small style="color:var(--muted)">v2</small></a>
   <div class="top-actions">
     <button id="fontMinus" title="تصغير الخط">أ−</button>
     <button id="fontPlus" title="تكبير الخط">أ+</button>
@@ -25,73 +28,57 @@
 <main class="subject-page">
   <nav class="crumbs"><a href="../index.html">الرئيسية</a> ← أساسيات تكنولوجيا المعلومات</nav>
   <div class="subject-head" style="--sc:#059669">
-    <h1>أساسيات تكنولوجيا المعلومات</h1>
+    <h1>أساسيات تكنولوجيا المعلومات </h1>
     <p class="en">IT Basics — IT101</p>
     <p class="sub-desc">مكونات الحاسوب، أنظمة العد، الجبر البولياني، الخوارزميات، لغة C، الإنترنت.</p>
     <div class="progress-wrap"><div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div><span id="progressText"></span></div>
+    <p class="muted" style="margin:8px 0 0">🧪 62 سؤال تفاعلي في المادة دي • 🗂️ 50 بطاقة مراجعة • كل درس فيه هدف وفكرة ببساطة ومثال وطريقة حل ومعلم.</p>
   </div>
   <div class="layout">
     <aside class="toc" id="toc">
-      <h3>فهرس المادة</h3>
-      <ul><li class="toc-l1"><a href="#أساسيات-تكنولوجيا-المعلومات-IT101-ملخص-شرح-مبسط-وشامل">أساسيات تكنولوجيا المعلومات — IT101 | ملخص شرح مبسط وشامل</a></li>
-<li class="toc-l2"><a href="#1-الملفات-التي-راجعتها-التغطية-الكاملة">1) الملفات التي راجعتها — التغطية الكاملة</a></li>
-<li class="toc-l3"><a href="#أ-شرح-ومحاضرات-34-ملفاً-اتقرأ-31">أ) شرح ومحاضرات (34 ملفاً — اتقرأ 31)</a></li>
-<li class="toc-l3"><a href="#ب-ملخصات-وشيتات-23-ملفاً-اتقرأ-23-23">ب) ملخصات وشيتات (23 ملفاً — اتقرأ 23/23)</a></li>
-<li class="toc-l3"><a href="#ج-بنوك-وأسئلة-8-ملفات-اتقرأ-8-8">ج) بنوك وأسئلة (8 ملفات — اتقرأ 8/8)</a></li>
-<li class="toc-l3"><a href="#د-ميدات-سنين-سابقة-5-ملفات-وفاينلات-6-ملفات-اتقرأ-11-11">د) ميدات سنين سابقة (5 ملفات) وفاينلات (6 ملفات — اتقرأ 11/11)</a></li>
-<li class="toc-l2"><a href="#2-خريطة-المواضيع-بالترتيب-المنطقي-للمذاكرة">2) خريطة المواضيع بالترتيب المنطقي للمذاكرة</a></li>
+      <h3>فهرس المادة (7 درس)</h3>
+      <ul><li class="toc-l2"><a href="#1-الملفات-التي-راجعتها-التغطية-الكاملة">1) الملفات التي راجعتها — التغطية الكاملة</a></li>
 <li class="toc-l2"><a href="#3-الشرح-المبسّط-لكل-فكرة-ونقطة">3) الشرح المبسّط لكل فكرة ونقطة</a></li>
-<li class="toc-l3"><a href="#3-1-ما-هو-الحاسوب-What-is-a-Computer">3-1) ما هو الحاسوب؟ (What is a Computer)</a></li>
-<li class="toc-l3"><a href="#3-2-مكونات-الحاسوب-Components">3-2) مكونات الحاسوب (Components)</a></li>
-<li class="toc-l3"><a href="#3-3-المعالج-CPU-مخ-الحاسوب">3-3) المعالج CPU — «مخ» الحاسوب</a></li>
-<li class="toc-l3"><a href="#3-4-الذاكرة-والتخزين-Memory-Storage">3-4) الذاكرة والتخزين (Memory &amp; Storage)</a></li>
-<li class="toc-l3"><a href="#3-5-تمثيل-البيانات-Data-Representation">3-5) تمثيل البيانات (Data Representation)</a></li>
-<li class="toc-l3"><a href="#3-6-أنظمة-العد-Number-Systems">3-6) أنظمة العد (Number Systems)</a></li>
-<li class="toc-l3"><a href="#3-7-العمليات-الحسابية-الثنائية-والمكمّلات">3-7) العمليات الحسابية الثنائية والمكمّلات</a></li>
-<li class="toc-l3"><a href="#3-8-المنطق-الرقمي-الجبر-البولياني-والبوابات">3-8) المنطق الرقمي — الجبر البولياني والبوابات</a></li>
-<li class="toc-l3"><a href="#3-9-السوفتوير-Software-ونظام-التشغيل">3-9) السوفتوير (Software) ونظام التشغيل</a></li>
-<li class="toc-l3"><a href="#3-10-لغات-البرمجة-والمترجمات-والأخطاء">3-10) لغات البرمجة والمترجمات والأخطاء</a></li>
-<li class="toc-l3"><a href="#3-11-حل-المشكلات-الخوارزمية-والمخطط-الانسيابي-والسودوكود">3-11) حل المشكلات — الخوارزمية والمخطط الانسيابي والسودوكود</a></li>
-<li class="toc-l3"><a href="#3-12-لغة-C-أساسيات">3-12) لغة C — أساسيات</a></li>
-<li class="toc-l3"><a href="#3-13-الإنترنت-والويب-من-كتاب-Technology-in-Action-الفصل-3">3-13) الإنترنت والويب (من كتاب Technology in Action، الفصل 3)</a></li>
-<li class="toc-l3"><a href="#3-14-لاب-ويندوز-والتمارين-العملية">3-14) لاب ويندوز والتمارين العملية</a></li>
 <li class="toc-l2"><a href="#4-أمثلة-محلولة-خطوة-بخطوة">4) أمثلة محلولة خطوة بخطوة</a></li>
-<li class="toc-l3"><a href="#4-1-تحويلات-أنظمة-العد">4-1) تحويلات أنظمة العد</a></li>
-<li class="toc-l3"><a href="#4-2-العمليات-الحسابية-الثنائية">4-2) العمليات الحسابية الثنائية</a></li>
-<li class="toc-l3"><a href="#4-3-الجبر-البولياني-وتصميم-الدوائر">4-3) الجبر البولياني وتصميم الدوائر</a></li>
-<li class="toc-l3"><a href="#4-4-حل-المشكلات-أمثلة-كاملة-خوارزمية-سودوكود">4-4) حل المشكلات — أمثلة كاملة (خوارزمية + سودوكود)</a></li>
-<li class="toc-l3"><a href="#4-5-تتبّع-خوارزميات-Algorithm-Tracing-الأسئلة-اللي-بتتكرر-بالنص">4-5) تتبّع خوارزميات (Algorithm Tracing) — الأسئلة اللي بتتكرر بالنص</a></li>
-<li class="toc-l3"><a href="#4-6-لغة-C-مخرجات-أكواد-متكررة-من-فاينل-2022-2023-بنك-الفاينل">4-6) لغة C — مخرجات أكواد متكررة (من فاينل 2022-2023 + بنك الفاينل)</a></li>
 <li class="toc-l2"><a href="#5-أسئلة-تدريبية-مع-إجاباتها-أهم-30-سؤالاً-متكرراً-أو-متوقعاً">5) أسئلة تدريبية مع إجاباتها (أهم 30 سؤالاً متكرراً أو متوقعاً)</a></li>
-<li class="toc-l3"><a href="#أنظمة-العد-والتحويلات">أنظمة العد والتحويلات</a></li>
-<li class="toc-l3"><a href="#الجبر-البولياني-والدوائر-المنطقية">الجبر البولياني والدوائر المنطقية</a></li>
-<li class="toc-l3"><a href="#الخوارزميات-والمخططات-الانسيابية">الخوارزميات والمخططات الانسيابية</a></li>
-<li class="toc-l3"><a href="#الهاردوير-ونظم-التشغيل-والبرمجيات">الهاردوير ونظم التشغيل والبرمجيات</a></li>
-<li class="toc-l3"><a href="#أسئلة-فخ-متكررة-صح-خطأ">أسئلة «فخ» متكررة (صح/خطأ)</a></li>
-<li class="toc-l3"><a href="#أسئلة-MCQ-سريعة-من-التلخيص-ذاكرة-وتخزين-ونظام-تشغيل">أسئلة MCQ سريعة من التلخيص (ذاكرة وتخزين ونظام تشغيل)</a></li>
 <li class="toc-l2"><a href="#6-أنماط-الامتحانات-المواضيع-الأكثر-تكراراً-في-الميد-والفاينل">6) أنماط الامتحانات: المواضيع الأكثر تكراراً في الميد والفاينل</a></li>
-<li class="toc-l3"><a href="#6-1-صيغ-الأسئلة-وتوزيع-الدرجات">6-1) صيغ الأسئلة وتوزيع الدرجات</a></li>
-<li class="toc-l3"><a href="#6-2-الميدترم-أول-3-محاضرات-غالباً">6-2) الميدترم (أول 3 محاضرات غالباً)</a></li>
-<li class="toc-l3"><a href="#6-3-الفاينل-المنهج-كله">6-3) الفاينل (المنهج كله)</a></li>
-<li class="toc-l3"><a href="#6-4-أكثر-10-مواضيع-تكراراً-في-الامتحانات-بالترتيب">6-4) أكثر 10 مواضيع تكراراً في الامتحانات (بالترتيب)</a></li>
-<li class="toc-l3"><a href="#6-5-ملاحظات-مهمة-عن-التكرار">6-5) ملاحظات مهمة عن التكرار</a></li>
-<li class="toc-l3"><a href="#6-6-خطة-مذاكرة-مقترحة-مبنية-على-اللي-تكرر-فعلاً">6-6) خطة مذاكرة مقترحة (مبنية على اللي تكرر فعلاً)</a></li>
-<li class="toc-l3"><a href="#6-7-الأخطاء-الشائعة-اللي-بتكشفها-الإجابات-النموذجية">6-7) الأخطاء الشائعة (اللي بتكشفها الإجابات النموذجية)</a></li>
 <li class="toc-l2"><a href="#7-تنبيهات-مهمة-أخطاء-في-ملفات-المصدر-نفسها">7) تنبيهات مهمة: أخطاء في ملفات المصدر نفسها</a></li>
-<li class="toc-l2"><a href="#8-مواضيع-بحث-على-يوتيوب-للفهم-ابحث-بالعناوين-دي-بدون-روابط-مخترعة">8) مواضيع بحث على يوتيوب للفهم (ابحث بالعناوين دي — بدون روابط مخترعة)</a></li>
-<li class="toc-l2"><a href="#9-قاموس-المصطلحات-إنجليزي-عربي">9) قاموس المصطلحات — إنجليزي / عربي</a></li></ul>
+<li class="toc-l2"><a href="#9-قاموس-المصطلحات-إنجليزي-عربي">9) قاموس المصطلحات — إنجليزي / عربي</a></li><li class="toc-l2"><a href="#reference">📎 مرجع (أنماط امتحانات وملفات)</a></li></ul>
       <a class="toc-videos" href="#videos">🎥 فيديوهات الشرح</a>
     </aside>
-    <article class="content" id="content"><h1 id="أساسيات-تكنولوجيا-المعلومات-IT101-ملخص-شرح-مبسط-وشامل"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="it-basics:أساسيات-تكنولوجيا-المعلومات-IT101-ملخص-شرح-مبسط-وشامل" aria-label="تمت مذاكرة هذا القسم"></label> أساسيات تكنولوجيا المعلومات — IT101 | ملخص شرح مبسط وشامل</h1><p><strong>المادة:</strong> أساسيات تكنولوجيا المعلومات (IT Fundamentals) — سنة أولى FCAI، كلية الحاسبات والمعلومات، جامعة أسيوط الأهلية — 2025/2026
-<strong>المحاضرون:</strong> د. إسلام تاج الدين، د. طارق عبد القادر، د. علي حسين أحمد، د. إبرام كمال (ومحاضرات منفردة: د. داليا محمد نشأت، د. فاطمة عبد الحليم حسين)
-<strong>أسلوب الملف:</strong> عربي مصري مبسّط، مع المصطلح الإنجليزي بين قوسين. الشرح بأسلوب مبسّط من عندي — مش نسخ حرفي من الشرائح.</p>
-<blockquote>
-<p><strong>توزيع الدرجات (من المحاضرة 1):</strong> Final 50% — Mid 20% — Quizzes 10% — Practical (عملي/لاب) 20%
-<strong>صيغة الامتحانات:</strong> الغالبية اختيار من متعدد (MCQ) إلكتروني (MS Forms / Google Forms)، كل سؤال بدرجة — والمسائل الحسابية بتيجي كـ MCQ (تحسب بإيدك وتختار الناتج)، والآلة الحاسبة ممنوعة في الفاينل.</p>
-</blockquote>
-<hr>
-<details class="inventory"><summary><span id="1-الملفات-التي-راجعتها-التغطية-الكاملة"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="it-basics:1-الملفات-التي-راجعتها-التغطية-الكاملة" aria-label="تمت مذاكرة هذا القسم"></label> 1) الملفات التي راجعتها — التغطية الكاملة</span> <span class="inv-hint">جدول المصادر — اضغط لعرضه</span></summary><div class="inv-body"><p>المادة فيها <strong>76 ملفاً</strong> على Drive (63 PDF + 7 PPTX + صور + docx). اتقرأ محتوى <strong>73 ملفاً</strong> منها؛ والـ 3 الباقية موضّحة في آخر القسم.</p>
-</div></details><h3 id="أ-شرح-ومحاضرات-34-ملفاً-اتقرأ-31"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="it-basics:أ-شرح-ومحاضرات-34-ملفاً-اتقرأ-31" aria-label="تمت مذاكرة هذا القسم"></label> أ) شرح ومحاضرات (34 ملفاً — اتقرأ 31)</h3><table>
+    <article class="content" id="content"><section class="videos" id="videos"><h2>🎥 فيديوهات شرح</h2><p class="muted">فيديوهات من يوتيوب تقدر تشوفها من هنا على طول — اختار الفيديو وابدأ.</p><div class="video-grid"><figure class="video"><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/FFDMzbrEXaE" title="Number Systems Introduction - Decimal, Binary, Octal &amp; Hexadecimal" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div><figcaption><strong>Number Systems Introduction - Decimal, Binary, Octal &amp; Hexadecimal</strong><span>The Organic Chemistry Tutor</span><span class="v-topic">أنظمة العد</span></figcaption></figure><figure class="video"><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/h6PsmA8wsKg" title="114. AQA A Level (7516-7517) SLR16 - 4.6.4 DeMorgan's law" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div><figcaption><strong>114. AQA A Level (7516-7517) SLR16 - 4.6.4 DeMorgan's law</strong><span>Craig 'n' Dave</span><span class="v-topic">الجبر البولياني ودي مورغان</span></figcaption></figure></div></section><p class="yt-search">مش لاقي اللي بتدور عليه؟ <a href="https://www.youtube.com/results?search_query=%D8%B4%D8%B1%D8%AD%20%D8%A3%D8%B3%D8%A7%D8%B3%D9%8A%D8%A7%D8%AA%20%D8%AA%D9%83%D9%86%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7%20%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA" target="_blank" rel="noopener">ابحث على يوتيوب عن شرح أساسيات تكنولوجيا المعلومات</a></p><section class="lesson" data-minutes="15">
+<h2 id="1-الملفات-التي-راجعتها-التغطية-الكاملة"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="it-basics:1-الملفات-التي-راجعتها-التغطية-الكاملة" aria-label="تمت مذاكرة هذا الدرس"></label> 1) الملفات التي راجعتها — التغطية الكاملة
+<span class="lesson-meta">⏱ ~15 دقيقة • 🧪 1 سؤال • 🧩 1 فكرة حل</span></h2>
+<div class="lesson-goal"><strong>🎯 الهدف في سطر:</strong> المادة فيها 76 ملفاً على Drive (63 PDF + 7 PPTX + صور + docx).</div>
+<div class="lesson-block"><h3>💡 الفكرة ببساطة</h3><p>المادة فيها <strong>76 ملفاً</strong> على Drive (63 PDF + 7 PPTX + صور + docx). اتقرأ محتوى <strong>73 ملفاً</strong> منها؛ والـ 3 الباقية موضّحة في آخر القسم.</p>
+<p><strong>إجمالي الأسئلة والمسائل المغطاة: أكثر من 850 سؤالاً/مسألة.</strong></p>
+</div>
+
+
+<div class="lesson-solve" id="solve-1-الملفات-التي-راجعتها-التغطية-الكاملة"><h3>🧩 طريقة حل أسئلة الدرس</h3>
+<p class="muted">مش الإجابة بس — دي الأفكار اللي ممكن ييجي بيها السؤال، وخطوات حل كل فكرة، مع مثال محلول كامل لكل فكرة.</p>
+<div class="pattern"><h4>طريقة عامة لحل أسئلة الدرس ده <span class="review-badge">⚠️ طريقة عامة — مش من المصدر</span></h4>
+<ol><li>اقرأ السؤال وحدّد المطلوب بالظبط (إيه اللي عايزه؟ وإيه المعطى؟)</li><li>افتكر التعريف أو القانون المرتبط بالفكرة من «الفكرة ببساطة»</li><li>عوّض بالمعطيات خطوة بخطوة — متقفزش خطوة</li><li>تحقق من الناتج: الوحدة صح؟ والإشارة منطقية؟ وقارنه بالمثال المحلول</li></ol>
+<details><summary>المثال المحلول الكامل</summary><div>الدرس ده مفيهوش مثال محلول منفصل في الملاحظات — الطريقة دي خطوات مذاكرة عامة، مش مثال من ملفات المنهج.</div></details></div></div>
+<div class="lesson-quiz"><h3>🧪 اختبر نفسك فوراً</h3>
+<div class="mini-quiz-slot" data-lesson="1-الملفات-التي-راجعتها-التغطية-الكاملة"></div>
+<button type="button" data-next-q class="ask-abd">سؤال تاني ↻</button>
+<a href="../quiz.html?subject=it-basics&lesson=1-الملفات-التي-راجعتها-التغطية-الكاملة">كل أسئلة الدرس ←</a></div>
+<div class="teacher" data-lesson="1-الملفات-التي-راجعتها-التغطية-الكاملة" data-subject-name="أساسيات تكنولوجيا المعلومات">
+<h3>👨‍🏫 المعلم <span class="teacher-note">مساعد قواعد من نص الدرس نفسه — مش AI حي ولا بيتصل بسيرفر</span></h3>
+<div class="teacher-btns">
+<button type="button" data-mode="simple">اشرح ببساطة</button>
+<button type="button" data-mode="example">اشرح بمثال</button>
+<button type="button" data-mode="quiz">اختبرني</button>
+<button type="button" data-mode="summary">لخّص في 5 دقائق</button>
+<button type="button" data-mode="howto">قولي أذاكر ده إزاي</button>
+</div>
+<div class="teacher-out"></div>
+<button type="button" class="ask-abd">💬 اسأل عبد — انسخ سؤال جاهز</button> <span class="copy-ok"></span>
+</div>
+<details class="full-lesson"><summary>📖 اقرأ الدرس كاملاً</summary><p>المادة فيها <strong>76 ملفاً</strong> على Drive (63 PDF + 7 PPTX + صور + docx). اتقرأ محتوى <strong>73 ملفاً</strong> منها؛ والـ 3 الباقية موضّحة في آخر القسم.</p>
+<h3>أ) شرح ومحاضرات (34 ملفاً — اتقرأ 31)</h3>
+<table>
 <thead>
 <tr>
 <th>الملف</th>
@@ -199,7 +186,8 @@
 <td>❌ ممسوح ضوئياً (CamScanner) — نصه فارغ، لم يُقرأ</td>
 </tr>
 </tbody></table>
-<h3 id="ب-ملخصات-وشيتات-23-ملفاً-اتقرأ-23-23"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="it-basics:ب-ملخصات-وشيتات-23-ملفاً-اتقرأ-23-23" aria-label="تمت مذاكرة هذا القسم"></label> ب) ملخصات وشيتات (23 ملفاً — اتقرأ 23/23)</h3><table>
+<h3>ب) ملخصات وشيتات (23 ملفاً — اتقرأ 23/23)</h3>
+<table>
 <thead>
 <tr>
 <th>الملف</th>
@@ -251,7 +239,8 @@
 <td>كتاب تمارين عملية: Windows (10 تمارين) + Internet (5 تمارين) + أسئلة</td>
 </tr>
 </tbody></table>
-<h3 id="ج-بنوك-وأسئلة-8-ملفات-اتقرأ-8-8"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="it-basics:ج-بنوك-وأسئلة-8-ملفات-اتقرأ-8-8" aria-label="تمت مذاكرة هذا القسم"></label> ج) بنوك وأسئلة (8 ملفات — اتقرأ 8/8)</h3><table>
+<h3>ج) بنوك وأسئلة (8 ملفات — اتقرأ 8/8)</h3>
+<table>
 <thead>
 <tr>
 <th>الملف</th>
@@ -287,7 +276,8 @@
 <td>أسئلة الفصلين 1 و4 من كتاب Shelly Cashman: صح/خطأ + اختياري + توصيل + مقالي قصير (~69 بنداً)</td>
 </tr>
 </tbody></table>
-<h3 id="د-ميدات-سنين-سابقة-5-ملفات-وفاينلات-6-ملفات-اتقرأ-11-11"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="it-basics:د-ميدات-سنين-سابقة-5-ملفات-وفاينلات-6-ملفات-اتقرأ-11-11" aria-label="تمت مذاكرة هذا القسم"></label> د) ميدات سنين سابقة (5 ملفات) وفاينلات (6 ملفات — اتقرأ 11/11)</h3><table>
+<h3>د) ميدات سنين سابقة (5 ملفات) وفاينلات (6 ملفات — اتقرأ 11/11)</h3>
+<table>
 <thead>
 <tr>
 <th>الملف</th>
@@ -340,25 +330,42 @@
 <p><strong>فجوة في المنهج:</strong> الخطة المعلنة في المحاضرة 1 تذكر «Security and Privacy» و«Recent Topics in IT» كمحاضرات قادمة، لكن <strong>لا يوجد أي ملف محاضرات يغطيهما</strong> ضمن الـ 76 ملفاً — وملف <code>Lectures 8.9.10</code> محتواه لغة C وليس الأمن/المواضيع الحديثة. ذاكر الأمن من معرفتك العامة فقط لو ظهر سؤال عنه، ولا تعتمد عليه كجزء أساسي.</p>
 </blockquote>
 <hr>
-<section class="videos" id="videos"><h2>🎥 فيديوهات شرح</h2><p class="muted">فيديوهات من يوتيوب تقدر تشوفها من هنا على طول — اختار الفيديو وابدأ.</p><div class="video-grid"><figure class="video"><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/FFDMzbrEXaE" title="Number Systems Introduction - Decimal, Binary, Octal &amp; Hexadecimal" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div><figcaption><strong>Number Systems Introduction - Decimal, Binary, Octal &amp; Hexadecimal</strong><span>The Organic Chemistry Tutor</span><span class="v-topic">أنظمة العد</span></figcaption></figure><figure class="video"><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/h6PsmA8wsKg" title="114. AQA A Level (7516-7517) SLR16 - 4.6.4 DeMorgan's law" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div><figcaption><strong>114. AQA A Level (7516-7517) SLR16 - 4.6.4 DeMorgan's law</strong><span>Craig 'n' Dave</span><span class="v-topic">الجبر البولياني ودي مورغان</span></figcaption></figure></div></section><p class="yt-search">مش لاقي اللي بتدور عليه؟ <a href="https://www.youtube.com/results?search_query=%D8%B4%D8%B1%D8%AD%20%D8%A3%D8%B3%D8%A7%D8%B3%D9%8A%D8%A7%D8%AA%20%D8%AA%D9%83%D9%86%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7%20%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA" target="_blank" rel="noopener">ابحث على يوتيوب عن شرح أساسيات تكنولوجيا المعلومات</a></p><h2 id="2-خريطة-المواضيع-بالترتيب-المنطقي-للمذاكرة"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="it-basics:2-خريطة-المواضيع-بالترتيب-المنطقي-للمذاكرة" aria-label="تمت مذاكرة هذا القسم"></label> 2) خريطة المواضيع بالترتيب المنطقي للمذاكرة</h2><pre><code>1) ما هو الحاسوب؟ ── تعريف، دورة معالجة المعلومات (إدخال → معالجة → إخراج → تخزين → اتصال)
-2) مكونات الحاسوب ── أجهزة إدخال/إخراج، وحدة النظام، اللوحة الأم، المعالج، الذاكرة
-3) المعالج CPU ── وحدة التحكم CU، وحدة الحساب والمنطق ALU، دورة الآلة، السجلات، الساعة
-4) الذاكرة والتخزين ── RAM/ROM/Cache، DRAM/SRAM/MRAM، أقراص، فلاش، وحدات القياس
-5) تمثيل البيانات ── بت/بايت، ASCII / EBCDIC / Unicode، أنظمة العد الأربعة
-6) أنظمة العد ── التحويل بين عشري/ثنائي/ثماني/ست عشري (صحيح وكسور) + الطرق المختصرة
-7) العمليات الحسابية الثنائية ── جمع وطرح وضرب وقسمة + مكمّل الواحد والاثنين
-8) المنطق الرقمي ── الجبر البولياني، البوابات، جداول الحقيقة، تصميم الدوائر
-9) السوفتوير ── System Software مقابل Application Software، نظام التشغيل ودورة حياة البرنامج
-10) لغات البرمجة ── مترجَمة/مفسَّرة، عالية/منخفضة المستوى، أخطاء Syntax وLogic، المصدر المفتوح
-11) حل المشكلات ── دورة تطوير البرنامج، الخوارزمية، المخطط الانسيابي، السودوكود
-12) تراكيب البرمجة ── Sequence / Decision (if, switch) / Loop (while, do-while, for) + Trace Table
-13) لغة C ── الأنواع، المتغيرات، printf/scanf، التحويل بين الأنواع، الحلقات، switch
-14) الإنترنت والويب ── نشأة الإنترنت، Client/Server، IP، متصفحات، URL، سحابة، تجارة إلكترونية، أخلاقيات
-15) لاب عملي ── ويندوز، Flowgorithm، لابات أنظمة العد وحل المشكلات
-</code></pre>
-<p><strong>ترتيب المذاكرة المقترح حسب وزن الدرجات:</strong> أنظمة العد والتحويلات ← العمليات الثنائية والمكمّلات ← الجبر البولياني والدوائر ← الخوارزميات وتتبّع الحلقات والمخططات (أكبر كتلة في فاينل 2021-2022: ~26 سؤالاً من 50) ← لغة C (ظهرت بقوة في فاينل 2022-2023: 18 من 50) ← الهاردوير والذاكرة والنظري ← الإنترنت والويندوز.</p>
-<hr>
-<h2 id="3-الشرح-المبسّط-لكل-فكرة-ونقطة"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="it-basics:3-الشرح-المبسّط-لكل-فكرة-ونقطة" aria-label="تمت مذاكرة هذا القسم"></label> 3) الشرح المبسّط لكل فكرة ونقطة</h2><h3 id="3-1-ما-هو-الحاسوب-What-is-a-Computer"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="it-basics:3-1-ما-هو-الحاسوب-What-is-a-Computer" aria-label="تمت مذاكرة هذا القسم"></label> 3-1) ما هو الحاسوب؟ (What is a Computer)</h3><ul>
+</details>
+</section>
+<script>window.LESSON_DATA = window.LESSON_DATA || {}; window.LESSON_DATA["1-الملفات-التي-راجعتها-التغطية-الكاملة"] = {"title":"1) الملفات التي راجعتها — التغطية الكاملة","goal":"المادة فيها 76 ملفاً على Drive (63 PDF + 7 PPTX + صور + docx).","plain":"المادة فيها 76 ملفاً على Drive (63 PDF + 7 PPTX + صور + docx). اتقرأ محتوى 73 ملفاً منها؛ والـ 3 الباقية موضّحة في آخر القسم. أ) شرح ومحاضرات (34 ملفاً — اتقرأ 31) الملف محتواه في سطر Lectures 1.2.3.pdf / IT101Lecture 123 .pdf (نسختان) المحاضرات 1+2+3 الرسمية: مقدمة حاسوب، هاردوير، سوفتوير، ذاكرة، بوابات منطقية Lecture 1 2.pdf / lecture 12.pdf (نسختان) محاضرتا 1+2 بصياغة أخرى: تعريف الحاسوب ومكوناته Lecture 3.pdf / lecture 3.pdf (متطابقان) المحاضرة 3: سوفتوير وأنظمة تشغيل وبرمجة Lectures 4.5.6.pdf / IT101-Lecture 456.pdf (نسختان) المحاضرات 4+5+6 المجمّعة: حل المشكلات (خوارزميات، مخططات انسيابية، سودوكود) Lecture 4.pdf ⚠️ محتوى مختلف عن المجمّع: تمثيل البيانات وأنظمة العد Lecture 5.pdf ⚠️ محتوى مختلف: العمليات الحسابية الثنائية (جمع/طرح/ضرب/قسمة + المكمّلات) Lecture 6.pdf ⚠️ محتوى مختلف: المنطق الرقمي والبوابات وجداول الحقيقة والجبر البولياني Lecture 7.pdf برمجة (1): الخوارزميات والمخططات الانسيابية — أمثلة 1–7 Lecture 8.pdf برمجة (2): الحلقات (Loops) وجداول التتبع — أمثلة 8–14 + 10 مسائل Lectures 8.9.10.pdf ⚠️ محاضرات 8+9+10 المجمّعة: لغة C (أنواع بيانات، printf/scanf، حلقات، switch) — مش إنترنت/أمن Lecture 9.pdf / Lecture 9.pptx الإنترنت والويب (من كتاب Technology in Action، الفصل 3) Number Systems Part 1.pdf شرح عربي مفصّل لأنظمة العد + حل شيت 3 كاملاً (10 أسئلة تحويلات) The Number Systems.pdf / The Number Systems.pptx (نسختان) شرائح أنظمة العد اسئله على أنظمة الاعداد.pdf العمليات على الأعداد الثنائية: جمع وطرح وضرب وقسمة بأمثلة الجزء النظري الخاص بأول محاضرتين.pdf ملخص نظري عام (أنواع الحواسيب، التخزين، الأقراص المغناطيسية، نظام التشغيل) على شرح اول 3 محاضرات .pdf بنك أسئلة وإجابات (113 سؤالاً) على أول 3 محاضرات lecture 12.مترجمم.pdf / lecture 3.مترجمم.pdf ترجمة عربية آلية لمحاضرات 1–3 (جودة متوسطة) Windows.pptx لاب ويندوز: سطح المكتب، الملفات والمجلدات، الخصائص، خيارات الطاقة Problem Solving - part 1.pptx لاب حل مشكلات (1): خوارزمية، مخطط انسيابي، سودوكود + أمثلة Problem Solving - part 2.pptx لاب حل مشكلات (2): تراكيب السودوكود while / do-while / for + مثال مضاعفات 5 Lab 3.pptx لاب 3: أنظمة العد والتحويلات Boolean Algebra and Circuits .pptx (نسختان) الجبر البولياني والدوائر: البوابات، القوانين، تصميم دائرة من جدول حقيقة، نصف الجامع FLOWGORTIHM lab.docx لاب Flowgorithm: تثبيت البرنامج + 4 لابات (Hello World، متغيرات، إدخال، زوجي/فردي) IT fundamentals.pdf ❌ ممسوح ضوئياً (CamScanner) — نصه فارغ، لم يُقرأ Lecture 8s answers.pdf ❌ ممسوح ضوئياً (CamScanner) — نصه فارغ، لم يُقرأ ب) ملخصات وشيتات (23 ملفاً — اتقرأ 23/23) الملف محتواه في سطر Sheet 1.pdf + sheet","terms":["76 ملفاً","73 ملفاً","لغة C","أهم ملف للفاينل","ممنوع الآلة الحاسبة","لا يوجد أي ملف محاضرات يغطيهما"],"points":["المادة فيها 76 ملفاً على Drive (63 PDF + 7 PPTX + صور + docx).","اتقرأ محتوى 73 ملفاً منها؛ والـ 3 الباقية موضّحة في آخر القسم.","أ) شرح ومحاضرات (34 ملفاً — اتقرأ 31) الملف محتواه في سطر Lectures 1.2.3.pdf / IT101Lecture 123 .pdf (نسختان) المحاضرات 1+2+3 الرسمية: مقدمة حاسوب، هاردوير، سوفتوير، ذاكرة، بوابات منطقية Lecture 1 2.pdf / lecture 12.pdf (نسختان) محاضرتا 1+2 بصياغة أخرى: تعريف الحاسوب ومكوناته Lecture 3.pdf / lecture 3.pdf (متطابقان) المحاضرة 3: سوفتوير وأنظمة تشغيل وبرمجة Lectures 4.5.6.pdf / IT101-Lecture 456.pdf (نسختان) المحاضرات 4+5+6 المجمّعة: حل المشكلات (خوارزميات، مخططات انسيابية، سودوكود) Lecture 4.pdf ⚠️ محتوى مختلف عن المجمّع: تمثيل البيانات وأنظمة العد Lecture 5.pdf ⚠️ محتوى مختلف: العمليات الحسابية الثنائية (جمع/طرح/ضرب/قسمة + المكمّلات) Lecture 6.pdf ⚠️ محتوى مختلف: المنطق الرقمي والبوابات وجداول الحقيقة والجبر البولياني Lecture 7.pdf برمجة (1): الخوارزميات والمخططات الانسيابية — أمثلة 1–7 Lecture 8.pdf برمجة (2): الحلقات (Loops) وجداول التتبع — أمثلة 8–14 + 10 مسائل Lectures 8.9.10.pdf ⚠️ محاضرات 8+9+10 المجمّعة: لغة C (أنواع بيانات، printf/scanf، حلقات، switch) — مش إنترنت/أمن Lecture 9.pdf / Lecture 9.pptx الإنترنت والويب (من كتاب Technology in Action، الفصل 3) Number Systems Part 1.pdf شرح عربي مفصّل لأنظمة العد + حل شيت 3 كاملاً (10 أسئلة تحويلات) The Number Systems.pdf / The Number Systems.pptx (نسختان) شرائح أنظمة العد اسئله على أنظمة الاعداد.pdf العمليات على الأعداد الثنائية: جمع وطرح وضرب وقسمة بأمثلة الجزء النظري الخاص بأول محاضرتين.pdf ملخص نظري عام (أنواع الحواسيب، التخزين، الأقراص المغناطيسية، نظام التشغيل) على شرح اول 3 محاضرات .pdf بنك أسئلة وإجابات (113 سؤالاً) على أول 3 محاضرات lecture 12.مترجمم.pdf / lecture 3.مترجمم.pdf ترجمة عربية آلية لمحاضرات 1–3 (جودة متوسطة) Windows.pptx لاب ويندوز: سطح المكتب، الملفات والمجلدات، الخصائص، خيارات الطاقة Problem Solving - part 1.pptx لاب حل مشكلات (1): خوارزمية، مخطط انسيابي، سودوكود + أمثلة Problem Solving - part 2.pptx لاب حل مشكلات (2): تراكيب السودوكود while / do-while / for + مثال مضاعفات 5 Lab 3.pptx لاب 3: أنظمة العد والتحويلات Boolean Algebra and Circuits .pptx (نسختان) الجبر البولياني والدوائر: البوابات، القوانين، تصميم دائرة من جدول حقيقة، نصف الجامع FLOWGORTIHM lab.docx لاب Flowgorithm: تثبيت البرنامج + 4 لابات (Hello World، متغيرات، إدخال، زوجي/فردي) IT fundamentals.pdf ❌ ممسوح ضوئياً (CamScanner) — نصه فارغ، لم يُقرأ Lecture 8s answers.pdf ❌ ممسوح ضوئياً (CamScanner) — نصه فارغ، لم يُقرأ ب) ملخصات وشيتات (23 ملفاً — اتقرأ 23/23) الملف محتواه في سطر Sheet 1.pdf + sheet 1 تحويلات الانظمة.pdf (نسخة) + Sheet 1 answers .pdf جدول تحويلات: أعداد صحيحة وكسور بين أنظمة 2 و3 و5 و8 و9 و10 و12 و16 — ~40 تحويلة (أصعب شيت تحويلات، فيه أساسات غريبة زي 5 و9 و12) Sheet 2.pdf + Sheet2CompleteSolution (1).pdf (16 ص حل كامل بالعربي) + Sheet 2s answers .pdf (تدريبات Math-Drills) عمليات حسابية ثنائية + رسم دوائر منطقية + جداول حقيقة + تبسيط بوليانى Sheet 3.pdf = Sheet 5 .pdf (متطابقان) Pseudo code + Flowchart: 7 مسائل (مجموع، مربع، أكبر عدد، زوجي/فردي، حرف متحرك، مثلث، أيام الشهر) Sheet 3s answers .pdf ⚠️ مسمّى غلط: محتواه إجابات تحويلات (20) + عمليات ثنائية (23) — مش إجابات Sheet 3 Sheet 4.pdf = Sheet 6.pdf = Sheet 6 (1).jpg (متطابقون) Pseudo code + Flowchart: 8 مسائل Loops (عدّ، مضاعفات 5، مجموع حتى صفر، مضروب، جدول ضرب، عكس رقم، مجموع أرقام، أسّ) Sheet 4 - part 1 .pdf + Sheet 4 - part 1 answers .pdf (جزئية) Logic Gate Worksheet: أكمل جداول الحقيقة لـ 6 دوائر منطقية Sheet 4 - part 2.pdf + نسختا إجابات (مطبوعة + بخط اليد) نفس أسئلة Sheet 2 (Q2–Q5): رسم دوائر + جداول حقيقة + XOR + تحليل دائرة Sheet 5 & 6 answers .pdf 16 مخطط Flowchart ملوّن: حلول Sheet 5 + Sheet 6 Section 6 / Section 7 صور سبورة: حل مسائل من Sheet 5 و6 بالطريقة الكاملة (Analysis + Pseudo code + Flowchart + Tracing) تلخيص مهم ومنظم.pdf (22 ص، CIS-Team) مراجعة Final بخط اليد: ~50 تعريفاً + 11 رسماً + جداول مقارنات + تحويلات + جمع/طرح + 42 سؤال MCQ محلول exercises.pdf = تمارين عملية فى التعامل مع windows و internet .pdf (متطابقان، 116 ص) كتاب تمارين عملية: Windows (10 تمارين) + Internet (5 تمارين) + أسئلة ج) بنوك وأسئلة (8 ملفات — اتقرأ 8/8) الملف محتواه في سطر Test Bank - 2020 .pdf + Test Bank - 2020 - Answers.pdf بنك د."],"mistake":"","minutes":15,"hasExample":false};
+window.LESSON_QUIZ = window.LESSON_QUIZ || {}; window.LESSON_QUIZ["1-الملفات-التي-راجعتها-التغطية-الكاملة"] = [{"id":"q382","subject":"it-basics","subjectName":"أساسيات تكنولوجيا المعلومات","lessonId":"1-الملفات-التي-راجعتها-التغطية-الكاملة","lessonTitle":"1) الملفات التي راجعتها — التغطية الكاملة","type":"tf","q":"من أفكار درس «1) الملفات التي راجعتها — التغطية الكاملة»: 76 ملفاً — صح أم خطأ؟","answer":true,"explanation":"صح — الفكرة دي من الدرس نفسه (المادة فيها 76 ملفاً على Drive (63 PDF + 7 PPTX + صور + docx).)","source":"review","sourceNote":"سؤال مراجعة من عنوان الدرس — مش سؤال امتحان حرفي."}];</script>
+<section class="lesson" data-minutes="50">
+<h2 id="3-الشرح-المبسّط-لكل-فكرة-ونقطة"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="it-basics:3-الشرح-المبسّط-لكل-فكرة-ونقطة" aria-label="تمت مذاكرة هذا الدرس"></label> 3) الشرح المبسّط لكل فكرة ونقطة
+<span class="lesson-meta">⏱ ~50 دقيقة • 🧪 14 سؤال • 🧩 1 فكرة حل</span></h2>
+<div class="lesson-goal"><strong>🎯 الهدف في سطر:</strong> جدول العد 0–15 في الأنظمة الأربعة:</div>
+<div class="lesson-block"><h3>💡 الفكرة ببساطة</h3><p><strong>جدول العد 0–15 في الأنظمة الأربعة:</strong></p>
+<p><strong>قاعدة عامة للتحويل:</strong></p>
+</div>
+
+
+<div class="lesson-solve" id="solve-3-الشرح-المبسّط-لكل-فكرة-ونقطة"><h3>🧩 طريقة حل أسئلة الدرس</h3>
+<p class="muted">مش الإجابة بس — دي الأفكار اللي ممكن ييجي بيها السؤال، وخطوات حل كل فكرة، مع مثال محلول كامل لكل فكرة.</p>
+<div class="pattern"><h4>طريقة عامة لحل أسئلة الدرس ده <span class="review-badge">⚠️ طريقة عامة — مش من المصدر</span></h4>
+<ol><li>اقرأ السؤال وحدّد المطلوب بالظبط (إيه اللي عايزه؟ وإيه المعطى؟)</li><li>افتكر التعريف أو القانون المرتبط بالفكرة من «الفكرة ببساطة»</li><li>عوّض بالمعطيات خطوة بخطوة — متقفزش خطوة</li><li>تحقق من الناتج: الوحدة صح؟ والإشارة منطقية؟ وقارنه بالمثال المحلول</li></ol>
+<details><summary>المثال المحلول الكامل</summary><div>الدرس ده مفيهوش مثال محلول منفصل في الملاحظات — الطريقة دي خطوات مذاكرة عامة، مش مثال من ملفات المنهج.</div></details></div></div>
+<div class="lesson-quiz"><h3>🧪 اختبر نفسك فوراً</h3>
+<div class="mini-quiz-slot" data-lesson="3-الشرح-المبسّط-لكل-فكرة-ونقطة"></div>
+<button type="button" data-next-q class="ask-abd">سؤال تاني ↻</button>
+<a href="../quiz.html?subject=it-basics&lesson=3-الشرح-المبسّط-لكل-فكرة-ونقطة">كل أسئلة الدرس ←</a></div>
+<div class="teacher" data-lesson="3-الشرح-المبسّط-لكل-فكرة-ونقطة" data-subject-name="أساسيات تكنولوجيا المعلومات">
+<h3>👨‍🏫 المعلم <span class="teacher-note">مساعد قواعد من نص الدرس نفسه — مش AI حي ولا بيتصل بسيرفر</span></h3>
+<div class="teacher-btns">
+<button type="button" data-mode="simple">اشرح ببساطة</button>
+<button type="button" data-mode="example">اشرح بمثال</button>
+<button type="button" data-mode="quiz">اختبرني</button>
+<button type="button" data-mode="summary">لخّص في 5 دقائق</button>
+<button type="button" data-mode="howto">قولي أذاكر ده إزاي</button>
+</div>
+<div class="teacher-out"></div>
+<button type="button" class="ask-abd">💬 اسأل عبد — انسخ سؤال جاهز</button> <span class="copy-ok"></span>
+</div>
+<details class="full-lesson"><summary>📖 اقرأ الدرس كاملاً</summary><h3>3-1) ما هو الحاسوب؟ (What is a Computer)</h3>
+<ul>
 <li><strong>التعريف:</strong> جهاز إلكتروني يعمل تحت سيطرة تعليمات مخزّنة في ذاكرته. قوي جداً وسريع (مليارات العمليات في الثانية) ودقيق، لكن عملياته بسيطة فقط (جمع، مقارنة، مساواة) و<strong>ماعندوش بصيرة/فهم (No insight)</strong> — بينفذ بالظبط اللي تقوله له، من غير تفسير.</li>
 <li><strong>دورة معالجة المعلومات (Information Processing Cycle):</strong> خمس مراحل: <strong>إدخال (Input)</strong> بيانات خام (حقائق وأرقام ورموز) ← <strong>معالجة (Processing)</strong> تحويلها لمعلومات منظمة ومفيدة ← <strong>إخراج (Output)</strong> النتائج ← <strong>تخزين (Storage)</strong> للاستخدام لاحقاً ← <strong>اتصال (Communication)</strong> مشاركتها.</li>
 <li><strong>البيانات vs المعلومات:</strong> البيانات (Data) حقائق خام؛ المعلومات (Information) بيانات منظمة وذات معنى. اللي بيدخل الذاكرة اسمه Input، واللي بيطلع منها اسمه Information/Output.</li>
@@ -367,7 +374,8 @@
 <li><strong>الشبكة (Network):</strong> مجموعة حواسيب وأجهزة متصلة ببعضها، لمشاركة الموارد (هاردوير، سوفتوير، بيانات) وتوفير الوقت والفلوس. <strong>الخادم (Server)</strong> يدير موارد الشبكة، و<strong>العميل (Client)</strong> يصل لموارد الخادم. <strong>الإنترنت (Internet):</strong> مجموعة عالمية من الشبكات تربط ملايين الحواسيب. <strong>الويب (WWW):</strong> مليارات المستندات (صفحات الويب) المتاحة لأي متصل؛ <strong>الموقع (Web site)</strong> مجموعة صفحات مترابطة. الناس تستخدم الإنترنت للتواصل، المعلومات، التسوق، البنوك، الدراسة، الترفيه.</li>
 <li><strong>الذكاء الاصطناعي (AI):</strong> فرع من علوم الحاسب هدفه يخلي الكمبيوتر يفكر زي الإنسان.</li>
 </ul>
-<h3 id="3-2-مكونات-الحاسوب-Components"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="it-basics:3-2-مكونات-الحاسوب-Components" aria-label="تمت مذاكرة هذا القسم"></label> 3-2) مكونات الحاسوب (Components)</h3><ul>
+<h3>3-2) مكونات الحاسوب (Components)</h3>
+<ul>
 <li><strong>جهاز إدخال (Input device):</strong> هاردوير تدخل به البيانات والتعليمات (لوحة مفاتيح، فأرة، ميكروفون، ماسح ضوئي، شاشة لمس — والشاشة اللمسية إدخال وإخراج معاً).</li>
 <li><strong>جهاز إخراج (Output device):</strong> هاردوير يوصّل المعلومات للمستخدم (شاشة، طابعة، سماعات، بروجيكتور).</li>
 <li><strong>وحدة النظام (System Unit / Chassis):</strong> الصندوق الذي يحتوي المكونات الإلكترونية لمعالجة البيانات. بداخلها: <strong>المعالج (Processor)</strong>، <strong>الذاكرة (Memory)</strong>، <strong>كروت التوسعة (Adapter cards)</strong> — صوت، مودم، فيديو، شبكة — <strong>المنافذ (Ports)</strong>، <strong>أماكن الأقراص (Drive bays)</strong>، <strong>مزود الطاقة (Power supply)</strong>.</li>
@@ -425,7 +433,8 @@
 <ul>
 <li><strong>أنواع الكمبيوتر (4):</strong> Micro (أصغر نوع، رخيص، مستخدم واحد/Workstation)؛ Mini (أكبر من الـ Micro، Multi-Programming)؛ Mainframe (ضخم جداً، غالي، Multi-User)؛ Super Computer (ضخم جداً، غالي جداً، لتطبيقات متخصصة).</li>
 </ul>
-<h3 id="3-3-المعالج-CPU-مخ-الحاسوب"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="it-basics:3-3-المعالج-CPU-مخ-الحاسوب" aria-label="تمت مذاكرة هذا القسم"></label> 3-3) المعالج CPU — «مخ» الحاسوب</h3><ul>
+<h3>3-3) المعالج CPU — «مخ» الحاسوب</h3>
+<ul>
 <li><strong>وظيفته:</strong> يفسّر وينفّذ التعليمات الأساسية؛ يستقبل بيانات الإدخال وينفذ تعليمات ثنائية؛ يتواصل مع أجهزة الإدخال/الإخراج؛ وفيه <strong>سجلات (Registers)</strong> — ذاكرة سريعة وصغيرة داخل الـ CPU — تخزّن معلومات مؤقتاً وتُنفَّذ عليها العمليات.</li>
 <li><strong>مكوّنان أساسيان:</strong> <strong>وحدة التحكم (Control Unit – CU):</strong> توجّه وتنسّق عمليات الحاسوب — هي اللي بتفسّر كل تعليمة وتبدأ الإجراء المناسب لتنفيذها. <strong>وحدة الحساب والمنطق (Arithmetic Logic Unit – ALU):</strong> تنفذ العمليات الحسابية والمقارنة والمنطقية.</li>
 <li><strong>دورة الآلة (Machine Cycle) / دورة جلب التعليمات (Instruction Fetch Cycle):</strong> ترتيبها: <strong>Fetch (جلب)</strong> ← <strong>Decode (فك ترميز)</strong> ← <strong>Execute (تنفيذ)</strong> ← <strong>Store (تخزين النتيجة)</strong>.</li>
@@ -435,7 +444,8 @@
 <li><strong>المعالجة المتوازية (Parallel processing):</strong> استخدام معالجات متعددة في نفس الوقت لتنفيذ برنامج أسرع — تحتاج برمجيات خاصة تقسّم المشكلة وتجمع النتائج.</li>
 <li><strong>اختيار المعالج:</strong> الأسرع = الأغلى. (جدول المحاضرة يقارن معالجات قديمة: Pentium III/4، Celeron، Athlon، Xeon، Itanium — 1998–2003 — معلومات تاريخية لا أكثر.)</li>
 </ul>
-<h3 id="3-4-الذاكرة-والتخزين-Memory-Storage"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="it-basics:3-4-الذاكرة-والتخزين-Memory-Storage" aria-label="تمت مذاكرة هذا القسم"></label> 3-4) الذاكرة والتخزين (Memory &amp; Storage)</h3><ul>
+<h3>3-4) الذاكرة والتخزين (Memory &amp; Storage)</h3>
+<ul>
 <li><strong>الذاكرة (Memory):</strong> مكونات هاردوير تخزّن البيانات. نوعان كبيران: <strong>RAM</strong> و<strong>القرص الصلب (Hard drive)</strong>.</li>
 <li><strong>RAM (Random Access Memory / الذاكرة الرئيسية Primary storage):</strong> أي برنامج شغّال الآن مخزّن فيها، والمعالج يأخذ البيانات منها مباشرة. سريعة الوصول جداً، لكن <strong>متطايرة (Volatile)</strong>: تُمسح عند إطفاء الجهاز — لذلك لازم تحفظ مستنداتك قبل الإغلاق. كل بايت فيها له <strong>عنوان (Address)</strong> فريد، مثل أرقام المقاعد في قطار. المستند اللي بتشتغل عليه بيتخزن مؤقتاً في الـ RAM.</li>
 <li><strong>القرص الصلب (Hard Disk):</strong> بطيء الوصول مقارنة بـ RAM، لكن سعته كبيرة (256GB–1TB مقابل 4–16GB للـ RAM) — وهو أكبر جهاز تخزين، و<strong>غير متطاير</strong>: بيقدر يخزن معلومات حتى بعد قفل الجهاز. عند حفظ ملف يُحفظ على القرص.</li>
@@ -505,14 +515,16 @@
 <li><strong>نظام التشغيل ساكن فين؟</strong> لما الجهاز مطفي: على الـ Hard Disk؛ لما يشتغل: في الـ Memory (الـ Bootstrap بينقل نظام التشغيل من الـ Hard Disk للذاكرة عند تشغيل الجهاز).</li>
 <li><strong>الذاكرة الافتراضية (Virtual Memory):</strong> مكانها غالباً على الـ Hard Drive.</li>
 </ul>
-<h3 id="3-5-تمثيل-البيانات-Data-Representation"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="it-basics:3-5-تمثيل-البيانات-Data-Representation" aria-label="تمت مذاكرة هذا القسم"></label> 3-5) تمثيل البيانات (Data Representation)</h3><ul>
+<h3>3-5) تمثيل البيانات (Data Representation)</h3>
+<ul>
 <li><strong>لماذا الثنائي؟</strong> الحاسوب رقمي (Digital) يعرف حالتين فقط: تشغيل/إيقاف (On/Off) — مش 3 حالات — فيستخدم النظام الثنائي بأرقام 0 و1 وتسمى <strong>بت (Bit)</strong>.</li>
 <li><strong>البايت (Byte):</strong> 8 بتات مجمّعة كوحدة واحدة؛ تمثّل 256 تركيبة مختلفة (2^8) — تكفي للأرقام والحروف الكبيرة والصغيرة وعلامات الترقيم.</li>
 <li><strong>أنظمة الترميز:</strong> <strong>ASCII</strong> (American Standard Code for <strong>Information</strong> Interchange — مش Internet، ده فخ متكرر)، <strong>EBCDIC</strong> (الموسّع للتبادل العشري الثنائي)، <strong>Unicode</strong> (يمثّل كل لغات العالم). مثال: حرف <code>D</code> الكبير = <code>01000100</code> في ASCII. خطوات التحويل: تضغط Shift+D ← إشارة إلكترونية ← تتحول لكود ASCII الثنائي وتُخزَّن ← بعد المعالجة تتحول لصورة وتظهر على الشاشة.</li>
 <li><strong>أنواع البيانات:</strong> <strong>نوعية (Qualitative):</strong> تمثّل صفات غير قابلة للقياس (الاسم، رقم الهوية، العنوان). <strong>كمية (Quantitative):</strong> قابلة للقياس (عدد الطلاب، الدرجات، المعدل). والأعداد الكمية: <strong>صحيحة (Integers)</strong> موجبة بلا إشارة (Unsigned) أو بإشارة (Signed +/−)، و<strong>غير صحيحة</strong> مثل الأعداد العشرية (Floating point: 10.25، 3.333…، 1/8 = 0.125).</li>
 <li><strong>السجلات (Registers):</strong> البيانات تُخزَّن في سجلات محدودة العدد والحجم؛ سجل من n بت يمثّل قيماً من 0 إلى 2^n − 1.</li>
 </ul>
-<h3 id="3-6-أنظمة-العد-Number-Systems"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="it-basics:3-6-أنظمة-العد-Number-Systems" aria-label="تمت مذاكرة هذا القسم"></label> 3-6) أنظمة العد (Number Systems)</h3><table>
+<h3>3-6) أنظمة العد (Number Systems)</h3>
+<table>
 <thead>
 <tr>
 <th>النظام</th>
@@ -665,7 +677,8 @@
 <li><strong>أمثلة سريعة:</strong> (110101)₂ = 53₁₀ = (65)₈ = (58)₉ = (35)₁₆ = (203)₅. و(1432)₅ = 1×125 + 4×25 + 3×5 + 2 = 242₁₀، ومنه للثنائي (11110010)₂ وللثماني (362)₈. و(0.85)₁₀ = (0.11011)₂ تقريبي — الكسر لا ينتهي، ففي الامتحان إما يُحدد عدد الخانات أو تقف عند تكرار الباقي.</li>
 <li><strong>احفظ جدول قوى الـ 2:</strong> 1, 2, 4, 8, 16, 32, 64, 128, 256 — هيسرّع التحويلات من غير آلة حاسبة.</li>
 </ul>
-<h3 id="3-7-العمليات-الحسابية-الثنائية-والمكمّلات"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="it-basics:3-7-العمليات-الحسابية-الثنائية-والمكمّلات" aria-label="تمت مذاكرة هذا القسم"></label> 3-7) العمليات الحسابية الثنائية والمكمّلات</h3><table>
+<h3>3-7) العمليات الحسابية الثنائية والمكمّلات</h3>
+<table>
 <thead>
 <tr>
 <th>العملية</th>
@@ -710,7 +723,8 @@
 <li><strong>الجمع في أنظمة تانية:</strong> ثماني: (72)₈+(37)₈=(131)₈ — لأن 2+7=9=8+1 (نكتب 1 ونرحّل 1). Hex: (3AF)₁₆+(CB9)₁₆=(1068)₁₆ — لأن F+9=24=16+8 (نكتب 8 ونرحّل 1). وعشري: (92)₁₀+(19)₁₀=111.</li>
 <li><strong>فخ:</strong> 7 + 7 في النظام الثماني = <strong>16₈</strong> مش 14 (لأن 14₁₀ = 1×8 + 6).</li>
 </ul>
-<h3 id="3-8-المنطق-الرقمي-الجبر-البولياني-والبوابات"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="it-basics:3-8-المنطق-الرقمي-الجبر-البولياني-والبوابات" aria-label="تمت مذاكرة هذا القسم"></label> 3-8) المنطق الرقمي — الجبر البولياني والبوابات</h3><table>
+<h3>3-8) المنطق الرقمي — الجبر البولياني والبوابات</h3>
+<table>
 <thead>
 <tr>
 <th>البوابة</th>
@@ -786,7 +800,8 @@
 <li><strong>الدائرة التوافقية (Combinational circuit):</strong> خرجها تحدده قيم المدخلات فقط (من غير حالة/ذاكرة).</li>
 <li><strong>تبسيط سريع:</strong> XY + XY&#39; = X(Y+Y&#39;) = X؛ (X+Y)(X+Y&#39;) = X + Y·Y&#39; = X؛ (A+B)&#39;(A&#39;+B&#39;)&#39; = (A&#39;B&#39;)(AB) = 0؛ (A+BC)+B = A+B — يعني الدائرة كلها تتختزل في بوابة OR واحدة! والتحقق دايماً بجدول الحقيقة.</li>
 </ul>
-<h3 id="3-9-السوفتوير-Software-ونظام-التشغيل"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="it-basics:3-9-السوفتوير-Software-ونظام-التشغيل" aria-label="تمت مذاكرة هذا القسم"></label> 3-9) السوفتوير (Software) ونظام التشغيل</h3><ul>
+<h3>3-9) السوفتوير (Software) ونظام التشغيل</h3>
+<ul>
 <li><strong>ما هو البرنامج؟</strong> سلسلة تعليمات / <strong>كود الآلة (Machine Code)</strong> تخبر الحاسوب ماذا يفعل. خطوات التثبيت والتشغيل: أدخل القرص ← ثبّت البرنامج ← نفّذ البرنامج.</li>
 <li><strong>كود الآلة:</strong> البشر يكتبون برامج مقروءة للإنسان؛ والآلة تحتاج كوداً مقروءاً للآلة (ثنائي 0/1). الكود يُترجَم/يُفسَّر إلى تعليمات ثنائية يفهمها المعالج.</li>
 <li><strong>برمجيات النظام (System Software):</strong> برامج تتحكم في عمليات الحاسوب وأجهزته. منها: <strong>نظام التشغيل (Operating System – OS)</strong>: مجموعة برامج تنسّق الأنشطة بين أجهزة الحاسوب وتسمح للمستخدم بتشغيل برامج التطبيقات. و<strong>البرامج الخدمية (Utility Programs)</strong>: مهام صيانة وإدارة الحاسوب وأجهزته وبرامجه.</li>
@@ -802,7 +817,8 @@
 <li><strong>أنواع البرمجيات حسب الترخيص:</strong> Freeware (مجاني تماماً للعامة)؛ Shareware (مجاني في الأول وبعد فترة لازم تدفع)؛ Commercial (لازم تدفع)؛ Private (معمول لعميل محدد حسب احتياجه)؛ Open Source (أي حد يقدر يدرسه ويستخدمه ويعدّله)؛ Closed Source (مينفعش حد يعدّله).</li>
 <li><strong>البرنامج الواحد vs الـ Package:</strong> البرنامج الواحد برنامج محدد (مثال Notepad)، أقل قوة، مكتوب لغرض محدد. الـ Package مجموعة برامج (مثال MS Office)، بتخلي التعلم سهل، وواجهة المستخدم واحدة في كل الـ Package.</li>
 </ul>
-<h3 id="3-10-لغات-البرمجة-والمترجمات-والأخطاء"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="it-basics:3-10-لغات-البرمجة-والمترجمات-والأخطاء" aria-label="تمت مذاكرة هذا القسم"></label> 3-10) لغات البرمجة والمترجمات والأخطاء</h3><ul>
+<h3>3-10) لغات البرمجة والمترجمات والأخطاء</h3>
+<ul>
 <li><strong>لغات البرمجة:</strong> تعطي «قواعد» (Syntax وأوامر) للكود. <strong>عالية المستوى (High-level):</strong> أقرب لتفكير البشر؛ <strong>منخفضة المستوى (Low-level):</strong> أقرب للآلة وأسرع. <strong>مترجَمة (Compiled):</strong> الكود المصدري يُحوَّل مرة واحدة إلى كود هدفي (Object code) ثم يُشغَّل مرات كثيرة (مثل ترجمة كتاب). <strong>مفسَّرة (Interpreted):</strong> تعليمات الآلة تُولَّد لحظياً أثناء التشغيل (مثل مترجم فوري) — أبطأ لكن بلا خطوة ترجمة.</li>
 <li><strong>الكود المصدري (Source Code):</strong> قابل للتعديل (ما يكتبه المبرمج)؛ أما ملفات <code>.exe</code>/<code>.app</code> فهي كود آلة فقط — لا تستطيع تعديل برنامج بلا كوده المصدري. الترخيص يمنحك حق <strong>الاستخدام</strong> لا التعديل؛ والكراكات غير أخلاقية (Cracks are nonethical — سؤال صح/خطأ متكرر).</li>
 <li><strong>المصدر المفتوح (Open Source):</strong> إعطاء الكود المصدري للجميع — بلا تراخيص (مجاني الاستخدام): لغات برمجة، متصفحات، أنظمة تشغيل، مترجمات — وأدّى إلى لينكس. عملياً (GitHub): للمستخدم حق تعديل الكود، ويُحفَّز للمساهمة بتعديلاته — النتيجة: جودة أعلى واستخدام أفضل للموارد.</li>
@@ -813,7 +829,8 @@
 <li><strong>المبرمج (Programmer):</strong> شخص يطوّر برمجيات نظام أو تطبيقات؛ يكتب تعليمات/كوداً توجّه الحاسوب لمعالجة البيانات إلى معلومات. المبرمج يحوّل متطلبات البشر إلى كود، ويطوّر خوارزميات. نصائح: الكود مثل مكعبات الليغو (قطع صغيرة تبني هياكل كبيرة)؛ <strong>الصبر</strong>؛ والحاسوب ينفذ بالظبط ما تقوله له (لا قوة تفسيرية).</li>
 <li><strong>أول كود (مثال JavaScript في المحاضرة):</strong> <code>print(6);</code> ← 6، <code>print(1, 2);</code> ← 1 2، <code>print(&quot;hello&quot;);</code> ← hello.</li>
 </ul>
-<h3 id="3-11-حل-المشكلات-الخوارزمية-والمخطط-الانسيابي-والسودوكود"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="it-basics:3-11-حل-المشكلات-الخوارزمية-والمخطط-الانسيابي-والسودوكود" aria-label="تمت مذاكرة هذا القسم"></label> 3-11) حل المشكلات — الخوارزمية والمخطط الانسيابي والسودوكود</h3><ul>
+<h3>3-11) حل المشكلات — الخوارزمية والمخطط الانسيابي والسودوكود</h3>
+<ul>
 <li><strong>المبرمج vs المستخدم (User):</strong> المبرمج يحل المشكلات بكتابة برامج بعد تحليل المشكلة ووضع خطة وكتابة البرنامج واختباره؛ والمستخدم أي شخص يستخدم البرنامج.</li>
 <li><strong>ما المشترك بين كل البرامج؟</strong> ثلاثة أشياء: تأخذ بيانات (Input)، تعالجها (Processing)، وتخرج معلومات مرغوبة (Output).</li>
 <li><strong>حل المشكلات:</strong> اقرأ المشكلة بعناية لتحديد البيانات المعطاة والمخرجات المطلوبة، ثم ضع إجراءً خطوة بخطوة يعالج البيانات المعطاة وينتج المخرجات — هذا الإجراء يسمى <strong>خوارزمية (Algorithm)</strong> — ثم اكتب برنامجاً ينفذها. الخوارزمية = سلسلة تعليمات خطوة بخطوة لحل مشكلة (الوصفة مثال عليها) — أو: مجموعة مرتبة من العمليات الواضحة والقابلة للتنفيذ اللي لما تتنفذ بتطلع نتيجة وتقف في وقت محدود. <strong>ولما تُكتب الخوارزمية بلغة برمجة تصبح برنامجاً (Program) — لكن «أي خوارزمية هي برنامج» خطأ (False).</strong></li>
@@ -839,7 +856,8 @@
 </ul>
 </li>
 </ul>
-<h3 id="3-12-لغة-C-أساسيات"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="it-basics:3-12-لغة-C-أساسيات" aria-label="تمت مذاكرة هذا القسم"></label> 3-12) لغة C — أساسيات</h3><ul>
+<h3>3-12) لغة C — أساسيات</h3>
+<ul>
 <li><strong>ما هي C؟</strong> لغة برمجة عامة الأغراض أنشأها <strong>دينيس ريتشي (Dennis Ritchie)</strong> في مختبرات بيل عام <strong>1972</strong>؛ مرتبطة بشدة بنظام <strong>UNIX</strong> لأنها كُتبت لكتابة نظام UNIX. لغة مهيكلة، منخفضة المستوى نسبياً، محمولة (Portable). ليست كائنية التوجه (Object-Oriented) — خليفتها C++ هي الكائنية.</li>
 <li><strong>لماذا نتعلم C؟</strong> من أشهر لغات العالم؛ من يعرف C يتعلم Java وPython وC++ وC# بسهولة (الصياغة متشابهة)؛ سريعة جداً لأنها مترجَمة؛ كُتبت بها أدوات برمجية شهيرة؛ وأثّرت بشدة في لغات أخرى؛ وتجبرك على فهم أساسيات البرمجة؛ ولغة موجزة. وهناك معيار موحّد <strong>ANSI C</strong> لضمان قابلية النقل بين الأجهزة.</li>
 <li><strong>C مقابل C++:</strong> C++ امتداد لـ C بنفس الصياغة تقريباً، والفرق الرئيسي أن C++ تدعم <strong>الأصناف والكائنات (Classes &amp; Objects)</strong> بينما C لا تدعمها.</li>
@@ -910,7 +928,8 @@ int main() {
 </ul>
 </li>
 </ul>
-<h3 id="3-13-الإنترنت-والويب-من-كتاب-Technology-in-Action-الفصل-3"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="it-basics:3-13-الإنترنت-والويب-من-كتاب-Technology-in-Action-الفصل-3" aria-label="تمت مذاكرة هذا القسم"></label> 3-13) الإنترنت والويب (من كتاب Technology in Action، الفصل 3)</h3><ul>
+<h3>3-13) الإنترنت والويب (من كتاب Technology in Action، الفصل 3)</h3>
+<ul>
 <li><strong>نشأة الإنترنت (3.1):</strong> شبكة من الشبكات (Network of Networks)؛ بدأت كوسيلة اتصال آمنة بين الحواسيب عبر <strong>ARPANET</strong> (شبكة وكالة مشاريع الأبحاث المتقدمة). <strong>الويب (World Wide Web):</strong> بدأ عام <strong>1991</strong>، طوّره <strong>تيم بيرنرز-لي (Tim Berners-Lee)</strong> في المنظمة الأوروبية للأبحاث النووية (CERN)، باستخدام <strong>HTML</strong>.</li>
 <li><strong>كيف يعمل الإنترنت (3.2):</strong> شبكة <strong>عميل/خادم (Client/Server)</strong>: العميل يطلب بيانات، والخادم يستقبل الطلب ويرجع البيانات، عبر <strong>العمود الفقري للإنترنت (Internet Backbone)</strong>. <strong>عنوان IP (Internet Protocol address):</strong> كيف تتعرف الحواسيب على بعضها؛ لكل موقع عنوان IP فريد؛ وهناك نسخ نصية (أسماء نطاقات) من عناوين IP.</li>
 <li><strong>التعاون عبر الويب (3.3):</strong> <strong>شبكات اجتماعية:</strong> Facebook وSnapchat وTwitter (شخصية) وLinkedIn (مهنية) — مع احتياطات خصوصية. <strong>تعاون ومشاركة ملفات:</strong> Google Docs وMicrosoft Office Online؛ <strong>مشاركة شاشة/مؤتمرات فيديو:</strong> Zoom وMicrosoft Teams وGoogle Hangouts؛ <strong>مشاركة وسائط:</strong> Instagram وYouTube وFlickr وSoundCloud. <strong>مدونات (Blogs / Weblogs)</strong> و<strong>مدونات فيديو (Vlogs)</strong> — أنشئ مدونتك مجاناً (Blogger، WordPress)؛ <strong>مدونات مصغرة (Microblogs)</strong> مثل Twitter وTumblr (نص محدود). <strong>بودكاست (Podcasts):</strong> ملفات صوت/فيديو تُوزَّع عبر <strong>RSS (Really Simple Syndication)</strong> إلى <strong>مجمِّع (Aggregator)</strong> ينزّل الجديد تلقائياً. <strong>بث عبر الويب (Webcasts):</strong> بث صوت/فيديو متدفق.</li>
@@ -925,14 +944,58 @@ int main() {
 <li><strong>تقييم المواقع (3.12):</strong> للبحث الأكاديمي قيّم الموقع حسب: <strong>السلطة/المصدر (Authority)</strong>، <strong>التحيز (Bias)</strong>، <strong>الملاءمة (Relevance)</strong>، <strong>الجمهور (Audience)</strong>، <strong>الروابط (Links)</strong>.</li>
 <li><strong>أخلاقيات الويب (3.13–3.14):</strong> <strong>التزييف العميق (Deepfakes):</strong> فيديوهات/صور معدَّلة بالذكاء الاصطناعي تبدو حقيقية — قد تجعل شخصية عامة تقول/تفعل ما لم تفعله أبداً؛ والشركات تعمل على كشفها لكن كشفها يزداد صعوبة. <strong>التسويق المخصّص (Personalized Marketing):</strong> <strong>التحليلات التنبؤية (Predictive analytics)</strong> تتنبأ بما يريده العميل قبل أن يعرفه هو؛ ووفقاً للمحاضرة فهو «ليس تهديداً للخصوصية»، ومعظم المستهلكين يقدّرون التسويق المطابق لاهتماماتهم.</li>
 </ul>
-<h3 id="3-14-لاب-ويندوز-والتمارين-العملية"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="it-basics:3-14-لاب-ويندوز-والتمارين-العملية" aria-label="تمت مذاكرة هذا القسم"></label> 3-14) لاب ويندوز والتمارين العملية</h3><ul>
+<h3>3-14) لاب ويندوز والتمارين العملية</h3>
+<ul>
 <li><strong>نقاط اللاب:</strong> نظرة عامة على ويندوز؛ مكونات سطح المكتب (شريط المهام Taskbar، الأيقونات، الخلفية)؛ مكونات النافذة وأقسام القرص الصلب (Partitions)؛ عمليات المجلدات والملفات: إنشاء (New)، إعادة تسمية (Rename)، نسخ (Copy) وقص (Cut)، إخفاء وإظهار (Hide/Show)، الامتدادات (Extensions)، الحذف الدائم والحذف المؤقت والاستعادة (Restore)؛ الخصائص (Properties: معلومات عامة، للقراءة فقط Read-only، تغيير الأيقونة)؛ تغيير خلفية سطح المكتب وإعدادات التاريخ والوقت ومظهر الأيقونات؛ خيارات الطاقة (إيقاف Shutdown، نوم Sleep، سبات Hibernate)؛ البحث عن المجلدات والملفات والبرامج؛ برامج ملحقة (Paint، Notepad، Calculator)؛ تثبيت البرامج وإلغاء تثبيتها؛ إنشاء اختصارات (Shortcuts).</li>
 <li><strong>كتاب التمارين العملية (116 صفحة):</strong> الفصل الأول — Windows (10 تمارين): نظرة عامة على Windows والملفات والمجلدات والتنقل في الـ Hard disk؛ إنشاء مجلد/ملف وشروط التسمية والنسخ والنقل وإعادة التسمية؛ إدارة سطح المكتب (خلفية، أيقونات، الساعة، طريقة العرض)؛ إخفاء الملفات وإظهار الامتدادات ومعرفة التفاصيل؛ وضع Sleep؛ البحث عن ملف/مجلد وإيجاد البرامج؛ مسح الملفات واستعادتها (مسح مؤقت vs نهائي)؛ خصائص الملفات (تغيير الأيقونة، للقراءة فقط، ضغط/فك ضغط)؛ برامج مساعدة؛ إزالة/تثبيت برامج وعمل Shortcut.</li>
 <li><strong>الفصل الثاني — Internet (5 تمارين):</strong> شكل صفحة الويب والتجول بين الصفحات؛ تحميل متصفح جديد (Chrome عبر Internet Explorer)؛ البحث بـ Google (صفحات/صور/فيديو + البحث المتقدم + التعامل مع الأخطاء الإملائية)؛ إنشاء Email؛ استخدام الـ Email.</li>
 <li><strong>مصطلحات أساسية:</strong> URL، Browser، Email (<a href="mailto:xx@yy.zz">xx@yy.zz</a>)، Hyper Link، Download، Upload.</li>
 </ul>
 <hr>
-<h2 id="4-أمثلة-محلولة-خطوة-بخطوة"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="it-basics:4-أمثلة-محلولة-خطوة-بخطوة" aria-label="تمت مذاكرة هذا القسم"></label> 4) أمثلة محلولة خطوة بخطوة</h2><h3 id="4-1-تحويلات-أنظمة-العد"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="it-basics:4-1-تحويلات-أنظمة-العد" aria-label="تمت مذاكرة هذا القسم"></label> 4-1) تحويلات أنظمة العد</h3><p><strong>مثال 1 — ثنائي → عشري: (10101)₂ = ؟</strong>
+</details>
+</section>
+<script>window.LESSON_DATA = window.LESSON_DATA || {}; window.LESSON_DATA["3-الشرح-المبسّط-لكل-فكرة-ونقطة"] = {"title":"3) الشرح المبسّط لكل فكرة ونقطة","goal":"جدول العد 0–15 في الأنظمة الأربعة:","plain":"3-1) ما هو الحاسوب؟ (What is a Computer) التعريف: جهاز إلكتروني يعمل تحت سيطرة تعليمات مخزّنة في ذاكرته. قوي جداً وسريع (مليارات العمليات في الثانية) ودقيق، لكن عملياته بسيطة فقط (جمع، مقارنة، مساواة) وماعندوش بصيرة/فهم (No insight) — بينفذ بالظبط اللي تقوله له، من غير تفسير. دورة معالجة المعلومات (Information Processing Cycle): خمس مراحل: إدخال (Input) بيانات خام (حقائق وأرقام ورموز) ← معالجة (Processing) تحويلها لمعلومات منظمة ومفيدة ← إخراج (Output) النتائج ← تخزين (Storage) للاستخدام لاحقاً ← اتصال (Communication) مشاركتها. البيانات vs المعلومات: البيانات (Data) حقائق خام؛ المعلومات (Information) بيانات منظمة وذات معنى. اللي بيدخل الذاكرة اسمه Input، واللي بيطلع منها اسمه Information/Output. البرنامج (Application): أي برنامج تشغّله (Word، Chrome…) — ملف .exe على ويندوز أو .app على ماك. تقدر تستخدمه من غير ما تعرف شغله الداخلي — ده اسمه التجريد (Abstraction): إخفاء التفاصيل المعقدة وإظهار واجهة بسيطة. عناصر نظام المعلومات (Information System): خمسة: الناس (People)، الإجراءات (Procedures)، البيانات (Data)، البرمجيات (Software)، الأجهزة (Hardware). الناس بيطوّروا إجراءات، ويستخدموا البرمجيات لإدخال البيانات في الهاردوير، والبرمجيات تعالج البيانات وتوجّه الهاردوير للتخزين أو الإخراج. الشبكة (Network): مجموعة حواسيب وأجهزة متصلة ببعضها، لمشاركة الموارد (هاردوير، سوفتوير، بيانات) وتوفير الوقت والفلوس. الخادم (Server) يدير موارد الشبكة، والعميل (Client) يصل لموارد الخادم. الإنترنت (Internet): مجموعة عالمية من الشبكات تربط ملايين الحواسيب. الويب (WWW): مليارات المستندات (صفحات الويب) المتاحة لأي متصل؛ الموقع (Web site) مجموعة صفحات مترابطة. الناس تستخدم الإنترنت للتواصل، المعلومات، التسوق، البنوك، الدراسة، الترفيه. الذكاء الاصطناعي (AI): فرع من علوم الحاسب هدفه يخلي الكمبيوتر يفكر زي الإنسان. 3-2) مكونات الحاسوب (Components) جهاز إدخال (Input device): هاردوير تدخل به البيانات والتعليمات (لوحة مفاتيح، فأرة، ميكروفون، ماسح ضوئي، شاشة لمس — والشاشة اللمسية إدخال وإخراج معاً). جهاز إخراج (Output device): هاردوير يوصّل المعلومات للمستخدم (شاشة، طابعة، سماعات، بروجيكتور). وحدة النظام (System Unit / Chassis): الصندوق الذي يحتوي المكونات الإلكترونية لمعالجة البيانات. بداخلها: المعالج (Processor)، الذاكرة (Memory)، كروت التوسعة (Adapter cards) — صوت، مودم، فيديو، شبكة — المنافذ (Ports)، أماكن الأقراص (Drive bays)، مزود الطاقة (Power supply). اللوحة الأم (Motherboard / System board): اللوحة الرئيسية داخل وحدة النظام؛ عليها كروت التوسعة وشرائح المعالج والذاكرة وفتحات الذاكرة وفتحات التوسعة. هي «العمود الفقري» اللي بيوصل كل الأجزاء ببعضها. الشريحة (Chip): قطعة صغيرة من ما","terms":["التعريف:","ماعندوش بصيرة/فهم (No insight)","خمس مراحل:","بيانات خام (حقائق وأرقام ورموز) ←","تحويلها لمعلومات منظمة ومفيدة ←","النتائج ←","للاستخدام لاحقاً ←","مشاركتها."],"points":["3-1) ما هو الحاسوب؟","(What is a Computer) التعريف: جهاز إلكتروني يعمل تحت سيطرة تعليمات مخزّنة في ذاكرته.","قوي جداً وسريع (مليارات العمليات في الثانية) ودقيق، لكن عملياته بسيطة فقط (جمع، مقارنة، مساواة) وماعندوش بصيرة/فهم (No insight) — بينفذ بالظبط اللي تقوله له، من غير تفسير."],"mistake":"","minutes":50,"hasExample":false};
+window.LESSON_QUIZ = window.LESSON_QUIZ || {}; window.LESSON_QUIZ["3-الشرح-المبسّط-لكل-فكرة-ونقطة"] = [{"id":"q383","subject":"it-basics","subjectName":"أساسيات تكنولوجيا المعلومات","lessonId":"3-الشرح-المبسّط-لكل-فكرة-ونقطة","lessonTitle":"3) الشرح المبسّط لكل فكرة ونقطة","type":"tf","q":"تعريف «الأول» هو: Vacuum Tubes (صمامات مفرغة) — صح أم خطأ؟","answer":true,"explanation":"صح — التعريف ده من الملاحظات فعلاً.","source":"table","sourceNote":"من جدول تعريفات في الملاحظات."},{"id":"q384","subject":"it-basics","subjectName":"أساسيات تكنولوجيا المعلومات","lessonId":"3-الشرح-المبسّط-لكل-فكرة-ونقطة","lessonTitle":"3) الشرح المبسّط لكل فكرة ونقطة","type":"tf","q":"تعريف «الأول» هو: Transistors — صح أم خطأ؟","answer":false,"explanation":"خطأ — التعريف الصحيح لـ«الأول»: Vacuum Tubes (صمامات مفرغة)","source":"table","sourceNote":"من جدول تعريفات في الملاحظات (التعريف البديل ده تعريف مصطلح تاني)."},{"id":"q385","subject":"it-basics","subjectName":"أساسيات تكنولوجيا المعلومات","lessonId":"3-الشرح-المبسّط-لكل-فكرة-ونقطة","lessonTitle":"3) الشرح المبسّط لكل فكرة ونقطة","type":"mcq","q":"ما تعريف «جمع (Addition)»؟","options":["0+0=0، 0+1=1، 1+0=1، 1+1=10 (نكتب 0 ونحمّل 1 Carry)، 1+1+1=11 (نكتب 1 ونحمّل 1)","0−0=0، 1−0=1، 1−1=0، 0−1=1 مع استلاف 1 (Borrow) من الخانة الأعلى","0×0=0، 0×1=0، 1×0=0، 1×1=1 — مثل الضرب العشري (ضرب جزئي + جمع)","مثل القسمة المطوّلة العشرية؛ القسمة على صفر غير مسموحة (Meaningless)"],"answer":0,"explanation":"«جمع (Addition)»: 0+0=0، 0+1=1، 1+0=1، 1+1=10 (نكتب 0 ونحمّل 1 Carry)، 1+1+1=11 (نكتب 1 ونحمّل 1)","source":"table","sourceNote":"من جدول تعريفات في الملاحظات."},{"id":"q386","subject":"it-basics","subjectName":"أساسيات تكنولوجيا المعلومات","lessonId":"3-الشرح-المبسّط-لكل-فكرة-ونقطة","lessonTitle":"3) الشرح المبسّط لكل فكرة ونقطة","type":"mcq","q":"ما تعريف «طرح (Subtraction)»؟","options":["مثل القسمة المطوّلة العشرية؛ القسمة على صفر غير مسموحة (Meaningless)","0×0=0، 0×1=0، 1×0=0، 1×1=1 — مثل الضرب العشري (ضرب جزئي + جمع)","0+0=0، 0+1=1، 1+0=1، 1+1=10 (نكتب 0 ونحمّل 1 Carry)، 1+1+1=11 (نكتب 1 ونحمّل 1)","0−0=0، 1−0=1، 1−1=0، 0−1=1 مع استلاف 1 (Borrow) من الخانة الأعلى"],"answer":3,"explanation":"«طرح (Subtraction)»: 0−0=0، 1−0=1، 1−1=0، 0−1=1 مع استلاف 1 (Borrow) من الخانة الأعلى","source":"table","sourceNote":"من جدول تعريفات في الملاحظات."},{"id":"q387","subject":"it-basics","subjectName":"أساسيات تكنولوجيا المعلومات","lessonId":"3-الشرح-المبسّط-لكل-فكرة-ونقطة","lessonTitle":"3) الشرح المبسّط لكل فكرة ونقطة","type":"mcq","q":"ما تعريف «ضرب (Multiplication)»؟","options":["0×0=0، 0×1=0، 1×0=0، 1×1=1 — مثل الضرب العشري (ضرب جزئي + جمع)","0+0=0، 0+1=1، 1+0=1، 1+1=10 (نكتب 0 ونحمّل 1 Carry)، 1+1+1=11 (نكتب 1 ونحمّل 1)","مثل القسمة المطوّلة العشرية؛ القسمة على صفر غير مسموحة (Meaningless)","0−0=0، 1−0=1، 1−1=0، 0−1=1 مع استلاف 1 (Borrow) من الخانة الأعلى"],"answer":0,"explanation":"«ضرب (Multiplication)»: 0×0=0، 0×1=0، 1×0=0، 1×1=1 — مثل الضرب العشري (ضرب جزئي + جمع)","source":"table","sourceNote":"من جدول تعريفات في الملاحظات."},{"id":"q388","subject":"it-basics","subjectName":"أساسيات تكنولوجيا المعلومات","lessonId":"3-الشرح-المبسّط-لكل-فكرة-ونقطة","lessonTitle":"3) الشرح المبسّط لكل فكرة ونقطة","type":"mcq","q":"ما تعريف «قسمة (Division)»؟","options":["0−0=0، 1−0=1، 1−1=0، 0−1=1 مع استلاف 1 (Borrow) من الخانة الأعلى","مثل القسمة المطوّلة العشرية؛ القسمة على صفر غير مسموحة (Meaningless)","0×0=0، 0×1=0، 1×0=0، 1×1=1 — مثل الضرب العشري (ضرب جزئي + جمع)","0+0=0، 0+1=1، 1+0=1، 1+1=10 (نكتب 0 ونحمّل 1 Carry)، 1+1+1=11 (نكتب 1 ونحمّل 1)"],"answer":1,"explanation":"«قسمة (Division)»: مثل القسمة المطوّلة العشرية؛ القسمة على صفر غير مسموحة (Meaningless)","source":"table","sourceNote":"من جدول تعريفات في الملاحظات."},{"id":"q389","subject":"it-basics","subjectName":"أساسيات تكنولوجيا المعلومات","lessonId":"3-الشرح-المبسّط-لكل-فكرة-ونقطة","lessonTitle":"3) الشرح المبسّط لكل فكرة ونقطة","type":"tf","q":"تعريف «جمع (Addition)» هو: 0+0=0، 0+1=1، 1+0=1، 1+1=10 (نكتب 0 ونحمّل 1 Carry)، 1+1+1=11 (نكتب 1 ونحمّل 1) — صح أم خطأ؟","answer":true,"explanation":"صح — التعريف ده من الملاحظات فعلاً.","source":"table","sourceNote":"من جدول تعريفات في الملاحظات."},{"id":"q390","subject":"it-basics","subjectName":"أساسيات تكنولوجيا المعلومات","lessonId":"3-الشرح-المبسّط-لكل-فكرة-ونقطة","lessonTitle":"3) الشرح المبسّط لكل فكرة ونقطة","type":"tf","q":"تعريف «جمع (Addition)» هو: 0−0=0، 1−0=1، 1−1=0، 0−1=1 مع استلاف 1 (Borrow) من الخانة الأعلى — صح أم خطأ؟","answer":false,"explanation":"خطأ — التعريف الصحيح لـ«جمع (Addition)»: 0+0=0، 0+1=1، 1+0=1، 1+1=10 (نكتب 0 ونحمّل 1 Carry)، 1+1+1=11 (نكتب 1 ونحمّل 1)","source":"table","sourceNote":"من جدول تعريفات في الملاحظات (التعريف البديل ده تعريف مصطلح تاني)."},{"id":"q391","subject":"it-basics","subjectName":"أساسيات تكنولوجيا المعلومات","lessonId":"3-الشرح-المبسّط-لكل-فكرة-ونقطة","lessonTitle":"3) الشرح المبسّط لكل فكرة ونقطة","type":"tf","q":"تعريف «طرح (Subtraction)» هو: 0−0=0، 1−0=1، 1−1=0، 0−1=1 مع استلاف 1 (Borrow) من الخانة الأعلى — صح أم خطأ؟","answer":true,"explanation":"صح — التعريف ده من الملاحظات فعلاً.","source":"table","sourceNote":"من جدول تعريفات في الملاحظات."},{"id":"q392","subject":"it-basics","subjectName":"أساسيات تكنولوجيا المعلومات","lessonId":"3-الشرح-المبسّط-لكل-فكرة-ونقطة","lessonTitle":"3) الشرح المبسّط لكل فكرة ونقطة","type":"tf","q":"تعريف «طرح (Subtraction)» هو: 0×0=0، 0×1=0، 1×0=0، 1×1=1 — مثل الضرب العشري (ضرب جزئي + جمع) — صح أم خطأ؟","answer":false,"explanation":"خطأ — التعريف الصحيح لـ«طرح (Subtraction)»: 0−0=0، 1−0=1، 1−1=0، 0−1=1 مع استلاف 1 (Borrow) من الخانة الأعلى","source":"table","sourceNote":"من جدول تعريفات في الملاحظات (التعريف البديل ده تعريف مصطلح تاني)."},{"id":"q393","subject":"it-basics","subjectName":"أساسيات تكنولوجيا المعلومات","lessonId":"3-الشرح-المبسّط-لكل-فكرة-ونقطة","lessonTitle":"3) الشرح المبسّط لكل فكرة ونقطة","type":"mcq","q":"ما تعريف «AND»؟","options":["X = (A⊕B)' = A'B' + AB","X = (A+B)'","X = A' = Ā","X = A·B = AB"],"answer":3,"explanation":"«AND»: X = A·B = AB","source":"table","sourceNote":"من جدول تعريفات في الملاحظات."},{"id":"q394","subject":"it-basics","subjectName":"أساسيات تكنولوجيا المعلومات","lessonId":"3-الشرح-المبسّط-لكل-فكرة-ونقطة","lessonTitle":"3) الشرح المبسّط لكل فكرة ونقطة","type":"mcq","q":"ما تعريف «OR»؟","options":["X = A⊕B = A'B + AB'","X = A+B","X = A' = Ā","X = (A⊕B)' = A'B' + AB"],"answer":1,"explanation":"«OR»: X = A+B","source":"table","sourceNote":"من جدول تعريفات في الملاحظات."},{"id":"q395","subject":"it-basics","subjectName":"أساسيات تكنولوجيا المعلومات","lessonId":"3-الشرح-المبسّط-لكل-فكرة-ونقطة","lessonTitle":"3) الشرح المبسّط لكل فكرة ونقطة","type":"mcq","q":"ما تعريف «NOT (Inverter)»؟","options":["X = A·B = AB","X = A' = Ā","X = (AB)'","X = A"],"answer":1,"explanation":"«NOT (Inverter)»: X = A' = Ā","source":"table","sourceNote":"من جدول تعريفات في الملاحظات."},{"id":"q396","subject":"it-basics","subjectName":"أساسيات تكنولوجيا المعلومات","lessonId":"3-الشرح-المبسّط-لكل-فكرة-ونقطة","lessonTitle":"3) الشرح المبسّط لكل فكرة ونقطة","type":"mcq","q":"ما تعريف «Buffer»؟","options":["X = A·B = AB","X = A' = Ā","X = A","X = A+B"],"answer":2,"explanation":"«Buffer»: X = A","source":"table","sourceNote":"من جدول تعريفات في الملاحظات."}];</script>
+<section class="lesson" data-minutes="25">
+<h2 id="4-أمثلة-محلولة-خطوة-بخطوة"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="it-basics:4-أمثلة-محلولة-خطوة-بخطوة" aria-label="تمت مذاكرة هذا الدرس"></label> 4) أمثلة محلولة خطوة بخطوة
+<span class="lesson-meta">⏱ ~25 دقيقة • 🧪 2 سؤال • 🧩 2 فكرة حل</span></h2>
+<div class="lesson-goal"><strong>🎯 الهدف في سطر:</strong> مثال 1 — ثنائي → عشري: (10101)₂ = ؟</div>
+<div class="lesson-block"><h3>💡 الفكرة ببساطة</h3><p><strong>مثال 1 — ثنائي → عشري: (10101)₂ = ؟</strong>
+(1×2⁴) + (0×2³) + (1×2²) + (0×2¹) + (1×2⁰) = 16 + 0 + 4 + 0 + 1 = <strong>(21)₁₀</strong></p>
+<p><strong>مثال 2 — ثنائي كسري → عشري: (10100.101)₂ = ؟</strong>
+الصحيح: (1×16)+(0×8)+(1×4)+(0×2)+(0×1) = 20. الكسر: (1×2⁻¹)+(0×2⁻²)+(1×2⁻³) = 0.5 + 0 + 0.125 = 0.625. الناتج: <strong>(20.625)₁₀</strong></p>
+</div>
+
+
+<div class="lesson-solve" id="solve-4-أمثلة-محلولة-خطوة-بخطوة"><h3>🧩 طريقة حل أسئلة الدرس</h3>
+<p class="muted">مش الإجابة بس — دي الأفكار اللي ممكن ييجي بيها السؤال، وخطوات حل كل فكرة، مع مثال محلول كامل لكل فكرة.</p>
+<div class="pattern"><h4>أفكار مسائل: 4-4) حل المشكلات — أمثلة كاملة (خوارزمية + سودوكود) <span class="skill-badge">✓ من الملاحظات</span></h4>
+<ol><li>اقرأ المسألة وحدّد المعطى (الأرقام والوحدات) والمطلوب بالظبط</li><li>اختار القانون المناسب من الأمثلة المحلولة في الدرس (كل مسألة تحت ليها قانونها)</li><li>عوّض بالأرقام خطوة بخطوة — متقفزش خطوة</li><li>تحقق من الناتج: الوحدة صح؟ والرقم منطقي؟ وقارنه بإجابة المسألة</li></ol>
+<details><summary>المثال المحلول الكامل</summary><div>1. **جمع عددين:** اقرأ Number1, Number2 ← summation = Number1+Number2 ← اطبع summation.
+
+2. **مربع عدد:** اقرأ Number1 ← square = Number1×Number1 ← اطبع square.</div></details></div><div class="pattern"><h4>أفكار مسائل: 4-6) لغة C — مخرجات أكواد متكررة (من فاينل 2022-2023 + بنك الفاينل) <span class="skill-badge">✓ من الملاحظات</span></h4>
+<ol><li>اقرأ المسألة وحدّد المعطى (الأرقام والوحدات) والمطلوب بالظبط</li><li>اختار القانون المناسب من الأمثلة المحلولة في الدرس (كل مسألة تحت ليها قانونها)</li><li>عوّض بالأرقام خطوة بخطوة — متقفزش خطوة</li><li>تحقق من الناتج: الوحدة صح؟ والرقم منطقي؟ وقارنه بإجابة المسألة</li></ol>
+<details><summary>المثال المحلول الكامل</summary><div>1. **int x=20; x%=3; printf(&quot;%d&quot;,x);** → 20%3 = **2**.
+
+2. **float x=23.456; printf(&quot;%.2f&quot;,x);** → **23.46** (تقريب لرقمين عشريين).</div></details></div></div>
+<div class="lesson-quiz"><h3>🧪 اختبر نفسك فوراً</h3>
+<div class="mini-quiz-slot" data-lesson="4-أمثلة-محلولة-خطوة-بخطوة"></div>
+<button type="button" data-next-q class="ask-abd">سؤال تاني ↻</button>
+<a href="../quiz.html?subject=it-basics&lesson=4-أمثلة-محلولة-خطوة-بخطوة">كل أسئلة الدرس ←</a></div>
+<div class="teacher" data-lesson="4-أمثلة-محلولة-خطوة-بخطوة" data-subject-name="أساسيات تكنولوجيا المعلومات">
+<h3>👨‍🏫 المعلم <span class="teacher-note">مساعد قواعد من نص الدرس نفسه — مش AI حي ولا بيتصل بسيرفر</span></h3>
+<div class="teacher-btns">
+<button type="button" data-mode="simple">اشرح ببساطة</button>
+<button type="button" data-mode="example">اشرح بمثال</button>
+<button type="button" data-mode="quiz">اختبرني</button>
+<button type="button" data-mode="summary">لخّص في 5 دقائق</button>
+<button type="button" data-mode="howto">قولي أذاكر ده إزاي</button>
+</div>
+<div class="teacher-out"></div>
+<button type="button" class="ask-abd">💬 اسأل عبد — انسخ سؤال جاهز</button> <span class="copy-ok"></span>
+</div>
+<details class="full-lesson"><summary>📖 اقرأ الدرس كاملاً</summary><h3>4-1) تحويلات أنظمة العد</h3>
+<p><strong>مثال 1 — ثنائي → عشري: (10101)₂ = ؟</strong>
 (1×2⁴) + (0×2³) + (1×2²) + (0×2¹) + (1×2⁰) = 16 + 0 + 4 + 0 + 1 = <strong>(21)₁₀</strong></p>
 <p><strong>مثال 2 — ثنائي كسري → عشري: (10100.101)₂ = ؟</strong>
 الصحيح: (1×16)+(0×8)+(1×4)+(0×2)+(0×1) = 20. الكسر: (1×2⁻¹)+(0×2⁻²)+(1×2⁻³) = 0.5 + 0 + 0.125 = 0.625. الناتج: <strong>(20.625)₁₀</strong></p>
@@ -988,7 +1051,8 @@ A=1010، B=1011، C=1100، D=1101 → <strong>(1010101111001101)₂</strong></p>
 <li>(521)₈ إلى ثنائي: 101 010 001 → <strong>101010001₂</strong>؛ و(521)₁₆ إلى ثنائي: 0101 0010 0001 → <strong>010100100001₂</strong></li>
 <li><strong>أرقام ناقصة (مسائل ذكاء من الفاينل):</strong> (110*)₂ + (100*)₂ = (10110)₂ — جرّب *=1: 1101₂=13، 1001₂=9، المجموع 22 = 10110₂ ✓ → <strong>الرقم 1</strong>. و(701)₈ + (70*)₈ = (1610)₈ — (1610)₈ − (701)₈ = (707)₈ → <strong>الرقم 7</strong>.</li>
 </ul>
-<h3 id="4-2-العمليات-الحسابية-الثنائية"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="it-basics:4-2-العمليات-الحسابية-الثنائية" aria-label="تمت مذاكرة هذا القسم"></label> 4-2) العمليات الحسابية الثنائية</h3><p><strong>جمع: (10101)₂ + (11001)₂</strong> — 21 + 25 = 46:</p>
+<h3>4-2) العمليات الحسابية الثنائية</h3>
+<p><strong>جمع: (10101)₂ + (11001)₂</strong> — 21 + 25 = 46:</p>
 <pre><code>  10101
 + 11001
 -------
@@ -1184,7 +1248,8 @@ A=1010، B=1011، C=1100، D=1101 → <strong>(1010101111001101)₂</strong></p>
 <li><strong>101101₂ − 010101₂ = ؟</strong> (فاينل 2022-2023) — 45−21=24 → <strong>011000₂</strong>. ⚠️ <strong>تنبيه: الاختيارات في ورقة الامتحان كانت (100100 / 010101 / 011010 / 011001) ولا واحد فيها يساوي 011000 — يعني السؤال نفسه فيه غلطة مطبعية على الأرجح، والإجابة الصحيحة حسابياً هي 011000.</strong></li>
 <li><strong>101111₂ − 010101₂ = ؟</strong> (فاينل 2021-2022) — 47−21=26 → <strong>011010₂</strong> ✓ (موجود في الاختيارات).</li>
 </ul>
-<h3 id="4-3-الجبر-البولياني-وتصميم-الدوائر"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="it-basics:4-3-الجبر-البولياني-وتصميم-الدوائر" aria-label="تمت مذاكرة هذا القسم"></label> 4-3) الجبر البولياني وتصميم الدوائر</h3><p><strong>مثال أ — أوجد خرج الدائرة:</strong> دائرة فيها OR بين x وy ثم AND مع y → الخرج <strong>(x+y)·y</strong>. ومثال آخر: AND بين x وy ثم NOT مرتين → الخرج <strong>x·y</strong>.</p>
+<h3>4-3) الجبر البولياني وتصميم الدوائر</h3>
+<p><strong>مثال أ — أوجد خرج الدائرة:</strong> دائرة فيها OR بين x وy ثم AND مع y → الخرج <strong>(x+y)·y</strong>. ومثال آخر: AND بين x وy ثم NOT مرتين → الخرج <strong>x·y</strong>.</p>
 <p><strong>مثال ب — من جدول حقيقة إلى تعبير بولياني:</strong> جدول X Y Z → خرج 1 عند (0,0,1) و(1,0,0) و(1,1,0):
 التعبير: X&#39;Y&#39;Z + XY&#39;Z&#39; + XYZ&#39;. التبسيط: XY&#39;Z&#39; + XYZ&#39; = XZ&#39;(Y&#39;+Y) = XZ&#39; ← الناتج المبسّط: <strong>X&#39;Y&#39;Z + XZ&#39;</strong></p>
 <p><strong>مثال ج — تصميم دائرة من جدول حقيقة (المثال الكبير في المحاضرة):</strong></p>
@@ -1217,7 +1282,8 @@ A=1010، B=1011، C=1100، D=1101 → <strong>(1010101111001101)₂</strong></p>
 <li>الدائرة: بوابة OR تجمع x مع ناتج AND ثلاثي (x&#39;·y&#39;·z) — أو بصيغة x + y&#39;z: OR بين x وAND بين y&#39; وz.</li>
 </ul>
 <p><strong>مثال د — نصف الجامع (Half Adder):</strong> دائرة تجمع بتين: المجموع (Sum) = A⊕B (بوابة XOR)، والحمل (Carry) = A·B (بوابة AND).</p>
-<h3 id="4-4-حل-المشكلات-أمثلة-كاملة-خوارزمية-سودوكود"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="it-basics:4-4-حل-المشكلات-أمثلة-كاملة-خوارزمية-سودوكود" aria-label="تمت مذاكرة هذا القسم"></label> 4-4) حل المشكلات — أمثلة كاملة (خوارزمية + سودوكود)</h3><p><strong>مثال أ — عدد الطوابع:</strong> قاعدة: طابع لكل 5 ورقات أو كسر. الخوارزمية: 1) اقرأ عدد الورق Sheets. 2) اقسم Sheets ÷ 5. 3) قرّب الناتج لأعلى عدد صحيح → Stamps. 4) اطبع Stamps.</p>
+<h3>4-4) حل المشكلات — أمثلة كاملة (خوارزمية + سودوكود)</h3>
+<p><strong>مثال أ — عدد الطوابع:</strong> قاعدة: طابع لكل 5 ورقات أو كسر. الخوارزمية: 1) اقرأ عدد الورق Sheets. 2) اقسم Sheets ÷ 5. 3) قرّب الناتج لأعلى عدد صحيح → Stamps. 4) اطبع Stamps.</p>
 <p><strong>مثال ب — سرعة سيارة:</strong> تقطع 50 ميلاً في ساعتين. المعالجة: السرعة = المسافة ÷ الزمن = 50 ÷ 2 = <strong>25 ميل/ساعة</strong>.</p>
 <p><strong>مثال ج — اتجاه شوارع نيويورك:</strong> شوارع زوجية ← شرق (Eastbound)، فردية ← غرب (Westbound):</p>
 <pre><code>Get street
@@ -1298,7 +1364,8 @@ Base=2، Power=4، Product=Base=2، Counter=1. بينما Counter &lt; Power: Pr
 <li>حساب eˣ بالمتسلسلة: eˣ = 1 + x + x²/2! + x³/3! + x⁴/4! + …</li>
 <li>(من Lecture 8): مربع الأعداد من LOW إلى HIGH؛ مجموعها؛ الأعداد القابلة للقسمة على NUMBER؛ الأعداد الأولية بين LOW وHIGH؛ العد بخطوة STEP؛ جدول ضرب 6؛ جدول الضرب الكامل 1–12؛ ترتيب N قيمة تصاعدياً؛ حاصل ضرب 3 أعداد؛ عدّ حروف العلة (Vowels) في مجموعة حروف.</li>
 </ol>
-<h3 id="4-5-تتبّع-خوارزميات-Algorithm-Tracing-الأسئلة-اللي-بتتكرر-بالنص"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="it-basics:4-5-تتبّع-خوارزميات-Algorithm-Tracing-الأسئلة-اللي-بتتكرر-بالنص" aria-label="تمت مذاكرة هذا القسم"></label> 4-5) تتبّع خوارزميات (Algorithm Tracing) — الأسئلة اللي بتتكرر بالنص</h3><p><strong>1) a=3, b=4 — حلقة «اطبع a,b ثم زوّد a بـ 1 حتى a&gt;b»:</strong></p>
+<h3>4-5) تتبّع خوارزميات (Algorithm Tracing) — الأسئلة اللي بتتكرر بالنص</h3>
+<p><strong>1) a=3, b=4 — حلقة «اطبع a,b ثم زوّد a بـ 1 حتى a&gt;b»:</strong></p>
 <table>
 <thead>
 <tr>
@@ -1398,7 +1465,8 @@ Base=2، Power=4، Product=Base=2، Counter=1. بينما Counter &lt; Power: Pr
 </tr>
 </tbody></table>
 <p><strong>8) خوارزمية product=2; while(product&lt;=1000) product=2*product:</strong> بتعدّي الـ 1000: 2,4,...,512، بعدها 1024 &gt; 1000 فيقف، فـ product = <strong>1024</strong> مش 1000 — فعبارة «يصبح product=1000» <strong>خطأ</strong>.</p>
-<h3 id="4-6-لغة-C-مخرجات-أكواد-متكررة-من-فاينل-2022-2023-بنك-الفاينل"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="it-basics:4-6-لغة-C-مخرجات-أكواد-متكررة-من-فاينل-2022-2023-بنك-الفاينل" aria-label="تمت مذاكرة هذا القسم"></label> 4-6) لغة C — مخرجات أكواد متكررة (من فاينل 2022-2023 + بنك الفاينل)</h3><ol>
+<h3>4-6) لغة C — مخرجات أكواد متكررة (من فاينل 2022-2023 + بنك الفاينل)</h3>
+<ol>
 <li><strong>int x=20; x%=3; printf(&quot;%d&quot;,x);</strong> → 20%3 = <strong>2</strong>.</li>
 <li><strong>float x=23.456; printf(&quot;%.2f&quot;,x);</strong> → <strong>23.46</strong> (تقريب لرقمين عشريين).</li>
 <li><strong>int a=11; while(a&lt;20){printf(&quot;%d &quot;,a); a+=2;}</strong> → <strong>11 13 15 17 19</strong>.</li>
@@ -1427,10 +1495,57 @@ while (1) { putchar(c); c = getchar(); }
 <li><strong>معادلة for بـ while:</strong> <code>for (j = 0; j &lt; n; j++) {...}</code> تعادل <code>j = 0; while (j &lt; n) { ...; j++; }</code>. ومثال حسابي: إذا x=2 وy=10 فإن <code>for (j = x; j &lt;= 4*x*y; j += y/x)</code> تعادل <code>for (j = 2; j &lt;= 80; j += 5)</code>.</li>
 </ol>
 <hr>
-<h2 id="5-أسئلة-تدريبية-مع-إجاباتها-أهم-30-سؤالاً-متكرراً-أو-متوقعاً"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="it-basics:5-أسئلة-تدريبية-مع-إجاباتها-أهم-30-سؤالاً-متكرراً-أو-متوقعاً" aria-label="تمت مذاكرة هذا القسم"></label> 5) أسئلة تدريبية مع إجاباتها (أهم 30 سؤالاً متكرراً أو متوقعاً)</h2><blockquote>
+</details>
+</section>
+<script>window.LESSON_DATA = window.LESSON_DATA || {}; window.LESSON_DATA["4-أمثلة-محلولة-خطوة-بخطوة"] = {"title":"4) أمثلة محلولة خطوة بخطوة","goal":"مثال 1 — ثنائي → عشري: (10101)₂ = ؟","plain":"4-1) تحويلات أنظمة العد مثال 1 — ثنائي → عشري: (10101)₂ = ؟ (1×2⁴) + (0×2³) + (1×2²) + (0×2¹) + (1×2⁰) = 16 + 0 + 4 + 0 + 1 = (21)₁₀ مثال 2 — ثنائي كسري → عشري: (10100.101)₂ = ؟ الصحيح: (1×16)+(0×8)+(1×4)+(0×2)+(0×1) = 20. الكسر: (1×2⁻¹)+(0×2⁻²)+(1×2⁻³) = 0.5 + 0 + 0.125 = 0.625. الناتج: (20.625)₁₀ مثال 3 — عشري → ثنائي: (29)₁₀ = ؟ (اقسم على 2 وخذ البواقي من تحت لفوق) 29÷2=14 باقي 1 ← 14÷2=7 باقي 0 ← 7÷2=3 باقي 1 ← 3÷2=1 باقي 1 ← 1÷2=0 باقي 1 → (11101)₂ مثال 4 — عشري كسري → ثنائي: (29.625)₁₀ = ؟ الصحيح (29)₁₀ = (11101)₂. الكسر: 0.625×2=1.25 → Carry 1، باقي 0.25 ← 0.25×2=0.5 → Carry 0 ← 0.5×2=1.0 → Carry 1، باقي 0 (توقف). خذ الـ Carry من فوق لتحت: 101. الناتج: (11101.101)₂ مثال 5 — ثماني → عشري: (367)₈ = ؟ (7×8⁰)+(6×8¹)+(3×8²) = 7 + 48 + 192 = (247)₁₀ مثال 6 — عشري → ست عشري: (95)₁₀ = ؟ 95÷16=5 باقي 15 (F) ← 5÷16=0 باقي 5 → اقرأ من تحت لفوق: (5F)₁₆. والعكس: (5F)₁₆ = (15×1)+(5×16) = 15+80 = (95)₁₀ ✓ مثال 7 — عشري → ثماني: (247)₁₀ = ؟ 247÷8=30 باقي 7 ← 30÷8=3 باقي 6 ← 3÷8=0 باقي 3 → (367)₈ ✓ (يتطابق مع المثال 5) مثال 8 — ثماني → ثنائي (مختصر): (736)₈ = ؟ كل رقم ← 3 بت: 7=111، 3=011، 6=110 → (111011110)₂ مثال 9 — ثنائي → ثماني (مختصر): (1001110)₂ = ؟ قسّم من اليمين لمجموعات 3: (001)(001)(110) → 1 1 6 → (116)₈ مثال 10 — ست عشري → ثنائي (مختصر): (2F9A)₁₆ = ؟ كل رقم ← 4 بت: 2=0010، F=1111، 9=1001، A=1010 → (0010111110011010)₂ مثال 11 — ثنائي → ست عشري (مختصر): (10100110101111)₂ = ؟ قسّم من اليمين لمجموعات 4: (0010)(1001)(1010)(1111) → 2 9 A F → (29AF)₁₆ مثال 12 — ست عشري → ثماني (عبر الثنائي): (2F9A)₁₆ = ؟ إلى ثنائي: (0010111110011010)₂ ← أعد التجميع ثلاثات: (010)(111)(110)(011)(010) → 2 7 6 3 2 → (27632)₈ مثال 13 — من الشيت: (3315)₁₀ إلى ست عشري 3315÷16=207 باقي 3 ← 207÷16=12 باقي 15 (F) ← 12÷16=0 باقي 12 (C) → (CF3)₁₆. والكسر (3315.3)₁₀: 0.3×16=4.8 → Carry 4 ← 0.8×16=12.8 → Carry 12 (C) → (CF3.4C)₁₆ (تقريبي). مثال 14 — من الشيت: (234.14)₈ إلى عشري (4×8⁰)+(3×8¹)+(2×8²) + (1×8⁻¹)+(4×8⁻²) = 4+24+128 + 0.125+0.0625 = (156.1875)₁₀ مثال 15 — (4B3)₁₆ إلى عشري (3×16⁰)+(11×16¹)+(4×16²) = 3+176+1024 = (1203)₁₀ مثال 16 — (ABCD)₁₆ إلى ثنائي A=1010، B=1011، C=1100، D=1101 → (1010101111001101)₂ أمثلة إضافية من الشيتات والفاينلات: (110011)₂ = 32+16+0+0+2+1 = 51₁₀ (543)₁₀ إلى أساس 5: 543÷5=108 باقي 3، 108÷5=21 باقي 3، 21÷5=4 باقي 1، 4÷5=0 باقي 4 → 4133₅ (1564)₈ إلى ثنائي: 1=001، 5=101، 6=110، 4=100 → 1101110100₂ (101100101)₂ إلى ست عشري: 1 0110 0101 → 165₁₆ (A359)₁₆ إلى ثماني: للثنائي 1010001101011001₂، ثم ثلاثات: 001 010 001 101 011 001 → 121531₈ (231)₄ إلى عشري: 2×16 + 3×4 +","terms":["مثال 1 — ثنائي → عشري: (10101)₂ = ؟","(21)₁₀","مثال 2 — ثنائي كسري → عشري: (10100.101)₂ = ؟","(20.625)₁₀","مثال 3 — عشري → ثنائي: (29)₁₀ = ؟","(11101)₂","مثال 4 — عشري كسري → ثنائي: (29.625)₁₀ = ؟","(11101.101)₂"],"points":["4-1) تحويلات أنظمة العد مثال 1 — ثنائي → عشري: (10101)₂ = ؟","(1×2⁴) + (0×2³) + (1×2²) + (0×2¹) + (1×2⁰) = 16 + 0 + 4 + 0 + 1 = (21)₁₀ مثال 2 — ثنائي كسري → عشري: (10100.101)₂ = ؟","الصحيح: (1×16)+(0×8)+(1×4)+(0×2)+(0×1) = 20."],"mistake":"","minutes":25,"hasExample":false};
+window.LESSON_QUIZ = window.LESSON_QUIZ || {}; window.LESSON_QUIZ["4-أمثلة-محلولة-خطوة-بخطوة"] = [{"id":"q397","subject":"it-basics","subjectName":"أساسيات تكنولوجيا المعلومات","lessonId":"4-أمثلة-محلولة-خطوة-بخطوة","lessonTitle":"4) أمثلة محلولة خطوة بخطوة","type":"tf","q":"تعريف «01001₂ × 01011₂ (الميد + الفاينل + البنك)» هو: 1100011₂ (تظهر بصيغة 001100011) — صح أم خطأ؟","answer":true,"explanation":"صح — التعريف ده من الملاحظات فعلاً.","source":"table","sourceNote":"من جدول تعريفات في الملاحظات."},{"id":"q398","subject":"it-basics","subjectName":"أساسيات تكنولوجيا المعلومات","lessonId":"4-أمثلة-محلولة-خطوة-بخطوة","lessonTitle":"4) أمثلة محلولة خطوة بخطوة","type":"tf","q":"تعريف «01001₂ × 01011₂ (الميد + الفاينل + البنك)» هو: −1100₂ (−12) — صح أم خطأ؟","answer":false,"explanation":"خطأ — التعريف الصحيح لـ«01001₂ × 01011₂ (الميد + الفاينل + البنك)»: 1100011₂ (تظهر بصيغة 001100011)","source":"table","sourceNote":"من جدول تعريفات في الملاحظات (التعريف البديل ده تعريف مصطلح تاني)."}];</script>
+<section class="lesson" data-minutes="15">
+<h2 id="5-أسئلة-تدريبية-مع-إجاباتها-أهم-30-سؤالاً-متكرراً-أو-متوقعاً"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="it-basics:5-أسئلة-تدريبية-مع-إجاباتها-أهم-30-سؤالاً-متكرراً-أو-متوقعاً" aria-label="تمت مذاكرة هذا الدرس"></label> 5) أسئلة تدريبية مع إجاباتها (أهم 30 سؤالاً متكرراً أو متوقعاً)
+<span class="lesson-meta">⏱ ~15 دقيقة • 🧪 29 سؤال • 🧩 4 فكرة حل</span></h2>
+<div class="lesson-goal"><strong>🎯 الهدف في سطر:</strong> الترتيب حسب عدد مرات الظهور في الملفات.</div>
+<div class="lesson-block"><h3>💡 الفكرة ببساطة</h3><p>الترتيب حسب عدد مرات الظهور في الملفات.</p></div>
+
+
+<div class="lesson-solve" id="solve-5-أسئلة-تدريبية-مع-إجاباتها-أهم-30-سؤالاً-متكرراً-أو-متوقعاً"><h3>🧩 طريقة حل أسئلة الدرس</h3>
+<p class="muted">مش الإجابة بس — دي الأفكار اللي ممكن ييجي بيها السؤال، وخطوات حل كل فكرة، مع مثال محلول كامل لكل فكرة.</p>
+<div class="pattern"><h4>أفكار مسائل: أنظمة العد والتحويلات <span class="skill-badge">✓ من الملاحظات</span></h4>
+<ol><li>اقرأ المسألة وحدّد المعطى (الأرقام والوحدات) والمطلوب بالظبط</li><li>اختار القانون المناسب من الأمثلة المحلولة في الدرس (كل مسألة تحت ليها قانونها)</li><li>عوّض بالأرقام خطوة بخطوة — متقفزش خطوة</li><li>تحقق من الناتج: الوحدة صح؟ والرقم منطقي؟ وقارنه بإجابة المسألة</li></ol>
+<details><summary>المثال المحلول الكامل</summary><div>1. **المكافئ الثنائي للعدد العشري 10؟** — (1010)₂. (10 = 8+2)
+
+2. **المكافئ الثماني لـ 1100101.001010₂؟** — (145.12)₈. (قسّم كل 3 بتات من العلامة: 001 100 101 . 001 010)</div></details></div><div class="pattern"><h4>أفكار مسائل: الجبر البولياني والدوائر المنطقية <span class="skill-badge">✓ من الملاحظات</span></h4>
+<ol><li>اقرأ المسألة وحدّد المعطى (الأرقام والوحدات) والمطلوب بالظبط</li><li>اختار القانون المناسب من الأمثلة المحلولة في الدرس (كل مسألة تحت ليها قانونها)</li><li>عوّض بالأرقام خطوة بخطوة — متقفزش خطوة</li><li>تحقق من الناتج: الوحدة صح؟ والرقم منطقي؟ وقارنه بإجابة المسألة</li></ol>
+<details><summary>المثال المحلول الكامل</summary><div>16. **كم عدد تركيبات الإدخال الممكنة لبوابة ذات n مدخل؟** — 2ⁿ. (لبوابة 3 مداخل = 8، ولدائرة 4 مداخل = 16 صفاً في جدول الحقيقة)
+
+17. **حسب قوانين بول: A + 1 = ؟** — 1. **و A(A+B) = ؟** — A. **و (A+B)(A'B') = ؟** — 0.</div></details></div><div class="pattern"><h4>أفكار مسائل: الخوارزميات والمخططات الانسيابية <span class="skill-badge">✓ من الملاحظات</span></h4>
+<ol><li>اقرأ المسألة وحدّد المعطى (الأرقام والوحدات) والمطلوب بالظبط</li><li>اختار القانون المناسب من الأمثلة المحلولة في الدرس (كل مسألة تحت ليها قانونها)</li><li>عوّض بالأرقام خطوة بخطوة — متقفزش خطوة</li><li>تحقق من الناتج: الوحدة صح؟ والرقم منطقي؟ وقارنه بإجابة المسألة</li></ol>
+<details><summary>المثال المحلول الكامل</summary><div>23. **متوازي الأضلاع في المخطط يمثل...؟** — عملية إدخال/إخراج (Input/Output). **والمستطيل؟** — معالجة (Process). **والمعيّن؟** — قرار/مقارنة (Decision). **والسداسي؟** — حلقة (Loop). **والبيضاوي؟** — بداية/نهاية (Start/Stop).
+
+24. **المخطط الانسيابي Flowchart هو...؟** — رسم يوضح تسلسل عمليات البرنامج (Diagram that depicts the flow of a program).</div></details></div><div class="pattern"><h4>أفكار مسائل: الهاردوير ونظم التشغيل والبرمجيات <span class="skill-badge">✓ من الملاحظات</span></h4>
+<ol><li>اقرأ المسألة وحدّد المعطى (الأرقام والوحدات) والمطلوب بالظبط</li><li>اختار القانون المناسب من الأمثلة المحلولة في الدرس (كل مسألة تحت ليها قانونها)</li><li>عوّض بالأرقام خطوة بخطوة — متقفزش خطوة</li><li>تحقق من الناتج: الوحدة صح؟ والرقم منطقي؟ وقارنه بإجابة المسألة</li></ol>
+<details><summary>المثال المحلول الكامل</summary><div>28. **المعالج Processor يُسمى أيضاً...؟** — وحدة المعالجة المركزية CPU — **وهو «مخ» الكمبيوتر**. **وإغلاق الكمبيوتر يمسح البيانات من...؟** — RAM. **ومنطقة التخزين المؤقتة عالية السرعة اللي بتحفظ التعليمات والبيانات؟** — الـ Register (أو RAM حسب صياغة السؤال — الـ Register داخل المعالج، والـ RAM ذاكرة مؤقتة).
+
+29. **نظام التشغيل Operating System هو...؟** — مجموعة برامج تنسّق كل أنشطة أجهزة الكمبيوتر وتسمح بتشغيل البرمجيات التطبيقية. **وما الفرق بين البرمجيات مفتوحة المصدر ومغلقة المصدر؟** — مفتوح المصدر: المستخدم له حق تعديل الكود المصدري (مثل Linux)؛ مغلق المصدر: لا.</div></details></div></div>
+<div class="lesson-quiz"><h3>🧪 اختبر نفسك فوراً</h3>
+<div class="mini-quiz-slot" data-lesson="5-أسئلة-تدريبية-مع-إجاباتها-أهم-30-سؤالاً-متكرراً-أو-متوقعاً"></div>
+<button type="button" data-next-q class="ask-abd">سؤال تاني ↻</button>
+<a href="../quiz.html?subject=it-basics&lesson=5-أسئلة-تدريبية-مع-إجاباتها-أهم-30-سؤالاً-متكرراً-أو-متوقعاً">كل أسئلة الدرس ←</a></div>
+<div class="teacher" data-lesson="5-أسئلة-تدريبية-مع-إجاباتها-أهم-30-سؤالاً-متكرراً-أو-متوقعاً" data-subject-name="أساسيات تكنولوجيا المعلومات">
+<h3>👨‍🏫 المعلم <span class="teacher-note">مساعد قواعد من نص الدرس نفسه — مش AI حي ولا بيتصل بسيرفر</span></h3>
+<div class="teacher-btns">
+<button type="button" data-mode="simple">اشرح ببساطة</button>
+<button type="button" data-mode="example">اشرح بمثال</button>
+<button type="button" data-mode="quiz">اختبرني</button>
+<button type="button" data-mode="summary">لخّص في 5 دقائق</button>
+<button type="button" data-mode="howto">قولي أذاكر ده إزاي</button>
+</div>
+<div class="teacher-out"></div>
+<button type="button" class="ask-abd">💬 اسأل عبد — انسخ سؤال جاهز</button> <span class="copy-ok"></span>
+</div>
+<details class="full-lesson"><summary>📖 اقرأ الدرس كاملاً</summary><blockquote>
 <p>الترتيب حسب عدد مرات الظهور في الملفات. جرّب تحلّ بنفسك قبل ما تبص على الإجابة.</p>
 </blockquote>
-<h3 id="أنظمة-العد-والتحويلات"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="it-basics:أنظمة-العد-والتحويلات" aria-label="تمت مذاكرة هذا القسم"></label> أنظمة العد والتحويلات</h3><ol>
+<h3>أنظمة العد والتحويلات</h3>
+<ol>
 <li><strong>المكافئ الثنائي للعدد العشري 10؟</strong> — (1010)₂. (10 = 8+2)</li>
 <li><strong>المكافئ الثماني لـ 1100101.001010₂؟</strong> — (145.12)₈. (قسّم كل 3 بتات من العلامة: 001 100 101 . 001 010)</li>
 <li><strong>التمثيل السداسي عشري لـ 1110₂؟</strong> — E. (1110₂ = 14₁₀ = E₁₆)</li>
@@ -1447,7 +1562,8 @@ while (1) { putchar(c); c = getchar(); }
 <li><strong>(1E.53)₁₆ = (...)₈؟</strong> — (36.246)₈.</li>
 <li><strong>(651.124)₈ = (...)₁₆؟</strong> — (1A9.2A)₁₆.</li>
 </ol>
-<h3 id="الجبر-البولياني-والدوائر-المنطقية"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="it-basics:الجبر-البولياني-والدوائر-المنطقية" aria-label="تمت مذاكرة هذا القسم"></label> الجبر البولياني والدوائر المنطقية</h3><ol start="16">
+<h3>الجبر البولياني والدوائر المنطقية</h3>
+<ol start="16">
 <li><strong>كم عدد تركيبات الإدخال الممكنة لبوابة ذات n مدخل؟</strong> — 2ⁿ. (لبوابة 3 مداخل = 8، ولدائرة 4 مداخل = 16 صفاً في جدول الحقيقة)</li>
 <li><strong>حسب قوانين بول: A + 1 = ؟</strong> — 1. <strong>و A(A+B) = ؟</strong> — A. <strong>و (A+B)(A&#39;B&#39;) = ؟</strong> — 0.</li>
 <li><strong>نظرية دي مورغان De Morgan:</strong> — (AB)&#39; = A&#39; + B&#39; ، و (A+B)&#39; = A&#39;·B&#39;.</li>
@@ -1456,19 +1572,22 @@ while (1) { putchar(c); c = getchar(); }
 <li><strong>ماذا يحدد خرج الدائرة التوافقية (Combinational circuit)؟</strong> — قيم المدخلات فقط (من غير حالة/ذاكرة).</li>
 <li><strong>كم بوابة AND و OR يلزم لتحقيق Y = CD + EF + G؟</strong> — بوابتا AND وبوابتا OR (بفرض بوابات بمدخلين).</li>
 </ol>
-<h3 id="الخوارزميات-والمخططات-الانسيابية"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="it-basics:الخوارزميات-والمخططات-الانسيابية" aria-label="تمت مذاكرة هذا القسم"></label> الخوارزميات والمخططات الانسيابية</h3><ol start="23">
+<h3>الخوارزميات والمخططات الانسيابية</h3>
+<ol start="23">
 <li><strong>متوازي الأضلاع في المخطط يمثل...؟</strong> — عملية إدخال/إخراج (Input/Output). <strong>والمستطيل؟</strong> — معالجة (Process). <strong>والمعيّن؟</strong> — قرار/مقارنة (Decision). <strong>والسداسي؟</strong> — حلقة (Loop). <strong>والبيضاوي؟</strong> — بداية/نهاية (Start/Stop).</li>
 <li><strong>المخطط الانسيابي Flowchart هو...؟</strong> — رسم يوضح تسلسل عمليات البرنامج (Diagram that depicts the flow of a program).</li>
 <li><strong>لما تُكتب الخوارزمية بلغة برمجة تصبح...؟</strong> — برنامجاً (Program). <strong>وأي خوارزمية هي برنامج؟</strong> — <strong>خطأ (False)</strong> — مش كل خوارزمية برنامج.</li>
 <li><strong>مخرجات الخوارزمية a=3, b=4 مع حلقة «اطبع a,b ثم زوّد a بمقدار 1 حتى a&gt;b»؟</strong> — تطبع «3 4» ثم «4 4». (النسخة بـ +2: تطبع «3 4» بس، لأن a=5 &gt; 4 بعد أول طباعة)</li>
 <li><strong>خوارزمية تقرأ 5 أرقام وتجمعها وتطبع المجموع — ماذا تفعل؟</strong> — تقرأ 5 أرقام وتطبع مجموعها (ولو قسّمت على 5 وطبعت المتوسط يبقى بتحسب المتوسط).</li>
 </ol>
-<h3 id="الهاردوير-ونظم-التشغيل-والبرمجيات"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="it-basics:الهاردوير-ونظم-التشغيل-والبرمجيات" aria-label="تمت مذاكرة هذا القسم"></label> الهاردوير ونظم التشغيل والبرمجيات</h3><ol start="28">
+<h3>الهاردوير ونظم التشغيل والبرمجيات</h3>
+<ol start="28">
 <li><strong>المعالج Processor يُسمى أيضاً...؟</strong> — وحدة المعالجة المركزية CPU — <strong>وهو «مخ» الكمبيوتر</strong>. <strong>وإغلاق الكمبيوتر يمسح البيانات من...؟</strong> — RAM. <strong>ومنطقة التخزين المؤقتة عالية السرعة اللي بتحفظ التعليمات والبيانات؟</strong> — الـ Register (أو RAM حسب صياغة السؤال — الـ Register داخل المعالج، والـ RAM ذاكرة مؤقتة).</li>
 <li><strong>نظام التشغيل Operating System هو...؟</strong> — مجموعة برامج تنسّق كل أنشطة أجهزة الكمبيوتر وتسمح بتشغيل البرمجيات التطبيقية. <strong>وما الفرق بين البرمجيات مفتوحة المصدر ومغلقة المصدر؟</strong> — مفتوح المصدر: المستخدم له حق تعديل الكود المصدري (مثل Linux)؛ مغلق المصدر: لا.</li>
 <li><strong>دورة جلب التعليمات (Instruction fetch cycle) ترتيبها؟</strong> — Fetch → Decode → Execute → Store. <strong>وآخر مرحلة في دورة حياة تطوير البرمجيات SDLC؟</strong> — Documentation (التوثيق).</li>
 </ol>
-<h3 id="أسئلة-فخ-متكررة-صح-خطأ"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="it-basics:أسئلة-فخ-متكررة-صح-خطأ" aria-label="تمت مذاكرة هذا القسم"></label> أسئلة «فخ» متكررة (صح/خطأ)</h3><ul>
+<h3>أسئلة «فخ» متكررة (صح/خطأ)</h3>
+<ul>
 <li><strong>الكمبيوتر يتعرف على 3 حالات (تشغيل/إيقاف/وسيطة)؟</strong> — خطأ (حالتان فقط: 0 و 1).</li>
 <li><strong>«Cracks are nonethical»؟</strong> — صح (True).</li>
 <li><strong>«ASCII = American Standard Code for Internet Interchange»؟</strong> — خطأ (الصح: <strong>Information</strong> Interchange).</li>
@@ -1480,7 +1599,8 @@ while (1) { putchar(c); c = getchar(); }
 <li><strong>«Flash memory ذاكرة غير متطايرة يمكن مسحها إلكترونياً وإعادة الكتابة عليها»؟</strong> — صح (True).</li>
 <li><strong>«Access time هو الوقت اللي يستغرقه المعالج لقراءة البيانات من الذاكرة»؟</strong> — صح (True).</li>
 </ul>
-<h3 id="أسئلة-MCQ-سريعة-من-التلخيص-ذاكرة-وتخزين-ونظام-تشغيل"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="it-basics:أسئلة-MCQ-سريعة-من-التلخيص-ذاكرة-وتخزين-ونظام-تشغيل" aria-label="تمت مذاكرة هذا القسم"></label> أسئلة MCQ سريعة من التلخيص (ذاكرة وتخزين ونظام تشغيل)</h3><ol>
+<h3>أسئلة MCQ سريعة من التلخيص (ذاكرة وتخزين ونظام تشغيل)</h3>
+<ol>
 <li>الذاكرة اللي بتنسى كل حاجة عند قفل الكهرباء = <strong>Volatile</strong>.</li>
 <li>RAM = <strong>Random Access Memory</strong>. 3. 1 Byte = <strong>8 Bits</strong>. 4. اللي بيشير للذاكرة في جهازك = <strong>RAM</strong>.</li>
 <li>1 Megabyte ≈ <strong>1 Million bytes</strong>. 6. المستند اللي بتشتغل عليه بيتخزن مؤقتاً في الـ <strong>RAM</strong>.</li>
@@ -1500,7 +1620,50 @@ while (1) { putchar(c); c = getchar(); }
 <li>اللي مش صحيح عن الـ RAM = <strong>«الـ RAM هي نفس تخزين الـ Hard Disk»</strong>.</li>
 </ol>
 <hr>
-<h2 id="6-أنماط-الامتحانات-المواضيع-الأكثر-تكراراً-في-الميد-والفاينل"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="it-basics:6-أنماط-الامتحانات-المواضيع-الأكثر-تكراراً-في-الميد-والفاينل" aria-label="تمت مذاكرة هذا القسم"></label> 6) أنماط الامتحانات: المواضيع الأكثر تكراراً في الميد والفاينل</h2><h3 id="6-1-صيغ-الأسئلة-وتوزيع-الدرجات"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="it-basics:6-1-صيغ-الأسئلة-وتوزيع-الدرجات" aria-label="تمت مذاكرة هذا القسم"></label> 6-1) صيغ الأسئلة وتوزيع الدرجات</h3><table>
+</details>
+</section>
+<script>window.LESSON_DATA = window.LESSON_DATA || {}; window.LESSON_DATA["5-أسئلة-تدريبية-مع-إجاباتها-أهم-30-سؤالاً-متكرراً-أو-متوقعاً"] = {"title":"5) أسئلة تدريبية مع إجاباتها (أهم 30 سؤالاً متكرراً أو متوقعاً)","goal":"الترتيب حسب عدد مرات الظهور في الملفات.","plain":"الترتيب حسب عدد مرات الظهور في الملفات. جرّب تحلّ بنفسك قبل ما تبص على الإجابة. أنظمة العد والتحويلات المكافئ الثنائي للعدد العشري 10؟ — (1010)₂. (10 = 8+2) المكافئ الثماني لـ 1100101.001010₂؟ — (145.12)₈. (قسّم كل 3 بتات من العلامة: 001 100 101 . 001 010) التمثيل السداسي عشري لـ 1110₂؟ — E. (1110₂ = 14₁₀ = E₁₆) حوّل 10101₂ إلى عشري؟ — 21. (16+4+1) المكافئ العشري لـ (0.101)₂؟ — 0.625. (0.5 + 0.125) أي مما يلي ليس عدداً ثنائياً؟ — أي عدد فيه رقم غير 0/1، مثل 11E أو (124)₂. أي مما يلي ليس عدداً عشرياً؟ — 99.9A (حرف A سداسي عشري مش عشري). بعد العد 0, 1, 10, 11 يأتي العدد الثنائي...؟ — 100. المكمّل الثنائي (2's complement) لـ 1000؟ — 1000. (المكمّل الأحادي 0111 + 1 = 1000) المكمّل الثنائي لـ 0101 (4 بت)؟ — 1011. في تمثيل المكمّل الثنائي، العدد 11100101 يمثل العدد العشري...؟ — -27. (أول بت 1 يعني سالب: اقلب البتات 00011010 + 1 = 00011011 = 27) ناتج ضرب (543)₁₆ × (F0A)₁₆؟ — 4F219E. المكافئ الثماني لـ (1101.1)₁₆؟ — (15.04)₈. (1101.0001₂ ← قسّم ثلاثات: 001 101 . 000 100) (1E.53)₁₆ = (...)₈؟ — (36.246)₈. (651.124)₈ = (...)₁₆؟ — (1A9.2A)₁₆. الجبر البولياني والدوائر المنطقية كم عدد تركيبات الإدخال الممكنة لبوابة ذات n مدخل؟ — 2ⁿ. (لبوابة 3 مداخل = 8، ولدائرة 4 مداخل = 16 صفاً في جدول الحقيقة) حسب قوانين بول: A + 1 = ؟ — 1. و A(A+B) = ؟ — A. و (A+B)(A'B') = ؟ — 0. نظرية دي مورغان De Morgan: — (AB)' = A' + B' ، و (A+B)' = A'·B'. بوابات XOR تُبنى من أي بوابات أخرى؟ — AND و OR و NOT معاً. والتعبير المنطقي لـ XOR هو X = AB' + A'B. خرج بوابة NOR يكون مرتفعاً (1) إذا كان المدخلان...؟ — 00 فقط. ماذا يحدد خرج الدائرة التوافقية (Combinational circuit)؟ — قيم المدخلات فقط (من غير حالة/ذاكرة). كم بوابة AND و OR يلزم لتحقيق Y = CD + EF + G؟ — بوابتا AND وبوابتا OR (بفرض بوابات بمدخلين). الخوارزميات والمخططات الانسيابية متوازي الأضلاع في المخطط يمثل...؟ — عملية إدخال/إخراج (Input/Output). والمستطيل؟ — معالجة (Process). والمعيّن؟ — قرار/مقارنة (Decision). والسداسي؟ — حلقة (Loop). والبيضاوي؟ — بداية/نهاية (Start/Stop). المخطط الانسيابي Flowchart هو...؟ — رسم يوضح تسلسل عمليات البرنامج (Diagram that depicts the flow of a program). لما تُكتب الخوارزمية بلغة برمجة تصبح...؟ — برنامجاً (Program). وأي خوارزمية هي برنامج؟ — خطأ (False) — مش كل خوارزمية برنامج. مخرجات الخوارزمية a=3, b=4 مع حلقة «اطبع a,b ثم زوّد a بمقدار 1 حتى a>b»؟ — تطبع «3 4» ثم «4 4». (النسخة بـ +2: تطبع «3 4» بس، لأن a=5 > 4 بعد أول طباعة) خوارزمية تقرأ 5 أرقام وتجمعها وتطبع المجموع — ماذا تفعل؟ — تقرأ 5 أرقام وتطبع مجموعها (ولو قسّمت على 5 وطبعت المتوسط يبقى بتحسب المتوسط). الهاردوير ونظم التشغيل والبرمجيات المعالج P","terms":["المكافئ الثنائي للعدد العشري 10؟","المكافئ الثماني لـ 1100101.001010₂؟","التمثيل السداسي عشري لـ 1110₂؟","حوّل 10101₂ إلى عشري؟","المكافئ العشري لـ (0.101)₂؟","أي مما يلي ليس عدداً ثنائياً؟","أي مما يلي ليس عدداً عشرياً؟","بعد العد 0, 1, 10, 11 يأتي العدد الثنائي...؟"],"points":["الترتيب حسب عدد مرات الظهور في الملفات.","جرّب تحلّ بنفسك قبل ما تبص على الإجابة.","أنظمة العد والتحويلات المكافئ الثنائي للعدد العشري 10؟"],"mistake":"","minutes":15,"hasExample":false};
+window.LESSON_QUIZ = window.LESSON_QUIZ || {}; window.LESSON_QUIZ["5-أسئلة-تدريبية-مع-إجاباتها-أهم-30-سؤالاً-متكرراً-أو-متوقعاً"] = [{"id":"q399","subject":"it-basics","subjectName":"أساسيات تكنولوجيا المعلومات","lessonId":"5-أسئلة-تدريبية-مع-إجاباتها-أهم-30-سؤالاً-متكرراً-أو-متوقعاً","lessonTitle":"5) أسئلة تدريبية مع إجاباتها (أهم 30 سؤالاً متكرراً أو متوقعاً)","type":"tf","q":"المكافئ الثنائي للعدد العشري 10؟ — الإجابة: — (1010)₂. (10 = 8+2) — صح أم خطأ؟","answer":true,"explanation":"صح — الحل من الملاحظات: — (1010)₂. (10 = 8+2)","source":"notes","sourceNote":"من مسألة تدريبية بإجابتها في الملاحظات."},{"id":"q400","subject":"it-basics","subjectName":"أساسيات تكنولوجيا المعلومات","lessonId":"5-أسئلة-تدريبية-مع-إجاباتها-أهم-30-سؤالاً-متكرراً-أو-متوقعاً","lessonTitle":"5) أسئلة تدريبية مع إجاباتها (أهم 30 سؤالاً متكرراً أو متوقعاً)","type":"tf","q":"المكافئ الثماني لـ 1100101.001010₂؟ — الإجابة: — (145.12)₈. (قسّم كل 3 بتات من العلامة: 001 100 101 . 001 010) — صح أم خطأ؟","answer":true,"explanation":"صح — الحل من الملاحظات: — (145.12)₈. (قسّم كل 3 بتات من العلامة: 001 100 101 . 001 010)","source":"notes","sourceNote":"من مسألة تدريبية بإجابتها في الملاحظات."},{"id":"q401","subject":"it-basics","subjectName":"أساسيات تكنولوجيا المعلومات","lessonId":"5-أسئلة-تدريبية-مع-إجاباتها-أهم-30-سؤالاً-متكرراً-أو-متوقعاً","lessonTitle":"5) أسئلة تدريبية مع إجاباتها (أهم 30 سؤالاً متكرراً أو متوقعاً)","type":"tf","q":"التمثيل السداسي عشري لـ 1110₂؟ — الإجابة: — E. (1110₂ = 14₁₀ = E₁₆) — صح أم خطأ؟","answer":true,"explanation":"صح — الحل من الملاحظات: — E. (1110₂ = 14₁₀ = E₁₆)","source":"notes","sourceNote":"من مسألة تدريبية بإجابتها في الملاحظات."},{"id":"q402","subject":"it-basics","subjectName":"أساسيات تكنولوجيا المعلومات","lessonId":"5-أسئلة-تدريبية-مع-إجاباتها-أهم-30-سؤالاً-متكرراً-أو-متوقعاً","lessonTitle":"5) أسئلة تدريبية مع إجاباتها (أهم 30 سؤالاً متكرراً أو متوقعاً)","type":"tf","q":"حوّل 10101₂ إلى عشري؟ — الإجابة: — 21. (16+4+1) — صح أم خطأ؟","answer":true,"explanation":"صح — الحل من الملاحظات: — 21. (16+4+1)","source":"notes","sourceNote":"من مسألة تدريبية بإجابتها في الملاحظات."},{"id":"q403","subject":"it-basics","subjectName":"أساسيات تكنولوجيا المعلومات","lessonId":"5-أسئلة-تدريبية-مع-إجاباتها-أهم-30-سؤالاً-متكرراً-أو-متوقعاً","lessonTitle":"5) أسئلة تدريبية مع إجاباتها (أهم 30 سؤالاً متكرراً أو متوقعاً)","type":"tf","q":"المكافئ العشري لـ (0.101)₂؟ — الإجابة: — 0.625. (0.5 + 0.125) — صح أم خطأ؟","answer":true,"explanation":"صح — الحل من الملاحظات: — 0.625. (0.5 + 0.125)","source":"notes","sourceNote":"من مسألة تدريبية بإجابتها في الملاحظات."},{"id":"q404","subject":"it-basics","subjectName":"أساسيات تكنولوجيا المعلومات","lessonId":"5-أسئلة-تدريبية-مع-إجاباتها-أهم-30-سؤالاً-متكرراً-أو-متوقعاً","lessonTitle":"5) أسئلة تدريبية مع إجاباتها (أهم 30 سؤالاً متكرراً أو متوقعاً)","type":"tf","q":"أي مما يلي ليس عدداً ثنائياً؟ — الإجابة: — أي عدد فيه رقم غير 0/1، مثل 11E أو (124)₂ — صح أم خطأ؟","answer":true,"explanation":"صح — الحل من الملاحظات: — أي عدد فيه رقم غير 0/1، مثل 11E أو (124)₂","source":"notes","sourceNote":"من مسألة تدريبية بإجابتها في الملاحظات."},{"id":"q405","subject":"it-basics","subjectName":"أساسيات تكنولوجيا المعلومات","lessonId":"5-أسئلة-تدريبية-مع-إجاباتها-أهم-30-سؤالاً-متكرراً-أو-متوقعاً","lessonTitle":"5) أسئلة تدريبية مع إجاباتها (أهم 30 سؤالاً متكرراً أو متوقعاً)","type":"tf","q":"أي مما يلي ليس عدداً عشرياً؟ — الإجابة: — 99.9A (حرف A سداسي عشري مش عشري) — صح أم خطأ؟","answer":true,"explanation":"صح — الحل من الملاحظات: — 99.9A (حرف A سداسي عشري مش عشري)","source":"notes","sourceNote":"من مسألة تدريبية بإجابتها في الملاحظات."},{"id":"q406","subject":"it-basics","subjectName":"أساسيات تكنولوجيا المعلومات","lessonId":"5-أسئلة-تدريبية-مع-إجاباتها-أهم-30-سؤالاً-متكرراً-أو-متوقعاً","lessonTitle":"5) أسئلة تدريبية مع إجاباتها (أهم 30 سؤالاً متكرراً أو متوقعاً)","type":"tf","q":"بعد العد 0, 1, 10, 11 يأتي العدد الثنائي...؟ — الإجابة: — 100 — صح أم خطأ؟","answer":true,"explanation":"صح — الحل من الملاحظات: — 100","source":"notes","sourceNote":"من مسألة تدريبية بإجابتها في الملاحظات."},{"id":"q407","subject":"it-basics","subjectName":"أساسيات تكنولوجيا المعلومات","lessonId":"5-أسئلة-تدريبية-مع-إجاباتها-أهم-30-سؤالاً-متكرراً-أو-متوقعاً","lessonTitle":"5) أسئلة تدريبية مع إجاباتها (أهم 30 سؤالاً متكرراً أو متوقعاً)","type":"tf","q":"المكمّل الثنائي (2's complement) لـ 1000؟ — الإجابة: — 1000. (المكمّل الأحادي 0111 + 1 = 1000) — صح أم خطأ؟","answer":true,"explanation":"صح — الحل من الملاحظات: — 1000. (المكمّل الأحادي 0111 + 1 = 1000)","source":"notes","sourceNote":"من مسألة تدريبية بإجابتها في الملاحظات."},{"id":"q408","subject":"it-basics","subjectName":"أساسيات تكنولوجيا المعلومات","lessonId":"5-أسئلة-تدريبية-مع-إجاباتها-أهم-30-سؤالاً-متكرراً-أو-متوقعاً","lessonTitle":"5) أسئلة تدريبية مع إجاباتها (أهم 30 سؤالاً متكرراً أو متوقعاً)","type":"tf","q":"المكمّل الثنائي لـ 0101 (4 بت)؟ — الإجابة: — 1011 — صح أم خطأ؟","answer":true,"explanation":"صح — الحل من الملاحظات: — 1011","source":"notes","sourceNote":"من مسألة تدريبية بإجابتها في الملاحظات."},{"id":"q409","subject":"it-basics","subjectName":"أساسيات تكنولوجيا المعلومات","lessonId":"5-أسئلة-تدريبية-مع-إجاباتها-أهم-30-سؤالاً-متكرراً-أو-متوقعاً","lessonTitle":"5) أسئلة تدريبية مع إجاباتها (أهم 30 سؤالاً متكرراً أو متوقعاً)","type":"tf","q":"في تمثيل المكمّل الثنائي، العدد 11100101 يمثل العدد العشري...؟ — الإجابة: — **-27**. (أول بت 1 يعني سالب: اقلب البتات 00011010 + 1 = 00011011 = 27) — صح أم خطأ؟","answer":true,"explanation":"صح — الحل من الملاحظات: — **-27**. (أول بت 1 يعني سالب: اقلب البتات 00011010 + 1 = 00011011 = 27)","source":"notes","sourceNote":"من مسألة تدريبية بإجابتها في الملاحظات."},{"id":"q410","subject":"it-basics","subjectName":"أساسيات تكنولوجيا المعلومات","lessonId":"5-أسئلة-تدريبية-مع-إجاباتها-أهم-30-سؤالاً-متكرراً-أو-متوقعاً","lessonTitle":"5) أسئلة تدريبية مع إجاباتها (أهم 30 سؤالاً متكرراً أو متوقعاً)","type":"tf","q":"ناتج ضرب (543)₁₆ × (F0A)₁₆؟ — الإجابة: — 4F219E — صح أم خطأ؟","answer":true,"explanation":"صح — الحل من الملاحظات: — 4F219E","source":"notes","sourceNote":"من مسألة تدريبية بإجابتها في الملاحظات."},{"id":"q411","subject":"it-basics","subjectName":"أساسيات تكنولوجيا المعلومات","lessonId":"5-أسئلة-تدريبية-مع-إجاباتها-أهم-30-سؤالاً-متكرراً-أو-متوقعاً","lessonTitle":"5) أسئلة تدريبية مع إجاباتها (أهم 30 سؤالاً متكرراً أو متوقعاً)","type":"tf","q":"المكافئ الثماني لـ (1101.1)₁₆؟ — الإجابة: — (15.04)₈. (1101.0001₂ ← قسّم ثلاثات: 001 101 . 000 100) — صح أم خطأ؟","answer":true,"explanation":"صح — الحل من الملاحظات: — (15.04)₈. (1101.0001₂ ← قسّم ثلاثات: 001 101 . 000 100)","source":"notes","sourceNote":"من مسألة تدريبية بإجابتها في الملاحظات."},{"id":"q412","subject":"it-basics","subjectName":"أساسيات تكنولوجيا المعلومات","lessonId":"5-أسئلة-تدريبية-مع-إجاباتها-أهم-30-سؤالاً-متكرراً-أو-متوقعاً","lessonTitle":"5) أسئلة تدريبية مع إجاباتها (أهم 30 سؤالاً متكرراً أو متوقعاً)","type":"tf","q":"(1E.53)₁₆ = (...)₈؟ — الإجابة: — (36.246)₈ — صح أم خطأ؟","answer":true,"explanation":"صح — الحل من الملاحظات: — (36.246)₈","source":"notes","sourceNote":"من مسألة تدريبية بإجابتها في الملاحظات."},{"id":"q413","subject":"it-basics","subjectName":"أساسيات تكنولوجيا المعلومات","lessonId":"5-أسئلة-تدريبية-مع-إجاباتها-أهم-30-سؤالاً-متكرراً-أو-متوقعاً","lessonTitle":"5) أسئلة تدريبية مع إجاباتها (أهم 30 سؤالاً متكرراً أو متوقعاً)","type":"tf","q":"(651.124)₈ = (...)₁₆؟ — الإجابة: — (1A9.2A)₁₆ — صح أم خطأ؟","answer":true,"explanation":"صح — الحل من الملاحظات: — (1A9.2A)₁₆","source":"notes","sourceNote":"من مسألة تدريبية بإجابتها في الملاحظات."},{"id":"q414","subject":"it-basics","subjectName":"أساسيات تكنولوجيا المعلومات","lessonId":"5-أسئلة-تدريبية-مع-إجاباتها-أهم-30-سؤالاً-متكرراً-أو-متوقعاً","lessonTitle":"5) أسئلة تدريبية مع إجاباتها (أهم 30 سؤالاً متكرراً أو متوقعاً)","type":"tf","q":"كم عدد تركيبات الإدخال الممكنة لبوابة ذات n مدخل؟ — الإجابة: — 2ⁿ. (لبوابة 3 مداخل = 8، ولدائرة 4 مداخل = 16 صفاً في جدول الحقيقة) — صح أم خطأ؟","answer":true,"explanation":"صح — الحل من الملاحظات: — 2ⁿ. (لبوابة 3 مداخل = 8، ولدائرة 4 مداخل = 16 صفاً في جدول الحقيقة)","source":"notes","sourceNote":"من مسألة تدريبية بإجابتها في الملاحظات."},{"id":"q415","subject":"it-basics","subjectName":"أساسيات تكنولوجيا المعلومات","lessonId":"5-أسئلة-تدريبية-مع-إجاباتها-أهم-30-سؤالاً-متكرراً-أو-متوقعاً","lessonTitle":"5) أسئلة تدريبية مع إجاباتها (أهم 30 سؤالاً متكرراً أو متوقعاً)","type":"tf","q":"حسب قوانين بول: A + 1 = ؟ — الإجابة: — 1. **و A(A+B) = ؟** — A. **و (A+B)(A'B') = ؟** — 0 — صح أم خطأ؟","answer":true,"explanation":"صح — الحل من الملاحظات: — 1. **و A(A+B) = ؟** — A. **و (A+B)(A'B') = ؟** — 0","source":"notes","sourceNote":"من مسألة تدريبية بإجابتها في الملاحظات."},{"id":"q416","subject":"it-basics","subjectName":"أساسيات تكنولوجيا المعلومات","lessonId":"5-أسئلة-تدريبية-مع-إجاباتها-أهم-30-سؤالاً-متكرراً-أو-متوقعاً","lessonTitle":"5) أسئلة تدريبية مع إجاباتها (أهم 30 سؤالاً متكرراً أو متوقعاً)","type":"tf","q":"بوابات XOR تُبنى من أي بوابات أخرى؟ — الإجابة: — AND و OR و NOT معاً. والتعبير المنطقي لـ XOR هو X = AB' + A'B — صح أم خطأ؟","answer":true,"explanation":"صح — الحل من الملاحظات: — AND و OR و NOT معاً. والتعبير المنطقي لـ XOR هو X = AB' + A'B","source":"notes","sourceNote":"من مسألة تدريبية بإجابتها في الملاحظات."},{"id":"q417","subject":"it-basics","subjectName":"أساسيات تكنولوجيا المعلومات","lessonId":"5-أسئلة-تدريبية-مع-إجاباتها-أهم-30-سؤالاً-متكرراً-أو-متوقعاً","lessonTitle":"5) أسئلة تدريبية مع إجاباتها (أهم 30 سؤالاً متكرراً أو متوقعاً)","type":"tf","q":"خرج بوابة NOR يكون مرتفعاً (1) إذا كان المدخلان...؟ — الإجابة: — 00 فقط — صح أم خطأ؟","answer":true,"explanation":"صح — الحل من الملاحظات: — 00 فقط","source":"notes","sourceNote":"من مسألة تدريبية بإجابتها في الملاحظات."},{"id":"q418","subject":"it-basics","subjectName":"أساسيات تكنولوجيا المعلومات","lessonId":"5-أسئلة-تدريبية-مع-إجاباتها-أهم-30-سؤالاً-متكرراً-أو-متوقعاً","lessonTitle":"5) أسئلة تدريبية مع إجاباتها (أهم 30 سؤالاً متكرراً أو متوقعاً)","type":"tf","q":"ماذا يحدد خرج الدائرة التوافقية (Combinational circuit)؟ — الإجابة: — قيم المدخلات فقط (من غير حالة/ذاكرة) — صح أم خطأ؟","answer":true,"explanation":"صح — الحل من الملاحظات: — قيم المدخلات فقط (من غير حالة/ذاكرة)","source":"notes","sourceNote":"من مسألة تدريبية بإجابتها في الملاحظات."},{"id":"q419","subject":"it-basics","subjectName":"أساسيات تكنولوجيا المعلومات","lessonId":"5-أسئلة-تدريبية-مع-إجاباتها-أهم-30-سؤالاً-متكرراً-أو-متوقعاً","lessonTitle":"5) أسئلة تدريبية مع إجاباتها (أهم 30 سؤالاً متكرراً أو متوقعاً)","type":"tf","q":"كم بوابة AND و OR يلزم لتحقيق Y = CD + EF + G؟ — الإجابة: — بوابتا AND وبوابتا OR (بفرض بوابات بمدخلين) — صح أم خطأ؟","answer":true,"explanation":"صح — الحل من الملاحظات: — بوابتا AND وبوابتا OR (بفرض بوابات بمدخلين)","source":"notes","sourceNote":"من مسألة تدريبية بإجابتها في الملاحظات."},{"id":"q420","subject":"it-basics","subjectName":"أساسيات تكنولوجيا المعلومات","lessonId":"5-أسئلة-تدريبية-مع-إجاباتها-أهم-30-سؤالاً-متكرراً-أو-متوقعاً","lessonTitle":"5) أسئلة تدريبية مع إجاباتها (أهم 30 سؤالاً متكرراً أو متوقعاً)","type":"tf","q":"متوازي الأضلاع في المخطط يمثل...؟ — الإجابة: — عملية إدخال/إخراج (Input/Output). **والمستطيل؟** — معالجة (Process). **والمعيّن؟** — قرار/مقارنة (Decision). **والسداسي؟** — حلقة (Loop).… — صح أم خطأ؟","answer":true,"explanation":"صح — الحل من الملاحظات: — عملية إدخال/إخراج (Input/Output). **والمستطيل؟** — معالجة (Process). **والمعيّن؟** — قرار/مقارنة (Decision). **والسداسي؟** — حلقة (Loop). **والبيضاوي؟** — بداية/نهاية (Start/Stop)","source":"notes","sourceNote":"من مسألة تدريبية بإجابتها في الملاحظات."},{"id":"q421","subject":"it-basics","subjectName":"أساسيات تكنولوجيا المعلومات","lessonId":"5-أسئلة-تدريبية-مع-إجاباتها-أهم-30-سؤالاً-متكرراً-أو-متوقعاً","lessonTitle":"5) أسئلة تدريبية مع إجاباتها (أهم 30 سؤالاً متكرراً أو متوقعاً)","type":"tf","q":"المخطط الانسيابي Flowchart هو...؟ — الإجابة: — رسم يوضح تسلسل عمليات البرنامج (Diagram that depicts the flow of a program) — صح أم خطأ؟","answer":true,"explanation":"صح — الحل من الملاحظات: — رسم يوضح تسلسل عمليات البرنامج (Diagram that depicts the flow of a program)","source":"notes","sourceNote":"من مسألة تدريبية بإجابتها في الملاحظات."},{"id":"q422","subject":"it-basics","subjectName":"أساسيات تكنولوجيا المعلومات","lessonId":"5-أسئلة-تدريبية-مع-إجاباتها-أهم-30-سؤالاً-متكرراً-أو-متوقعاً","lessonTitle":"5) أسئلة تدريبية مع إجاباتها (أهم 30 سؤالاً متكرراً أو متوقعاً)","type":"tf","q":"لما تُكتب الخوارزمية بلغة برمجة تصبح...؟ — الإجابة: — برنامجاً (Program). **وأي خوارزمية هي برنامج؟** — **خطأ (False)** — مش كل خوارزمية برنامج — صح أم خطأ؟","answer":true,"explanation":"صح — الحل من الملاحظات: — برنامجاً (Program). **وأي خوارزمية هي برنامج؟** — **خطأ (False)** — مش كل خوارزمية برنامج","source":"notes","sourceNote":"من مسألة تدريبية بإجابتها في الملاحظات."},{"id":"q423","subject":"it-basics","subjectName":"أساسيات تكنولوجيا المعلومات","lessonId":"5-أسئلة-تدريبية-مع-إجاباتها-أهم-30-سؤالاً-متكرراً-أو-متوقعاً","lessonTitle":"5) أسئلة تدريبية مع إجاباتها (أهم 30 سؤالاً متكرراً أو متوقعاً)","type":"tf","q":"مخرجات الخوارزمية a=3, b=4 مع حلقة «اطبع a,b ثم زوّد a بمقدار 1 حتى a>b»؟ — الإجابة: — تطبع «3 4» ثم «4 4». (النسخة بـ +2: تطبع «3 4» بس، لأن a=5 > 4 بعد أول طباعة) — صح أم خطأ؟","answer":true,"explanation":"صح — الحل من الملاحظات: — تطبع «3 4» ثم «4 4». (النسخة بـ +2: تطبع «3 4» بس، لأن a=5 > 4 بعد أول طباعة)","source":"notes","sourceNote":"من مسألة تدريبية بإجابتها في الملاحظات."},{"id":"q424","subject":"it-basics","subjectName":"أساسيات تكنولوجيا المعلومات","lessonId":"5-أسئلة-تدريبية-مع-إجاباتها-أهم-30-سؤالاً-متكرراً-أو-متوقعاً","lessonTitle":"5) أسئلة تدريبية مع إجاباتها (أهم 30 سؤالاً متكرراً أو متوقعاً)","type":"tf","q":"خوارزمية تقرأ 5 أرقام وتجمعها وتطبع المجموع — ماذا تفعل؟ — الإجابة: — تقرأ 5 أرقام وتطبع مجموعها (ولو قسّمت على 5 وطبعت المتوسط يبقى بتحسب المتوسط) — صح أم خطأ؟","answer":true,"explanation":"صح — الحل من الملاحظات: — تقرأ 5 أرقام وتطبع مجموعها (ولو قسّمت على 5 وطبعت المتوسط يبقى بتحسب المتوسط)","source":"notes","sourceNote":"من مسألة تدريبية بإجابتها في الملاحظات."},{"id":"q425","subject":"it-basics","subjectName":"أساسيات تكنولوجيا المعلومات","lessonId":"5-أسئلة-تدريبية-مع-إجاباتها-أهم-30-سؤالاً-متكرراً-أو-متوقعاً","lessonTitle":"5) أسئلة تدريبية مع إجاباتها (أهم 30 سؤالاً متكرراً أو متوقعاً)","type":"tf","q":"المعالج Processor يُسمى أيضاً...؟ — الإجابة: — وحدة المعالجة المركزية CPU — **وهو «مخ» الكمبيوتر**. **وإغلاق الكمبيوتر يمسح البيانات من...؟** — RAM. **ومنطقة التخزين المؤقتة عالية… — صح أم خطأ؟","answer":true,"explanation":"صح — الحل من الملاحظات: — وحدة المعالجة المركزية CPU — **وهو «مخ» الكمبيوتر**. **وإغلاق الكمبيوتر يمسح البيانات من...؟** — RAM. **ومنطقة التخزين المؤقتة عالية السرعة اللي بتحفظ التعليمات والبيانات؟** — الـ Register (أو RAM حسب صياغة السؤال — الـ Register داخل المعالج، والـ RAM ذاكرة مؤقتة)","source":"notes","sourceNote":"من مسألة تدريبية بإجابتها في الملاحظات."},{"id":"q426","subject":"it-basics","subjectName":"أساسيات تكنولوجيا المعلومات","lessonId":"5-أسئلة-تدريبية-مع-إجاباتها-أهم-30-سؤالاً-متكرراً-أو-متوقعاً","lessonTitle":"5) أسئلة تدريبية مع إجاباتها (أهم 30 سؤالاً متكرراً أو متوقعاً)","type":"tf","q":"نظام التشغيل Operating System هو...؟ — الإجابة: — مجموعة برامج تنسّق كل أنشطة أجهزة الكمبيوتر وتسمح بتشغيل البرمجيات التطبيقية. **وما الفرق بين البرمجيات مفتوحة المصدر ومغلقة المصدر؟** —… — صح أم خطأ؟","answer":true,"explanation":"صح — الحل من الملاحظات: — مجموعة برامج تنسّق كل أنشطة أجهزة الكمبيوتر وتسمح بتشغيل البرمجيات التطبيقية. **وما الفرق بين البرمجيات مفتوحة المصدر ومغلقة المصدر؟** — مفتوح المصدر: المستخدم له حق تعديل الكود المصدري (مثل Linux)؛ مغلق المصدر: لا","source":"notes","sourceNote":"من مسألة تدريبية بإجابتها في الملاحظات."},{"id":"q427","subject":"it-basics","subjectName":"أساسيات تكنولوجيا المعلومات","lessonId":"5-أسئلة-تدريبية-مع-إجاباتها-أهم-30-سؤالاً-متكرراً-أو-متوقعاً","lessonTitle":"5) أسئلة تدريبية مع إجاباتها (أهم 30 سؤالاً متكرراً أو متوقعاً)","type":"tf","q":"دورة جلب التعليمات (Instruction fetch cycle) ترتيبها؟ — الإجابة: — Fetch → Decode → Execute → Store. **وآخر مرحلة في دورة حياة تطوير البرمجيات SDLC؟** — Documentation (التوثيق) — صح أم خطأ؟","answer":true,"explanation":"صح — الحل من الملاحظات: — Fetch → Decode → Execute → Store. **وآخر مرحلة في دورة حياة تطوير البرمجيات SDLC؟** — Documentation (التوثيق)","source":"notes","sourceNote":"من مسألة تدريبية بإجابتها في الملاحظات."}];</script>
+<section class="lesson" data-minutes="20">
+<h2 id="6-أنماط-الامتحانات-المواضيع-الأكثر-تكراراً-في-الميد-والفاينل"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="it-basics:6-أنماط-الامتحانات-المواضيع-الأكثر-تكراراً-في-الميد-والفاينل" aria-label="تمت مذاكرة هذا الدرس"></label> 6) أنماط الامتحانات: المواضيع الأكثر تكراراً في الميد والفاينل
+<span class="lesson-meta">⏱ ~20 دقيقة • 🧪 1 سؤال • 🧩 3 فكرة حل</span></h2>
+<div class="lesson-goal"><strong>🎯 الهدف في سطر:</strong> 6-1) صيغ الأسئلة وتوزيع الدرجات الامتحان المدة الدرجة النظام فاينل 2020-2021 (علوم MC100) ساعتان 30 درجة (30 MCQ + 20 صح/خطأ) ورقي فاينل 2021-2022 ساعتان 50 سؤالاً × درجة</div>
+<div class="lesson-block"><h3>💡 الفكرة ببساطة</h3><p>6-1) صيغ الأسئلة وتوزيع الدرجات الامتحان المدة الدرجة النظام فاينل 2020-2021 (علوم MC100) ساعتان 30 درجة (30 MCQ + 20 صح/خطأ) ورقي فاينل 2021-2022 ساعتان 50 سؤالاً × درجة MS Forms، ممنوع الآلة الحاسبة فاينل 2022-2023 ساعتان 50 درجة (50 سؤالاً × درجة) MS Forms ميدترم 2023 — ~20 سؤالاً × درجة MS Forms</p></div>
+
+
+<div class="lesson-solve" id="solve-6-أنماط-الامتحانات-المواضيع-الأكثر-تكراراً-في-الميد-والفاينل"><h3>🧩 طريقة حل أسئلة الدرس</h3>
+<p class="muted">مش الإجابة بس — دي الأفكار اللي ممكن ييجي بيها السؤال، وخطوات حل كل فكرة، مع مثال محلول كامل لكل فكرة.</p>
+<div class="pattern"><h4>أفكار مسائل: 6-3) الفاينل (المنهج كله) <span class="skill-badge">✓ من الملاحظات</span></h4>
+<ol><li>اقرأ المسألة وحدّد المعطى (الأرقام والوحدات) والمطلوب بالظبط</li><li>اختار القانون المناسب من الأمثلة المحلولة في الدرس (كل مسألة تحت ليها قانونها)</li><li>عوّض بالأرقام خطوة بخطوة — متقفزش خطوة</li><li>تحقق من الناتج: الوحدة صح؟ والرقم منطقي؟ وقارنه بإجابة المسألة</li></ol>
+<details><summary>المثال المحلول الكامل</summary><div>1. **أنظمة العد والتحويلات** — أكبر كتلة في فاينل 2021-2022 (~10 أسئلة) والبنك (~23 سؤالاً): ثنائي↔عشري↔ثماني↔سداسي عشري، كسور ثنائية، 2's complement، جمع/طرح/ضرب ثنائي.
+
+2. **الجبر البولياني والدوائر المنطقية** — قوانين بول (A+1=1، A(A+B)=A، De Morgan)، قراءة الدوائر واستنتاج الدالة، جداول الحقيقة، عدد تركيبات الإدخال 2^n، بوابات NOR/NAND/XOR.</div></details></div><div class="pattern"><h4>أفكار مسائل: 6-6) خطة مذاكرة مقترحة (مبنية على اللي تكرر فعلاً) <span class="skill-badge">✓ من الملاحظات</span></h4>
+<ol><li>اقرأ المسألة وحدّد المعطى (الأرقام والوحدات) والمطلوب بالظبط</li><li>اختار القانون المناسب من الأمثلة المحلولة في الدرس (كل مسألة تحت ليها قانونها)</li><li>عوّض بالأرقام خطوة بخطوة — متقفزش خطوة</li><li>تحقق من الناتج: الوحدة صح؟ والرقم منطقي؟ وقارنه بإجابة المسألة</li></ol>
+<details><summary>المثال المحلول الكامل</summary><div>1. **أنظمة العد أولاً (أكبر كتلة درجات):** اتدرب على التحويلات من Sheet 3 (الـ 20 تحويل + 23 عملية) لحد ما تعملها في أقل من دقيقة للمسألة من غير آلة حاسبة — **الآلة ممنوعة في الفاينل**. احفظ: كل 3 بتات = رقم ثماني، كل 4 بتات = رقم سداسي، وجدول قوى الـ 2 (1, 2, 4, 8, 16, 32, 64, 128, 256).
+
+2. **الجبر البولياني والدوائر:** احفظ قوانين بول الأساسية (A+1=1، A(A+B)=A، De Morgan) وجداول الحقيقة للبوابات (AND, OR, NOT, NAND, NOR, XOR) — واتدرب تقرا دائرة وتطلع دالتها (أكتر سؤال بيتكرر بصيغ مختلفة).</div></details></div><div class="pattern"><h4>أفكار مسائل: 6-7) الأخطاء الشائعة (اللي بتكشفها الإجابات النموذجية) <span class="skill-badge">✓ من الملاحظات</span></h4>
+<ol><li>اقرأ المسألة وحدّد المعطى (الأرقام والوحدات) والمطلوب بالظبط</li><li>اختار القانون المناسب من الأمثلة المحلولة في الدرس (كل مسألة تحت ليها قانونها)</li><li>عوّض بالأرقام خطوة بخطوة — متقفزش خطوة</li><li>تحقق من الناتج: الوحدة صح؟ والرقم منطقي؟ وقارنه بإجابة المسألة</li></ol>
+<details><summary>المثال المحلول الكامل</summary><div>1. **نسيان الـ Carry في الجمع الثنائي:** 1+1+1 = 11 (نكتب 1 ونرحّل 1) مش 10 — أشهر غلطة، والحل الكامل بيكتب صف الـ Carry فوق كل مسألة.
+
+2. **الطرح لما المطروح أكبر:** الناتج سالب ولازم يتكتب بإشارة سالب — مثال (1001)₂−(10101)₂ = (−1100)₂ مش 1100.</div></details></div></div>
+<div class="lesson-quiz"><h3>🧪 اختبر نفسك فوراً</h3>
+<div class="mini-quiz-slot" data-lesson="6-أنماط-الامتحانات-المواضيع-الأكثر-تكراراً-في-الميد-والفاينل"></div>
+<button type="button" data-next-q class="ask-abd">سؤال تاني ↻</button>
+<a href="../quiz.html?subject=it-basics&lesson=6-أنماط-الامتحانات-المواضيع-الأكثر-تكراراً-في-الميد-والفاينل">كل أسئلة الدرس ←</a></div>
+<div class="teacher" data-lesson="6-أنماط-الامتحانات-المواضيع-الأكثر-تكراراً-في-الميد-والفاينل" data-subject-name="أساسيات تكنولوجيا المعلومات">
+<h3>👨‍🏫 المعلم <span class="teacher-note">مساعد قواعد من نص الدرس نفسه — مش AI حي ولا بيتصل بسيرفر</span></h3>
+<div class="teacher-btns">
+<button type="button" data-mode="simple">اشرح ببساطة</button>
+<button type="button" data-mode="example">اشرح بمثال</button>
+<button type="button" data-mode="quiz">اختبرني</button>
+<button type="button" data-mode="summary">لخّص في 5 دقائق</button>
+<button type="button" data-mode="howto">قولي أذاكر ده إزاي</button>
+</div>
+<div class="teacher-out"></div>
+<button type="button" class="ask-abd">💬 اسأل عبد — انسخ سؤال جاهز</button> <span class="copy-ok"></span>
+</div>
+<details class="full-lesson"><summary>📖 اقرأ الدرس كاملاً</summary><h3>6-1) صيغ الأسئلة وتوزيع الدرجات</h3>
+<table>
 <thead>
 <tr>
 <th>الامتحان</th>
@@ -1548,7 +1711,8 @@ while (1) { putchar(c); c = getchar(); }
 <li><strong>مقالي قصير (Short answer):</strong> موجود بس في ملفات المراجعة (بنك الميد الـ 113 سؤالاً + «بعض الأسئلة الهامة») — <strong>مش</strong> في الامتحانات الإلكترونية الفعلية.</li>
 <li><strong>مفيش أسئلة برمجة عملية (كتابة كود من الصفر)</strong> في أي فاينل — أسئلة C كلها MCQ أو «إيه مخرجات الكود ده؟».</li>
 </ul>
-<h3 id="6-2-الميدترم-أول-3-محاضرات-غالباً"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="it-basics:6-2-الميدترم-أول-3-محاضرات-غالباً" aria-label="تمت مذاكرة هذا القسم"></label> 6-2) الميدترم (أول 3 محاضرات غالباً)</h3><ol>
+<h3>6-2) الميدترم (أول 3 محاضرات غالباً)</h3>
+<ol>
 <li>تعريفات مكونات الكمبيوتر بالمطابقة: Processor / Control Unit / Registers / Storage device / Application software / Online social network — <strong>بتتكرر بالنص في ميد 2023 مرتين</strong>.</li>
 <li>دورة معالجة المعلومات Information Processing Cycle: Input → Process → Output → Storage → Communication.</li>
 <li>أنظمة العد: ضرب ثنائي واحد على الأقل (01001 × 01011 = 001100011 <strong>متكرر في الميد والفاينل والبنك</strong>).</li>
@@ -1558,7 +1722,8 @@ while (1) { putchar(c); c = getchar(); }
 <li>دورة حياة تطوير البرمجيات SDLC (آخر مرحلة: Documentation) + Divide and Conquer + دورة جلب التعليمات Fetch → Decode → Execute → Store.</li>
 <li>تعريفات أول 3 محاضرات: CPU مخ الكمبيوتر، أنظمة التشغيل، أجهزة الإدخال/الإخراج، التخزين، LAN/WAN، ASCII.</li>
 </ol>
-<h3 id="6-3-الفاينل-المنهج-كله"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="it-basics:6-3-الفاينل-المنهج-كله" aria-label="تمت مذاكرة هذا القسم"></label> 6-3) الفاينل (المنهج كله)</h3><ol>
+<h3>6-3) الفاينل (المنهج كله)</h3>
+<ol>
 <li><strong>أنظمة العد والتحويلات</strong> — أكبر كتلة في فاينل 2021-2022 (~10 أسئلة) والبنك (~23 سؤالاً): ثنائي↔عشري↔ثماني↔سداسي عشري، كسور ثنائية، 2&#39;s complement، جمع/طرح/ضرب ثنائي.</li>
 <li><strong>الجبر البولياني والدوائر المنطقية</strong> — قوانين بول (A+1=1، A(A+B)=A، De Morgan)، قراءة الدوائر واستنتاج الدالة، جداول الحقيقة، عدد تركيبات الإدخال 2^n، بوابات NOR/NAND/XOR.</li>
 <li><strong>الخوارزميات والمخططات الانسيابية</strong> — أكبر كتلة في فاينل 2021-2022 (~26 سؤالاً من 50!): تتبع خوارزمية خطوة بخطوة، «الخوارزمية دي بتعمل إيه؟»، أشكال المخطط (متوازي أضلاع = إدخال/إخراج، معيّن = قرار، مستطيل = معالجة، سداسي = حلقة)، مخطط Fine، مخطط أكبر/أصغر قيمة.</li>
@@ -1567,7 +1732,8 @@ while (1) { putchar(c); c = getchar(); }
 <li><strong>نظم التشغيل والبرمجيات</strong> — في فاينل 2020-2021 (الامتحان كله تقريباً) وفاينل 2022-2023: تعريف OS، البرمجيات مفتوحة/مغلقة المصدر، Cracks غير أخلاقية، Windows ReadyBoost، Flash memory غير متطايرة.</li>
 <li><strong>حل مسائل Flowcharts جاهزة</strong> — «أسئلة هامة» فيها 13 مخططاً جاهزاً للتدريب (الأس، المضروب، مجموع الأرقام...).</li>
 </ol>
-<h3 id="6-4-أكثر-10-مواضيع-تكراراً-في-الامتحانات-بالترتيب"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="it-basics:6-4-أكثر-10-مواضيع-تكراراً-في-الامتحانات-بالترتيب" aria-label="تمت مذاكرة هذا القسم"></label> 6-4) أكثر 10 مواضيع تكراراً في الامتحانات (بالترتيب)</h3><table>
+<h3>6-4) أكثر 10 مواضيع تكراراً في الامتحانات (بالترتيب)</h3>
+<table>
 <thead>
 <tr>
 <th>#</th>
@@ -1637,13 +1803,15 @@ while (1) { putchar(c); c = getchar(); }
 <td>~20 سؤالاً</td>
 </tr>
 </tbody></table>
-<h3 id="6-5-ملاحظات-مهمة-عن-التكرار"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="it-basics:6-5-ملاحظات-مهمة-عن-التكرار" aria-label="تمت مذاكرة هذا القسم"></label> 6-5) ملاحظات مهمة عن التكرار</h3><ul>
+<h3>6-5) ملاحظات مهمة عن التكرار</h3>
+<ul>
 <li><strong>فاينل 2021-2022 = بنك 2020 شبه حرفياً:</strong> أكتر من 30 سؤالاً من الفاينل موجودة بالنص في بنك 2020 (نفس الأرقام والاختيارات)، منها: التحويلات، الضرب الثنائي، De Morgan، مخطط Fine، خوارزمية a=3,b=4، مخطط أكبر قيمة، أسئلة الصح/خطأ عن الخوارزميات. <strong>اللي يذاكر بنك 2020 كويس يضمن جزء كبير من الفاينل.</strong></li>
 <li><strong>ميد 2023 = ميد د. إسلام:</strong> نفس الورقة متداولة بنسختين.</li>
 <li><strong>فاينل 2022-2023 مختلف في التوجه:</strong> أقل أنظمة عد، وأكتر هاردوير + C (يعني المنهج اتغير شوية أو الدكتور غيّر التركيز) — ذاكر الاتجاهين.</li>
 <li><strong>فاينل 2020-2021 (علوم) مختلف تماماً:</strong> نظم تشغيل + أنظمة عد، من غير C ومن غير خوارزميات كتير — أقل صلة بامتحان FCAI الحالي، بس أسئلة أنظمة العد فيه مفيدة.</li>
 </ul>
-<h3 id="6-6-خطة-مذاكرة-مقترحة-مبنية-على-اللي-تكرر-فعلاً"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="it-basics:6-6-خطة-مذاكرة-مقترحة-مبنية-على-اللي-تكرر-فعلاً" aria-label="تمت مذاكرة هذا القسم"></label> 6-6) خطة مذاكرة مقترحة (مبنية على اللي تكرر فعلاً)</h3><ol>
+<h3>6-6) خطة مذاكرة مقترحة (مبنية على اللي تكرر فعلاً)</h3>
+<ol>
 <li><strong>أنظمة العد أولاً (أكبر كتلة درجات):</strong> اتدرب على التحويلات من Sheet 3 (الـ 20 تحويل + 23 عملية) لحد ما تعملها في أقل من دقيقة للمسألة من غير آلة حاسبة — <strong>الآلة ممنوعة في الفاينل</strong>. احفظ: كل 3 بتات = رقم ثماني، كل 4 بتات = رقم سداسي، وجدول قوى الـ 2 (1, 2, 4, 8, 16, 32, 64, 128, 256).</li>
 <li><strong>الجبر البولياني والدوائر:</strong> احفظ قوانين بول الأساسية (A+1=1، A(A+B)=A، De Morgan) وجداول الحقيقة للبوابات (AND, OR, NOT, NAND, NOR, XOR) — واتدرب تقرا دائرة وتطلع دالتها (أكتر سؤال بيتكرر بصيغ مختلفة).</li>
 <li><strong>تتبّع الخوارزميات:</strong> اعمل جدول تتبع (Trace Table) بورقة وقلم لكل خوارزمية: عمود لكل متغير + عمود للمخرجات. الأسئلة دي بتتكرر <strong>بنفس الأرقام</strong> (a=3,b=4 و N1..N10 والمضروب) — لو فهمت واحدة هتحل كل النسخ.</li>
@@ -1655,7 +1823,8 @@ while (1) { putchar(c); c = getchar(); }
 <li><strong>حلّ بنك 2020 كاملاً (100 سؤال) قبل أي حاجة تانية:</strong> فاينل 2021-2022 منقول منه شبه حرفياً، وامتحان أبريل 2021 كمان. لو جبت فيه 90%+، انت جاهز لجزء كبير من الفاينل.</li>
 <li><strong>انتبه للفخاخ:</strong> ASCII = <strong>Information</strong> مش Internet؛ الكمبيوتر حالتان مش 3؛ Linux نظام تشغيل مش Application؛ «أي خوارزمية هي برنامج» خطأ؛ 7+7 في الثماني = 16 مش 14؛ ومفتاح إجابات بنك 2020 الطلابي فيه أخطاء في أسئلة التتبع (Q96–Q100) — ثق في تتبعك.</li>
 </ol>
-<h3 id="6-7-الأخطاء-الشائعة-اللي-بتكشفها-الإجابات-النموذجية"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="it-basics:6-7-الأخطاء-الشائعة-اللي-بتكشفها-الإجابات-النموذجية" aria-label="تمت مذاكرة هذا القسم"></label> 6-7) الأخطاء الشائعة (اللي بتكشفها الإجابات النموذجية)</h3><ol>
+<h3>6-7) الأخطاء الشائعة (اللي بتكشفها الإجابات النموذجية)</h3>
+<ol>
 <li><strong>نسيان الـ Carry في الجمع الثنائي:</strong> 1+1+1 = 11 (نكتب 1 ونرحّل 1) مش 10 — أشهر غلطة، والحل الكامل بيكتب صف الـ Carry فوق كل مسألة.</li>
 <li><strong>الطرح لما المطروح أكبر:</strong> الناتج سالب ولازم يتكتب بإشارة سالب — مثال (1001)₂−(10101)₂ = (−1100)₂ مش 1100.</li>
 <li><strong>الكسور الثنائية:</strong> لازم محاذاة الفاصلة وتساوي الخانات بعدها قبل الجمع؛ وفي الضرب: عدد الخانات الكسرية في الناتج = مجموع الخانات في العاملين (0.101×0.01 = 0.00101 مش 0.101).</li>
@@ -1676,7 +1845,39 @@ while (1) { putchar(c); c = getchar(); }
 <li><strong>القسمة الصحيحة في C:</strong> <code>int</code> على <code>int</code> بيرمي الكسر (مش تقريب).</li>
 </ol>
 <hr>
-<h2 id="7-تنبيهات-مهمة-أخطاء-في-ملفات-المصدر-نفسها"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="it-basics:7-تنبيهات-مهمة-أخطاء-في-ملفات-المصدر-نفسها" aria-label="تمت مذاكرة هذا القسم"></label> 7) تنبيهات مهمة: أخطاء في ملفات المصدر نفسها</h2><ol>
+</details>
+</section>
+<script>window.LESSON_DATA = window.LESSON_DATA || {}; window.LESSON_DATA["6-أنماط-الامتحانات-المواضيع-الأكثر-تكراراً-في-الميد-والفاينل"] = {"title":"6) أنماط الامتحانات: المواضيع الأكثر تكراراً في الميد والفاينل","goal":"6-1) صيغ الأسئلة وتوزيع الدرجات الامتحان المدة الدرجة النظام فاينل 2020-2021 (علوم MC100) ساعتان 30 درجة (30 MCQ + 20 صح/خطأ) ورقي فاينل 2021-2022 ساعتان 50 سؤالاً × درجة","plain":"6-1) صيغ الأسئلة وتوزيع الدرجات الامتحان المدة الدرجة النظام فاينل 2020-2021 (علوم MC100) ساعتان 30 درجة (30 MCQ + 20 صح/خطأ) ورقي فاينل 2021-2022 ساعتان 50 سؤالاً × درجة MS Forms، ممنوع الآلة الحاسبة فاينل 2022-2023 ساعتان 50 درجة (50 سؤالاً × درجة) MS Forms ميدترم 2023 — ~20 سؤالاً × درجة MS Forms ميد 2022 (Google Forms) — سؤال = 1 نقطة Google Forms الغالبية الساحقة: اختيار من متعدد (MCQ) — كل الفاينلات والميدات إلكترونية. صح/خطأ (True/False): موجود في بنك 2020 (38 سؤالاً)، وفاينل 2020-2021 (20 سؤالاً)، وفاينل 2021-2022 (أسئلة عن الخوارزميات). مسائل حسابية (تحويلات وعمليات ثنائية): بتظهر كاختياري من متعدد (تحسب بإيدك وتختار الناتج) — وممنوع الآلة الحاسبة في فاينل 2021-2022. أسئلة على رسوم (دوائر منطقية / Flowcharts): جزء ثابت في كل فاينل — لازم تعرف تقرا الدائرة وتطلع الدالة البوليانية، وتقرا المخطط وتحدد هو بيعمل إيه أو المخرجات لقيم معينة. مقالي قصير (Short answer): موجود بس في ملفات المراجعة (بنك الميد الـ 113 سؤالاً + «بعض الأسئلة الهامة») — مش في الامتحانات الإلكترونية الفعلية. مفيش أسئلة برمجة عملية (كتابة كود من الصفر) في أي فاينل — أسئلة C كلها MCQ أو «إيه مخرجات الكود ده؟». 6-2) الميدترم (أول 3 محاضرات غالباً) تعريفات مكونات الكمبيوتر بالمطابقة: Processor / Control Unit / Registers / Storage device / Application software / Online social network — بتتكرر بالنص في ميد 2023 مرتين. دورة معالجة المعلومات Information Processing Cycle: Input → Process → Output → Storage → Communication. أنظمة العد: ضرب ثنائي واحد على الأقل (01001 × 01011 = 001100011 متكرر في الميد والفاينل والبنك). بوابات XOR والتعبير المنطقي X = AB' + A'B. مخطط Fine (الغرامة حسب D) — سؤال ثابت في الميد والفاينل والبنك. خوارزمية a=3,b=4 (تتبع حلقة while) — ثابتة في الميد والفاينل والبنك. دورة حياة تطوير البرمجيات SDLC (آخر مرحلة: Documentation) + Divide and Conquer + دورة جلب التعليمات Fetch → Decode → Execute → Store. تعريفات أول 3 محاضرات: CPU مخ الكمبيوتر، أنظمة التشغيل، أجهزة الإدخال/الإخراج، التخزين، LAN/WAN، ASCII. 6-3) الفاينل (المنهج كله) أنظمة العد والتحويلات — أكبر كتلة في فاينل 2021-2022 (~10 أسئلة) والبنك (~23 سؤالاً): ثنائي↔عشري↔ثماني↔سداسي عشري، كسور ثنائية، 2's complement، جمع/طرح/ضرب ثنائي. الجبر البولياني والدوائر المنطقية — قوانين بول (A+1=1، A(A+B)=A، De Morgan)، قراءة الدوائر واستنتاج الدالة، جداول الحقيقة، عدد تركيبات الإدخال 2^n، بوابات NOR/NAND/XOR. الخوارزميات والمخططات الانسيابية — أكبر كتلة في فاينل 2021-2022 (~26 سؤالاً من 50!): تتبع خوارزمية خطوة بخطوة، «الخوارزمية دي بتعمل إيه؟»، أشكال المخطط (متوازي أضلاع = إدخال/إخراج، معيّن = قرار، مستطيل = معالجة، سداسي","terms":["الغالبية الساحقة: اختيار من متعدد (MCQ)","صح/خطأ (True/False):","مسائل حسابية (تحويلات وعمليات ثنائية):","أسئلة على رسوم (دوائر منطقية / Flowcharts):","مقالي قصير (Short answer):","مش","مفيش أسئلة برمجة عملية (كتابة كود من الصفر)","بتتكرر بالنص في ميد 2023 مرتين"],"points":["6-1) صيغ الأسئلة وتوزيع الدرجات الامتحان المدة الدرجة النظام فاينل 2020-2021 (علوم MC100) ساعتان 30 درجة (30 MCQ + 20 صح/خطأ) ورقي فاينل 2021-2022 ساعتان 50 سؤالاً × درجة MS Forms، ممنوع الآلة الحاسبة فاينل 2022-2023 ساعتان 50 درجة (50 سؤالاً × درجة) MS Forms ميدترم 2023 — ~20 سؤالاً × درجة MS Forms ميد 2022 (Google Forms) — سؤال = 1 نقطة Google Forms الغالبية الساحقة: اختيار من متعدد (MCQ) — كل الفاينلات والميدات إلكترونية.","صح/خطأ (True/False): موجود في بنك 2020 (38 سؤالاً)، وفاينل 2020-2021 (20 سؤالاً)، وفاينل 2021-2022 (أسئلة عن الخوارزميات).","مسائل حسابية (تحويلات وعمليات ثنائية): بتظهر كاختياري من متعدد (تحسب بإيدك وتختار الناتج) — وممنوع الآلة الحاسبة في فاينل 2021-2022."],"mistake":"","minutes":20,"hasExample":false};
+window.LESSON_QUIZ = window.LESSON_QUIZ || {}; window.LESSON_QUIZ["6-أنماط-الامتحانات-المواضيع-الأكثر-تكراراً-في-الميد-والفاينل"] = [{"id":"q428","subject":"it-basics","subjectName":"أساسيات تكنولوجيا المعلومات","lessonId":"6-أنماط-الامتحانات-المواضيع-الأكثر-تكراراً-في-الميد-والفاينل","lessonTitle":"6) أنماط الامتحانات: المواضيع الأكثر تكراراً في الميد والفاينل","type":"tf","q":"من أفكار درس «6) أنماط الامتحانات: المواضيع الأكثر تكراراً في الميد والفاينل»: الغالبية الساحقة: اختيار من متعدد (MCQ) — صح أم خطأ؟","answer":true,"explanation":"صح — الفكرة دي من الدرس نفسه (6-1) صيغ الأسئلة وتوزيع الدرجات الامتحان المدة الدرجة النظام فاينل 2020-2021 (علوم MC100) ساعتان 30 درجة (30 MCQ + 20 صح/خطأ) ورقي فاينل 2021-2022 ساعتان 50 سؤالاً × درجة)","source":"review","sourceNote":"سؤال مراجعة من عنوان الدرس — مش سؤال امتحان حرفي."}];</script>
+<section class="lesson" data-minutes="15">
+<h2 id="7-تنبيهات-مهمة-أخطاء-في-ملفات-المصدر-نفسها"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="it-basics:7-تنبيهات-مهمة-أخطاء-في-ملفات-المصدر-نفسها" aria-label="تمت مذاكرة هذا الدرس"></label> 7) تنبيهات مهمة: أخطاء في ملفات المصدر نفسها
+<span class="lesson-meta">⏱ ~15 دقيقة • 🧪 1 سؤال • 🧩 1 فكرة حل</span></h2>
+<div class="lesson-goal"><strong>🎯 الهدف في سطر:</strong> مفتاح إجابات بنك 2020 الطلابي غلط في أسئلة التتبع Q96–Q100 (يعلّمها False) — الامتحان الفعلي (أبريل 2021) والتتبع خطوة بخطوة يثبتان أنها True.</div>
+<div class="lesson-block"><h3>💡 الفكرة ببساطة</h3><p>مفتاح إجابات بنك 2020 الطلابي غلط في أسئلة التتبع Q96–Q100 (يعلّمها False) — الامتحان الفعلي (أبريل 2021) والتتبع خطوة بخطوة يثبتان أنها True.</p></div>
+
+
+<div class="lesson-solve" id="solve-7-تنبيهات-مهمة-أخطاء-في-ملفات-المصدر-نفسها"><h3>🧩 طريقة حل أسئلة الدرس</h3>
+<p class="muted">مش الإجابة بس — دي الأفكار اللي ممكن ييجي بيها السؤال، وخطوات حل كل فكرة، مع مثال محلول كامل لكل فكرة.</p>
+<div class="pattern"><h4>طريقة عامة لحل أسئلة الدرس ده <span class="review-badge">⚠️ طريقة عامة — مش من المصدر</span></h4>
+<ol><li>اقرأ السؤال وحدّد المطلوب بالظبط (إيه اللي عايزه؟ وإيه المعطى؟)</li><li>افتكر التعريف أو القانون المرتبط بالفكرة من «الفكرة ببساطة»</li><li>عوّض بالمعطيات خطوة بخطوة — متقفزش خطوة</li><li>تحقق من الناتج: الوحدة صح؟ والإشارة منطقية؟ وقارنه بالمثال المحلول</li></ol>
+<details><summary>المثال المحلول الكامل</summary><div>الدرس ده مفيهوش مثال محلول منفصل في الملاحظات — الطريقة دي خطوات مذاكرة عامة، مش مثال من ملفات المنهج.</div></details></div></div>
+<div class="lesson-quiz"><h3>🧪 اختبر نفسك فوراً</h3>
+<div class="mini-quiz-slot" data-lesson="7-تنبيهات-مهمة-أخطاء-في-ملفات-المصدر-نفسها"></div>
+<button type="button" data-next-q class="ask-abd">سؤال تاني ↻</button>
+<a href="../quiz.html?subject=it-basics&lesson=7-تنبيهات-مهمة-أخطاء-في-ملفات-المصدر-نفسها">كل أسئلة الدرس ←</a></div>
+<div class="teacher" data-lesson="7-تنبيهات-مهمة-أخطاء-في-ملفات-المصدر-نفسها" data-subject-name="أساسيات تكنولوجيا المعلومات">
+<h3>👨‍🏫 المعلم <span class="teacher-note">مساعد قواعد من نص الدرس نفسه — مش AI حي ولا بيتصل بسيرفر</span></h3>
+<div class="teacher-btns">
+<button type="button" data-mode="simple">اشرح ببساطة</button>
+<button type="button" data-mode="example">اشرح بمثال</button>
+<button type="button" data-mode="quiz">اختبرني</button>
+<button type="button" data-mode="summary">لخّص في 5 دقائق</button>
+<button type="button" data-mode="howto">قولي أذاكر ده إزاي</button>
+</div>
+<div class="teacher-out"></div>
+<button type="button" class="ask-abd">💬 اسأل عبد — انسخ سؤال جاهز</button> <span class="copy-ok"></span>
+</div>
+<details class="full-lesson"><summary>📖 اقرأ الدرس كاملاً</summary><ol>
 <li><strong>مفتاح إجابات بنك 2020 الطلابي غلط في أسئلة التتبع Q96–Q100</strong> (يعلّمها False) — الامتحان الفعلي (أبريل 2021) والتتبع خطوة بخطوة يثبتان أنها True. ثق في تتبعك.</li>
 <li><strong>ملف «Final 2021-2022 answers.pdf» ليس مفتاح إجابات</strong> — بل امتحان كامل بتاريخ 3/4/2021 (58 سؤالاً) مع الإجابات الصحيحة معلَّمة بالأخضر. منه تأكدت قيم مخطط Fine: D=10→4، D=11→4.6، D=12→5.2، D=21→10.8.</li>
 <li><strong>غلطة في ورقة امتحان نفسها:</strong> فاينل 2022-2023 سؤال 9 (101101₂ − 010101₂) — الإجابة الصحيحة 011000₂ غير موجودة ضمن الاختيارات.</li>
@@ -1693,24 +1894,40 @@ while (1) { putchar(c); c = getchar(); }
 <li><strong>الملفات الممسوحة ضوئياً:</strong> <code>IT fundamentals.pdf</code> و<code>Lecture 8_s answers.pdf</code> نصهما المستخرج «CamScanner» فقط — محتواهما غير متاح بدون قراءة الصور (OCR).</li>
 </ol>
 <hr>
-<h2 id="8-مواضيع-بحث-على-يوتيوب-للفهم-ابحث-بالعناوين-دي-بدون-روابط-مخترعة"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="it-basics:8-مواضيع-بحث-على-يوتيوب-للفهم-ابحث-بالعناوين-دي-بدون-روابط-مخترعة" aria-label="تمت مذاكرة هذا القسم"></label> 8) مواضيع بحث على يوتيوب للفهم (ابحث بالعناوين دي — بدون روابط مخترعة)</h2><p>ابحث على YouTube بالعناوين التالية (بالعربي أو الإنجليزي حسب ما يناسبك):</p>
-<ul>
-<li><strong>أنظمة العد:</strong> «شرح أنظمة العد الثنائي والثماني والسادس عشر وتحويلاتها» / &quot;Number Systems Conversion Binary Octal Hexadecimal explained&quot;</li>
-<li><strong>العمليات الثنائية والمكمّلات:</strong> «الجمع والطرح الثنائي و 1&#39;s complement و 2&#39;s complement» / &quot;Binary Addition Subtraction 1&#39;s complement 2&#39;s complement tutorial&quot;</li>
-<li><strong>الجبر البولياني والبوابات:</strong> «شرح البوابات المنطقية وجداول الحقيقة وقوانين دي مورغان» / &quot;Logic Gates Truth Tables Boolean Algebra De Morgan&#39;s Law&quot;</li>
-<li><strong>تصميم الدوائر ونصف الجامع:</strong> «تصميم دائرة منطقية من جدول الحقيقة» / &quot;Half Adder circuit design from truth table&quot;</li>
-<li><strong>مكونات الحاسوب والذاكرة:</strong> «شرح مكونات الحاسوب CPU RAM ROM Cache» / &quot;Computer Hardware Components CPU Memory explained&quot;</li>
-<li><strong>نظام التشغيل:</strong> «ما هو نظام التشغيل ووظائفه» / &quot;Operating System functions explained&quot;</li>
-<li><strong>الخوارزميات والمخططات الانسيابية:</strong> «شرح الخوارزميات والمخطط الانسيابي Flowchart» / &quot;Algorithms and Flowcharts for beginners&quot;</li>
-<li><strong>لغة C للمبتدئين:</strong> «شرح لغة C للمبتدئين printf scanf loops» / &quot;C programming tutorial for beginners&quot;</li>
-<li><strong>الإنترنت والويب:</strong> «كيف يعمل الإنترنت Client Server IP address» / &quot;How the Internet Works Client Server IP explained&quot;</li>
-<li><strong>أداة Flowgorithm:</strong> «شرح برنامج Flowgorithm للمخططات الانسيابية» / &quot;Flowgorithm tutorial&quot;</li>
-</ul>
-<blockquote>
-<p>ملاحظة: العناوين دي مواضيع بحث مقترحة، مش روابط — دور على فيديو حديث وواضح وشرحه بسيط، ويفضّل اللي فيه أمثلة محلولة على الشاشة.</p>
-</blockquote>
-<hr>
-<h2 id="9-قاموس-المصطلحات-إنجليزي-عربي"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="it-basics:9-قاموس-المصطلحات-إنجليزي-عربي" aria-label="تمت مذاكرة هذا القسم"></label> 9) قاموس المصطلحات — إنجليزي / عربي</h2><table>
+</details>
+</section>
+<script>window.LESSON_DATA = window.LESSON_DATA || {}; window.LESSON_DATA["7-تنبيهات-مهمة-أخطاء-في-ملفات-المصدر-نفسها"] = {"title":"7) تنبيهات مهمة: أخطاء في ملفات المصدر نفسها","goal":"مفتاح إجابات بنك 2020 الطلابي غلط في أسئلة التتبع Q96–Q100 (يعلّمها False) — الامتحان الفعلي (أبريل 2021) والتتبع خطوة بخطوة يثبتان أنها True.","plain":"مفتاح إجابات بنك 2020 الطلابي غلط في أسئلة التتبع Q96–Q100 (يعلّمها False) — الامتحان الفعلي (أبريل 2021) والتتبع خطوة بخطوة يثبتان أنها True. ثق في تتبعك. ملف «Final 2021-2022 answers.pdf» ليس مفتاح إجابات — بل امتحان كامل بتاريخ 3/4/2021 (58 سؤالاً) مع الإجابات الصحيحة معلَّمة بالأخضر. منه تأكدت قيم مخطط Fine: D=10→4، D=11→4.6، D=12→5.2، D=21→10.8. غلطة في ورقة امتحان نفسها: فاينل 2022-2023 سؤال 9 (101101₂ − 010101₂) — الإجابة الصحيحة 011000₂ غير موجودة ضمن الاختيارات. تعارض بين نسختي إجابات Sheet 4 part 2 في سؤالين — Q4 الصف (1,0,1): النسخة اليدوية تقول x=1,y=1 والحل الكامل المطبوع يقول x=0,y=1؛ و Q2b: اليدوية تحسب البوابة الأخيرة OR (الناتج A+B) والمطبوع يحسبها NAND (الناتج A'+B') — لازم الرجوع لرسم الدائرة الأصلي. ملف «Sheet 3 answers» ليس إجابات Sheet 3 أصلاً (دي إجابات تحويلات وعمليات)، وإجابات Sheet 4 part 1 ناقصة (Q3–Q5 أربعة صفوف من 16، وQ6 فارغ)، وإجابة Sheet 1 الأخيرة للأساس 3 مشكوك فيها (الصحيح (22222)₃)، وتعريف الـ Control Unit في التلخيص غير دقيق (الصح: تنفيذ التعليمات والتحكم — مش نقل البيانات)، وتعريف الـ Memory في التلخيص تبسيط مخلّ. في Flowchart حرف العلة (Sheet 5 Q5): الحل بيقبل الحروف الصغيرة بس (a,e,i,o,u) وبيكتب \"constant\" بدل \"consonant\". في التلخيص MCQ: Q32 فيه إجابتان متعلمتان (Read و Read & write) — الـ CD العادي قراءة بس، والـ CD-RW قراءة وكتابة. ملف «Number Systems Part 1» (شرح عربي): فيه أخطاء مطبعية متكررة بسبب استخراج النص (مثلاً كتب «Base 66» بدل 16، و«60 digits» بدل 10) — المعنى الصحيح واضح من السياق. وفي حل سؤال (108.364)₁₀ خطوات الجدول مشوّهة (كتب 608 بدل 108 في بعض السطور) لكن النتيجة النهائية (1101100.01011101)₂ صحيحة تقريباً. وفي سؤال التحويل لثماني، السؤال «(4096)₈» سؤال خاطئ أصلاً لأن الرقم 9 غير موجود في النظام الثماني — والملف نفسه ينبّه لذلك. نتيجة (0.85)₁₀ = (0.11011)₂ في الشيت مختصرة/تقريبية (الكسر لا ينتهي) — وفي الامتحان إما يُحدد عدد الخانات أو تقف عند تكرار الباقي. في محاضرة C: المثال scanf(\"%f\", &x); مع double x; — تقنياً الصحيح %lf لـ double في scanf (المحاضرة كتبتها %f). محاضرة 1–3: جدول المعالجات (Pentium III/4…) تاريخي (1998–2003) ولا يعكس المعالجات الحالية. شرائح Boolean Algebra وLab 3 وWindows وبعض شرائح Lecture 9: كثير من الشرائح صور/رسوم بلا نص قابل للاستخراج (جداول حقيقة ورسوم دوائر) — التلخيص اعتمد على النص المتاح وعلى النسخ النصية الموازية (Lecture 6 وLectures 1.2.3) لنفس المحتوى. تبسيط الدائرة F: المحاضرة تتوقف عند F = x'y'z + x؛ ويمكن تبسيطها أكثر بقانون الامتصاص إلى F = x + y'z. الملفات الممسوحة ضوئياً: IT fundamentals.pdf وLecture 8_s answers.pdf نصهما المستخرج «CamScanner» فقط — محتواهما غي","terms":["غلطة في ورقة امتحان نفسها:","في Flowchart حرف العلة (Sheet 5 Q5):","في التلخيص MCQ:","ملف «Number Systems Part 1» (شرح عربي):","سؤال خاطئ أصلاً","في محاضرة C:","محاضرة 1–3:","تبسيط الدائرة F:"],"points":["مفتاح إجابات بنك 2020 الطلابي غلط في أسئلة التتبع Q96–Q100 (يعلّمها False) — الامتحان الفعلي (أبريل 2021) والتتبع خطوة بخطوة يثبتان أنها True.","ملف «Final 2021-2022 answers.pdf» ليس مفتاح إجابات — بل امتحان كامل بتاريخ 3/4/2021 (58 سؤالاً) مع الإجابات الصحيحة معلَّمة بالأخضر.","منه تأكدت قيم مخطط Fine: D=10→4، D=11→4.6، D=12→5.2، D=21→10.8."],"mistake":"","minutes":15,"hasExample":false};
+window.LESSON_QUIZ = window.LESSON_QUIZ || {}; window.LESSON_QUIZ["7-تنبيهات-مهمة-أخطاء-في-ملفات-المصدر-نفسها"] = [{"id":"q429","subject":"it-basics","subjectName":"أساسيات تكنولوجيا المعلومات","lessonId":"7-تنبيهات-مهمة-أخطاء-في-ملفات-المصدر-نفسها","lessonTitle":"7) تنبيهات مهمة: أخطاء في ملفات المصدر نفسها","type":"tf","q":"من أفكار درس «7) تنبيهات مهمة: أخطاء في ملفات المصدر نفسها»: غلطة في ورقة امتحان نفسها: — صح أم خطأ؟","answer":true,"explanation":"صح — الفكرة دي من الدرس نفسه (مفتاح إجابات بنك 2020 الطلابي غلط في أسئلة التتبع Q96–Q100 (يعلّمها False) — الامتحان الفعلي (أبريل 2021) والتتبع خطوة بخطوة يثبتان أنها True.)","source":"review","sourceNote":"سؤال مراجعة من عنوان الدرس — مش سؤال امتحان حرفي."}];</script>
+<section class="lesson" data-minutes="15">
+<h2 id="9-قاموس-المصطلحات-إنجليزي-عربي"><label class="done-check" title="علّم كمنتهي"><input type="checkbox" data-section="it-basics:9-قاموس-المصطلحات-إنجليزي-عربي" aria-label="تمت مذاكرة هذا الدرس"></label> 9) قاموس المصطلحات — إنجليزي / عربي
+<span class="lesson-meta">⏱ ~15 دقيقة • 🧪 14 سؤال • 🧩 1 فكرة حل</span></h2>
+<div class="lesson-goal"><strong>🎯 الهدف في سطر:</strong> انتهى الملخص — أُعدّ من مراجعة 73 ملفاً من أصل 76 ملفاً في فولدر المادة على Google Drive (قراءة فقط، بدون أي تعديل في الدرايف).</div>
+<div class="lesson-block"><h3>💡 الفكرة ببساطة</h3><p><em>انتهى الملخص — أُعدّ من مراجعة 73 ملفاً من أصل 76 ملفاً في فولدر المادة على Google Drive (قراءة فقط، بدون أي تعديل في الدرايف). الملفان الممسوحان ضوئياً بلا نص (IT fundamentals و Lecture 8&#39;s answers) لم يُقرأ محتواهما، ونسخة الفاينل الممسوحة مغطاة بنسختها النصية، وصورة Mid 2022 اتقرأت جزئياً، وصورة IT MidTerm 7 Tests بوستر QR بلا أسئلة.</em></p>
+</div>
+
+
+<div class="lesson-solve" id="solve-9-قاموس-المصطلحات-إنجليزي-عربي"><h3>🧩 طريقة حل أسئلة الدرس</h3>
+<p class="muted">مش الإجابة بس — دي الأفكار اللي ممكن ييجي بيها السؤال، وخطوات حل كل فكرة، مع مثال محلول كامل لكل فكرة.</p>
+<div class="pattern"><h4>طريقة عامة لحل أسئلة الدرس ده <span class="review-badge">⚠️ طريقة عامة — مش من المصدر</span></h4>
+<ol><li>اقرأ السؤال وحدّد المطلوب بالظبط (إيه اللي عايزه؟ وإيه المعطى؟)</li><li>افتكر التعريف أو القانون المرتبط بالفكرة من «الفكرة ببساطة»</li><li>عوّض بالمعطيات خطوة بخطوة — متقفزش خطوة</li><li>تحقق من الناتج: الوحدة صح؟ والإشارة منطقية؟ وقارنه بالمثال المحلول</li></ol>
+<details><summary>المثال المحلول الكامل</summary><div>الدرس ده مفيهوش مثال محلول منفصل في الملاحظات — الطريقة دي خطوات مذاكرة عامة، مش مثال من ملفات المنهج.</div></details></div></div>
+<div class="lesson-quiz"><h3>🧪 اختبر نفسك فوراً</h3>
+<div class="mini-quiz-slot" data-lesson="9-قاموس-المصطلحات-إنجليزي-عربي"></div>
+<button type="button" data-next-q class="ask-abd">سؤال تاني ↻</button>
+<a href="../quiz.html?subject=it-basics&lesson=9-قاموس-المصطلحات-إنجليزي-عربي">كل أسئلة الدرس ←</a></div>
+<div class="teacher" data-lesson="9-قاموس-المصطلحات-إنجليزي-عربي" data-subject-name="أساسيات تكنولوجيا المعلومات">
+<h3>👨‍🏫 المعلم <span class="teacher-note">مساعد قواعد من نص الدرس نفسه — مش AI حي ولا بيتصل بسيرفر</span></h3>
+<div class="teacher-btns">
+<button type="button" data-mode="simple">اشرح ببساطة</button>
+<button type="button" data-mode="example">اشرح بمثال</button>
+<button type="button" data-mode="quiz">اختبرني</button>
+<button type="button" data-mode="summary">لخّص في 5 دقائق</button>
+<button type="button" data-mode="howto">قولي أذاكر ده إزاي</button>
+</div>
+<div class="teacher-out"></div>
+<button type="button" class="ask-abd">💬 اسأل عبد — انسخ سؤال جاهز</button> <span class="copy-ok"></span>
+</div>
+<details class="full-lesson"><summary>📖 اقرأ الدرس كاملاً</summary><table>
 <thead>
 <tr>
 <th>English</th>
@@ -2080,13 +2297,52 @@ while (1) { putchar(c); c = getchar(); }
 </tbody></table>
 <hr>
 <p><em>انتهى الملخص — أُعدّ من مراجعة 73 ملفاً من أصل 76 ملفاً في فولدر المادة على Google Drive (قراءة فقط، بدون أي تعديل في الدرايف). الملفان الممسوحان ضوئياً بلا نص (IT fundamentals و Lecture 8&#39;s answers) لم يُقرأ محتواهما، ونسخة الفاينل الممسوحة مغطاة بنسختها النصية، وصورة Mid 2022 اتقرأت جزئياً، وصورة IT MidTerm 7 Tests بوستر QR بلا أسئلة.</em></p>
-</article>
+</details>
+</section>
+<script>window.LESSON_DATA = window.LESSON_DATA || {}; window.LESSON_DATA["9-قاموس-المصطلحات-إنجليزي-عربي"] = {"title":"9) قاموس المصطلحات — إنجليزي / عربي","goal":"انتهى الملخص — أُعدّ من مراجعة 73 ملفاً من أصل 76 ملفاً في فولدر المادة على Google Drive (قراءة فقط، بدون أي تعديل في الدرايف).","plain":"English عربي Computer حاسوب Data / Information بيانات / معلومات Input / Processing / Output / Storage / Communication إدخال / معالجة / إخراج / تخزين / اتصال Information Processing Cycle دورة معالجة المعلومات Abstraction تجريد (إخفاء التفاصيل) Hardware / Software أجهزة (هاردوير) / برمجيات (سوفتوير) Input device / Output device جهاز إدخال / جهاز إخراج System Unit / Chassis وحدة النظام / الهيكل Motherboard / System board اللوحة الأم Chip / Integrated Circuit شريحة / دائرة متكاملة CPU (Central Processing Unit) / Processor وحدة المعالجة المركزية / المعالج Control Unit (CU) / ALU وحدة التحكم / وحدة الحساب والمنطق Machine Cycle / Pipelining دورة الآلة / خط الأنابيب (التدفق) Register سجل System Clock / Clock Speed / GHz ساعة النظام / سرعة الساعة / جيجاهرتز MIPS ملايين التعليمات في الثانية Heat Sink / Heat Pipe مشتت حراري / أنبوب حراري Parallel Processing معالجة متوازية RAM (Random Access Memory) ذاكرة الوصول العشوائي ROM (Read-Only Memory) ذاكرة القراءة فقط Cache Memory (L1/L2/L3) ذاكرة مخبئية DRAM / SRAM / MRAM ذاكرة ديناميكية / ساكنة / مغناطيسية Volatile / Non-volatile متطايرة / غير متطايرة Hard Disk / Floppy Disk / CD / DVD قرص صلب / قرص مرن / قرص مدمج / قرص رقمي Flash Storage / SSD تخزين فلاشي / قرص الحالة الصلبة Storage Media / Storage Device وسط تخزين / جهاز تخزين Access Time / Nanosecond زمن الوصول / نانوثانية Adapter Card / Expansion Slot كارت توسعة / فتحة توسعة Plug and Play / Hot Plugging التوصيل والتشغيل / التوصيل الساخن Port / Connector / Bus منفذ / موصل / ناقل Serial Port / Parallel Port / USB منفذ تسلسلي / متوازٍ / USB Bus Width / Word Size عرض الناقل / حجم الكلمة Bit / Byte بت / بايت ASCII / EBCDIC / Unicode أسكي / إبكدك / يونيكود Decimal / Binary / Octal / Hexadecimal عشري / ثنائي / ثماني / ست عشري Base / LSB / MSB الأساس / أقل بت أهمية / أعلى بت أهمية 1's Complement / 2's Complement مكمّل الواحد / مكمّل الاثنين End-around Carry / Borrow الحمل الدائري / الاستلاف Boolean Algebra / Logic Gate الجبر البولياني / بوابة منطقية AND / OR / NOT / NAND / NOR / XOR / XNOR و / أو / ليس / و-ليس / أو-ليس / أو الحصري / تطابق Truth Table / Minterm جدول الحقيقة / حد صغري De Morgan's Theorems نظريتا ديمورغان Half Adder (Sum / Carry) نصف الجامع (المجموع / الحمل) System Software / Application Software برمجيات النظام / برمجيات التطبيقات Operating System (OS) / GUI نظام التشغيل / واجهة رسومية Utility Programs / Suite برامج خدمية / حزمة Machine Code / Source Code / Object Code كود الآلة / الكود المصدري / الكود الهدفي Compiled / Interpreted مترجَمة / مفسَّرة High-level / ","terms":[],"points":["English عربي Computer حاسوب Data / Information بيانات / معلومات Input / Processing / Output / Storage / Communication إدخال / معالجة / إخراج / تخزين / اتصال Information Processing Cycle دورة معالجة المعلومات Abstraction تجريد (إخفاء التفاصيل) Hardware / Software أجهزة (هاردوير) / برمجيات (سوفتوير) Input device / Output device جهاز إدخال / جهاز إخراج System Unit / Chassis وحدة النظام / الهيكل Motherboard / System board اللوحة الأم Chip / Integrated Circuit شريحة / دائرة متكاملة CPU (Central Processing Unit) / Processor وحدة المعالجة المركزية / المعالج Control Unit (CU) / ALU وحدة التحكم / وحدة الحساب والمنطق Machine Cycle / Pipelining دورة الآلة / خط الأنابيب (التدفق) Register سجل System Clock / Clock Speed / GHz ساعة النظام / سرعة الساعة / جيجاهرتز MIPS ملايين التعليمات في الثانية Heat Sink / Heat Pipe مشتت حراري / أنبوب حراري Parallel Processing معالجة متوازية RAM (Random Access Memory) ذاكرة الوصول العشوائي ROM (Read-Only Memory) ذاكرة القراءة فقط Cache Memory (L1/L2/L3) ذاكرة مخبئية DRAM / SRAM / MRAM ذاكرة ديناميكية / ساكنة / مغناطيسية Volatile / Non-volatile متطايرة / غير متطايرة Hard Disk / Floppy Disk / CD / DVD قرص صلب / قرص مرن / قرص مدمج / قرص رقمي Flash Storage / SSD تخزين فلاشي / قرص الحالة الصلبة Storage Media / Storage Device وسط تخزين / جهاز تخزين Access Time / Nanosecond زمن الوصول / نانوثانية Adapter Card / Expansion Slot كارت توسعة / فتحة توسعة Plug and Play / Hot Plugging التوصيل والتشغيل / التوصيل الساخن Port / Connector / Bus منفذ / موصل / ناقل Serial Port / Parallel Port / USB منفذ تسلسلي / متوازٍ / USB Bus Width / Word Size عرض الناقل / حجم الكلمة Bit / Byte بت / بايت ASCII / EBCDIC / Unicode أسكي / إبكدك / يونيكود Decimal / Binary / Octal / Hexadecimal عشري / ثنائي / ثماني / ست عشري Base / LSB / MSB الأساس / أقل بت أهمية / أعلى بت أهمية 1's Complement / 2's Complement مكمّل الواحد / مكمّل الاثنين End-around Carry / Borrow الحمل الدائري / الاستلاف Boolean Algebra / Logic Gate الجبر البولياني / بوابة منطقية AND / OR / NOT / NAND / NOR / XOR / XNOR و / أو / ليس / و-ليس / أو-ليس / أو الحصري / تطابق Truth Table / Minterm جدول الحقيقة / حد صغري De Morgan's Theorems نظريتا ديمورغان Half Adder (Sum / Carry) نصف الجامع (المجموع / الحمل) System Software / Application Software برمجيات النظام / برمجيات التطبيقات Operating System (OS) / GUI نظام التشغيل / واجهة رسومية Utility Programs / Suite برامج خدمية / حزمة Machine Code / Source Code / Object Code كود الآلة / الكود المصدري / الكود الهدفي Compiled / Interpreted مترجَمة / مفسَّرة High-level / Low-level Language لغة عالية المستوى / منخفضة المستوى Syntax Error / Logic Error خطأ صياغي / خطأ منطقي Lexical Error / Semantic Error خطأ معجمي / خطأ دلالي Open Source / Closed Source مصدر مفتوح / مصدر مغلق Freeware / Shareware / Commercial مجاني / تجريبي مدفوع لاحقاً / تجاري Compiler / Interpreter / Assembler مترجم كلي / مفسّر / مجمّع Virtual Machine (JVM) آلة افتراضية Fetch/Execute Cycle دورة الجلب/التنفيذ Bootstrap / Kernel محمّل الإقلاع / النواة Batch System / Multi-Programming / Time Sharing نظام الدفعات / البرمجة المتعددة / تقاسم الوقت RAID مصفوفة أقراص زائدة Programmer / User مبرمج / مستخدم Algorithm / Flowchart / Pseudocode خوارزمية / مخطط انسيابي / سودوكود Hierarchy Chart (HIPO) مخطط هرمي Divide and Conquer قسّم لتسُد Sequence / Decision / Loop تسلسل / قرار / تكرار Trace Table جدول تتبع Pre-test Loop / Post-test Loop حلقة فحص مسبق / حلقة فحص لاحق Relational Operators معاملات علائقية Variable / Constant / Assignment متغير / ثابت / إسناد Data Type (char / int / float / double) نوع بيانات (حرف / صحيح / عشري / مضاعف) Implicit / Explicit Conversion (Cast) تحويل ضمني / صريح printf / scanf / getchar / putchar طباعة / قراءة منسقة / قراءة حرف / كتابة حرف argc / argv / atoi عدد الوسائط / مصفوفة الوسائط / تحويل نص لعدد while / do-while / for / switch / break بينما / افعل-بينما / لـ / بدّل / اكسر IDE (Code::Blocks) بيئة تطوير متكاملة Network / Server / Client شبكة / خادم / عميل Internet / World Wide Web (WWW) الإنترنت / الشبكة العنكبوتية ARPANET / IP Address / Backbone أربانت / عنوان IP / العمود الفقري Web Browser / URL / Domain Name متصفح ويب / رابط / اسم نطاق Top-level Domain / Protocol / Path نطاق علوي / بروتوكول / مسار Search Engine / Spider / Indexer محرك بحث / عنكبوت / مفهرس Cloud Computing حوسبة سحابية E-commerce (B2C / B2B / C2C) تجارة إلكترونية Social Commerce / M-commerce تجارة اجتماعية / تجارة محمولة Deepfake / Predictive Analytics تزييف عميق / تحليلات تنبؤية Blog / Vlog / Podcast / RSS / Webcast مدونة / مدونة فيديو / بودكاست / RSS / بث ويب VoIP / Instant Messaging صوت عبر الإنترنت / مراسلة فورية Flowgorithm فلوجورذم (أداة مخططات انسيابية) Taskbar / Shortcut / Hibernate شريط المهام / اختصار / سبات AI (Artificial Intelligence) ذكاء اصطناعي OOP (Object-Oriented Programming) برمجة كائنية التوجه انتهى الملخص — أُعدّ من مراجعة 73 ملفاً من أصل 76 ملفاً في فولدر المادة على Google Drive (قراءة فقط، بدون أي تعديل في الدرايف).","الملفان الممسوحان ضوئياً بلا نص (IT fundamentals و Lecture 8's answers) لم يُقرأ محتواهما، ونسخة الفاينل الممسوحة مغطاة بنسختها النصية، وصورة Mid 2022 اتقرأت جزئياً، وصورة IT MidTerm 7 Tests بوستر QR بلا أسئلة."],"mistake":"","minutes":15,"hasExample":false};
+window.LESSON_QUIZ = window.LESSON_QUIZ || {}; window.LESSON_QUIZ["9-قاموس-المصطلحات-إنجليزي-عربي"] = [{"id":"q430","subject":"it-basics","subjectName":"أساسيات تكنولوجيا المعلومات","lessonId":"9-قاموس-المصطلحات-إنجليزي-عربي","lessonTitle":"9) قاموس المصطلحات — إنجليزي / عربي","type":"mcq","q":"ما تعريف «Input / Processing / Output / Storage / Communication»؟","options":["نطاق علوي / بروتوكول / مسار","عشري / ثنائي / ثماني / ست عشري","فلوجورذم (أداة مخططات انسيابية)","إدخال / معالجة / إخراج / تخزين / اتصال"],"answer":3,"explanation":"«Input / Processing / Output / Storage / Communication»: إدخال / معالجة / إخراج / تخزين / اتصال","source":"table","sourceNote":"من جدول تعريفات في الملاحظات."},{"id":"q431","subject":"it-basics","subjectName":"أساسيات تكنولوجيا المعلومات","lessonId":"9-قاموس-المصطلحات-إنجليزي-عربي","lessonTitle":"9) قاموس المصطلحات — إنجليزي / عربي","type":"mcq","q":"ما تعريف «Hardware / Software»؟","options":["محرك بحث / عنكبوت / مفهرس","أجهزة (هاردوير) / برمجيات (سوفتوير)","دورة الآلة / خط الأنابيب (التدفق)","مكمّل الواحد / مكمّل الاثنين"],"answer":1,"explanation":"«Hardware / Software»: أجهزة (هاردوير) / برمجيات (سوفتوير)","source":"table","sourceNote":"من جدول تعريفات في الملاحظات."},{"id":"q432","subject":"it-basics","subjectName":"أساسيات تكنولوجيا المعلومات","lessonId":"9-قاموس-المصطلحات-إنجليزي-عربي","lessonTitle":"9) قاموس المصطلحات — إنجليزي / عربي","type":"mcq","q":"ما تعريف «CPU (Central Processing Unit) / Processor»؟","options":["وحدة المعالجة المركزية / المعالج","عدد الوسائط / مصفوفة الوسائط / تحويل نص لعدد","نظام التشغيل / واجهة رسومية","نطاق علوي / بروتوكول / مسار"],"answer":0,"explanation":"«CPU (Central Processing Unit) / Processor»: وحدة المعالجة المركزية / المعالج","source":"table","sourceNote":"من جدول تعريفات في الملاحظات."},{"id":"q433","subject":"it-basics","subjectName":"أساسيات تكنولوجيا المعلومات","lessonId":"9-قاموس-المصطلحات-إنجليزي-عربي","lessonTitle":"9) قاموس المصطلحات — إنجليزي / عربي","type":"mcq","q":"ما تعريف «Control Unit (CU) / ALU»؟","options":["وحدة التحكم / وحدة الحساب والمنطق","قرص صلب / قرص مرن / قرص مدمج / قرص رقمي","فلوجورذم (أداة مخططات انسيابية)","نظام الدفعات / البرمجة المتعددة / تقاسم الوقت"],"answer":0,"explanation":"«Control Unit (CU) / ALU»: وحدة التحكم / وحدة الحساب والمنطق","source":"table","sourceNote":"من جدول تعريفات في الملاحظات."},{"id":"q434","subject":"it-basics","subjectName":"أساسيات تكنولوجيا المعلومات","lessonId":"9-قاموس-المصطلحات-إنجليزي-عربي","lessonTitle":"9) قاموس المصطلحات — إنجليزي / عربي","type":"mcq","q":"ما تعريف «Machine Cycle / Pipelining»؟","options":["ملايين التعليمات في الثانية","نطاق علوي / بروتوكول / مسار","نصف الجامع (المجموع / الحمل)","دورة الآلة / خط الأنابيب (التدفق)"],"answer":3,"explanation":"«Machine Cycle / Pipelining»: دورة الآلة / خط الأنابيب (التدفق)","source":"table","sourceNote":"من جدول تعريفات في الملاحظات."},{"id":"q435","subject":"it-basics","subjectName":"أساسيات تكنولوجيا المعلومات","lessonId":"9-قاموس-المصطلحات-إنجليزي-عربي","lessonTitle":"9) قاموس المصطلحات — إنجليزي / عربي","type":"mcq","q":"ما تعريف «System Clock / Clock Speed / GHz»؟","options":["ساعة النظام / سرعة الساعة / جيجاهرتز","عشري / ثنائي / ثماني / ست عشري","مجاني / تجريبي مدفوع لاحقاً / تجاري","أربانت / عنوان IP / العمود الفقري"],"answer":0,"explanation":"«System Clock / Clock Speed / GHz»: ساعة النظام / سرعة الساعة / جيجاهرتز","source":"table","sourceNote":"من جدول تعريفات في الملاحظات."},{"id":"q436","subject":"it-basics","subjectName":"أساسيات تكنولوجيا المعلومات","lessonId":"9-قاموس-المصطلحات-إنجليزي-عربي","lessonTitle":"9) قاموس المصطلحات — إنجليزي / عربي","type":"mcq","q":"ما تعريف «MIPS»؟","options":["نصف الجامع (المجموع / الحمل)","ملايين التعليمات في الثانية","الجبر البولياني / بوابة منطقية","التوصيل والتشغيل / التوصيل الساخن"],"answer":1,"explanation":"«MIPS»: ملايين التعليمات في الثانية","source":"table","sourceNote":"من جدول تعريفات في الملاحظات."},{"id":"q437","subject":"it-basics","subjectName":"أساسيات تكنولوجيا المعلومات","lessonId":"9-قاموس-المصطلحات-إنجليزي-عربي","lessonTitle":"9) قاموس المصطلحات — إنجليزي / عربي","type":"mcq","q":"ما تعريف «DRAM / SRAM / MRAM»؟","options":["شريط المهام / اختصار / سبات","ذاكرة ديناميكية / ساكنة / مغناطيسية","متصفح ويب / رابط / اسم نطاق","الأساس / أقل بت أهمية / أعلى بت أهمية"],"answer":1,"explanation":"«DRAM / SRAM / MRAM»: ذاكرة ديناميكية / ساكنة / مغناطيسية","source":"table","sourceNote":"من جدول تعريفات في الملاحظات."},{"id":"q438","subject":"it-basics","subjectName":"أساسيات تكنولوجيا المعلومات","lessonId":"9-قاموس-المصطلحات-إنجليزي-عربي","lessonTitle":"9) قاموس المصطلحات — إنجليزي / عربي","type":"tf","q":"تعريف «Input / Processing / Output / Storage / Communication» هو: إدخال / معالجة / إخراج / تخزين / اتصال — صح أم خطأ؟","answer":true,"explanation":"صح — التعريف ده من الملاحظات فعلاً.","source":"table","sourceNote":"من جدول تعريفات في الملاحظات."},{"id":"q439","subject":"it-basics","subjectName":"أساسيات تكنولوجيا المعلومات","lessonId":"9-قاموس-المصطلحات-إنجليزي-عربي","lessonTitle":"9) قاموس المصطلحات — إنجليزي / عربي","type":"tf","q":"تعريف «Input / Processing / Output / Storage / Communication» هو: دورة معالجة المعلومات — صح أم خطأ؟","answer":false,"explanation":"خطأ — التعريف الصحيح لـ«Input / Processing / Output / Storage / Communication»: إدخال / معالجة / إخراج / تخزين / اتصال","source":"table","sourceNote":"من جدول تعريفات في الملاحظات (التعريف البديل ده تعريف مصطلح تاني)."},{"id":"q440","subject":"it-basics","subjectName":"أساسيات تكنولوجيا المعلومات","lessonId":"9-قاموس-المصطلحات-إنجليزي-عربي","lessonTitle":"9) قاموس المصطلحات — إنجليزي / عربي","type":"tf","q":"تعريف «Hardware / Software» هو: أجهزة (هاردوير) / برمجيات (سوفتوير) — صح أم خطأ؟","answer":true,"explanation":"صح — التعريف ده من الملاحظات فعلاً.","source":"table","sourceNote":"من جدول تعريفات في الملاحظات."},{"id":"q441","subject":"it-basics","subjectName":"أساسيات تكنولوجيا المعلومات","lessonId":"9-قاموس-المصطلحات-إنجليزي-عربي","lessonTitle":"9) قاموس المصطلحات — إنجليزي / عربي","type":"tf","q":"تعريف «Hardware / Software» هو: جهاز إدخال / جهاز إخراج — صح أم خطأ؟","answer":false,"explanation":"خطأ — التعريف الصحيح لـ«Hardware / Software»: أجهزة (هاردوير) / برمجيات (سوفتوير)","source":"table","sourceNote":"من جدول تعريفات في الملاحظات (التعريف البديل ده تعريف مصطلح تاني)."},{"id":"q442","subject":"it-basics","subjectName":"أساسيات تكنولوجيا المعلومات","lessonId":"9-قاموس-المصطلحات-إنجليزي-عربي","lessonTitle":"9) قاموس المصطلحات — إنجليزي / عربي","type":"tf","q":"تعريف «CPU (Central Processing Unit) / Processor» هو: وحدة المعالجة المركزية / المعالج — صح أم خطأ؟","answer":true,"explanation":"صح — التعريف ده من الملاحظات فعلاً.","source":"table","sourceNote":"من جدول تعريفات في الملاحظات."},{"id":"q443","subject":"it-basics","subjectName":"أساسيات تكنولوجيا المعلومات","lessonId":"9-قاموس-المصطلحات-إنجليزي-عربي","lessonTitle":"9) قاموس المصطلحات — إنجليزي / عربي","type":"tf","q":"تعريف «CPU (Central Processing Unit) / Processor» هو: وحدة التحكم / وحدة الحساب والمنطق — صح أم خطأ؟","answer":false,"explanation":"خطأ — التعريف الصحيح لـ«CPU (Central Processing Unit) / Processor»: وحدة المعالجة المركزية / المعالج","source":"table","sourceNote":"من جدول تعريفات في الملاحظات (التعريف البديل ده تعريف مصطلح تاني)."}];</script><section id="reference"><h2>📎 مرجع — أنماط الامتحانات والملفات</h2><p class="muted">الأقسام دي مش دروس — دي مرجع للامتحانات والملفات، ومش محسوبة في خطة الدروس.</p><h2>2) خريطة المواضيع بالترتيب المنطقي للمذاكرة</h2><pre><code>1) ما هو الحاسوب؟ ── تعريف، دورة معالجة المعلومات (إدخال → معالجة → إخراج → تخزين → اتصال)
+2) مكونات الحاسوب ── أجهزة إدخال/إخراج، وحدة النظام، اللوحة الأم، المعالج، الذاكرة
+3) المعالج CPU ── وحدة التحكم CU، وحدة الحساب والمنطق ALU، دورة الآلة، السجلات، الساعة
+4) الذاكرة والتخزين ── RAM/ROM/Cache، DRAM/SRAM/MRAM، أقراص، فلاش، وحدات القياس
+5) تمثيل البيانات ── بت/بايت، ASCII / EBCDIC / Unicode، أنظمة العد الأربعة
+6) أنظمة العد ── التحويل بين عشري/ثنائي/ثماني/ست عشري (صحيح وكسور) + الطرق المختصرة
+7) العمليات الحسابية الثنائية ── جمع وطرح وضرب وقسمة + مكمّل الواحد والاثنين
+8) المنطق الرقمي ── الجبر البولياني، البوابات، جداول الحقيقة، تصميم الدوائر
+9) السوفتوير ── System Software مقابل Application Software، نظام التشغيل ودورة حياة البرنامج
+10) لغات البرمجة ── مترجَمة/مفسَّرة، عالية/منخفضة المستوى، أخطاء Syntax وLogic، المصدر المفتوح
+11) حل المشكلات ── دورة تطوير البرنامج، الخوارزمية، المخطط الانسيابي، السودوكود
+12) تراكيب البرمجة ── Sequence / Decision (if, switch) / Loop (while, do-while, for) + Trace Table
+13) لغة C ── الأنواع، المتغيرات، printf/scanf، التحويل بين الأنواع، الحلقات، switch
+14) الإنترنت والويب ── نشأة الإنترنت، Client/Server، IP، متصفحات، URL، سحابة، تجارة إلكترونية، أخلاقيات
+15) لاب عملي ── ويندوز، Flowgorithm، لابات أنظمة العد وحل المشكلات
+</code></pre>
+<p><strong>ترتيب المذاكرة المقترح حسب وزن الدرجات:</strong> أنظمة العد والتحويلات ← العمليات الثنائية والمكمّلات ← الجبر البولياني والدوائر ← الخوارزميات وتتبّع الحلقات والمخططات (أكبر كتلة في فاينل 2021-2022: ~26 سؤالاً من 50) ← لغة C (ظهرت بقوة في فاينل 2022-2023: 18 من 50) ← الهاردوير والذاكرة والنظري ← الإنترنت والويندوز.</p>
+<hr>
+<h2>8) مواضيع بحث على يوتيوب للفهم (ابحث بالعناوين دي — بدون روابط مخترعة)</h2><p>ابحث على YouTube بالعناوين التالية (بالعربي أو الإنجليزي حسب ما يناسبك):</p>
+<ul>
+<li><strong>أنظمة العد:</strong> «شرح أنظمة العد الثنائي والثماني والسادس عشر وتحويلاتها» / &quot;Number Systems Conversion Binary Octal Hexadecimal explained&quot;</li>
+<li><strong>العمليات الثنائية والمكمّلات:</strong> «الجمع والطرح الثنائي و 1&#39;s complement و 2&#39;s complement» / &quot;Binary Addition Subtraction 1&#39;s complement 2&#39;s complement tutorial&quot;</li>
+<li><strong>الجبر البولياني والبوابات:</strong> «شرح البوابات المنطقية وجداول الحقيقة وقوانين دي مورغان» / &quot;Logic Gates Truth Tables Boolean Algebra De Morgan&#39;s Law&quot;</li>
+<li><strong>تصميم الدوائر ونصف الجامع:</strong> «تصميم دائرة منطقية من جدول الحقيقة» / &quot;Half Adder circuit design from truth table&quot;</li>
+<li><strong>مكونات الحاسوب والذاكرة:</strong> «شرح مكونات الحاسوب CPU RAM ROM Cache» / &quot;Computer Hardware Components CPU Memory explained&quot;</li>
+<li><strong>نظام التشغيل:</strong> «ما هو نظام التشغيل ووظائفه» / &quot;Operating System functions explained&quot;</li>
+<li><strong>الخوارزميات والمخططات الانسيابية:</strong> «شرح الخوارزميات والمخطط الانسيابي Flowchart» / &quot;Algorithms and Flowcharts for beginners&quot;</li>
+<li><strong>لغة C للمبتدئين:</strong> «شرح لغة C للمبتدئين printf scanf loops» / &quot;C programming tutorial for beginners&quot;</li>
+<li><strong>الإنترنت والويب:</strong> «كيف يعمل الإنترنت Client Server IP address» / &quot;How the Internet Works Client Server IP explained&quot;</li>
+<li><strong>أداة Flowgorithm:</strong> «شرح برنامج Flowgorithm للمخططات الانسيابية» / &quot;Flowgorithm tutorial&quot;</li>
+</ul>
+<blockquote>
+<p>ملاحظة: العناوين دي مواضيع بحث مقترحة، مش روابط — دور على فيديو حديث وواضح وشرحه بسيط، ويفضّل اللي فيه أمثلة محلولة على الشاشة.</p>
+</blockquote>
+<hr>
+</section></article>
   </div>
   <button id="toTop" title="ارجع لفوق">↑</button>
 </main>
 <footer class="site-footer">
-  <p>موقع مذاكرة شخصي — الشرح تلخيص مبسط من ملفات منهج FCAI سنة أولى (784 ملف). بالتوفيق والامتياز 🎓</p>
+  <p>نسخة v2 — نموذج أولي للمراجعة (مش الموقع الحي). الشرح تلخيص مبسط من ملفات منهج FCAI سنة أولى. بالتوفيق والامتياز 🎓</p>
 </footer>
+
 <script src="../assets/app.js"></script>
 </body>
 </html>
