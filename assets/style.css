@@ -1,5 +1,6 @@
 /* FCAI study site — clean, comfortable, RTL */
 :root{
+  color-scheme:light;
   --bg:#faf7f1; --surface:#ffffff; --surface2:#f3efe7; --text:#23201a; --muted:#6b6558;
   --border:#e6dfd2; --accent:#2563eb; --accent-soft:#e8eefc; --shadow:0 2px 10px rgba(60,50,30,.07);
   --radius:14px; --font-size:18px; --content-w:860px;

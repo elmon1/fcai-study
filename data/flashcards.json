@@ -1,0 +1,4307 @@
+[
+ {
+  "subject": "electronics",
+  "subjectName": "إلكترونيات",
+  "lessonId": "3-شابتر-1-العناصر-والخصائص-Elements-and-Properties",
+  "front": "موصلات Conductors",
+  "back": "إلكترونات حرة كتير، مقاومة صغيرة"
+ },
+ {
+  "subject": "electronics",
+  "subjectName": "إلكترونيات",
+  "lessonId": "3-شابتر-1-العناصر-والخصائص-Elements-and-Properties",
+  "front": "أشباه موصلات Semiconductors",
+  "back": "بين الموصل والعازل؛ مقاومتها بتقل مع الحرارة (عكس المعدن)"
+ },
+ {
+  "subject": "electronics",
+  "subjectName": "إلكترونيات",
+  "lessonId": "3-شابتر-1-العناصر-والخصائص-Elements-and-Properties",
+  "front": "عوازل Insulators",
+  "back": "مفيش إلكترونات حرة"
+ },
+ {
+  "subject": "electronics",
+  "subjectName": "إلكترونيات",
+  "lessonId": "3-شابتر-1-العناصر-والخصائص-Elements-and-Properties",
+  "front": "مقاومة R",
+  "back": "V = I·R"
+ },
+ {
+  "subject": "electronics",
+  "subjectName": "إلكترونيات",
+  "lessonId": "3-شابتر-1-العناصر-والخصائص-Elements-and-Properties",
+  "front": "ملف L (هنري H)",
+  "back": "V = L·di/dt ، i = (1/L)∫v dt + i(0)"
+ },
+ {
+  "subject": "electronics",
+  "subjectName": "إلكترونيات",
+  "lessonId": "3-شابتر-1-العناصر-والخصائص-Elements-and-Properties",
+  "front": "مكثف C (فاراد F)",
+  "back": "I = C·dv/dt ، v = (1/C)∫i dt + v(0)"
+ },
+ {
+  "subject": "electronics",
+  "subjectName": "إلكترونيات",
+  "lessonId": "6-شابتر-4-أساسيات-التيار-المتردد-AC-Fundamentals",
+  "front": "ملف L",
+  "back": "التيار يتأخر عن الجهد بـ 90° (Current lags)"
+ },
+ {
+  "subject": "electronics",
+  "subjectName": "إلكترونيات",
+  "lessonId": "6-شابتر-4-أساسيات-التيار-المتردد-AC-Fundamentals",
+  "front": "مكثف C",
+  "back": "التيار يتقدم على الجهد بـ 90° (Current leads)"
+ },
+ {
+  "subject": "electronics",
+  "subjectName": "إلكترونيات",
+  "lessonId": "10-شابتر-8-مضخم-العمليات-Op-Amp",
+  "front": "غير عاكس Noninverting",
+  "back": "vo = (1 + Rf/Rs)·vs"
+ },
+ {
+  "subject": "electronics",
+  "subjectName": "إلكترونيات",
+  "lessonId": "10-شابتر-8-مضخم-العمليات-Op-Amp",
+  "front": "عاكس Inverting",
+  "back": "vo = −(Rf/Rs)·vs"
+ },
+ {
+  "subject": "electronics",
+  "subjectName": "إلكترونيات",
+  "lessonId": "10-شابتر-8-مضخم-العمليات-Op-Amp",
+  "front": "جامع Summing",
+  "back": "vo = −Rf·(v₁/R₁ + v₂/R₂ + …)"
+ },
+ {
+  "subject": "electronics",
+  "subjectName": "إلكترونيات",
+  "lessonId": "10-شابتر-8-مضخم-العمليات-Op-Amp",
+  "front": "فرقي Difference",
+  "back": "vo = (Rf/R₁)·(v₂ − v₁) (لو Rf/R₁ = R₄/R₃)"
+ },
+ {
+  "subject": "electronics",
+  "subjectName": "إلكترونيات",
+  "lessonId": "11-أنظمة-الأعداد-والجبر-البولياني-من-الـ-PPTX-والمحاضرات",
+  "front": "NOT",
+  "back": "X = A'"
+ },
+ {
+  "subject": "electronics",
+  "subjectName": "إلكترونيات",
+  "lessonId": "11-أنظمة-الأعداد-والجبر-البولياني-من-الـ-PPTX-والمحاضرات",
+  "front": "AND",
+  "back": "X = AB"
+ },
+ {
+  "subject": "electronics",
+  "subjectName": "إلكترونيات",
+  "lessonId": "11-أنظمة-الأعداد-والجبر-البولياني-من-الـ-PPTX-والمحاضرات",
+  "front": "OR",
+  "back": "X = A+B"
+ },
+ {
+  "subject": "electronics",
+  "subjectName": "إلكترونيات",
+  "lessonId": "11-أنظمة-الأعداد-والجبر-البولياني-من-الـ-PPTX-والمحاضرات",
+  "front": "NAND",
+  "back": "X = (AB)'"
+ },
+ {
+  "subject": "electronics",
+  "subjectName": "إلكترونيات",
+  "lessonId": "11-أنظمة-الأعداد-والجبر-البولياني-من-الـ-PPTX-والمحاضرات",
+  "front": "NOR",
+  "back": "X = (A+B)'"
+ },
+ {
+  "subject": "electronics",
+  "subjectName": "إلكترونيات",
+  "lessonId": "11-أنظمة-الأعداد-والجبر-البولياني-من-الـ-PPTX-والمحاضرات",
+  "front": "XOR",
+  "back": "X = A⊕B"
+ },
+ {
+  "subject": "electronics",
+  "subjectName": "إلكترونيات",
+  "lessonId": "13-أنماط-الامتحانات-المواضيع-الأكثر-تكراراً",
+  "front": "المقاومة المكافئة Rab لدوائر مختلطة",
+  "back": "كل سنة تقريباً"
+ },
+ {
+  "subject": "electronics",
+  "subjectName": "إلكترونيات",
+  "lessonId": "13-أنماط-الامتحانات-المواضيع-الأكثر-تكراراً",
+  "front": "تحليل Nodal + اتزان القدرة",
+  "back": "2023، 2024"
+ },
+ {
+  "subject": "electronics",
+  "subjectName": "إلكترونيات",
+  "lessonId": "13-أنماط-الامتحانات-المواضيع-الأكثر-تكراراً",
+  "front": "تحليل Mesh + اتزان القدرة",
+  "back": "2023، 2024"
+ },
+ {
+  "subject": "electronics",
+  "subjectName": "إلكترونيات",
+  "lessonId": "13-أنماط-الامتحانات-المواضيع-الأكثر-تكراراً",
+  "front": "ثيفينين + أقصى قدرة",
+  "back": "كل سنة تقريباً"
+ },
+ {
+  "subject": "electronics",
+  "subjectName": "إلكترونيات",
+  "lessonId": "13-أنماط-الامتحانات-المواضيع-الأكثر-تكراراً",
+  "front": "أساسيات ش1 (Q/I/V/P/R، كود ألوان)",
+  "back": "في صيغة MCQ"
+ },
+ {
+  "subject": "electronics",
+  "subjectName": "إلكترونيات",
+  "lessonId": "13-أنماط-الامتحانات-المواضيع-الأكثر-تكراراً",
+  "front": "جهد عقدي / تيار حلقي من بنك الأسئلة",
+  "back": "في صيغة MCQ"
+ },
+ {
+  "subject": "electronics",
+  "subjectName": "إلكترونيات",
+  "lessonId": "13-أنماط-الامتحانات-المواضيع-الأكثر-تكراراً",
+  "front": "تعريفات AC (صح/خطأ + MCQ)",
+  "back": "2023 (15 سؤال MCQ)"
+ },
+ {
+  "subject": "electronics",
+  "subjectName": "إلكترونيات",
+  "lessonId": "13-أنماط-الامتحانات-المواضيع-الأكثر-تكراراً",
+  "front": "v(t) = Vm·sin(ωt+φ) — استخراج f وRMS",
+  "back": "2023، 2025"
+ },
+ {
+  "subject": "electronics",
+  "subjectName": "إلكترونيات",
+  "lessonId": "13-أنماط-الامتحانات-المواضيع-الأكثر-تكراراً",
+  "front": "القدرة المركبة لأحمال متوازية + تحسين معامل القدرة",
+  "back": "2025 (سؤال كبير)"
+ },
+ {
+  "subject": "electronics",
+  "subjectName": "إلكترونيات",
+  "lessonId": "15-مصطلحات-إنجليزي-عربي-احفظها",
+  "front": "Current / Voltage / Resistance",
+  "back": "تيار / جهد / مقاومة"
+ },
+ {
+  "subject": "electronics",
+  "subjectName": "إلكترونيات",
+  "lessonId": "15-مصطلحات-إنجليزي-عربي-احفظها",
+  "front": "Charge / Power / Energy",
+  "back": "شحنة / قدرة / طاقة"
+ },
+ {
+  "subject": "electronics",
+  "subjectName": "إلكترونيات",
+  "lessonId": "15-مصطلحات-إنجليزي-عربي-احفظها",
+  "front": "Impedance (Z) / Admittance (Y)",
+  "back": "معاوقة / سماحية"
+ },
+ {
+  "subject": "electronics",
+  "subjectName": "إلكترونيات",
+  "lessonId": "15-مصطلحات-إنجليزي-عربي-احفظها",
+  "front": "Reactance (XL / XC) / Susceptance (B)",
+  "back": "مفاعلة / قبولية"
+ },
+ {
+  "subject": "electronics",
+  "subjectName": "إلكترونيات",
+  "lessonId": "15-مصطلحات-إنجليزي-عربي-احفظها",
+  "front": "Resistor / Inductor / Capacitor",
+  "back": "مقاومة / ملف (محث) / مكثف"
+ },
+ {
+  "subject": "electronics",
+  "subjectName": "إلكترونيات",
+  "lessonId": "15-مصطلحات-إنجليزي-عربي-احفظها",
+  "front": "Series / Parallel",
+  "back": "توالي / توازي"
+ },
+ {
+  "subject": "electronics",
+  "subjectName": "إلكترونيات",
+  "lessonId": "15-مصطلحات-إنجليزي-عربي-احفظها",
+  "front": "Node / Mesh / Branch / Loop",
+  "back": "عقدة / حلقة (شبكة) / فرع / مسار مغلق"
+ },
+ {
+  "subject": "electronics",
+  "subjectName": "إلكترونيات",
+  "lessonId": "15-مصطلحات-إنجليزي-عربي-احفظها",
+  "front": "Kirchhoff's Voltage Law (KVL) / Current Law (KCL)",
+  "back": "قانون كيرشوف للجهد / للتيار"
+ },
+ {
+  "subject": "electronics",
+  "subjectName": "إلكترونيات",
+  "lessonId": "15-مصطلحات-إنجليزي-عربي-احفظها",
+  "front": "Mesh Analysis / Nodal Analysis",
+  "back": "تحليل الحلقات / تحليل العقد"
+ },
+ {
+  "subject": "electronics",
+  "subjectName": "إلكترونيات",
+  "lessonId": "15-مصطلحات-إنجليزي-عربي-احفظها",
+  "front": "Supermesh / Supernode",
+  "back": "حلقة فائقة / عقدة فائقة"
+ },
+ {
+  "subject": "electronics",
+  "subjectName": "إلكترونيات",
+  "lessonId": "15-مصطلحات-إنجليزي-عربي-احفظها",
+  "front": "Superposition / Thevenin / Norton",
+  "back": "التراكب / ثيفينين / نورتون"
+ },
+ {
+  "subject": "electronics",
+  "subjectName": "إلكترونيات",
+  "lessonId": "15-مصطلحات-إنجليزي-عربي-احفظها",
+  "front": "Maximum Power Transfer",
+  "back": "أقصى نقل للقدرة"
+ },
+ {
+  "subject": "electronics",
+  "subjectName": "إلكترونيات",
+  "lessonId": "15-مصطلحات-إنجليزي-عربي-احفظها",
+  "front": "Source Transformation",
+  "back": "تحويل المصادر"
+ },
+ {
+  "subject": "electronics",
+  "subjectName": "إلكترونيات",
+  "lessonId": "15-مصطلحات-إنجليزي-عربي-احفظها",
+  "front": "Star (Y) / Delta (Δ)",
+  "back": "نجمة / دلتا"
+ },
+ {
+  "subject": "electronics",
+  "subjectName": "إلكترونيات",
+  "lessonId": "15-مصطلحات-إنجليزي-عربي-احفظها",
+  "front": "Alternating Current (AC) / Direct Current (DC)",
+  "back": "تيار متردد / تيار مستمر"
+ },
+ {
+  "subject": "electronics",
+  "subjectName": "إلكترونيات",
+  "lessonId": "15-مصطلحات-إنجليزي-عربي-احفظها",
+  "front": "Sinusoid / Amplitude / Frequency / Period / Phase",
+  "back": "موجة جيبية / سعة / تردد / زمن دوري / طور"
+ },
+ {
+  "subject": "electronics",
+  "subjectName": "إلكترونيات",
+  "lessonId": "15-مصطلحات-إنجليزي-عربي-احفظها",
+  "front": "Peak / Peak-to-Peak / RMS / Average",
+  "back": "قمة / قمة-للقمة / فعال (جذر متوسط المربعات) / متوسط"
+ },
+ {
+  "subject": "electronics",
+  "subjectName": "إلكترونيات",
+  "lessonId": "15-مصطلحات-إنجليزي-عربي-احفظها",
+  "front": "Phasor",
+  "back": "طور (متجه دوار)"
+ },
+ {
+  "subject": "electronics",
+  "subjectName": "إلكترونيات",
+  "lessonId": "15-مصطلحات-إنجليزي-عربي-احفظها",
+  "front": "Resonance / Resonant Frequency",
+  "back": "رنين / تردد الرنين"
+ },
+ {
+  "subject": "electronics",
+  "subjectName": "إلكترونيات",
+  "lessonId": "15-مصطلحات-إنجليزي-عربي-احفظها",
+  "front": "Active Power (P) / Reactive Power (Q) / Apparent Power (S)",
+  "back": "قدرة فعالة / غير فعالة / ظاهرية"
+ },
+ {
+  "subject": "electronics",
+  "subjectName": "إلكترونيات",
+  "lessonId": "15-مصطلحات-إنجليزي-عربي-احفظها",
+  "front": "Power Factor (cos φ) / Leading / Lagging",
+  "back": "معامل القدرة / متقدم / متأخر"
+ },
+ {
+  "subject": "electronics",
+  "subjectName": "إلكترونيات",
+  "lessonId": "15-مصطلحات-إنجليزي-عربي-احفظها",
+  "front": "Diode / Anode / Cathode",
+  "back": "دايود / أنود / كاثود"
+ },
+ {
+  "subject": "electronics",
+  "subjectName": "إلكترونيات",
+  "lessonId": "15-مصطلحات-إنجليزي-عربي-احفظها",
+  "front": "Forward Bias / Reverse Bias / Breakdown",
+  "back": "انحياز أمامي / انحياز عكسي / انهيار"
+ },
+ {
+  "subject": "electronics",
+  "subjectName": "إلكترونيات",
+  "lessonId": "15-مصطلحات-إنجليزي-عربي-احفظها",
+  "front": "Rectifier (Half-wave / Full-wave / Bridge)",
+  "back": "مقوّم (نصف موجة / موجة كاملة / جسري)"
+ },
+ {
+  "subject": "electronics",
+  "subjectName": "إلكترونيات",
+  "lessonId": "15-مصطلحات-إنجليزي-عربي-احفظها",
+  "front": "Peak Inverse Voltage (PIV)",
+  "back": "أقصى جهد عكسي"
+ },
+ {
+  "subject": "electronics",
+  "subjectName": "إلكترونيات",
+  "lessonId": "15-مصطلحات-إنجليزي-عربي-احفظها",
+  "front": "Ripple / Filter / Regulator",
+  "back": "تموج / مرشح (فلتر) / منظم"
+ },
+ {
+  "subject": "electronics",
+  "subjectName": "إلكترونيات",
+  "lessonId": "15-مصطلحات-إنجليزي-عربي-احفظها",
+  "front": "Clipper (Limiter) / Clamper",
+  "back": "قاص (محدد) / مثبت"
+ },
+ {
+  "subject": "electronics",
+  "subjectName": "إلكترونيات",
+  "lessonId": "15-مصطلحات-إنجليزي-عربي-احفظها",
+  "front": "Zener Diode / LED / Photodiode / Schottky",
+  "back": "دايود زينر / ثنائي باعث للضوء / فوتودايود / شوتكي"
+ },
+ {
+  "subject": "electronics",
+  "subjectName": "إلكترونيات",
+  "lessonId": "15-مصطلحات-إنجليزي-عربي-احفظها",
+  "front": "BJT (npn / pnp) / Emitter / Base / Collector",
+  "back": "ترانزستور ثنائي القطبية / باعث / قاعدة / مجمّع"
+ },
+ {
+  "subject": "electronics",
+  "subjectName": "إلكترونيات",
+  "lessonId": "15-مصطلحات-إنجليزي-عربي-احفظها",
+  "front": "Beta (β) / Alpha (α) / Bias / Cutoff / Saturation / Active Region",
+  "back": "بيتا / ألفا / انحياز / قطع / تشبع / منطقة نشطة"
+ },
+ {
+  "subject": "electronics",
+  "subjectName": "إلكترونيات",
+  "lessonId": "15-مصطلحات-إنجليزي-عربي-احفظها",
+  "front": "Load Line / Q-Point",
+  "back": "خط الحمل / نقطة التشغيل"
+ },
+ {
+  "subject": "electronics",
+  "subjectName": "إلكترونيات",
+  "lessonId": "15-مصطلحات-إنجليزي-عربي-احفظها",
+  "front": "Common-Emitter (CE) Amplifier / Gain",
+  "back": "مكبر الباعث المشترك / كسب"
+ },
+ {
+  "subject": "electronics",
+  "subjectName": "إلكترونيات",
+  "lessonId": "15-مصطلحات-إنجليزي-عربي-احفظها",
+  "front": "Class A / Class B / Push-Pull / Crossover Distortion",
+  "back": "فئة أ / فئة ب / دفع-سحب / تشوه العبور"
+ },
+ {
+  "subject": "electronics",
+  "subjectName": "إلكترونيات",
+  "lessonId": "15-مصطلحات-إنجليزي-عربي-احفظها",
+  "front": "Flywheel (Freewheeling) Diode",
+  "back": "دايود الطيران الحر"
+ },
+ {
+  "subject": "electronics",
+  "subjectName": "إلكترونيات",
+  "lessonId": "15-مصطلحات-إنجليزي-عربي-احفظها",
+  "front": "Operational Amplifier (Op-Amp)",
+  "back": "مضخم العمليات"
+ },
+ {
+  "subject": "electronics",
+  "subjectName": "إلكترونيات",
+  "lessonId": "15-مصطلحات-إنجليزي-عربي-احفظها",
+  "front": "Inverting / Noninverting / Summing / Difference Amplifier",
+  "back": "مضخم عاكس / غير عاكس / جامع / فرقي"
+ },
+ {
+  "subject": "electronics",
+  "subjectName": "إلكترونيات",
+  "lessonId": "15-مصطلحات-إنجليزي-عربي-احفظها",
+  "front": "Saturation (Op-Amp) / Virtual Short / Virtual Ground",
+  "back": "تشبع / قصر افتراضي / أرضي افتراضي"
+ },
+ {
+  "subject": "electronics",
+  "subjectName": "إلكترونيات",
+  "lessonId": "15-مصطلحات-إنجليزي-عربي-احفظها",
+  "front": "Number Systems: Binary / Octal / Hexadecimal",
+  "back": "أنظمة الأعداد: ثنائي / ثماني / ست عشري"
+ },
+ {
+  "subject": "electronics",
+  "subjectName": "إلكترونيات",
+  "lessonId": "15-مصطلحات-إنجليزي-عربي-احفظها",
+  "front": "Boolean Algebra / Logic Gate / Truth Table",
+  "back": "جبر بولياني / بوابة منطقية / جدول الحقيقة"
+ },
+ {
+  "subject": "electronics",
+  "subjectName": "إلكترونيات",
+  "lessonId": "15-مصطلحات-إنجليزي-عربي-احفظها",
+  "front": "De Morgan's Theorem / Half Adder",
+  "back": "نظرية دي مورجان / الجامع النصفي"
+ },
+ {
+  "subject": "electronics",
+  "subjectName": "إلكترونيات",
+  "lessonId": "15-مصطلحات-إنجليزي-عربي-احفظها",
+  "front": "Ideal Source / Practical Source / Internal Resistance",
+  "back": "مصدر مثالي / مصدر عملي / مقاومة داخلية"
+ },
+ {
+  "subject": "electronics",
+  "subjectName": "إلكترونيات",
+  "lessonId": "15-مصطلحات-إنجليزي-عربي-احفظها",
+  "front": "Passive Sign Convention",
+  "back": "اتفاقية الإشارة السلبية"
+ },
+ {
+  "subject": "electronics",
+  "subjectName": "إلكترونيات",
+  "lessonId": "15-مصطلحات-إنجليزي-عربي-احفظها",
+  "front": "Doping / N-type / P-type / PN Junction",
+  "back": "تطعيم / نوع N / نوع P / وصلة PN"
+ },
+ {
+  "subject": "electronics",
+  "subjectName": "إلكترونيات",
+  "lessonId": "15-مصطلحات-إنجليزي-عربي-احفظها",
+  "front": "Semiconductor / Conductor / Insulator",
+  "back": "شبه موصل / موصل / عازل"
+ },
+ {
+  "subject": "physics1",
+  "subjectName": "فيزياء 1",
+  "lessonId": "الفصل-2-الحركة-في-بُعد-واحد-Motion-in-One-Dimension",
+  "front": "vxf = vxi + a_x·t",
+  "back": "vyf = vyi − g·t"
+ },
+ {
+  "subject": "physics1",
+  "subjectName": "فيزياء 1",
+  "lessonId": "الفصل-2-الحركة-في-بُعد-واحد-Motion-in-One-Dimension",
+  "front": "Δx = ½(vxf + vxi)·t",
+  "back": "Δy = ½(vyf + vyi)·t"
+ },
+ {
+  "subject": "physics1",
+  "subjectName": "فيزياء 1",
+  "lessonId": "الفصل-2-الحركة-في-بُعد-واحد-Motion-in-One-Dimension",
+  "front": "Δx = vxi·t + ½ax·t²",
+  "back": "Δy = v_yi·t − ½g·t²"
+ },
+ {
+  "subject": "physics1",
+  "subjectName": "فيزياء 1",
+  "lessonId": "الفصل-2-الحركة-في-بُعد-واحد-Motion-in-One-Dimension",
+  "front": "vxf² = vxi² + 2a_x·Δx",
+  "back": "vyf² = vyi² − 2g·Δy"
+ },
+ {
+  "subject": "physics1",
+  "subjectName": "فيزياء 1",
+  "lessonId": "مصطلحات-إنجليزي-عربي-الفصلان-1-و-2",
+  "front": "Physics and Measurements",
+  "back": "الفيزياء والقياسات"
+ },
+ {
+  "subject": "physics1",
+  "subjectName": "فيزياء 1",
+  "lessonId": "مصطلحات-إنجليزي-عربي-الفصلان-1-و-2",
+  "front": "Physical quantity",
+  "back": "كمية فيزيائية"
+ },
+ {
+  "subject": "physics1",
+  "subjectName": "فيزياء 1",
+  "lessonId": "مصطلحات-إنجليزي-عربي-الفصلان-1-و-2",
+  "front": "Basic / Fundamental quantity",
+  "back": "كمية أساسية"
+ },
+ {
+  "subject": "physics1",
+  "subjectName": "فيزياء 1",
+  "lessonId": "مصطلحات-إنجليزي-عربي-الفصلان-1-و-2",
+  "front": "Derived quantity",
+  "back": "كمية مشتقة"
+ },
+ {
+  "subject": "physics1",
+  "subjectName": "فيزياء 1",
+  "lessonId": "مصطلحات-إنجليزي-عربي-الفصلان-1-و-2",
+  "front": "Length / Mass / Time",
+  "back": "الطول / الكتلة / الزمن"
+ },
+ {
+  "subject": "physics1",
+  "subjectName": "فيزياء 1",
+  "lessonId": "مصطلحات-إنجليزي-عربي-الفصلان-1-و-2",
+  "front": "SI units (International System)",
+  "back": "النظام الدولي للوحدات"
+ },
+ {
+  "subject": "physics1",
+  "subjectName": "فيزياء 1",
+  "lessonId": "مصطلحات-إنجليزي-عربي-الفصلان-1-و-2",
+  "front": "CGS / MKS / FPS systems",
+  "back": "أنظمة سم-جم-ث / م-كجم-ث / قدم-باوند-ث"
+ },
+ {
+  "subject": "physics1",
+  "subjectName": "فيزياء 1",
+  "lessonId": "مصطلحات-إنجليزي-عربي-الفصلان-1-و-2",
+  "front": "Speed of light in vacuum",
+  "back": "سرعة الضوء في الفراغ"
+ },
+ {
+  "subject": "physics1",
+  "subjectName": "فيزياء 1",
+  "lessonId": "مصطلحات-إنجليزي-عربي-الفصلان-1-و-2",
+  "front": "Atomic clock",
+  "back": "الساعة الذرية"
+ },
+ {
+  "subject": "physics1",
+  "subjectName": "فيزياء 1",
+  "lessonId": "مصطلحات-إنجليزي-عربي-الفصلان-1-و-2",
+  "front": "Atomic mass",
+  "back": "الكتلة الذرية"
+ },
+ {
+  "subject": "physics1",
+  "subjectName": "فيزياء 1",
+  "lessonId": "مصطلحات-إنجليزي-عربي-الفصلان-1-و-2",
+  "front": "Avogadro's number",
+  "back": "عدد أفوجادرو"
+ },
+ {
+  "subject": "physics1",
+  "subjectName": "فيزياء 1",
+  "lessonId": "مصطلحات-إنجليزي-عربي-الفصلان-1-و-2",
+  "front": "Dimensional analysis",
+  "back": "تحليل الأبعاد"
+ },
+ {
+  "subject": "physics1",
+  "subjectName": "فيزياء 1",
+  "lessonId": "مصطلحات-إنجليزي-عربي-الفصلان-1-و-2",
+  "front": "Conversion of units",
+  "back": "تحويل الوحدات"
+ },
+ {
+  "subject": "physics1",
+  "subjectName": "فيزياء 1",
+  "lessonId": "مصطلحات-إنجليزي-عربي-الفصلان-1-و-2",
+  "front": "Conversion factor",
+  "back": "عامل التحويل"
+ },
+ {
+  "subject": "physics1",
+  "subjectName": "فيزياء 1",
+  "lessonId": "مصطلحات-إنجليزي-عربي-الفصلان-1-و-2",
+  "front": "Significant figures",
+  "back": "الأرقام المعنوية"
+ },
+ {
+  "subject": "physics1",
+  "subjectName": "فيزياء 1",
+  "lessonId": "مصطلحات-إنجليزي-عربي-الفصلان-1-و-2",
+  "front": "Order of magnitude",
+  "back": "رتبة المقدار / تقدير الأوامر"
+ },
+ {
+  "subject": "physics1",
+  "subjectName": "فيزياء 1",
+  "lessonId": "مصطلحات-إنجليزي-عربي-الفصلان-1-و-2",
+  "front": "Scalar quantity",
+  "back": "كمية قياسية"
+ },
+ {
+  "subject": "physics1",
+  "subjectName": "فيزياء 1",
+  "lessonId": "مصطلحات-إنجليزي-عربي-الفصلان-1-و-2",
+  "front": "Vector quantity",
+  "back": "كمية متجهة"
+ },
+ {
+  "subject": "physics1",
+  "subjectName": "فيزياء 1",
+  "lessonId": "مصطلحات-إنجليزي-عربي-الفصلان-1-و-2",
+  "front": "Vector components",
+  "back": "مركّبات المتجه"
+ },
+ {
+  "subject": "physics1",
+  "subjectName": "فيزياء 1",
+  "lessonId": "مصطلحات-إنجليزي-عربي-الفصلان-1-و-2",
+  "front": "Magnitude / Direction",
+  "back": "المقدار / الاتجاه"
+ },
+ {
+  "subject": "physics1",
+  "subjectName": "فيزياء 1",
+  "lessonId": "فيزياء-1-الجزء-B-الفصول-3-و-4-و-5",
+  "front": "تحويل قطبي ← ديكارتي",
+  "back": "x = r cosθ ، y = r sinθ"
+ },
+ {
+  "subject": "physics1",
+  "subjectName": "فيزياء 1",
+  "lessonId": "فيزياء-1-الجزء-B-الفصول-3-و-4-و-5",
+  "front": "تحويل ديكارتي ← قطبي",
+  "back": "r = √(x²+y²) ، θ = tan⁻¹(y/x)"
+ },
+ {
+  "subject": "physics1",
+  "subjectName": "فيزياء 1",
+  "lessonId": "فيزياء-1-الجزء-B-الفصول-3-و-4-و-5",
+  "front": "مكونات متجه",
+  "back": "Ax = A cosθ ، Ay = A sinθ"
+ },
+ {
+  "subject": "physics1",
+  "subjectName": "فيزياء 1",
+  "lessonId": "فيزياء-1-الجزء-B-الفصول-3-و-4-و-5",
+  "front": "مقدار واتجاه متجه",
+  "back": "A = √(Ax²+Ay²) ، θ = tan⁻¹(Ay/Ax)"
+ },
+ {
+  "subject": "physics1",
+  "subjectName": "فيزياء 1",
+  "lessonId": "فيزياء-1-الجزء-B-الفصول-3-و-4-و-5",
+  "front": "جمع بالمكونات",
+  "back": "Rx = Ax+Bx ، Ry = Ay+By"
+ },
+ {
+  "subject": "physics1",
+  "subjectName": "فيزياء 1",
+  "lessonId": "فيزياء-1-الجزء-B-الفصول-3-و-4-و-5",
+  "front": "ضرب قياسي",
+  "back": "A·B = AB cosφ = AxBx+AyBy+AzBz"
+ },
+ {
+  "subject": "physics1",
+  "subjectName": "فيزياء 1",
+  "lessonId": "فيزياء-1-الجزء-B-الفصول-3-و-4-و-5",
+  "front": "ضرب اتجاهي",
+  "back": "|A×B| = AB sinφ (الاتجاه: قاعدة اليد اليمنى)"
+ },
+ {
+  "subject": "physics1",
+  "subjectName": "فيزياء 1",
+  "lessonId": "فيزياء-1-الجزء-B-الفصول-3-و-4-و-5",
+  "front": "سرعة لحظية / عجلة لحظية",
+  "back": "v = dr/dt ، a = dv/dt"
+ },
+ {
+  "subject": "physics1",
+  "subjectName": "فيزياء 1",
+  "lessonId": "فيزياء-1-الجزء-B-الفصول-3-و-4-و-5",
+  "front": "حركة بعجلة ثابتة (بعدين)",
+  "back": "vf = vi + at ، rf = ri + vi t + ½at²"
+ },
+ {
+  "subject": "physics1",
+  "subjectName": "فيزياء 1",
+  "lessonId": "فيزياء-1-الجزء-B-الفصول-3-و-4-و-5",
+  "front": "مقذوف: vx ، vy",
+  "back": "vx = vi cosθi (ثابتة) ، vy = vi sinθi − gt"
+ },
+ {
+  "subject": "physics1",
+  "subjectName": "فيزياء 1",
+  "lessonId": "فيزياء-1-الجزء-B-الفصول-3-و-4-و-5",
+  "front": "معادلة المسار",
+  "back": "y = x tanθi − [g/(2vi²cos²θi)] x² (قطع مكافئ)"
+ },
+ {
+  "subject": "physics1",
+  "subjectName": "فيزياء 1",
+  "lessonId": "فيزياء-1-الجزء-B-الفصول-3-و-4-و-5",
+  "front": "أقصى ارتفاع",
+  "back": "h = vi² sin²θi / (2g) ، tA = vi sinθi / g"
+ },
+ {
+  "subject": "physics1",
+  "subjectName": "فيزياء 1",
+  "lessonId": "فيزياء-1-الجزء-B-الفصول-3-و-4-و-5",
+  "front": "المدى",
+  "back": "R = vi² sin(2θi) / g ، Rmax = vi²/g عند 45°"
+ },
+ {
+  "subject": "physics1",
+  "subjectName": "فيزياء 1",
+  "lessonId": "فيزياء-1-الجزء-B-الفصول-3-و-4-و-5",
+  "front": "عجلة مركزية",
+  "back": "ac = v²/r = 4π²r/T² ، T = 2πr/v"
+ },
+ {
+  "subject": "physics1",
+  "subjectName": "فيزياء 1",
+  "lessonId": "فيزياء-1-الجزء-B-الفصول-3-و-4-و-5",
+  "front": "مماسية / قطرية",
+  "back": "at = d|v|/dt ، ar = −v²/r ، |a| = √(ar²+at²)"
+ },
+ {
+  "subject": "physics1",
+  "subjectName": "فيزياء 1",
+  "lessonId": "فيزياء-1-الجزء-B-الفصول-3-و-4-و-5",
+  "front": "سرعة نسبية",
+  "back": "vPA = vPB + vBA"
+ },
+ {
+  "subject": "physics1",
+  "subjectName": "فيزياء 1",
+  "lessonId": "فيزياء-1-الجزء-B-الفصول-3-و-4-و-5",
+  "front": "نيوتن الأول",
+  "back": "ΣF = 0 ← a = 0 (اتزان: ΣFx = 0 ، ΣFy = 0)"
+ },
+ {
+  "subject": "physics1",
+  "subjectName": "فيزياء 1",
+  "lessonId": "فيزياء-1-الجزء-B-الفصول-3-و-4-و-5",
+  "front": "نيوتن التاني",
+  "back": "ΣF = ma (ΣFx = m ax ، ΣFy = m ay)"
+ },
+ {
+  "subject": "physics1",
+  "subjectName": "فيزياء 1",
+  "lessonId": "فيزياء-1-الجزء-B-الفصول-3-و-4-و-5",
+  "front": "نيوتن التالت",
+  "back": "F₁₂ = −F₂₁ (على جسمين مختلفين)"
+ },
+ {
+  "subject": "physics1",
+  "subjectName": "فيزياء 1",
+  "lessonId": "فيزياء-1-الجزء-B-الفصول-3-و-4-و-5",
+  "front": "الوزن",
+  "back": "W = Fg = mg"
+ },
+ {
+  "subject": "physics1",
+  "subjectName": "فيزياء 1",
+  "lessonId": "فيزياء-1-الجزء-B-الفصول-3-و-4-و-5",
+  "front": "احتكاك سكوني",
+  "back": "fs ≤ μs n (والحد الأقصى fs,max = μs n)"
+ },
+ {
+  "subject": "physics1",
+  "subjectName": "فيزياء 1",
+  "lessonId": "فيزياء-1-الجزء-B-الفصول-3-و-4-و-5",
+  "front": "احتكاك حركي",
+  "back": "fk = μk n"
+ },
+ {
+  "subject": "physics1",
+  "subjectName": "فيزياء 1",
+  "lessonId": "فيزياء-1-الجزء-B-الفصول-3-و-4-و-5",
+  "front": "زاوية حرجة",
+  "back": "μs = tanθc"
+ },
+ {
+  "subject": "physics1",
+  "subjectName": "فيزياء 1",
+  "lessonId": "فيزياء-1-الجزء-B-الفصول-3-و-4-و-5",
+  "front": "مستوى مائل أملس",
+  "back": "a = g sinθ ، n = mg cosθ"
+ },
+ {
+  "subject": "physics1",
+  "subjectName": "فيزياء 1",
+  "lessonId": "فيزياء-1-الجزء-B-الفصول-3-و-4-و-5",
+  "front": "أتوود",
+  "back": "a = [(m₂−m₁)/(m₁+m₂)]g ، T = [2m₁m₂/(m₁+m₂)]g"
+ },
+ {
+  "subject": "physics1",
+  "subjectName": "فيزياء 1",
+  "lessonId": "فيزياء-1-الجزء-B-الفصول-3-و-4-و-5",
+  "front": "Component",
+  "back": "مركّبة / مكوّن"
+ },
+ {
+  "subject": "physics1",
+  "subjectName": "فيزياء 1",
+  "lessonId": "فيزياء-1-الجزء-B-الفصول-3-و-4-و-5",
+  "front": "Triangle method",
+  "back": "طريقة المثلث"
+ },
+ {
+  "subject": "physics1",
+  "subjectName": "فيزياء 1",
+  "lessonId": "فيزياء-1-الجزء-B-الفصول-3-و-4-و-5",
+  "front": "Cartesian coordinates",
+  "back": "إحداثيات ديكارتية"
+ },
+ {
+  "subject": "physics1",
+  "subjectName": "فيزياء 1",
+  "lessonId": "فيزياء-1-الجزء-B-الفصول-3-و-4-و-5",
+  "front": "Cross (vector) product",
+  "back": "الضرب الاتجاهي"
+ },
+ {
+  "subject": "physics1",
+  "subjectName": "فيزياء 1",
+  "lessonId": "فيزياء-1-الجزء-B-الفصول-3-و-4-و-5",
+  "front": "Position vector",
+  "back": "متجه الموضع"
+ },
+ {
+  "subject": "physics1",
+  "subjectName": "فيزياء 1",
+  "lessonId": "فيزياء-1-الجزء-B-الفصول-3-و-4-و-5",
+  "front": "Acceleration",
+  "back": "عجلة / تسارع"
+ },
+ {
+  "subject": "physics1",
+  "subjectName": "فيزياء 1",
+  "lessonId": "فيزياء-1-الجزء-B-الفصول-3-و-4-و-5",
+  "front": "Maximum height",
+  "back": "أقصى ارتفاع"
+ },
+ {
+  "subject": "physics1",
+  "subjectName": "فيزياء 1",
+  "lessonId": "فيزياء-1-الجزء-B-الفصول-3-و-4-و-5",
+  "front": "Centripetal acceleration",
+  "back": "عجلة مركزية (جاذبة للمركز)"
+ },
+ {
+  "subject": "physics1",
+  "subjectName": "فيزياء 1",
+  "lessonId": "فيزياء-1-الجزء-B-الفصول-3-و-4-و-5",
+  "front": "Tangential acceleration",
+  "back": "عجلة مماسية"
+ },
+ {
+  "subject": "physics1",
+  "subjectName": "فيزياء 1",
+  "lessonId": "فيزياء-1-الجزء-B-الفصول-3-و-4-و-5",
+  "front": "Relative velocity",
+  "back": "سرعة نسبية"
+ },
+ {
+  "subject": "physics1",
+  "subjectName": "فيزياء 1",
+  "lessonId": "فيزياء-1-الجزء-B-الفصول-3-و-4-و-5",
+  "front": "Newton's laws",
+  "back": "قوانين نيوتن"
+ },
+ {
+  "subject": "physics1",
+  "subjectName": "فيزياء 1",
+  "lessonId": "فيزياء-1-الجزء-B-الفصول-3-و-4-و-5",
+  "front": "Inertial frame",
+  "back": "إطار قصوري"
+ },
+ {
+  "subject": "physics1",
+  "subjectName": "فيزياء 1",
+  "lessonId": "فيزياء-1-الجزء-B-الفصول-3-و-4-و-5",
+  "front": "Gravitational force",
+  "back": "قوة الجاذبية"
+ },
+ {
+  "subject": "physics1",
+  "subjectName": "فيزياء 1",
+  "lessonId": "فيزياء-1-الجزء-B-الفصول-3-و-4-و-5",
+  "front": "Tension",
+  "back": "شد (قوة الشد)"
+ },
+ {
+  "subject": "physics1",
+  "subjectName": "فيزياء 1",
+  "lessonId": "فيزياء-1-الجزء-B-الفصول-3-و-4-و-5",
+  "front": "Static friction",
+  "back": "احتكاك سكوني"
+ },
+ {
+  "subject": "physics1",
+  "subjectName": "فيزياء 1",
+  "lessonId": "فيزياء-1-الجزء-B-الفصول-3-و-4-و-5",
+  "front": "Coefficient of friction",
+  "back": "معامل الاحتكاك"
+ },
+ {
+  "subject": "physics1",
+  "subjectName": "فيزياء 1",
+  "lessonId": "فيزياء-1-الجزء-B-الفصول-3-و-4-و-5",
+  "front": "Atwood machine",
+  "back": "ماكينة أتوود"
+ },
+ {
+  "subject": "physics1",
+  "subjectName": "فيزياء 1",
+  "lessonId": "الجزء-التكميلي-الفصول-6-و-7-و-8-ميكانيكا",
+  "front": "العجلة المركزية",
+  "back": "a_c = v^2/r = \\omega^2 r"
+ },
+ {
+  "subject": "physics1",
+  "subjectName": "فيزياء 1",
+  "lessonId": "الجزء-التكميلي-الفصول-6-و-7-و-8-ميكانيكا",
+  "front": "نيوتن الثاني (دائري)",
+  "back": "\\sum F_r = m v^2/r"
+ },
+ {
+  "subject": "physics1",
+  "subjectName": "فيزياء 1",
+  "lessonId": "الجزء-التكميلي-الفصول-6-و-7-و-8-ميكانيكا",
+  "front": "أقصى سرعة — منحنى مستوٍ",
+  "back": "v{max} = \\sqrt{\\mus g r}"
+ },
+ {
+  "subject": "physics1",
+  "subjectName": "فيزياء 1",
+  "lessonId": "الجزء-التكميلي-الفصول-6-و-7-و-8-ميكانيكا",
+  "front": "زاوية الميل المثالية / بندول مخروطي",
+  "back": "\\tan\\theta = v^2/(rg)"
+ },
+ {
+  "subject": "physics1",
+  "subjectName": "فيزياء 1",
+  "lessonId": "الجزء-التكميلي-الفصول-6-و-7-و-8-ميكانيكا",
+  "front": "زمن البندول المخروطي",
+  "back": "T = 2\\pi\\sqrt{L\\cos\\theta/g}"
+ },
+ {
+  "subject": "physics1",
+  "subjectName": "فيزياء 1",
+  "lessonId": "الجزء-التكميلي-الفصول-6-و-7-و-8-ميكانيكا",
+  "front": "سرعة قمر",
+  "back": "v = \\sqrt{GM/r}"
+ },
+ {
+  "subject": "physics1",
+  "subjectName": "فيزياء 1",
+  "lessonId": "الجزء-التكميلي-الفصول-6-و-7-و-8-ميكانيكا",
+  "front": "أقل سرعة في قمة loop",
+  "back": "v_{min} = \\sqrt{gr}"
+ },
+ {
+  "subject": "physics1",
+  "subjectName": "فيزياء 1",
+  "lessonId": "الجزء-التكميلي-الفصول-6-و-7-و-8-ميكانيكا",
+  "front": "شغل قوة ثابتة",
+  "back": "W = Fd\\cos\\theta"
+ },
+ {
+  "subject": "physics1",
+  "subjectName": "فيزياء 1",
+  "lessonId": "الجزء-التكميلي-الفصول-6-و-7-و-8-ميكانيكا",
+  "front": "شغل قوة متغيرة",
+  "back": "W = \\int F_x\\,dx = المساحة تحت منحنى F-x"
+ },
+ {
+  "subject": "physics1",
+  "subjectName": "فيزياء 1",
+  "lessonId": "الجزء-التكميلي-الفصول-6-و-7-و-8-ميكانيكا",
+  "front": "شغل الزنبرك (قوة الزنبرك)",
+  "back": "W_s = -\\frac{1}{2}kx^2"
+ },
+ {
+  "subject": "physics1",
+  "subjectName": "فيزياء 1",
+  "lessonId": "الجزء-التكميلي-الفصول-6-و-7-و-8-ميكانيكا",
+  "front": "الطاقة الحركية",
+  "back": "K = \\frac{1}{2}mv^2"
+ },
+ {
+  "subject": "physics1",
+  "subjectName": "فيزياء 1",
+  "lessonId": "الجزء-التكميلي-الفصول-6-و-7-و-8-ميكانيكا",
+  "front": "نظرية الشغل-الطاقة",
+  "back": "W_{net} = \\Delta K"
+ },
+ {
+  "subject": "physics1",
+  "subjectName": "فيزياء 1",
+  "lessonId": "الجزء-التكميلي-الفصول-6-و-7-و-8-ميكانيكا",
+  "front": "شغل الاحتكاك",
+  "back": "Wf = -fk d"
+ },
+ {
+  "subject": "physics1",
+  "subjectName": "فيزياء 1",
+  "lessonId": "الجزء-التكميلي-الفصول-6-و-7-و-8-ميكانيكا",
+  "front": "القدرة",
+  "back": "P = W/t = Fv"
+ },
+ {
+  "subject": "math1",
+  "subjectName": "ماث 1",
+  "lessonId": "5-الشابتر-الرابع-الاشتقاق-Derivatives",
+  "front": "ثابت",
+  "back": "(c)' = 0"
+ },
+ {
+  "subject": "math1",
+  "subjectName": "ماث 1",
+  "lessonId": "5-الشابتر-الرابع-الاشتقاق-Derivatives",
+  "front": "القوة (Power)",
+  "back": "(xⁿ)' = n·xⁿ⁻¹"
+ },
+ {
+  "subject": "math1",
+  "subjectName": "ماث 1",
+  "lessonId": "5-الشابتر-الرابع-الاشتقاق-Derivatives",
+  "front": "ثابت × دالة",
+  "back": "(c·f)' = c·f'"
+ },
+ {
+  "subject": "math1",
+  "subjectName": "ماث 1",
+  "lessonId": "5-الشابتر-الرابع-الاشتقاق-Derivatives",
+  "front": "المجموع/الفرق",
+  "back": "(f ± g)' = f' ± g'"
+ },
+ {
+  "subject": "math1",
+  "subjectName": "ماث 1",
+  "lessonId": "5-الشابتر-الرابع-الاشتقاق-Derivatives",
+  "front": "حاصل الضرب",
+  "back": "(f·g)' = f·g' + g·f' — «الأول × مشتقة التاني + التاني × مشتقة الأول»"
+ },
+ {
+  "subject": "math1",
+  "subjectName": "ماث 1",
+  "lessonId": "5-الشابتر-الرابع-الاشتقاق-Derivatives",
+  "front": "القسمة",
+  "back": "(f/g)' = (g·f' − f·g') / g² — «المقام × مشتقة البسط − البسط × مشتقة المقام، على المقام تربيع»"
+ },
+ {
+  "subject": "math1",
+  "subjectName": "ماث 1",
+  "lessonId": "5-الشابتر-الرابع-الاشتقاق-Derivatives",
+  "front": "الجذر",
+  "back": "(√f)' = f' / (2√f)"
+ },
+ {
+  "subject": "math1",
+  "subjectName": "ماث 1",
+  "lessonId": "5-الشابتر-الرابع-الاشتقاق-Derivatives",
+  "front": "السلسلة (Chain)",
+  "back": "لو y = (f(x))ⁿ فـ y' = n(f(x))ⁿ⁻¹ · f'(x) — «اشتق برّه واضرب في مشتقة جوّه»"
+ },
+ {
+  "subject": "math1",
+  "subjectName": "ماث 1",
+  "lessonId": "5-الشابتر-الرابع-الاشتقاق-Derivatives",
+  "front": "sin f",
+  "back": "cos f · f'"
+ },
+ {
+  "subject": "math1",
+  "subjectName": "ماث 1",
+  "lessonId": "5-الشابتر-الرابع-الاشتقاق-Derivatives",
+  "front": "cos f",
+  "back": "−sin f · f'"
+ },
+ {
+  "subject": "math1",
+  "subjectName": "ماث 1",
+  "lessonId": "5-الشابتر-الرابع-الاشتقاق-Derivatives",
+  "front": "tan f",
+  "back": "sec² f · f'"
+ },
+ {
+  "subject": "math1",
+  "subjectName": "ماث 1",
+  "lessonId": "5-الشابتر-الرابع-الاشتقاق-Derivatives",
+  "front": "cot f",
+  "back": "−csc² f · f'"
+ },
+ {
+  "subject": "math1",
+  "subjectName": "ماث 1",
+  "lessonId": "5-الشابتر-الرابع-الاشتقاق-Derivatives",
+  "front": "sec f",
+  "back": "sec f · tan f · f'"
+ },
+ {
+  "subject": "math1",
+  "subjectName": "ماث 1",
+  "lessonId": "5-الشابتر-الرابع-الاشتقاق-Derivatives",
+  "front": "csc f",
+  "back": "−csc f · cot f · f'"
+ },
+ {
+  "subject": "math1",
+  "subjectName": "ماث 1",
+  "lessonId": "5-الشابتر-الرابع-الاشتقاق-Derivatives",
+  "front": "sin⁻¹ f",
+  "back": "f' / √(1 − f²)"
+ },
+ {
+  "subject": "math1",
+  "subjectName": "ماث 1",
+  "lessonId": "5-الشابتر-الرابع-الاشتقاق-Derivatives",
+  "front": "cos⁻¹ f",
+  "back": "−f' / √(1 − f²)"
+ },
+ {
+  "subject": "math1",
+  "subjectName": "ماث 1",
+  "lessonId": "5-الشابتر-الرابع-الاشتقاق-Derivatives",
+  "front": "tan⁻¹ f",
+  "back": "f' / (1 + f²)"
+ },
+ {
+  "subject": "math1",
+  "subjectName": "ماث 1",
+  "lessonId": "5-الشابتر-الرابع-الاشتقاق-Derivatives",
+  "front": "cot⁻¹ f",
+  "back": "−f' / (1 + f²)"
+ },
+ {
+  "subject": "math1",
+  "subjectName": "ماث 1",
+  "lessonId": "5-الشابتر-الرابع-الاشتقاق-Derivatives",
+  "front": "sec⁻¹ f",
+  "back": "f' / (f·√(f² − 1))"
+ },
+ {
+  "subject": "math1",
+  "subjectName": "ماث 1",
+  "lessonId": "5-الشابتر-الرابع-الاشتقاق-Derivatives",
+  "front": "csc⁻¹ f",
+  "back": "−f' / (f·√(f² − 1))"
+ },
+ {
+  "subject": "math1",
+  "subjectName": "ماث 1",
+  "lessonId": "5-الشابتر-الرابع-الاشتقاق-Derivatives",
+  "front": "e^f",
+  "back": "e^f · f'"
+ },
+ {
+  "subject": "math1",
+  "subjectName": "ماث 1",
+  "lessonId": "5-الشابتر-الرابع-الاشتقاق-Derivatives",
+  "front": "a^f",
+  "back": "a^f · f' · ln a"
+ },
+ {
+  "subject": "math1",
+  "subjectName": "ماث 1",
+  "lessonId": "5-الشابتر-الرابع-الاشتقاق-Derivatives",
+  "front": "log_a f",
+  "back": "f' / (f · ln a)"
+ },
+ {
+  "subject": "math1",
+  "subjectName": "ماث 1",
+  "lessonId": "5-الشابتر-الرابع-الاشتقاق-Derivatives",
+  "front": "sinh f",
+  "back": "cosh f · f'"
+ },
+ {
+  "subject": "math1",
+  "subjectName": "ماث 1",
+  "lessonId": "5-الشابتر-الرابع-الاشتقاق-Derivatives",
+  "front": "cosh f",
+  "back": "sinh f · f'"
+ },
+ {
+  "subject": "math1",
+  "subjectName": "ماث 1",
+  "lessonId": "5-الشابتر-الرابع-الاشتقاق-Derivatives",
+  "front": "tanh f",
+  "back": "sech² f · f'"
+ },
+ {
+  "subject": "math1",
+  "subjectName": "ماث 1",
+  "lessonId": "5-الشابتر-الرابع-الاشتقاق-Derivatives",
+  "front": "coth f",
+  "back": "−csch² f · f'"
+ },
+ {
+  "subject": "math1",
+  "subjectName": "ماث 1",
+  "lessonId": "5-الشابتر-الرابع-الاشتقاق-Derivatives",
+  "front": "sech f",
+  "back": "−sech f · tanh f · f'"
+ },
+ {
+  "subject": "math1",
+  "subjectName": "ماث 1",
+  "lessonId": "5-الشابتر-الرابع-الاشتقاق-Derivatives",
+  "front": "csch f",
+  "back": "−csch f · coth f · f'"
+ },
+ {
+  "subject": "math1",
+  "subjectName": "ماث 1",
+  "lessonId": "11-مصطلحات-إنجليزي-↔-عربي",
+  "front": "Subset",
+  "back": "مجموعة جزئية"
+ },
+ {
+  "subject": "math1",
+  "subjectName": "ماث 1",
+  "lessonId": "11-مصطلحات-إنجليزي-↔-عربي",
+  "front": "Union / Intersection",
+  "back": "اتحاد / تقاطع"
+ },
+ {
+  "subject": "math1",
+  "subjectName": "ماث 1",
+  "lessonId": "11-مصطلحات-إنجليزي-↔-عربي",
+  "front": "Power set",
+  "back": "مجموعة القوى"
+ },
+ {
+  "subject": "math1",
+  "subjectName": "ماث 1",
+  "lessonId": "11-مصطلحات-إنجليزي-↔-عربي",
+  "front": "Absolute value",
+  "back": "القيمة المطلقة"
+ },
+ {
+  "subject": "math1",
+  "subjectName": "ماث 1",
+  "lessonId": "11-مصطلحات-إنجليزي-↔-عربي",
+  "front": "Polynomial",
+  "back": "كثيرة حدود"
+ },
+ {
+  "subject": "math1",
+  "subjectName": "ماث 1",
+  "lessonId": "11-مصطلحات-إنجليزي-↔-عربي",
+  "front": "Rational function",
+  "back": "دالة كسرية"
+ },
+ {
+  "subject": "math1",
+  "subjectName": "ماث 1",
+  "lessonId": "11-مصطلحات-إنجليزي-↔-عربي",
+  "front": "Logarithmic",
+  "back": "لوغاريتمية"
+ },
+ {
+  "subject": "math1",
+  "subjectName": "ماث 1",
+  "lessonId": "11-مصطلحات-إنجليزي-↔-عربي",
+  "front": "Implicit differentiation",
+  "back": "الاشتقاق الضمني"
+ },
+ {
+  "subject": "math1",
+  "subjectName": "ماث 1",
+  "lessonId": "11-مصطلحات-إنجليزي-↔-عربي",
+  "front": "Higher-order derivative",
+  "back": "مشتقة عليا"
+ },
+ {
+  "subject": "math1",
+  "subjectName": "ماث 1",
+  "lessonId": "11-مصطلحات-إنجليزي-↔-عربي",
+  "front": "Local maximum / minimum",
+  "back": "عظمى / صغرى محلية"
+ },
+ {
+  "subject": "math1",
+  "subjectName": "ماث 1",
+  "lessonId": "11-مصطلحات-إنجليزي-↔-عربي",
+  "front": "Integral / Antiderivative",
+  "back": "التكامل / المشتقة العكسية"
+ },
+ {
+  "subject": "math1",
+  "subjectName": "ماث 1",
+  "lessonId": "11-مصطلحات-إنجليزي-↔-عربي",
+  "front": "Integration by parts",
+  "back": "التكامل بالتجزيئ"
+ },
+ {
+  "subject": "math1",
+  "subjectName": "ماث 1",
+  "lessonId": "11-مصطلحات-إنجليزي-↔-عربي",
+  "front": "Area under curve",
+  "back": "المساحة تحت المنحنى"
+ },
+ {
+  "subject": "math1",
+  "subjectName": "ماث 1",
+  "lessonId": "11-مصطلحات-إنجليزي-↔-عربي",
+  "front": "Fundamental theorem of calculus",
+  "back": "النظرية الأساسية للتفاضل والتكامل"
+ },
+ {
+  "subject": "math1",
+  "subjectName": "ماث 1",
+  "lessonId": "12-مصادر-تعليمية-مقترحة-على-يوتيوب-ابحث-بالعناوين-دي",
+  "front": "Professor Leonard",
+  "back": "سلسلة Calculus 1 كاملة (شرح بطيء وواضح، وأمثلة كتير)."
+ },
+ {
+  "subject": "math1",
+  "subjectName": "ماث 1",
+  "lessonId": "12-مصادر-تعليمية-مقترحة-على-يوتيوب-ابحث-بالعناوين-دي",
+  "front": "Khan Academy",
+  "back": "«Limits and continuity» و «Derivatives» و «Integration»."
+ },
+ {
+  "subject": "math1",
+  "subjectName": "ماث 1",
+  "lessonId": "12-مصادر-تعليمية-مقترحة-على-يوتيوب-ابحث-بالعناوين-دي",
+  "front": "The Organic Chemistry Tutor",
+  "back": "فيديوهات مركزة لكل موضوع: «Limits», «Derivatives», «Integration by Parts», «Volumes of Revolution»."
+ },
+ {
+  "subject": "math1",
+  "subjectName": "ماث 1",
+  "lessonId": "12-مصادر-تعليمية-مقترحة-على-يوتيوب-ابحث-بالعناوين-دي",
+  "front": "3Blue1Brown — Essence of Calculus",
+  "back": "للفهم البصري العميق (ليه المشتقة والتكامل بيشتغلوا كده)."
+ },
+ {
+  "subject": "math1",
+  "subjectName": "ماث 1",
+  "lessonId": "12-مصادر-تعليمية-مقترحة-على-يوتيوب-ابحث-بالعناوين-دي",
+  "front": "PatrickJMT",
+  "back": "حل مسائل قصيرة وسريعة لكل قاعدة."
+ },
+ {
+  "subject": "math0",
+  "subjectName": "ماث زيرو",
+  "lessonId": "الفصل-1-نظرية-المجموعات-Set-Theory",
+  "front": "السرد Roster",
+  "back": "تسرد كل العناصر بين { } مفصولة بفواصل"
+ },
+ {
+  "subject": "math0",
+  "subjectName": "ماث زيرو",
+  "lessonId": "الفصل-1-نظرية-المجموعات-Set-Theory",
+  "front": "الوصف بالخاصية Set-builder",
+  "back": "توصف العناصر بالخاصية المميزة — مفيدة للمجموعات الكبيرة أو اللانهائية"
+ },
+ {
+  "subject": "math0",
+  "subjectName": "ماث زيرو",
+  "lessonId": "الفصل-2-قوانين-دي-مورجان-ونتائج-الفرق-والاتحاد-والتقاطع",
+  "front": "(i) الاتحاد عبر الفرق",
+  "back": "A\\cup B=(A-B)\\cup B"
+ },
+ {
+  "subject": "math0",
+  "subjectName": "ماث زيرو",
+  "lessonId": "الفصل-2-قوانين-دي-مورجان-ونتائج-الفرق-والاتحاد-والتقاطع",
+  "front": "(iii) الفرق منفصل عن المطروح منه",
+  "back": "(A-B)\\cap B=\\emptyset"
+ },
+ {
+  "subject": "math0",
+  "subjectName": "ماث زيرو",
+  "lessonId": "الفصل-2-قوانين-دي-مورجان-ونتائج-الفرق-والاتحاد-والتقاطع",
+  "front": "(v) الفرق المتماثل Symmetric difference",
+  "back": "(A-B)\\cup(B-A)=(A\\cup B)-(A\\cap B)"
+ },
+ {
+  "subject": "math0",
+  "subjectName": "ماث زيرو",
+  "lessonId": "الفصل-2-قوانين-دي-مورجان-ونتائج-الفرق-والاتحاد-والتقاطع",
+  "front": "(vii) التقاطع يوزّع على الفرق",
+  "back": "A\\cap(B-C)=(A\\cap B)-(A\\cap C)"
+ },
+ {
+  "subject": "math0",
+  "subjectName": "ماث زيرو",
+  "lessonId": "الفصل-2-قوانين-دي-مورجان-ونتائج-الفرق-والاتحاد-والتقاطع",
+  "front": "(viii) الفرق عبر المتممة",
+  "back": "A-B=A\\cap B'"
+ },
+ {
+  "subject": "math0",
+  "subjectName": "ماث زيرو",
+  "lessonId": "الفصل-2-قوانين-دي-مورجان-ونتائج-الفرق-والاتحاد-والتقاطع",
+  "front": "(x) الاتحاد لا يوزّع على الفرق — نفي ⚠️",
+  "back": "A\\cup(B-C)\\neq(A\\cup B)-(A\\cup C)"
+ },
+ {
+  "subject": "math0",
+  "subjectName": "ماث زيرو",
+  "lessonId": "الفصل-3-المتباينات-والمنطق-Inequalities-Logic",
+  "front": "\\sim P",
+  "back": "النفي Negation"
+ },
+ {
+  "subject": "math0",
+  "subjectName": "ماث زيرو",
+  "lessonId": "الفصل-3-المتباينات-والمنطق-Inequalities-Logic",
+  "front": "P\\land Q",
+  "back": "العطف Conjunction"
+ },
+ {
+  "subject": "math0",
+  "subjectName": "ماث زيرو",
+  "lessonId": "الفصل-3-المتباينات-والمنطق-Inequalities-Logic",
+  "front": "P\\lor Q",
+  "back": "الفصل Disjunction"
+ },
+ {
+  "subject": "math0",
+  "subjectName": "ماث زيرو",
+  "lessonId": "الفصل-3-المتباينات-والمنطق-Inequalities-Logic",
+  "front": "x\\in A-B",
+  "back": "P\\land\\sim Q"
+ },
+ {
+  "subject": "math0",
+  "subjectName": "ماث زيرو",
+  "lessonId": "الفصل-3-المتباينات-والمنطق-Inequalities-Logic",
+  "front": "X=Y (تساوي مجموعتين)",
+  "back": "العبارتان متكافئتان منطقياً"
+ },
+ {
+  "subject": "math0",
+  "subjectName": "ماث زيرو",
+  "lessonId": "الفصل-3-المتباينات-والمنطق-Inequalities-Logic",
+  "front": "D>0",
+  "back": "(-\\infty,r1]\\cup[r2,\\infty)"
+ },
+ {
+  "subject": "math0",
+  "subjectName": "ماث زيرو",
+  "lessonId": "الفصل-3-المتباينات-والمنطق-Inequalities-Logic",
+  "front": "D=0",
+  "back": "\\mathbb{R}"
+ },
+ {
+  "subject": "math0",
+  "subjectName": "ماث زيرو",
+  "lessonId": "الفصل-3-المتباينات-والمنطق-Inequalities-Logic",
+  "front": "D<0",
+  "back": "\\mathbb{R}"
+ },
+ {
+  "subject": "math0",
+  "subjectName": "ماث زيرو",
+  "lessonId": "الفصل-4-الأعداد-المركبة-ودي-موافر-Complex-Numbers-De-Moivre",
+  "front": "العدد التخيلي i",
+  "back": "i=\\sqrt{-1}، إذن i^2=-1"
+ },
+ {
+  "subject": "math0",
+  "subjectName": "ماث زيرو",
+  "lessonId": "الفصل-4-الأعداد-المركبة-ودي-موافر-Complex-Numbers-De-Moivre",
+  "front": "العدد المركب",
+  "back": "z=a+bi؛ a الجزء الحقيقي، b الجزء التخيلي. حقيقي إذا b=0، وتخيلي صرف إذا a=0"
+ },
+ {
+  "subject": "math0",
+  "subjectName": "ماث زيرو",
+  "lessonId": "الفصل-4-الأعداد-المركبة-ودي-موافر-Complex-Numbers-De-Moivre",
+  "front": "تساوي عددين مركبين",
+  "back": "a+bi=c+di \\iff a=c و b=d"
+ },
+ {
+  "subject": "math0",
+  "subjectName": "ماث زيرو",
+  "lessonId": "الفصل-4-الأعداد-المركبة-ودي-موافر-Complex-Numbers-De-Moivre",
+  "front": "المميز \\Delta=b^2-4ac",
+  "back": "للمعادلة ax^2+bx+c=0: >0 حلان حقيقيان مختلفان؛ =0 حلان متساويان؛ <0 حلان مركبان"
+ },
+ {
+  "subject": "math0",
+  "subjectName": "ماث زيرو",
+  "lessonId": "الفصل-4-الأعداد-المركبة-ودي-موافر-Complex-Numbers-De-Moivre",
+  "front": "المرافق \\bar z",
+  "back": "مرافق z=a+bi هو \\bar z=a-bi (تغيير إشارة الجزء التخيلي)، ويُكتب أيضاً z^*"
+ },
+ {
+  "subject": "math0",
+  "subjectName": "ماث زيرو",
+  "lessonId": "الفصل-4-الأعداد-المركبة-ودي-موافر-Complex-Numbers-De-Moivre",
+  "front": "مخطط أرجاند",
+  "back": "تمثيل z=a+bi بالنقطة (a,b): الحقيقي على محور x والتخيلي على محور y (سُمّي باسم جان أرجاند 1768–1822)"
+ },
+ {
+  "subject": "math0",
+  "subjectName": "ماث زيرو",
+  "lessonId": "الفصل-4-الأعداد-المركبة-ودي-موافر-Complex-Numbers-De-Moivre",
+  "front": "المقياس (المعيار)",
+  "back": "|z|=r=\\sqrt{a^2+b^2}: بُعد النقطة عن الأصل (فيثاغورس). مثال: |3+4i|=5"
+ },
+ {
+  "subject": "math0",
+  "subjectName": "ماث زيرو",
+  "lessonId": "الفصل-4-الأعداد-المركبة-ودي-موافر-Complex-Numbers-De-Moivre",
+  "front": "السعة (الأرجومنت)",
+  "back": "\\arg(z)=\\theta: الزاوية بين OA ومحور الحقيقي الموجب، \\tan\\theta=b/a"
+ },
+ {
+  "subject": "math0",
+  "subjectName": "ماث زيرو",
+  "lessonId": "الفصل-4-الأعداد-المركبة-ودي-موافر-Complex-Numbers-De-Moivre",
+  "front": "السعة الرئيسية",
+  "back": "القيمة في الفترة -\\pi<\\theta\\le\\pi؛ توجد زوايا لا نهائية \\theta+2n\\pi لنفس العدد"
+ },
+ {
+  "subject": "math0",
+  "subjectName": "ماث زيرو",
+  "lessonId": "الفصل-4-الأعداد-المركبة-ودي-موافر-Complex-Numbers-De-Moivre",
+  "front": "الصورة القطبية",
+  "back": "z=r(\\cos\\theta+i\\sin\\theta)=[r,\\theta]، حيث a=r\\cos\\theta، b=r\\sin\\theta"
+ },
+ {
+  "subject": "math0",
+  "subjectName": "ماث زيرو",
+  "lessonId": "الفصل-4-الأعداد-المركبة-ودي-موافر-Complex-Numbers-De-Moivre",
+  "front": "الصورة الأسية",
+  "back": "z=re^{i\\theta}"
+ },
+ {
+  "subject": "math0",
+  "subjectName": "ماث زيرو",
+  "lessonId": "الفصل-4-الأعداد-المركبة-ودي-موافر-Complex-Numbers-De-Moivre",
+  "front": "نظرية دي موافر",
+  "back": "(\\cos\\theta+i\\sin\\theta)^n=\\cos n\\theta+i\\sin n\\theta، وبصورة عامة [r,\\theta]^n=[r^n,n\\theta] — صحيحة لأي n نسبي"
+ },
+ {
+  "subject": "math0",
+  "subjectName": "ماث زيرو",
+  "lessonId": "الفصل-4-الأعداد-المركبة-ودي-موافر-Complex-Numbers-De-Moivre",
+  "front": "نظرية أويلر",
+  "back": "e^{i\\theta}=\\cos\\theta+i\\sin\\theta"
+ },
+ {
+  "subject": "math0",
+  "subjectName": "ماث زيرو",
+  "lessonId": "الفصل-4-الأعداد-المركبة-ودي-موافر-Complex-Numbers-De-Moivre",
+  "front": "معادلة أويلر الشهيرة",
+  "back": "عند \\theta=\\pi: e^{i\\pi}+1=0، تربط الأعداد الخمسة الأشهر 0,1,\\pi,e,i"
+ },
+ {
+  "subject": "math0",
+  "subjectName": "ماث زيرو",
+  "lessonId": "الفصل-5-المصفوفات-والمحددات-Matrices-Determinants",
+  "front": "المصفوفة",
+  "back": "mn عدداً مرتبة في مستطيل من m صف و n عمود بين قوسين مربعين [\\ ]؛ العنصر a{ij} في الصف i والعمود j؛ وتُكتب A=(a{ij})"
+ },
+ {
+  "subject": "math0",
+  "subjectName": "ماث زيرو",
+  "lessonId": "الفصل-5-المصفوفات-والمحددات-Matrices-Determinants",
+  "front": "الرتبة (البُعد)",
+  "back": "(عدد الصفوف) × (عدد الأعمدة): m\\times n"
+ },
+ {
+  "subject": "math0",
+  "subjectName": "ماث زيرو",
+  "lessonId": "الفصل-5-المصفوفات-والمحددات-Matrices-Determinants",
+  "front": "مصفوفة صف / عمود",
+  "back": "صف واحد فقط / عمود واحد فقط"
+ },
+ {
+  "subject": "math0",
+  "subjectName": "ماث زيرو",
+  "lessonId": "الفصل-5-المصفوفات-والمحددات-Matrices-Determinants",
+  "front": "المصفوفة الصفرية O",
+  "back": "كل عناصرها صفر؛ A+O=O+A=A"
+ },
+ {
+  "subject": "math0",
+  "subjectName": "ماث زيرو",
+  "lessonId": "الفصل-5-المصفوفات-والمحددات-Matrices-Determinants",
+  "front": "المصفوفة المربعة",
+  "back": "m=n"
+ },
+ {
+  "subject": "math0",
+  "subjectName": "ماث زيرو",
+  "lessonId": "الفصل-5-المصفوفات-والمحددات-Matrices-Determinants",
+  "front": "القطر الرئيسي",
+  "back": "عناصر a_{ij} حيث i=j"
+ },
+ {
+  "subject": "math0",
+  "subjectName": "ماث زيرو",
+  "lessonId": "الفصل-5-المصفوفات-والمحددات-Matrices-Determinants",
+  "front": "مصفوفة قطرية",
+  "back": "مربعة كل عناصرها صفر عدا القطر الرئيسي"
+ },
+ {
+  "subject": "math0",
+  "subjectName": "ماث زيرو",
+  "lessonId": "الفصل-5-المصفوفات-والمحددات-Matrices-Determinants",
+  "front": "مصفوفة قياسية (سلمية)",
+  "back": "قطرية كل عناصر قطرها متساوية"
+ },
+ {
+  "subject": "math0",
+  "subjectName": "ماث زيرو",
+  "lessonId": "الفصل-5-المصفوفات-والمحددات-Matrices-Determinants",
+  "front": "مصفوفة الوحدة I_n",
+  "back": "قياسية كل عناصر قطرها 1؛ AI=IA=A — تلعب دور العدد 1 في الضرب"
+ },
+ {
+  "subject": "math0",
+  "subjectName": "ماث زيرو",
+  "lessonId": "الفصل-5-المصفوفات-والمحددات-Matrices-Determinants",
+  "front": "تساوي مصفوفتين",
+  "back": "نفس الرتبة وكل عنصر يساوي نظيره"
+ },
+ {
+  "subject": "math0",
+  "subjectName": "ماث زيرو",
+  "lessonId": "الفصل-5-المصفوفات-والمحددات-Matrices-Determinants",
+  "front": "سالب المصفوفة -A",
+  "back": "تغيير إشارة كل عنصر؛ A+(-A)=O"
+ },
+ {
+  "subject": "math0",
+  "subjectName": "ماث زيرو",
+  "lessonId": "الفصل-5-المصفوفات-والمحددات-Matrices-Determinants",
+  "front": "المنقولة A^t أو A'",
+  "back": "تبديل الصفوف بالأعمدة: m\\times n تصبح n\\times m"
+ },
+ {
+  "subject": "math0",
+  "subjectName": "ماث زيرو",
+  "lessonId": "الفصل-5-المصفوفات-والمحددات-Matrices-Determinants",
+  "front": "متماثلة",
+  "back": "مربعة تحقق A^t=A؛ العناصر متماثلة حول القطر الرئيسي"
+ },
+ {
+  "subject": "math0",
+  "subjectName": "ماث زيرو",
+  "lessonId": "الفصل-5-المصفوفات-والمحددات-Matrices-Determinants",
+  "front": "شبه متماثلة (مضادة للتماثل)",
+  "back": "مربعة تحقق A^t=-A؛ ويلزم أن تكون كل عناصر قطرها صفراً"
+ },
+ {
+  "subject": "math0",
+  "subjectName": "ماث زيرو",
+  "lessonId": "الفصل-5-المصفوفات-والمحددات-Matrices-Determinants",
+  "front": "المحدد \\det A أو |A|",
+  "back": "عدد يُستخرج من عناصر مصفوفة مربعة؛ لا يُعرَّف إلا للمصفوفات المربعة"
+ },
+ {
+  "subject": "math0",
+  "subjectName": "ماث زيرو",
+  "lessonId": "الفصل-5-المصفوفات-والمحددات-Matrices-Determinants",
+  "front": "القاصر M_{ij}",
+  "back": "محدد الناتج من حذف الصف i والعمود j"
+ },
+ {
+  "subject": "math0",
+  "subjectName": "ماث زيرو",
+  "lessonId": "الفصل-5-المصفوفات-والمحددات-Matrices-Determinants",
+  "front": "العامل المساعد C_{ij}",
+  "back": "C{ij}=(-1)^{i+j}M{ij}؛ إشاراته تتبع نمط رقعة الشطرنج + - + / - + - / + - +"
+ },
+ {
+  "subject": "math0",
+  "subjectName": "ماث زيرو",
+  "lessonId": "الفصل-5-المصفوفات-والمحددات-Matrices-Determinants",
+  "front": "شاذة / غير شاذة",
+  "back": "شاذة إذا |A|=0؛ غير شاذة إذا |A|\\ne0"
+ },
+ {
+  "subject": "math0",
+  "subjectName": "ماث زيرو",
+  "lessonId": "الفصل-5-المصفوفات-والمحددات-Matrices-Determinants",
+  "front": "المرافق \\operatorname{adj}A",
+  "back": "منقول مصفوفة العوامل المساعدة: \\operatorname{adj}A=C^t"
+ },
+ {
+  "subject": "math0",
+  "subjectName": "ماث زيرو",
+  "lessonId": "الفصل-5-المصفوفات-والمحددات-Matrices-Determinants",
+  "front": "المعكوس A^{-1}",
+  "back": "المصفوفة B حيث AB=BA=I؛ يوجد فقط إذا كانت A غير شاذة"
+ },
+ {
+  "subject": "it-basics",
+  "subjectName": "أساسيات تكنولوجيا المعلومات",
+  "lessonId": "3-الشرح-المبسّط-لكل-فكرة-ونقطة",
+  "front": "الأول",
+  "back": "Vacuum Tubes (صمامات مفرغة)"
+ },
+ {
+  "subject": "it-basics",
+  "subjectName": "أساسيات تكنولوجيا المعلومات",
+  "lessonId": "3-الشرح-المبسّط-لكل-فكرة-ونقطة",
+  "front": "الثاني",
+  "back": "Transistors"
+ },
+ {
+  "subject": "it-basics",
+  "subjectName": "أساسيات تكنولوجيا المعلومات",
+  "lessonId": "3-الشرح-المبسّط-لكل-فكرة-ونقطة",
+  "front": "الثالث",
+  "back": "Integrated Circuits (IC)"
+ },
+ {
+  "subject": "it-basics",
+  "subjectName": "أساسيات تكنولوجيا المعلومات",
+  "lessonId": "3-الشرح-المبسّط-لكل-فكرة-ونقطة",
+  "front": "جمع (Addition)",
+  "back": "0+0=0، 0+1=1، 1+0=1، 1+1=10 (نكتب 0 ونحمّل 1 Carry)، 1+1+1=11 (نكتب 1 ونحمّل 1)"
+ },
+ {
+  "subject": "it-basics",
+  "subjectName": "أساسيات تكنولوجيا المعلومات",
+  "lessonId": "3-الشرح-المبسّط-لكل-فكرة-ونقطة",
+  "front": "طرح (Subtraction)",
+  "back": "0−0=0، 1−0=1، 1−1=0، 0−1=1 مع استلاف 1 (Borrow) من الخانة الأعلى"
+ },
+ {
+  "subject": "it-basics",
+  "subjectName": "أساسيات تكنولوجيا المعلومات",
+  "lessonId": "3-الشرح-المبسّط-لكل-فكرة-ونقطة",
+  "front": "ضرب (Multiplication)",
+  "back": "0×0=0، 0×1=0، 1×0=0، 1×1=1 — مثل الضرب العشري (ضرب جزئي + جمع)"
+ },
+ {
+  "subject": "it-basics",
+  "subjectName": "أساسيات تكنولوجيا المعلومات",
+  "lessonId": "3-الشرح-المبسّط-لكل-فكرة-ونقطة",
+  "front": "قسمة (Division)",
+  "back": "مثل القسمة المطوّلة العشرية؛ القسمة على صفر غير مسموحة (Meaningless)"
+ },
+ {
+  "subject": "it-basics",
+  "subjectName": "أساسيات تكنولوجيا المعلومات",
+  "lessonId": "3-الشرح-المبسّط-لكل-فكرة-ونقطة",
+  "front": "مكمّل الواحد (1's complement)",
+  "back": "اقلب كل بت (0→1، 1→0)"
+ },
+ {
+  "subject": "it-basics",
+  "subjectName": "أساسيات تكنولوجيا المعلومات",
+  "lessonId": "3-الشرح-المبسّط-لكل-فكرة-ونقطة",
+  "front": "مكمّل الاثنين (2's complement)",
+  "back": "مكمّل الواحد + 1"
+ },
+ {
+  "subject": "it-basics",
+  "subjectName": "أساسيات تكنولوجيا المعلومات",
+  "lessonId": "3-الشرح-المبسّط-لكل-فكرة-ونقطة",
+  "front": "AND",
+  "back": "X = A·B = AB"
+ },
+ {
+  "subject": "it-basics",
+  "subjectName": "أساسيات تكنولوجيا المعلومات",
+  "lessonId": "3-الشرح-المبسّط-لكل-فكرة-ونقطة",
+  "front": "OR",
+  "back": "X = A+B"
+ },
+ {
+  "subject": "it-basics",
+  "subjectName": "أساسيات تكنولوجيا المعلومات",
+  "lessonId": "3-الشرح-المبسّط-لكل-فكرة-ونقطة",
+  "front": "NOT (Inverter)",
+  "back": "X = A' = Ā"
+ },
+ {
+  "subject": "it-basics",
+  "subjectName": "أساسيات تكنولوجيا المعلومات",
+  "lessonId": "3-الشرح-المبسّط-لكل-فكرة-ونقطة",
+  "front": "Buffer",
+  "back": "X = A"
+ },
+ {
+  "subject": "it-basics",
+  "subjectName": "أساسيات تكنولوجيا المعلومات",
+  "lessonId": "3-الشرح-المبسّط-لكل-فكرة-ونقطة",
+  "front": "NAND (NOT-AND)",
+  "back": "X = (AB)'"
+ },
+ {
+  "subject": "it-basics",
+  "subjectName": "أساسيات تكنولوجيا المعلومات",
+  "lessonId": "3-الشرح-المبسّط-لكل-فكرة-ونقطة",
+  "front": "NOR (NOT-OR)",
+  "back": "X = (A+B)'"
+ },
+ {
+  "subject": "it-basics",
+  "subjectName": "أساسيات تكنولوجيا المعلومات",
+  "lessonId": "3-الشرح-المبسّط-لكل-فكرة-ونقطة",
+  "front": "XOR (Exclusive OR)",
+  "back": "X = A⊕B = A'B + AB'"
+ },
+ {
+  "subject": "it-basics",
+  "subjectName": "أساسيات تكنولوجيا المعلومات",
+  "lessonId": "3-الشرح-المبسّط-لكل-فكرة-ونقطة",
+  "front": "XNOR (Equivalence)",
+  "back": "X = (A⊕B)' = A'B' + AB"
+ },
+ {
+  "subject": "it-basics",
+  "subjectName": "أساسيات تكنولوجيا المعلومات",
+  "lessonId": "3-الشرح-المبسّط-لكل-فكرة-ونقطة",
+  "front": "char",
+  "back": "1 بايت (8 بت)"
+ },
+ {
+  "subject": "it-basics",
+  "subjectName": "أساسيات تكنولوجيا المعلومات",
+  "lessonId": "3-الشرح-المبسّط-لكل-فكرة-ونقطة",
+  "front": "int",
+  "back": "4 بايت (32 بت)"
+ },
+ {
+  "subject": "it-basics",
+  "subjectName": "أساسيات تكنولوجيا المعلومات",
+  "lessonId": "3-الشرح-المبسّط-لكل-فكرة-ونقطة",
+  "front": "float",
+  "back": "4 بايت (32 بت)"
+ },
+ {
+  "subject": "it-basics",
+  "subjectName": "أساسيات تكنولوجيا المعلومات",
+  "lessonId": "3-الشرح-المبسّط-لكل-فكرة-ونقطة",
+  "front": "double",
+  "back": "8 بايت (64 بت)"
+ },
+ {
+  "subject": "it-basics",
+  "subjectName": "أساسيات تكنولوجيا المعلومات",
+  "lessonId": "3-الشرح-المبسّط-لكل-فكرة-ونقطة",
+  "front": "short / long / signed / unsigned",
+  "back": "حسب الجهاز"
+ },
+ {
+  "subject": "it-basics",
+  "subjectName": "أساسيات تكنولوجيا المعلومات",
+  "lessonId": "4-أمثلة-محلولة-خطوة-بخطوة",
+  "front": "(1001)₂ − (10101)₂",
+  "back": "−1100₂ (−12)"
+ },
+ {
+  "subject": "it-basics",
+  "subjectName": "أساسيات تكنولوجيا المعلومات",
+  "lessonId": "4-أمثلة-محلولة-خطوة-بخطوة",
+  "front": "(1001)₂ − (11011)₂",
+  "back": "−10010₂ (−18)"
+ },
+ {
+  "subject": "it-basics",
+  "subjectName": "أساسيات تكنولوجيا المعلومات",
+  "lessonId": "4-أمثلة-محلولة-خطوة-بخطوة",
+  "front": "(10111)₂ − (11100)₂",
+  "back": "−101₂ (−5)"
+ },
+ {
+  "subject": "it-basics",
+  "subjectName": "أساسيات تكنولوجيا المعلومات",
+  "lessonId": "4-أمثلة-محلولة-خطوة-بخطوة",
+  "front": "(1101)₂ − (10010)₂",
+  "back": "−101₂ (−5)"
+ },
+ {
+  "subject": "it-basics",
+  "subjectName": "أساسيات تكنولوجيا المعلومات",
+  "lessonId": "4-أمثلة-محلولة-خطوة-بخطوة",
+  "front": "01001₂ × 01011₂ (الميد + الفاينل + البنك)",
+  "back": "1100011₂ (تظهر بصيغة 001100011)"
+ },
+ {
+  "subject": "it-basics",
+  "subjectName": "أساسيات تكنولوجيا المعلومات",
+  "lessonId": "9-قاموس-المصطلحات-إنجليزي-عربي",
+  "front": "Data / Information",
+  "back": "بيانات / معلومات"
+ },
+ {
+  "subject": "it-basics",
+  "subjectName": "أساسيات تكنولوجيا المعلومات",
+  "lessonId": "9-قاموس-المصطلحات-إنجليزي-عربي",
+  "front": "Input / Processing / Output / Storage / Communication",
+  "back": "إدخال / معالجة / إخراج / تخزين / اتصال"
+ },
+ {
+  "subject": "it-basics",
+  "subjectName": "أساسيات تكنولوجيا المعلومات",
+  "lessonId": "9-قاموس-المصطلحات-إنجليزي-عربي",
+  "front": "Information Processing Cycle",
+  "back": "دورة معالجة المعلومات"
+ },
+ {
+  "subject": "it-basics",
+  "subjectName": "أساسيات تكنولوجيا المعلومات",
+  "lessonId": "9-قاموس-المصطلحات-إنجليزي-عربي",
+  "front": "Abstraction",
+  "back": "تجريد (إخفاء التفاصيل)"
+ },
+ {
+  "subject": "it-basics",
+  "subjectName": "أساسيات تكنولوجيا المعلومات",
+  "lessonId": "9-قاموس-المصطلحات-إنجليزي-عربي",
+  "front": "Hardware / Software",
+  "back": "أجهزة (هاردوير) / برمجيات (سوفتوير)"
+ },
+ {
+  "subject": "it-basics",
+  "subjectName": "أساسيات تكنولوجيا المعلومات",
+  "lessonId": "9-قاموس-المصطلحات-إنجليزي-عربي",
+  "front": "Input device / Output device",
+  "back": "جهاز إدخال / جهاز إخراج"
+ },
+ {
+  "subject": "it-basics",
+  "subjectName": "أساسيات تكنولوجيا المعلومات",
+  "lessonId": "9-قاموس-المصطلحات-إنجليزي-عربي",
+  "front": "System Unit / Chassis",
+  "back": "وحدة النظام / الهيكل"
+ },
+ {
+  "subject": "it-basics",
+  "subjectName": "أساسيات تكنولوجيا المعلومات",
+  "lessonId": "9-قاموس-المصطلحات-إنجليزي-عربي",
+  "front": "Motherboard / System board",
+  "back": "اللوحة الأم"
+ },
+ {
+  "subject": "it-basics",
+  "subjectName": "أساسيات تكنولوجيا المعلومات",
+  "lessonId": "9-قاموس-المصطلحات-إنجليزي-عربي",
+  "front": "Chip / Integrated Circuit",
+  "back": "شريحة / دائرة متكاملة"
+ },
+ {
+  "subject": "it-basics",
+  "subjectName": "أساسيات تكنولوجيا المعلومات",
+  "lessonId": "9-قاموس-المصطلحات-إنجليزي-عربي",
+  "front": "CPU (Central Processing Unit) / Processor",
+  "back": "وحدة المعالجة المركزية / المعالج"
+ },
+ {
+  "subject": "it-basics",
+  "subjectName": "أساسيات تكنولوجيا المعلومات",
+  "lessonId": "9-قاموس-المصطلحات-إنجليزي-عربي",
+  "front": "Control Unit (CU) / ALU",
+  "back": "وحدة التحكم / وحدة الحساب والمنطق"
+ },
+ {
+  "subject": "it-basics",
+  "subjectName": "أساسيات تكنولوجيا المعلومات",
+  "lessonId": "9-قاموس-المصطلحات-إنجليزي-عربي",
+  "front": "Machine Cycle / Pipelining",
+  "back": "دورة الآلة / خط الأنابيب (التدفق)"
+ },
+ {
+  "subject": "it-basics",
+  "subjectName": "أساسيات تكنولوجيا المعلومات",
+  "lessonId": "9-قاموس-المصطلحات-إنجليزي-عربي",
+  "front": "System Clock / Clock Speed / GHz",
+  "back": "ساعة النظام / سرعة الساعة / جيجاهرتز"
+ },
+ {
+  "subject": "it-basics",
+  "subjectName": "أساسيات تكنولوجيا المعلومات",
+  "lessonId": "9-قاموس-المصطلحات-إنجليزي-عربي",
+  "front": "MIPS",
+  "back": "ملايين التعليمات في الثانية"
+ },
+ {
+  "subject": "it-basics",
+  "subjectName": "أساسيات تكنولوجيا المعلومات",
+  "lessonId": "9-قاموس-المصطلحات-إنجليزي-عربي",
+  "front": "Heat Sink / Heat Pipe",
+  "back": "مشتت حراري / أنبوب حراري"
+ },
+ {
+  "subject": "it-basics",
+  "subjectName": "أساسيات تكنولوجيا المعلومات",
+  "lessonId": "9-قاموس-المصطلحات-إنجليزي-عربي",
+  "front": "Parallel Processing",
+  "back": "معالجة متوازية"
+ },
+ {
+  "subject": "it-basics",
+  "subjectName": "أساسيات تكنولوجيا المعلومات",
+  "lessonId": "9-قاموس-المصطلحات-إنجليزي-عربي",
+  "front": "RAM (Random Access Memory)",
+  "back": "ذاكرة الوصول العشوائي"
+ },
+ {
+  "subject": "it-basics",
+  "subjectName": "أساسيات تكنولوجيا المعلومات",
+  "lessonId": "9-قاموس-المصطلحات-إنجليزي-عربي",
+  "front": "ROM (Read-Only Memory)",
+  "back": "ذاكرة القراءة فقط"
+ },
+ {
+  "subject": "it-basics",
+  "subjectName": "أساسيات تكنولوجيا المعلومات",
+  "lessonId": "9-قاموس-المصطلحات-إنجليزي-عربي",
+  "front": "Cache Memory (L1/L2/L3)",
+  "back": "ذاكرة مخبئية"
+ },
+ {
+  "subject": "it-basics",
+  "subjectName": "أساسيات تكنولوجيا المعلومات",
+  "lessonId": "9-قاموس-المصطلحات-إنجليزي-عربي",
+  "front": "DRAM / SRAM / MRAM",
+  "back": "ذاكرة ديناميكية / ساكنة / مغناطيسية"
+ },
+ {
+  "subject": "it-basics",
+  "subjectName": "أساسيات تكنولوجيا المعلومات",
+  "lessonId": "9-قاموس-المصطلحات-إنجليزي-عربي",
+  "front": "Volatile / Non-volatile",
+  "back": "متطايرة / غير متطايرة"
+ },
+ {
+  "subject": "it-basics",
+  "subjectName": "أساسيات تكنولوجيا المعلومات",
+  "lessonId": "9-قاموس-المصطلحات-إنجليزي-عربي",
+  "front": "Hard Disk / Floppy Disk / CD / DVD",
+  "back": "قرص صلب / قرص مرن / قرص مدمج / قرص رقمي"
+ },
+ {
+  "subject": "it-basics",
+  "subjectName": "أساسيات تكنولوجيا المعلومات",
+  "lessonId": "9-قاموس-المصطلحات-إنجليزي-عربي",
+  "front": "Flash Storage / SSD",
+  "back": "تخزين فلاشي / قرص الحالة الصلبة"
+ },
+ {
+  "subject": "english1",
+  "subjectName": "لغة إنجليزية 1",
+  "lessonId": "6-Parts-of-Speech-أقسام-الكلام-الثمانية",
+  "front": "تغيير حرف علة",
+  "back": "man/men, woman/women, foot/feet, tooth/teeth, goose/geese, mouse/mice"
+ },
+ {
+  "subject": "english1",
+  "subjectName": "لغة إنجليزية 1",
+  "lessonId": "6-Parts-of-Speech-أقسام-الكلام-الثمانية",
+  "front": "بإضافة -en",
+  "back": "child/children, ox/oxen"
+ },
+ {
+  "subject": "english1",
+  "subjectName": "لغة إنجليزية 1",
+  "lessonId": "6-Parts-of-Speech-أقسام-الكلام-الثمانية",
+  "front": "نفس الشكل",
+  "back": "deer/deer, fish/fish, sheep/sheep, salmon/salmon, trout/trout"
+ },
+ {
+  "subject": "english1",
+  "subjectName": "لغة إنجليزية 1",
+  "lessonId": "6-Parts-of-Speech-أقسام-الكلام-الثمانية",
+  "front": "‎-is ← -es",
+  "back": "analysis/analyses, diagnosis/diagnoses, synthesis/syntheses, axis/axes, hypothesis/hypotheses, thesis/theses, crisis/crises, parenthesis/parentheses"
+ },
+ {
+  "subject": "english1",
+  "subjectName": "لغة إنجليزية 1",
+  "lessonId": "6-Parts-of-Speech-أقسام-الكلام-الثمانية",
+  "front": "منتهي بـ -a",
+  "back": "bacterium/bacteria, datum/data, criterion/criteria, curriculum/curricula, phenomenon/phenomena"
+ },
+ {
+  "subject": "english1",
+  "subjectName": "لغة إنجليزية 1",
+  "lessonId": "6-Parts-of-Speech-أقسام-الكلام-الثمانية",
+  "front": "‎-us ← -i",
+  "back": "alumnus/alumni, fungus/fungi, stimulus/stimuli, bacillus/bacilli, nucleus/nuclei, syllabus/syllabi, cactus/cacti, radius/radii"
+ },
+ {
+  "subject": "english1",
+  "subjectName": "لغة إنجليزية 1",
+  "lessonId": "8-خصائص-الجملة-أخطاء-الجمل-الشائعة",
+  "front": "Fragment",
+  "back": "جملة ناقصة (تابعة واقفة لوحدها أو ناقصها فاعل/فعل)"
+ },
+ {
+  "subject": "english1",
+  "subjectName": "لغة إنجليزية 1",
+  "lessonId": "8-خصائص-الجملة-أخطاء-الجمل-الشائعة",
+  "front": "Comma Splice",
+  "back": "جملتان مستقلتان مربوطين بفاصلة بس (من غير أداة ربط)"
+ },
+ {
+  "subject": "english1",
+  "subjectName": "لغة إنجليزية 1",
+  "lessonId": "8-خصائص-الجملة-أخطاء-الجمل-الشائعة",
+  "front": "Run-on (Fused)",
+  "back": "جملتان مستقلتان لازقين في بعض من غير أي علامة ترقيم ولا رابط"
+ },
+ {
+  "subject": "english1",
+  "subjectName": "لغة إنجليزية 1",
+  "lessonId": "9-المحاضرة-4-أنواع-الجمل-Types-of-Sentences",
+  "front": "Simple",
+  "back": "جملة مستقلة واحدة فقط (ممكن فاعل/فعل مركب، وممكن عبارات)"
+ },
+ {
+  "subject": "english1",
+  "subjectName": "لغة إنجليزية 1",
+  "lessonId": "9-المحاضرة-4-أنواع-الجمل-Types-of-Sentences",
+  "front": "Compound",
+  "back": "جملتان مستقلتان أو أكثر، ولا جملة تابعة"
+ },
+ {
+  "subject": "english1",
+  "subjectName": "لغة إنجليزية 1",
+  "lessonId": "9-المحاضرة-4-أنواع-الجمل-Types-of-Sentences",
+  "front": "Complex",
+  "back": "جملة مستقلة واحدة + جملة تابعة واحدة أو أكثر"
+ },
+ {
+  "subject": "english1",
+  "subjectName": "لغة إنجليزية 1",
+  "lessonId": "9-المحاضرة-4-أنواع-الجمل-Types-of-Sentences",
+  "front": "Compound-Complex",
+  "back": "جملتان مستقلتان أو أكثر + جملة تابعة واحدة أو أكثر"
+ },
+ {
+  "subject": "english1",
+  "subjectName": "لغة إنجليزية 1",
+  "lessonId": "14-المحاضرة-7-Reading-Skills-مهارات-القراءة",
+  "front": "CONTRA",
+  "back": "against (ضد)"
+ },
+ {
+  "subject": "english1",
+  "subjectName": "لغة إنجليزية 1",
+  "lessonId": "14-المحاضرة-7-Reading-Skills-مهارات-القراءة",
+  "front": "MIS",
+  "back": "error (خطأ)"
+ },
+ {
+  "subject": "english1",
+  "subjectName": "لغة إنجليزية 1",
+  "lessonId": "14-المحاضرة-7-Reading-Skills-مهارات-القراءة",
+  "front": "SUB",
+  "back": "under (تحت)"
+ },
+ {
+  "subject": "english1",
+  "subjectName": "لغة إنجليزية 1",
+  "lessonId": "14-المحاضرة-7-Reading-Skills-مهارات-القراءة",
+  "front": "DEC",
+  "back": "ten (عشرة)"
+ },
+ {
+  "subject": "english1",
+  "subjectName": "لغة إنجليزية 1",
+  "lessonId": "14-المحاضرة-7-Reading-Skills-مهارات-القراءة",
+  "front": "MULTI",
+  "back": "many (كثير)"
+ },
+ {
+  "subject": "english1",
+  "subjectName": "لغة إنجليزية 1",
+  "lessonId": "14-المحاضرة-7-Reading-Skills-مهارات-القراءة",
+  "front": "SOL",
+  "back": "one (واحد)"
+ },
+ {
+  "subject": "english1",
+  "subjectName": "لغة إنجليزية 1",
+  "lessonId": "14-المحاضرة-7-Reading-Skills-مهارات-القراءة",
+  "front": "TRI",
+  "back": "three (ثلاثة)"
+ },
+ {
+  "subject": "english1",
+  "subjectName": "لغة إنجليزية 1",
+  "lessonId": "20-أنماط-الامتحانات-المواضيع-الأكثر-تكراراً",
+  "front": "اختيار من متعدد 3 اختيارات (A/B/C)",
+  "back": "بنك الأسئلة (أسئلة 1–74) + Exam"
+ },
+ {
+  "subject": "english1",
+  "subjectName": "لغة إنجليزية 1",
+  "lessonId": "20-أنماط-الامتحانات-المواضيع-الأكثر-تكراراً",
+  "front": "اختيار من متعدد 4 اختيارات (A/B/C/D)",
+  "back": "الكويزات، الميدتيرمات، بنك الأسئلة (75–124)"
+ },
+ {
+  "subject": "english1",
+  "subjectName": "لغة إنجليزية 1",
+  "lessonId": "20-أنماط-الامتحانات-المواضيع-الأكثر-تكراراً",
+  "front": "فقرة + أسئلة فهم مقروء",
+  "back": "بنك الأسئلة فقط (أسئلة 97–124)"
+ },
+ {
+  "subject": "english1",
+  "subjectName": "لغة إنجليزية 1",
+  "lessonId": "20-أنماط-الامتحانات-المواضيع-الأكثر-تكراراً",
+  "front": "أسئلة تدريبية بدون إجابات معلَّمة",
+  "back": "ملفات التمارين (Idioms / Sentences / SVA / Parallelism / Meaning)"
+ },
+ {
+  "subject": "english1",
+  "subjectName": "لغة إنجليزية 1",
+  "lessonId": "20-أنماط-الامتحانات-المواضيع-الأكثر-تكراراً",
+  "front": "الحجم والزمن",
+  "back": "25 سؤال، 60 دقيقة، 25 درجة"
+ },
+ {
+  "subject": "english1",
+  "subjectName": "لغة إنجليزية 1",
+  "lessonId": "20-أنماط-الامتحانات-المواضيع-الأكثر-تكراراً",
+  "front": "Topic sentences",
+  "back": "3 فقرات (clam chowder، التصوير، الرياضيات)"
+ },
+ {
+  "subject": "english1",
+  "subjectName": "لغة إنجليزية 1",
+  "lessonId": "20-أنماط-الامتحانات-المواضيع-الأكثر-تكراراً",
+  "front": "Idioms",
+  "back": "5 (brush up، under the weather، call it a day، wild goose chase، stands to reason)"
+ },
+ {
+  "subject": "english1",
+  "subjectName": "لغة إنجليزية 1",
+  "lessonId": "20-أنماط-الامتحانات-المواضيع-الأكثر-تكراراً",
+  "front": "Confused words",
+  "back": "5–6 (imply، rising، lie، its، hung، allusion)"
+ },
+ {
+  "subject": "english1",
+  "subjectName": "لغة إنجليزية 1",
+  "lessonId": "20-أنماط-الامتحانات-المواضيع-الأكثر-تكراراً",
+  "front": "معنى من السياق",
+  "back": "مفيش أسئلة مستقلة"
+ },
+ {
+  "subject": "ob",
+  "subjectName": "سلوكيات الهيئات",
+  "lessonId": "الفصل-الأول-مقدمة-في-السلوك-التنظيمي",
+  "front": "علم النفس (Psychology)",
+  "back": "يسعى لقياس السلوك الإنساني وشرحه وأحيانًا تغييره"
+ },
+ {
+  "subject": "ob",
+  "subjectName": "سلوكيات الهيئات",
+  "lessonId": "الفصل-الأول-مقدمة-في-السلوك-التنظيمي",
+  "front": "علم الاجتماع (Sociology)",
+  "back": "يركز على الناس (وليس الفرد) في علاقتهم ببيئتهم الاجتماعية أو ثقافتهم"
+ },
+ {
+  "subject": "ob",
+  "subjectName": "سلوكيات الهيئات",
+  "lessonId": "الفصل-الأول-مقدمة-في-السلوك-التنظيمي",
+  "front": "علم النفس الاجتماعي (Social psychology)",
+  "back": "يمزج مفاهيم علم النفس وعلم الاجتماع ليركز على تأثير الناس بعضهم في بعض"
+ },
+ {
+  "subject": "ob",
+  "subjectName": "سلوكيات الهيئات",
+  "lessonId": "الفصل-الأول-مقدمة-في-السلوك-التنظيمي",
+  "front": "الأنثروبولوجيا (Anthropology)",
+  "back": "دراسة المجتمعات لتعلم المزيد عن البشر وأنشطتهم"
+ },
+ {
+  "subject": "ob",
+  "subjectName": "سلوكيات الهيئات",
+  "lessonId": "الفصل-الأول-مقدمة-في-السلوك-التنظيمي",
+  "front": "برامج الوقت المرن (Flextime programs)",
+  "back": "تسهيل تكييف الموظفين لجداول عملهم مع متطلبات حياتهم الشخصية: متى يصلون للعمل ومتى يغادرون"
+ },
+ {
+  "subject": "ob",
+  "subjectName": "سلوكيات الهيئات",
+  "lessonId": "الفصل-الأول-مقدمة-في-السلوك-التنظيمي",
+  "front": "الترتيبات الفردية المميزة (Idiosyncratic work arrangements – i-deals) — وردت في…",
+  "back": "اتفاقات مخصّصة بين الأفراد وأصحاب العمل حول شروط التوظيف بما يفيد كل طرف"
+ },
+ {
+  "subject": "ob",
+  "subjectName": "سلوكيات الهيئات",
+  "lessonId": "الفصل-الأول-مقدمة-في-السلوك-التنظيمي",
+  "front": "تقاسم الوظيفة (Job sharing)",
+  "back": "عمل بدوام جزئي منتظم يتقاسم فيه موظفان أو أكثر واجبات وظيفة واحدة، ويقسّمان الراتب والمزايا بنسبة الوقت الذي يعملانه"
+ },
+ {
+  "subject": "ob",
+  "subjectName": "سلوكيات الهيئات",
+  "lessonId": "الفصل-الأول-مقدمة-في-السلوك-التنظيمي",
+  "front": "برامج تقليص وقت العمل الطوعي (Voluntary reduced work time – V-time)",
+  "back": "برامج تتيح للموظفين تقليل وقت عملهم بمقدار معين (10% أو 20%) مع تخفيض متناسب في الأجر"
+ },
+ {
+  "subject": "ob",
+  "subjectName": "سلوكيات الهيئات",
+  "lessonId": "الفصل-الأول-مقدمة-في-السلوك-التنظيمي",
+  "front": "أسابيع العمل المضغوطة (Compressed workweeks)",
+  "back": "العمل أيامًا أقل كل أسبوع لكن ساعات أطول كل يوم"
+ },
+ {
+  "subject": "ob",
+  "subjectName": "سلوكيات الهيئات",
+  "lessonId": "الفصل-الأول-مقدمة-في-السلوك-التنظيمي",
+  "front": "القوى العاملة المؤقتة (Contingent workforce)",
+  "back": "أشخاص يُوظَّفون مؤقتًا للعمل حسب الحاجة لفترات محدودة"
+ },
+ {
+  "subject": "ob",
+  "subjectName": "سلوكيات الهيئات",
+  "lessonId": "الفصل-الأول-مقدمة-في-السلوك-التنظيمي",
+  "front": "العمل عن بُعد (Telecommuting / Teleworking)",
+  "back": "السماح للموظفين باستخدام تكنولوجيا الاتصال لأداء العمل من أماكن بعيدة مثل المنزل، مع الوصول إلى البريد الإلكتروني"
+ },
+ {
+  "subject": "ob",
+  "subjectName": "سلوكيات الهيئات",
+  "lessonId": "الفصل-الأول-مقدمة-في-السلوك-التنظيمي",
+  "front": "Organizational Behavior (OB)",
+  "back": "السلوك التنظيمي"
+ },
+ {
+  "subject": "ob",
+  "subjectName": "سلوكيات الهيئات",
+  "lessonId": "الفصل-الأول-مقدمة-في-السلوك-التنظيمي",
+  "front": "Structured social system",
+  "back": "نظام اجتماعي منظم"
+ },
+ {
+  "subject": "ob",
+  "subjectName": "سلوكيات الهيئات",
+  "lessonId": "الفصل-الأول-مقدمة-في-السلوك-التنظيمي",
+  "front": "Social entity",
+  "back": "كيان اجتماعي"
+ },
+ {
+  "subject": "ob",
+  "subjectName": "سلوكيات الهيئات",
+  "lessonId": "الفصل-الأول-مقدمة-في-السلوك-التنظيمي",
+  "front": "Goal accomplishment / Survival",
+  "back": "تحقيق الهدف / البقاء"
+ },
+ {
+  "subject": "ob",
+  "subjectName": "سلوكيات الهيئات",
+  "lessonId": "الفصل-الأول-مقدمة-في-السلوك-التنظيمي",
+  "front": "Multidisciplinary field",
+  "back": "مجال متعدد التخصصات"
+ },
+ {
+  "subject": "ob",
+  "subjectName": "سلوكيات الهيئات",
+  "lessonId": "الفصل-الأول-مقدمة-في-السلوك-التنظيمي",
+  "front": "Sociology",
+  "back": "علم الاجتماع"
+ },
+ {
+  "subject": "ob",
+  "subjectName": "سلوكيات الهيئات",
+  "lessonId": "الفصل-الأول-مقدمة-في-السلوك-التنظيمي",
+  "front": "Social psychology",
+  "back": "علم النفس الاجتماعي"
+ },
+ {
+  "subject": "ob",
+  "subjectName": "سلوكيات الهيئات",
+  "lessonId": "الفصل-الأول-مقدمة-في-السلوك-التنظيمي",
+  "front": "Anthropology",
+  "back": "الأنثروبولوجيا"
+ },
+ {
+  "subject": "ob",
+  "subjectName": "سلوكيات الهيئات",
+  "lessonId": "الفصل-الأول-مقدمة-في-السلوك-التنظيمي",
+  "front": "Perception / Learning / Personality",
+  "back": "الإدراك / التعلم / الشخصية"
+ },
+ {
+  "subject": "ob",
+  "subjectName": "سلوكيات الهيئات",
+  "lessonId": "الفصل-الأول-مقدمة-في-السلوك-التنظيمي",
+  "front": "Emotions & stress / Attitudes / Motivation",
+  "back": "العواطف والضغط / الاتجاهات / الدافعية"
+ },
+ {
+  "subject": "ob",
+  "subjectName": "سلوكيات الهيئات",
+  "lessonId": "الفصل-الأول-مقدمة-في-السلوك-التنظيمي",
+  "front": "Group dynamics / Teamwork",
+  "back": "ديناميكيات الجماعة / العمل الجماعي"
+ },
+ {
+  "subject": "ob",
+  "subjectName": "سلوكيات الهيئات",
+  "lessonId": "الفصل-الأول-مقدمة-في-السلوك-التنظيمي",
+  "front": "Leadership / Communication / Power / Conflict",
+  "back": "القيادة / الاتصال / القوة (السلطة) / الصراع"
+ },
+ {
+  "subject": "ob",
+  "subjectName": "سلوكيات الهيئات",
+  "lessonId": "الفصل-الأول-مقدمة-في-السلوك-التنظيمي",
+  "front": "Organizational culture / Organizational structure",
+  "back": "الثقافة التنظيمية / الهيكل التنظيمي"
+ },
+ {
+  "subject": "ob",
+  "subjectName": "سلوكيات الهيئات",
+  "lessonId": "الفصل-الأول-مقدمة-في-السلوك-التنظيمي",
+  "front": "Organizational change",
+  "back": "التغيير التنظيمي"
+ },
+ {
+  "subject": "ob",
+  "subjectName": "سلوكيات الهيئات",
+  "lessonId": "الفصل-الأول-مقدمة-في-السلوك-التنظيمي",
+  "front": "National cultures",
+  "back": "الثقافات الوطنية"
+ },
+ {
+  "subject": "ob",
+  "subjectName": "سلوكيات الهيئات",
+  "lessonId": "الفصل-الأول-مقدمة-في-السلوك-التنظيمي",
+  "front": "Describe / Understand / Predict / Control",
+  "back": "الوصف / الفهم / التنبؤ / الضبط"
+ },
+ {
+  "subject": "ob",
+  "subjectName": "سلوكيات الهيئات",
+  "lessonId": "الفصل-الأول-مقدمة-في-السلوك-التنظيمي",
+  "front": "Micro-level / Macro-level",
+  "back": "المستوى الجزئي / المستوى الكلي"
+ },
+ {
+  "subject": "ob",
+  "subjectName": "سلوكيات الهيئات",
+  "lessonId": "الفصل-الأول-مقدمة-في-السلوك-التنظيمي",
+  "front": "Individual level / Group level / Organization level",
+  "back": "المستوى الفردي / مستوى الجماعة / مستوى المنظمة"
+ },
+ {
+  "subject": "ob",
+  "subjectName": "سلوكيات الهيئات",
+  "lessonId": "الفصل-الأول-مقدمة-في-السلوك-التنظيمي",
+  "front": "Motives / Perceptions",
+  "back": "الدوافع / الإدراكات"
+ },
+ {
+  "subject": "ob",
+  "subjectName": "سلوكيات الهيئات",
+  "lessonId": "الفصل-الأول-مقدمة-في-السلوك-التنظيمي",
+  "front": "Organization design",
+  "back": "التصميم التنظيمي"
+ },
+ {
+  "subject": "ob",
+  "subjectName": "سلوكيات الهيئات",
+  "lessonId": "الفصل-الأول-مقدمة-في-السلوك-التنظيمي",
+  "front": "Trial and error",
+  "back": "التجربة والخطأ"
+ },
+ {
+  "subject": "ob",
+  "subjectName": "سلوكيات الهيئات",
+  "lessonId": "الفصل-الأول-مقدمة-في-السلوك-التنظيمي",
+  "front": "Scientific management",
+  "back": "الإدارة العلمية"
+ },
+ {
+  "subject": "ob",
+  "subjectName": "سلوكيات الهيئات",
+  "lessonId": "الفصل-الأول-مقدمة-في-السلوك-التنظيمي",
+  "front": "Time & Motion Studies",
+  "back": "دراسات الوقت والحركة"
+ },
+ {
+  "subject": "ob",
+  "subjectName": "سلوكيات الهيئات",
+  "lessonId": "الفصل-الأول-مقدمة-في-السلوك-التنظيمي",
+  "front": "The one best way",
+  "back": "الطريقة المثلى الواحدة"
+ },
+ {
+  "subject": "ob",
+  "subjectName": "سلوكيات الهيئات",
+  "lessonId": "الفصل-الأول-مقدمة-في-السلوك-التنظيمي",
+  "front": "Father of management",
+  "back": "أبو الإدارة"
+ },
+ {
+  "subject": "ob",
+  "subjectName": "سلوكيات الهيئات",
+  "lessonId": "الفصل-الأول-مقدمة-في-السلوك-التنظيمي",
+  "front": "Human relations approach / movement",
+  "back": "مدخل/حركة العلاقات الإنسانية"
+ },
+ {
+  "subject": "ob",
+  "subjectName": "سلوكيات الهيئات",
+  "lessonId": "الفصل-الأول-مقدمة-في-السلوك-التنظيمي",
+  "front": "Hawthorne studies",
+  "back": "دراسات هوثورن"
+ },
+ {
+  "subject": "ob",
+  "subjectName": "سلوكيات الهيئات",
+  "lessonId": "الفصل-الأول-مقدمة-في-السلوك-التنظيمي",
+  "front": "Elton Mayo / Frederick Taylor",
+  "back": "إلتون مايو / فريدريك تايلور"
+ },
+ {
+  "subject": "ob",
+  "subjectName": "سلوكيات الهيئات",
+  "lessonId": "الفصل-الأول-مقدمة-في-السلوك-التنظيمي",
+  "front": "Illumination / Ventilation",
+  "back": "الإضاءة / التهوية"
+ },
+ {
+  "subject": "ob",
+  "subjectName": "سلوكيات الهيئات",
+  "lessonId": "الفصل-الأول-مقدمة-في-السلوك-التنظيمي",
+  "front": "Informal group pressures",
+  "back": "ضغوط الجماعة غير الرسمية"
+ },
+ {
+  "subject": "ob",
+  "subjectName": "سلوكيات الهيئات",
+  "lessonId": "الفصل-الأول-مقدمة-في-السلوك-التنظيمي",
+  "front": "Individual recognition",
+  "back": "الاعتراف الفردي"
+ },
+ {
+  "subject": "ob",
+  "subjectName": "سلوكيات الهيئات",
+  "lessonId": "الفصل-الأول-مقدمة-في-السلوك-التنظيمي",
+  "front": "Participation in decision making",
+  "back": "المشاركة في اتخاذ القرار"
+ },
+ {
+  "subject": "ob",
+  "subjectName": "سلوكيات الهيئات",
+  "lessonId": "الفصل-الأول-مقدمة-في-السلوك-التنظيمي",
+  "front": "Behavioral science approach",
+  "back": "مدخل العلوم السلوكية"
+ },
+ {
+  "subject": "ob",
+  "subjectName": "سلوكيات الهيئات",
+  "lessonId": "الفصل-الأول-مقدمة-في-السلوك-التنظيمي",
+  "front": "Economic man / Social man",
+  "back": "الإنسان الاقتصادي / الإنسان الاجتماعي"
+ },
+ {
+  "subject": "ob",
+  "subjectName": "سلوكيات الهيئات",
+  "lessonId": "الفصل-الأول-مقدمة-في-السلوك-التنظيمي",
+  "front": "Abraham Maslow / Frederick Herzberg / Douglas McGregor",
+  "back": "أبراهام ماسلو / فريدريك هيرزبيرج / دوغلاس ماكجريجور"
+ },
+ {
+  "subject": "ob",
+  "subjectName": "سلوكيات الهيئات",
+  "lessonId": "الفصل-الأول-مقدمة-في-السلوك-التنظيمي",
+  "front": "Autocratic model",
+  "back": "النموذج الاستبدادي"
+ },
+ {
+  "subject": "ob",
+  "subjectName": "سلوكيات الهيئات",
+  "lessonId": "الفصل-الأول-مقدمة-في-السلوك-التنظيمي",
+  "front": "Custodial model",
+  "back": "النموذج الوصائي (الحارس)"
+ },
+ {
+  "subject": "ob",
+  "subjectName": "سلوكيات الهيئات",
+  "lessonId": "الفصل-الأول-مقدمة-في-السلوك-التنظيمي",
+  "front": "Supportive model",
+  "back": "النموذج الداعم"
+ },
+ {
+  "subject": "ob",
+  "subjectName": "سلوكيات الهيئات",
+  "lessonId": "الفصل-الأول-مقدمة-في-السلوك-التنظيمي",
+  "front": "Collegial model",
+  "back": "النموذج الزمالي (التشاركي)"
+ },
+ {
+  "subject": "communication",
+  "subjectName": "التواصل الشخصي",
+  "lessonId": "3-المحاضرة-1-مدخل-إلى-الاتصال-الشخصي-وعناصره",
+  "front": "الحتمية (Inevitability)",
+  "back": "مستحيل متتواصلش — أي سلوك (كلام، نظرة، صمت) ليه معنى وبيتفسر"
+ },
+ {
+  "subject": "communication",
+  "subjectName": "التواصل الشخصي",
+  "lessonId": "3-المحاضرة-1-مدخل-إلى-الاتصال-الشخصي-وعناصره",
+  "front": "عدم القابلية للإلغاء (Irreversibility)",
+  "back": "الرسالة بعد ما تتبعت مينفعش تتمسح من الذاكرة؛ الاعتذار بيخفف بس الأثر الأول بيفضل"
+ },
+ {
+  "subject": "communication",
+  "subjectName": "التواصل الشخصي",
+  "lessonId": "3-المحاضرة-1-مدخل-إلى-الاتصال-الشخصي-وعناصره",
+  "front": "عدم القابلية للتكرار المتطابق (Unrepeatability)",
+  "back": "نفس الجملة في موقف تاني مش هتبقى نفس التفاعل أبداً — السياق والحالة النفسية اتغيروا"
+ },
+ {
+  "subject": "communication",
+  "subjectName": "التواصل الشخصي",
+  "lessonId": "3-المحاضرة-1-مدخل-إلى-الاتصال-الشخصي-وعناصره",
+  "front": "الطبيعة المعاملاتية (Transactional Nature)",
+  "back": "الطرفين مرسل ومستقبل في نفس اللحظة — بتقرأ إشارات اللي قدامك وأنت بتتكلم وبتعدّل كلامك"
+ },
+ {
+  "subject": "communication",
+  "subjectName": "التواصل الشخصي",
+  "lessonId": "3-المحاضرة-1-مدخل-إلى-الاتصال-الشخصي-وعناصره",
+  "front": "التعقد وتعدد المستويات (Multidimensional Complexity)",
+  "back": "الرسالة فيها كلام + نبرة + لغة جسد + مسافة + لمس — كلها شغالة مع بعض"
+ },
+ {
+  "subject": "communication",
+  "subjectName": "التواصل الشخصي",
+  "lessonId": "4-المحاضرة-2-البنية-الهيكلية-وعناصر-العملية-الاتصالية-النماذج",
+  "front": "المادية (Physical)",
+  "back": "معوقات بيئية خارجية في مكان التفاعل"
+ },
+ {
+  "subject": "communication",
+  "subjectName": "التواصل الشخصي",
+  "lessonId": "4-المحاضرة-2-البنية-الهيكلية-وعناصر-العملية-الاتصالية-النماذج",
+  "front": "الفيزيولوجية (Physiological)",
+  "back": "اختلالات جسدية عند أحد الطرفين"
+ },
+ {
+  "subject": "communication",
+  "subjectName": "التواصل الشخصي",
+  "lessonId": "4-المحاضرة-2-البنية-الهيكلية-وعناصر-العملية-الاتصالية-النماذج",
+  "front": "النفسية (Psychological)",
+  "back": "حالات عاطفية وتحيزات مسبقة وتعصب وقلق اجتماعي"
+ },
+ {
+  "subject": "communication",
+  "subjectName": "التواصل الشخصي",
+  "lessonId": "4-المحاضرة-2-البنية-الهيكلية-وعناصر-العملية-الاتصالية-النماذج",
+  "front": "الدلالية / السيمانتية (Semantic)",
+  "back": "فجوة معرفية ولغوية بين المشفّر والمفكّك"
+ },
+ {
+  "subject": "communication",
+  "subjectName": "التواصل الشخصي",
+  "lessonId": "4-المحاضرة-2-البنية-الهيكلية-وعناصر-العملية-الاتصالية-النماذج",
+  "front": "الفاعلية (Effectiveness)",
+  "back": "مدى تحقيق الأهداف المنشودة من التفاعل"
+ },
+ {
+  "subject": "communication",
+  "subjectName": "التواصل الشخصي",
+  "lessonId": "4-المحاضرة-2-البنية-الهيكلية-وعناصر-العملية-الاتصالية-النماذج",
+  "front": "الملاءمة (Appropriateness)",
+  "back": "التزام السلوكيات اللفظية وغير اللفظية بالنظم والأعراف التنظيمية والثقافية السائدة ومراعاة موازين السلطة والمقام"
+ },
+ {
+  "subject": "communication",
+  "subjectName": "التواصل الشخصي",
+  "lessonId": "4-المحاضرة-2-البنية-الهيكلية-وعناصر-العملية-الاتصالية-النماذج",
+  "front": "المرونة الاتصالية (Flexibility)",
+  "back": "تعديل صياغة الرسائل والأسلوب في نفس اللحظة استجابة للتغذية الراجعة الفورية أو التشويش الطارئ أو تغير انطباعات المستقبل"
+ },
+ {
+  "subject": "communication",
+  "subjectName": "التواصل الشخصي",
+  "lessonId": "4-المحاضرة-2-البنية-الهيكلية-وعناصر-العملية-الاتصالية-النماذج",
+  "front": "بناء العلاقات (Relational Building)",
+  "back": "إدارة الحوار بأسلوب حكيم يحافظ على الثقة المتبادلة والأمان النفسي ويقلل فرص النزاعات الهدامة"
+ },
+ {
+  "subject": "communication",
+  "subjectName": "التواصل الشخصي",
+  "lessonId": "5-المحاضرة-3-مهارات-العرض-الفعّال-العرض-المباشر-والعرض-البصري",
+  "front": "التباين (Contrast)",
+  "back": "بيحدد الجمهور هيشوف إيه أولاً. يتحقق بالحجم والوزن والموقع والمساحة واللون — مش بالألوان وحدها. النص لازم يكون واضحاً على الخلفية، ومتحطش كتابة فوق صورة مزدحمة من غير معالجة الخلفية"
+ },
+ {
+  "subject": "communication",
+  "subjectName": "التواصل الشخصي",
+  "lessonId": "5-المحاضرة-3-مهارات-العرض-الفعّال-العرض-المباشر-والعرض-البصري",
+  "front": "التسلسل البصري (Visual Hierarchy)",
+  "back": "العين لازم تعرف تبدأ منين وتروح فين: العنوان → العنصر الرئيس → التفاصيل. لو كل العناصر بنفس الحجم واللون والقوة، مفيش أولوية بصرية. بيتعمل من خلال حجم العنوان وموضعه وحجم الرقم أو الصورة والمساحات الفارغة"
+ },
+ {
+  "subject": "communication",
+  "subjectName": "التواصل الشخصي",
+  "lessonId": "5-المحاضرة-3-مهارات-العرض-الفعّال-العرض-المباشر-والعرض-البصري",
+  "front": "المحاذاة (Alignment)",
+  "back": "بتصنع النظام حتى في الشرائح البسيطة. استخدم شبكة ثابتة، واصطف العناوين والنصوص والعناصر على خطوط واضحة. عدم المحاذاة بيخلي التصميم يبدو عشوائياً حتى لو المعلومات صحيحة"
+ },
+ {
+  "subject": "communication",
+  "subjectName": "التواصل الشخصي",
+  "lessonId": "5-المحاضرة-3-مهارات-العرض-الفعّال-العرض-المباشر-والعرض-البصري",
+  "front": "التقارب (Proximity)",
+  "back": "العناصر المتقاربة بصرياً بتُفهم عادةً بوصفها مجموعة واحدة. حط العنوان قريب من المعلومة اللي بيشرحها، والتسمية قرب الجزء اللي بتشير إليه. متسيبش مساحات ملتبسة تخلي الجمهور يتساءل: أي نص يخص أي صورة؟"
+ },
+ {
+  "subject": "communication",
+  "subjectName": "التواصل الشخصي",
+  "lessonId": "5-المحاضرة-3-مهارات-العرض-الفعّال-العرض-المباشر-والعرض-البصري",
+  "front": "التكرار والاتساق",
+  "back": "استخدم نظاماً ثابتاً للعناوين والخطوط وترتيب العناصر والألوان الوظيفية. الاتساق بيقلل الجهد اللي الجمهور محتاجه لفهم شكل الشرائح، فيتفرغ للمضمون"
+ },
+ {
+  "subject": "communication",
+  "subjectName": "التواصل الشخصي",
+  "lessonId": "5-المحاضرة-3-مهارات-العرض-الفعّال-العرض-المباشر-والعرض-البصري",
+  "front": "المساحة البيضاء (White Space)",
+  "back": "الفراغ مش مساحة مهدرة — ده جزء من التصميم. بيساعد على الفصل بين الأفكار وبيخلي العنصر المهم أكثر بروزاً. الشريحة المزدحمة مش بالضرورة أكثر إفادة؛ أحياناً حذف 40% من العناصر أفضل من تصغيرها جميعاً"
+ },
+ {
+  "subject": "communication",
+  "subjectName": "التواصل الشخصي",
+  "lessonId": "5-المحاضرة-3-مهارات-العرض-الفعّال-العرض-المباشر-والعرض-البصري",
+  "front": "الخطوط والألوان",
+  "back": "اختر خطاً واضحاً يدعم العربية، وتجنب خلط عدد كبير من الخطوط. اجعل اللون أداة دلالية: لون واحد للتأكيد ممكن يكون أقوى من 5 ألوان. متعتمدش على اللون وحده لتمييز فئات البيانات — أضف تسميات أو أنماطاً أو رموزاً عند الحاجة. إرشادات WCAG: الحد الأدنى لنسبة التباين للنص العادي 4.5:1 وللنص الكبير 3:1 (المستوى AA) — قاعدة تقنية للإتاحة ممكن تستفيد منها عند تصميم الشرائح الرقمية"
+ },
+ {
+  "subject": "communication",
+  "subjectName": "التواصل الشخصي",
+  "lessonId": "5-المحاضرة-3-مهارات-العرض-الفعّال-العرض-المباشر-والعرض-البصري",
+  "front": "الاتساق (Coherence)",
+  "back": "احذف الصور والأصوات والعبارات اللي مش بتخدم الهدف. الصورة الجميلة اللي مش بتضيف معنى ممكن تبدو جذابة لكنها بتسحب الانتباه. وينطبق ده على الموسيقى الخلفية والمؤثرات الزائدة في العروض التعليمية"
+ },
+ {
+  "subject": "communication",
+  "subjectName": "التواصل الشخصي",
+  "lessonId": "5-المحاضرة-3-مهارات-العرض-الفعّال-العرض-المباشر-والعرض-البصري",
+  "front": "الإشارة (Signaling)",
+  "back": "أبرز اللي لازم الجمهور يشوفه: سهم، دائرة، لون وظيفي، عنوان استنتاجي، أو ترتيب واضح. الإشارة بتساعد العين تعرف العنصر المهم بدل استكشاف الشريحة كلها"
+ },
+ {
+  "subject": "communication",
+  "subjectName": "التواصل الشخصي",
+  "lessonId": "5-المحاضرة-3-مهارات-العرض-الفعّال-العرض-المباشر-والعرض-البصري",
+  "front": "التجاور المكاني (Spatial Contiguity)",
+  "back": "حط التسمية قرب الجزء اللي بتشرحه. لو الجمهور اضطر ينقل عينه بين صورة في جانب وتفسير في جانب بعيد، الجهد بيزيد. في الخرائط والمخططات استخدم التسميات المباشرة متى كان ذلك ممكناً"
+ },
+ {
+  "subject": "communication",
+  "subjectName": "التواصل الشخصي",
+  "lessonId": "5-المحاضرة-3-مهارات-العرض-الفعّال-العرض-المباشر-والعرض-البصري",
+  "front": "التجاور الزمني (Temporal Contiguity)",
+  "back": "لما المرئي يظهر في اللحظة اللي المتحدث بيشرح فيها الفكرة، الربط بيبقى أسهل. عشان كده الكشف التدريجي عن عناصر المخطط ممكن يكون أفضل من عرض كل المراحل منذ البداية"
+ },
+ {
+  "subject": "communication",
+  "subjectName": "التواصل الشخصي",
+  "lessonId": "5-المحاضرة-3-مهارات-العرض-الفعّال-العرض-المباشر-والعرض-البصري",
+  "front": "التقطيع (Segmenting)",
+  "back": "الموضوعات المعقدة بتتقسم لوحدات قصيرة. في العرض، الوحدة ممكن تكون شريحة واحدة أو مرحلة واحدة في مخطط. متعرضش العملية كلها دفعة واحدة إذا كان الجمهور محتاج يفهمها خطوة خطوة"
+ },
+ {
+  "subject": "communication",
+  "subjectName": "التواصل الشخصي",
+  "lessonId": "5-المحاضرة-3-مهارات-العرض-الفعّال-العرض-المباشر-والعرض-البصري",
+  "front": "قاعدة ذهبية",
+  "back": "متخليش الشريحة نسخة من كلامك: إذا كانت الشريحة بتحتوي النص نفسه اللي بتنطقه، فالجمهور ممكن ينشغل بالقراءة بينما أنت بتتكلم. الأفضل إن الوسيلة البصرية تكمّل الكلام: المتحدث يفسّر، والشريحة تُظهر العلاقة أو الصورة أو الدليل"
+ },
+ {
+  "subject": "communication",
+  "subjectName": "التواصل الشخصي",
+  "lessonId": "6-المحاضرة-4-مهارات-الاستماع-الفعّال-والاتصال-غير-اللفظي",
+  "front": "الاستماع الزائف (Pseudolistening)",
+  "back": "إظهار علامات الانتباه الصوري (هز الرأس والإيماء بالموافقة) لإيهام المتحدث بالمتابعة، بينما الذهن مستغرق بالكامل في تفكير بعيد عن موضوع الحوار"
+ },
+ {
+  "subject": "communication",
+  "subjectName": "التواصل الشخصي",
+  "lessonId": "6-المحاضرة-4-مهارات-الاستماع-الفعّال-والاتصال-غير-اللفظي",
+  "front": "الاستماع الانتقائي (Selective Listening)",
+  "back": "التركيز الحصري على أجزاء محددة تهم المستمع أو توافق هواه، وإهمال التفاصيل والأطروحات الجوهرية الأخرى اللي بتقدم السياق الكامل للرسالة"
+ },
+ {
+  "subject": "communication",
+  "subjectName": "التواصل الشخصي",
+  "lessonId": "6-المحاضرة-4-مهارات-الاستماع-الفعّال-والاتصال-غير-اللفظي",
+  "front": "الاستماع الدفاعي (Defensive Listening)",
+  "back": "تأويل كل العبارات والآراء بوصفها هجوماً شخصياً أو انتقاداً موجّهاً، فالمستمع بينشغل ببناء خطط الدفاع والرد بدل الاستيعاب الشامل"
+ },
+ {
+  "subject": "communication",
+  "subjectName": "التواصل الشخصي",
+  "lessonId": "6-المحاضرة-4-مهارات-الاستماع-الفعّال-والاتصال-غير-اللفظي",
+  "front": "الاستماع الترصدي / الهجومي (Ambushing)",
+  "back": "إنصات قائم على تتبع الهفوات والأخطاء وسقطات القول لاستخدامها كحجج مضادة لإحراج المتحدث وإفشال موقفه التفاوضي أو الأكاديمي"
+ },
+ {
+  "subject": "communication",
+  "subjectName": "التواصل الشخصي",
+  "lessonId": "6-المحاضرة-4-مهارات-الاستماع-الفعّال-والاتصال-غير-اللفظي",
+  "front": "الاستماع المتمركز حول الذات (Stage-Hogging)",
+  "back": "استغلال فترات التوقف الصوتي في حديث الطرف الآخر للاستحواذ على الحوار وتحويل مجرى النقاش للحديث عن التجارب والآراء الذاتية للمستمع"
+ },
+ {
+  "subject": "communication",
+  "subjectName": "التواصل الشخصي",
+  "lessonId": "6-المحاضرة-4-مهارات-الاستماع-الفعّال-والاتصال-غير-اللفظي",
+  "front": "المفتوحة (Open-Ended)",
+  "back": "بتمنح المتحدث حرية واسعة في اختيار نطاق الإجابة وهيكلتها"
+ },
+ {
+  "subject": "communication",
+  "subjectName": "التواصل الشخصي",
+  "lessonId": "6-المحاضرة-4-مهارات-الاستماع-الفعّال-والاتصال-غير-اللفظي",
+  "front": "المغلقة (Closed-Ended)",
+  "back": "بتتطلب إجابات محددة وقاطعة (نعم/لا، أو اختيار خيار محدد)"
+ },
+ {
+  "subject": "communication",
+  "subjectName": "التواصل الشخصي",
+  "lessonId": "6-المحاضرة-4-مهارات-الاستماع-الفعّال-والاتصال-غير-اللفظي",
+  "front": "السابرة والتوضيحية (Probing)",
+  "back": "للحفر عميقاً خلف الإجابات السطحية أو الغامضة"
+ },
+ {
+  "subject": "communication",
+  "subjectName": "التواصل الشخصي",
+  "lessonId": "6-المحاضرة-4-مهارات-الاستماع-الفعّال-والاتصال-غير-اللفظي",
+  "front": "الإيحائية / التوجيهية (Leading)",
+  "back": "بتتضمن ضمناً الإجابة المفضلة لدى السائل"
+ },
+ {
+  "subject": "communication",
+  "subjectName": "التواصل الشخصي",
+  "lessonId": "6-المحاضرة-4-مهارات-الاستماع-الفعّال-والاتصال-غير-اللفظي",
+  "front": "التأكيد والتعزيز (Accentuation)",
+  "back": "استخدام الإيماءات والحركات أو النبرات للتشديد على كلمات أو أفكار لفظية محددة"
+ },
+ {
+  "subject": "communication",
+  "subjectName": "التواصل الشخصي",
+  "lessonId": "6-المحاضرة-4-مهارات-الاستماع-الفعّال-والاتصال-غير-اللفظي",
+  "front": "التكرار والإعادة (Repeating)",
+  "back": "إشارة غير لفظية بتطابق تماماً المعنى المنطوق وبتكرره"
+ },
+ {
+  "subject": "communication",
+  "subjectName": "التواصل الشخصي",
+  "lessonId": "6-المحاضرة-4-مهارات-الاستماع-الفعّال-والاتصال-غير-اللفظي",
+  "front": "التناقض والمخالفة (Contradicting)",
+  "back": "سلوك غير لفظي بيناقض بوضوح الرسالة اللفظية"
+ },
+ {
+  "subject": "communication",
+  "subjectName": "التواصل الشخصي",
+  "lessonId": "6-المحاضرة-4-مهارات-الاستماع-الفعّال-والاتصال-غير-اللفظي",
+  "front": "الاستبدال والإحلال (Substituting)",
+  "back": "رمز غير لفظي بيحل محل النص اللفظي بالكامل من غير حاجة للنطق"
+ },
+ {
+  "subject": "communication",
+  "subjectName": "التواصل الشخصي",
+  "lessonId": "6-المحاضرة-4-مهارات-الاستماع-الفعّال-والاتصال-غير-اللفظي",
+  "front": "التنظيم وإدارة الحوار (Regulating)",
+  "back": "توظيف الإشارات غير اللفظية لإدارة الدور والتناوب في الحديث بين المشاركين"
+ },
+ {
+  "subject": "communication",
+  "subjectName": "التواصل الشخصي",
+  "lessonId": "6-المحاضرة-4-مهارات-الاستماع-الفعّال-والاتصال-غير-اللفظي",
+  "front": "التكملة والتغطية (Complementing)",
+  "back": "سلوكيات وتعبيرات بتساند السياق العام للرسالة وبتكمل معناه الوجداني"
+ },
+ {
+  "subject": "communication",
+  "subjectName": "التواصل الشخصي",
+  "lessonId": "6-المحاضرة-4-مهارات-الاستماع-الفعّال-والاتصال-غير-اللفظي",
+  "front": "المشعرات / الشفرات البديلة (Emblems)",
+  "back": "حركات جسدية ذات دلالات لغوية صريحة ومعروفة ومحددة بدقة داخل ثقافة معينة، ويمكن ترجمتها مباشرة لكلمات"
+ },
+ {
+  "subject": "communication",
+  "subjectName": "التواصل الشخصي",
+  "lessonId": "6-المحاضرة-4-مهارات-الاستماع-الفعّال-والاتصال-غير-اللفظي",
+  "front": "الموضحات / الشارحات (Illustrators)",
+  "back": "حركات بترافق الحديث اللفظي لتوضيحه أو تشكيله في الفضاء المكاني، ومبتحملش معنى مستقل بذاتها"
+ },
+ {
+  "subject": "communication",
+  "subjectName": "التواصل الشخصي",
+  "lessonId": "6-المحاضرة-4-مهارات-الاستماع-الفعّال-والاتصال-غير-اللفظي",
+  "front": "معبرات المشاعر والوجدان (Affect Displays)",
+  "back": "بتتركز بصفة خاصة في تعابير الوجه والعينين، وبتعبر عن الحالات العاطفية الداخلية (الخوف، السعادة، الحزن، الغضب، الدهشة، الاشمئزاز)"
+ },
+ {
+  "subject": "communication",
+  "subjectName": "التواصل الشخصي",
+  "lessonId": "6-المحاضرة-4-مهارات-الاستماع-الفعّال-والاتصال-غير-اللفظي",
+  "front": "المنظمات (Regulators)",
+  "back": "سلوكيات حركية لتوجيه حركة الحديث وإدارته أثناء الحوار الشخصي"
+ },
+ {
+  "subject": "communication",
+  "subjectName": "التواصل الشخصي",
+  "lessonId": "6-المحاضرة-4-مهارات-الاستماع-الفعّال-والاتصال-غير-اللفظي",
+  "front": "التكيفات / العدلات (Adaptors)",
+  "back": "حركات بيصدرها الفرد غالباً من غير وعي تام لإدارة مشاعر القلق والتنظيم الذاتي للتوتر أو تلبية حاجات جسدية"
+ },
+ {
+  "subject": "communication",
+  "subjectName": "التواصل الشخصي",
+  "lessonId": "6-المحاضرة-4-مهارات-الاستماع-الفعّال-والاتصال-غير-اللفظي",
+  "front": "الحميمة (Intimate Distance)",
+  "back": "من التصاق الجسد إلى 45 سم"
+ },
+ {
+  "subject": "communication",
+  "subjectName": "التواصل الشخصي",
+  "lessonId": "6-المحاضرة-4-مهارات-الاستماع-الفعّال-والاتصال-غير-اللفظي",
+  "front": "الشخصية (Personal Distance)",
+  "back": "من 45 سم إلى 1.2 متر"
+ },
+ {
+  "subject": "communication",
+  "subjectName": "التواصل الشخصي",
+  "lessonId": "6-المحاضرة-4-مهارات-الاستماع-الفعّال-والاتصال-غير-اللفظي",
+  "front": "الاجتماعية (Social Distance)",
+  "back": "من 1.2 متر إلى 3.6 متر"
+ },
+ {
+  "subject": "communication",
+  "subjectName": "التواصل الشخصي",
+  "lessonId": "6-المحاضرة-4-مهارات-الاستماع-الفعّال-والاتصال-غير-اللفظي",
+  "front": "العمومية (Public Distance)",
+  "back": "تتجاوز 3.6 متر"
+ },
+ {
+  "subject": "scientific-thinking",
+  "subjectName": "التفكير العلمي",
+  "lessonId": "3-الشرح-المبسط-فكرة-فكرة",
+  "front": "التفكير العلمي",
+  "back": "أهم الأنماط؛ طريقة إنسانية للبحث عن حل لمشكلة بالمنهج العلمي"
+ },
+ {
+  "subject": "scientific-thinking",
+  "subjectName": "التفكير العلمي",
+  "lessonId": "3-الشرح-المبسط-فكرة-فكرة",
+  "front": "التفكير الناقد",
+  "back": "أكتر شكل شاغل الباحثين؛ إبداء رأي مؤيد أو معارض بالدليل، ومعالجة المعلومات لاتخاذ قرار منطقي"
+ },
+ {
+  "subject": "scientific-thinking",
+  "subjectName": "التفكير العلمي",
+  "lessonId": "3-الشرح-المبسط-فكرة-فكرة",
+  "front": "التفكير الإبداعي",
+  "back": "نشاط عقلي مركَّز هادف، رغبة قوية في إيجاد حلول جديدة"
+ },
+ {
+  "subject": "scientific-thinking",
+  "subjectName": "التفكير العلمي",
+  "lessonId": "3-الشرح-المبسط-فكرة-فكرة",
+  "front": "التفكير العميق",
+  "back": "عكس السطحي؛ الإحاطة بالواقع من كل نواحيه"
+ },
+ {
+  "subject": "scientific-thinking",
+  "subjectName": "التفكير العلمي",
+  "lessonId": "3-الشرح-المبسط-فكرة-فكرة",
+  "front": "التفكير المستنير",
+  "back": "أرقى وأعلى درجات التفكير؛ بيوصل لأعمق الأشياء وتفاصيلها، وهو الفكر المؤدي للنهضة"
+ },
+ {
+  "subject": "scientific-thinking",
+  "subjectName": "التفكير العلمي",
+  "lessonId": "3-الشرح-المبسط-فكرة-فكرة",
+  "front": "التفكير الرياضي",
+  "back": "معادلات ورموز وقواعد ونظريات بتسهّل فهم المعلومات والوصول ليها"
+ },
+ {
+  "subject": "scientific-thinking",
+  "subjectName": "التفكير العلمي",
+  "lessonId": "3-الشرح-المبسط-فكرة-فكرة",
+  "front": "1- الملاحظة",
+  "back": "ملاحظة دقيقة وموضوعية وقابلة للقياس — تلاحظ الظاهرة وتسجلها زي ما هي من غير تحيّز"
+ },
+ {
+  "subject": "scientific-thinking",
+  "subjectName": "التفكير العلمي",
+  "lessonId": "3-الشرح-المبسط-فكرة-فكرة",
+  "front": "2- فرض الفروض (الفرضية)",
+  "back": "تفسير أولي قابل للاختبار، بصيغة «إذا... فإن...»"
+ },
+ {
+  "subject": "scientific-thinking",
+  "subjectName": "التفكير العلمي",
+  "lessonId": "3-الشرح-المبسط-فكرة-فكرة",
+  "front": "3- التجربة",
+  "back": "بتغيّر متغير واحد عمداً (المتغير المستقل) وبتقيس أثره (المتغير التابع) وبتثبّت باقي المتغيرات؛ وبتقارن مجموعة تجربة بمجموعة ضابطة"
+ },
+ {
+  "subject": "scientific-thinking",
+  "subjectName": "التفكير العلمي",
+  "lessonId": "3-الشرح-المبسط-فكرة-فكرة",
+  "front": "4- تحليل النتائج والاستنتاج",
+  "back": "بتشوف النتائج بتأكد الفرضية ولا بترفضها"
+ },
+ {
+  "subject": "scientific-thinking",
+  "subjectName": "التفكير العلمي",
+  "lessonId": "3-الشرح-المبسط-فكرة-فكرة",
+  "front": "5- التواصل وتكرار البحث ثم النظرية",
+  "back": "بتنشر نتايجك وبتكرر التجربة؛ ولو النتائج ثبتت عند التكرار بتتكون نظرية"
+ },
+ {
+  "subject": "scientific-thinking",
+  "subjectName": "التفكير العلمي",
+  "lessonId": "3-الشرح-المبسط-فكرة-فكرة",
+  "front": "أساسه",
+  "back": "شعور نفسي داخلي بالتأكد من غير أدلة"
+ },
+ {
+  "subject": "scientific-thinking",
+  "subjectName": "التفكير العلمي",
+  "lessonId": "3-الشرح-المبسط-فكرة-فكرة",
+  "front": "حكمه",
+  "back": "مضلل، مبني على أوهام وميول وانفعالات"
+ },
+ {
+  "subject": "scientific-thinking",
+  "subjectName": "التفكير العلمي",
+  "lessonId": "3-الشرح-المبسط-فكرة-فكرة",
+  "front": "مين بيقع فيه؟",
+  "back": "أكتر الناس يقيناً ذاتياً أكترهم جهلاً وتصديقاً للخرافات"
+ },
+ {
+  "subject": "scientific-thinking",
+  "subjectName": "التفكير العلمي",
+  "lessonId": "3-الشرح-المبسط-فكرة-فكرة",
+  "front": "1- الأسطورة والخرافة",
+  "back": "تفسير غير الحي بالحي، وإضفاء الغايات على الطبيعة"
+ },
+ {
+  "subject": "scientific-thinking",
+  "subjectName": "التفكير العلمي",
+  "lessonId": "3-الشرح-المبسط-فكرة-فكرة",
+  "front": "2- الخضوع للسلطة",
+  "back": "قبول الفكرة عشان قالها حد كبير مش عشان الدليل. عناصرها: القِدم (الحكمة من أفواه القدماء)، الانتشار/سلطة العدد («الجميع بيقول كده»)، الشهرة"
+ },
+ {
+  "subject": "scientific-thinking",
+  "subjectName": "التفكير العلمي",
+  "lessonId": "3-الشرح-المبسط-فكرة-فكرة",
+  "front": "3- إنكار قدرة العقل",
+  "back": "البديل المطروح هو الحدس بأنواعه: حسي / عقلي / عاطفي / فني (ومنه «الحاسة السادسة»). الحدس ممكن يصيب أحياناً لكنه مش طريق مضمون للمعرفة؛ العقل بيمشي بخطوات متدرجة"
+ },
+ {
+  "subject": "scientific-thinking",
+  "subjectName": "التفكير العلمي",
+  "lessonId": "3-الشرح-المبسط-فكرة-فكرة",
+  "front": "4- التعصب",
+  "back": "الانتماء للجماعة بيبقى معيار الحكم على الأشخاص والأفكار (عنصري، ديني، سياسي...)؛ بيجمع أضرار العقبات التانية"
+ },
+ {
+  "subject": "scientific-thinking",
+  "subjectName": "التفكير العلمي",
+  "lessonId": "3-الشرح-المبسط-فكرة-فكرة",
+  "front": "5- الإعلام المضلل",
+  "back": "الدعاية الملحّة المتكررة بتضعف المقاومة تدريجياً لحد ما العقول تستسلم؛ والحل في الحوار المثمر بين أطراف متعارضة"
+ },
+ {
+  "subject": "scientific-thinking",
+  "subjectName": "التفكير العلمي",
+  "lessonId": "3-الشرح-المبسط-فكرة-فكرة",
+  "front": "الهوية (الذاتية)",
+  "back": "الشيء هو نفسه"
+ },
+ {
+  "subject": "scientific-thinking",
+  "subjectName": "التفكير العلمي",
+  "lessonId": "3-الشرح-المبسط-فكرة-فكرة",
+  "front": "عدم التناقض",
+  "back": "استحالة تأكيد الشيء ونقيضه معاً في نفس الوقت"
+ },
+ {
+  "subject": "scientific-thinking",
+  "subjectName": "التفكير العلمي",
+  "lessonId": "3-الشرح-المبسط-فكرة-فكرة",
+  "front": "الثالث المرفوع",
+  "back": "مفيش وسط بين النقيضين — يا الشيء يا نقيضه"
+ },
+ {
+  "subject": "scientific-thinking",
+  "subjectName": "التفكير العلمي",
+  "lessonId": "3-الشرح-المبسط-فكرة-فكرة",
+  "front": "الوقائع",
+  "back": "أحداث بتقع في الطبيعة بصورة متكررة قابلة للملاحظة ومفيش خلاف عليها"
+ },
+ {
+  "subject": "scientific-thinking",
+  "subjectName": "التفكير العلمي",
+  "lessonId": "3-الشرح-المبسط-فكرة-فكرة",
+  "front": "المفاهيم",
+  "back": "الصورة العقلية اللي بتتكون لمجموعة أشياء أو ظواهر بتشترك في صفات معينة وبيُشار ليها باسم معين"
+ },
+ {
+  "subject": "scientific-thinking",
+  "subjectName": "التفكير العلمي",
+  "lessonId": "3-الشرح-المبسط-فكرة-فكرة",
+  "front": "المبادئ",
+  "back": "تعبيرات بتوضح العلاقة بين مفهومين أو أكتر، وبتُستخدم في التفسير والتنبؤ"
+ },
+ {
+  "subject": "scientific-thinking",
+  "subjectName": "التفكير العلمي",
+  "lessonId": "3-الشرح-المبسط-فكرة-فكرة",
+  "front": "القوانين",
+  "back": "مبادئ ثابتة ومؤكدة بتربط بين الظواهر بصياغة دقيقة (غالباً رياضية)"
+ },
+ {
+  "subject": "scientific-thinking",
+  "subjectName": "التفكير العلمي",
+  "lessonId": "3-الشرح-المبسط-فكرة-فكرة",
+  "front": "النظريات",
+  "back": "مجموعة من المفاهيم والمبادئ (القوانين) اللي اتصاغت في سياق واحد عشان تفسّر عدد من الظواهر"
+ },
+ {
+  "subject": "scientific-thinking",
+  "subjectName": "التفكير العلمي",
+  "lessonId": "3-الشرح-المبسط-فكرة-فكرة",
+  "front": "البديهيات",
+  "back": "قضايا بنقبلها من غير برهان لشدة وضوحها، اعتماداً على علوم سابقة مش على مطابقتها للعالم الخارجي"
+ },
+ {
+  "subject": "scientific-thinking",
+  "subjectName": "التفكير العلمي",
+  "lessonId": "3-الشرح-المبسط-فكرة-فكرة",
+  "front": "المصادرات",
+  "back": "مجرد افتراض بيفترضه العالِم وبيسلّم بصحته على مستوى العلم اللي بيبحث فيه، وقد يكون مطابق أو مخالف للواقع الخارجي"
+ },
+ {
+  "subject": "scientific-thinking",
+  "subjectName": "التفكير العلمي",
+  "lessonId": "3-الشرح-المبسط-فكرة-فكرة",
+  "front": "1- الوصف",
+  "back": "رصد وتسجيل اللي بنلاحظه من الأشياء أو الظواهر، وإيجاد علاقات بينها"
+ },
+ {
+  "subject": "scientific-thinking",
+  "subjectName": "التفكير العلمي",
+  "lessonId": "3-الشرح-المبسط-فكرة-فكرة",
+  "front": "2- التفسير",
+  "back": "محاولة الكشف عن أسباب وقوع الحوادث والظواهر"
+ },
+ {
+  "subject": "scientific-thinking",
+  "subjectName": "التفكير العلمي",
+  "lessonId": "3-الشرح-المبسط-فكرة-فكرة",
+  "front": "3- التنبؤ",
+  "back": "توقع اللي ممكن يحصل مستقبلاً في ضوء المعلومات السابقة (استنتاج وقائع جديدة ممكنة من القوانين)"
+ },
+ {
+  "subject": "scientific-thinking",
+  "subjectName": "التفكير العلمي",
+  "lessonId": "3-الشرح-المبسط-فكرة-فكرة",
+  "front": "4- التحكم",
+  "back": "(اتشرح فوق في الخصائص) — السيطرة على الظاهرة: إيجادها أو منعها"
+ },
+ {
+  "subject": "scientific-thinking",
+  "subjectName": "التفكير العلمي",
+  "lessonId": "3-الشرح-المبسط-فكرة-فكرة",
+  "front": "5- التطبيق العلمي",
+  "back": "استخدام المعارف للحصول على مبتكرات تسهّل حياة البشر — مش هدفه الوصول لمعارف جديدة (دي غلطة شائعة في الامتحان: سؤال 49 إجابته خطأ)"
+ },
+ {
+  "subject": "scientific-thinking",
+  "subjectName": "التفكير العلمي",
+  "lessonId": "3-الشرح-المبسط-فكرة-فكرة",
+  "front": "التحليل",
+  "back": "الانتقال من الكل للجزء / من المعقد للبسيط / من النتائج للأسباب — تفكيك الشيء المعقد لعناصره البسيطة"
+ },
+ {
+  "subject": "scientific-thinking",
+  "subjectName": "التفكير العلمي",
+  "lessonId": "3-الشرح-المبسط-فكرة-فكرة",
+  "front": "التركيب",
+  "back": "الانتقال من الجزء للكل / من البسيط للمعقد / من الأسباب للنتائج — عكس التحليل تماماً"
+ },
+ {
+  "subject": "scientific-thinking",
+  "subjectName": "التفكير العلمي",
+  "lessonId": "3-الشرح-المبسط-فكرة-فكرة",
+  "front": "الحدس العلمي",
+  "back": "إدراك مباشر من غير خطوات منطقية ظاهرة"
+ },
+ {
+  "subject": "scientific-thinking",
+  "subjectName": "التفكير العلمي",
+  "lessonId": "3-الشرح-المبسط-فكرة-فكرة",
+  "front": "الاستدلال",
+  "back": "نوع من الاستنتاج: الانتقال من المقدمات للنتائج، أو برهنة قضية بناءً على قضية تانية"
+ },
+ {
+  "subject": "scientific-thinking",
+  "subjectName": "التفكير العلمي",
+  "lessonId": "3-الشرح-المبسط-فكرة-فكرة",
+  "front": "الاستقراء",
+  "back": "من الخاص للعام (من حالات جزئية لقاعدة عامة)"
+ },
+ {
+  "subject": "scientific-thinking",
+  "subjectName": "التفكير العلمي",
+  "lessonId": "3-الشرح-المبسط-فكرة-فكرة",
+  "front": "الاستنباط",
+  "back": "من العام للخاص (من قاعدة عامة لحالة جزئية)"
+ },
+ {
+  "subject": "scientific-thinking",
+  "subjectName": "التفكير العلمي",
+  "lessonId": "3-الشرح-المبسط-فكرة-فكرة",
+  "front": "التفكير الأسطوري",
+  "back": "تفسير الظواهر الطبيعية بالأساطير والخرافات (مثال: فيضان النيل بقصة إيزيس وأوزوريس)"
+ },
+ {
+  "subject": "scientific-thinking",
+  "subjectName": "التفكير العلمي",
+  "lessonId": "3-الشرح-المبسط-فكرة-فكرة",
+  "front": "التفكير الخرافي",
+  "back": "لسه موجود بين الناس لحد اليوم (قراءة الطالع، التشاؤم)"
+ },
+ {
+  "subject": "scientific-thinking",
+  "subjectName": "التفكير العلمي",
+  "lessonId": "3-الشرح-المبسط-فكرة-فكرة",
+  "front": "التفكير الميتافيزيقي",
+  "back": "بيبحث فيما وراء الطبيعة — قضايا فلسفية (⚠️ العلامة الحمراء في الفاينال بتقول إنه من أنماط التفكير العلمي، وده محل شك منهجي لأن العلم «لا يتجاوز حدود الواقع التجريبي» — راجع الكتاب)"
+ },
+ {
+  "subject": "scientific-thinking",
+  "subjectName": "التفكير العلمي",
+  "lessonId": "3-الشرح-المبسط-فكرة-فكرة",
+  "front": "التفكير بعقول الغير",
+  "back": "التفكير بعقل حد تاني = الخضوع للسلطة"
+ },
+ {
+  "subject": "scientific-thinking",
+  "subjectName": "التفكير العلمي",
+  "lessonId": "3-الشرح-المبسط-فكرة-فكرة",
+  "front": "اللاعلم",
+  "back": "مجالات بتتفق مع العلم في أهدافها لكن بتختلف معاه في المنهج — زي السحر والتنجيم والطب القديم"
+ },
+ {
+  "subject": "scientific-thinking",
+  "subjectName": "التفكير العلمي",
+  "lessonId": "4-جداول-مقارنة-سريعة-للحفظ-قبل-الامتحان",
+  "front": "البناء",
+  "back": "تراكمي رأسي"
+ },
+ {
+  "subject": "scientific-thinking",
+  "subjectName": "التفكير العلمي",
+  "lessonId": "4-جداول-مقارنة-سريعة-للحفظ-قبل-الامتحان",
+  "front": "الحقيقة",
+  "back": "لاشخصية — مشاع للجميع"
+ },
+ {
+  "subject": "scientific-thinking",
+  "subjectName": "التفكير العلمي",
+  "lessonId": "4-جداول-مقارنة-سريعة-للحفظ-قبل-الامتحان",
+  "front": "المنهج",
+  "back": "ملاحظة وتجربة وقياس كمي"
+ },
+ {
+  "subject": "scientific-thinking",
+  "subjectName": "التفكير العلمي",
+  "lessonId": "4-جداول-مقارنة-سريعة-للحفظ-قبل-الامتحان",
+  "front": "الغاية",
+  "back": "تفسير الظواهر والتحكم فيها"
+ },
+ {
+  "subject": "scientific-thinking",
+  "subjectName": "التفكير العلمي",
+  "lessonId": "4-جداول-مقارنة-سريعة-للحفظ-قبل-الامتحان",
+  "front": "الاتجاه",
+  "back": "من الخاص للعام"
+ },
+ {
+  "subject": "societal-issues",
+  "subjectName": "قضايا مجتمعية",
+  "lessonId": "1-3-خصائص-حقوق-الإنسان-5-خصائص-بتيجي-في-الامتحان-كتير",
+  "front": "عالمية",
+  "back": "لكل إنسان في العالم، بغض النظر عن جنسيته أو دينه أو عرقه أو ثقافته. الدولة بمجرد انضمامها للأمم المتحدة بتبقى ملزمة بالإعلان العالمي، ومينفعش تحتج بالسيادة الوطنية عشان تمنع احترام حقوق الإنسان. فيه دول احتجت بالخصوصية الدينية (أغلب الدول الإسلامية) أو الثقافية والسياسية (زي الصين)، وبعضها اعتبر المواثيق «نتاج غربي». مؤتمر فيينا 1993 أقر التعدد الثقافي والديني لكن مش على حساب…"
+ },
+ {
+  "subject": "societal-issues",
+  "subjectName": "قضايا مجتمعية",
+  "lessonId": "1-3-خصائص-حقوق-الإنسان-5-خصائص-بتيجي-في-الامتحان-كتير",
+  "front": "فردية",
+  "back": "الحقوق دي بتثبت للأفراد مش للجماعات. الإعلان العالمي اتكلم عن حقوق فردية. وفيه حقوق جماعية تانية في مواثيق أخرى (زي حق تقرير المصير، حق العودة للاجئين والنازحين، حقوق الأقليات)."
+ },
+ {
+  "subject": "societal-issues",
+  "subjectName": "قضايا مجتمعية",
+  "lessonId": "1-3-خصائص-حقوق-الإنسان-5-خصائص-بتيجي-في-الامتحان-كتير",
+  "front": "نابعة من طبيعة الكائن البشري",
+  "back": "الحقوق دي مش منحة من سلطة أو حاكم، ولا متوقفة على اعتراف قانون بيها — هي نابعة من طبيعة الإنسان نفسه. المواثيق والقوانين مجرد وسيلة للتعبير عنها وتنظيم التمتع بيها وحمايتها. والحق مرادف للحرية: حق التعبير = حرية التعبير."
+ },
+ {
+  "subject": "societal-issues",
+  "subjectName": "قضايا مجتمعية",
+  "lessonId": "1-3-خصائص-حقوق-الإنسان-5-خصائص-بتيجي-في-الامتحان-كتير",
+  "front": "غير قابلة للتصرف",
+  "back": "مينفعش تنتزع من الإنسان — محدش يقدر يحرم شخص من حقوقه كإنسان حتى لو قوانين بلده مش معترفة بيها أو بتنتهكها."
+ },
+ {
+  "subject": "societal-issues",
+  "subjectName": "قضايا مجتمعية",
+  "lessonId": "1-3-خصائص-حقوق-الإنسان-5-خصائص-بتيجي-في-الامتحان-كتير",
+  "front": "غير قابلة للتجزئة",
+  "back": "الحقوق كلها مترابطة وكل لا يتجزأ — مينفعش تفصل بينها. تقسيمها لمجموعات تقسيم أكاديمي بس للدراسة."
+ },
+ {
+  "subject": "societal-issues",
+  "subjectName": "قضايا مجتمعية",
+  "lessonId": "1-4-أنواع-حقوق-الإنسان-3-أجيال-احفظهم-بالترتيب",
+  "front": "الأول",
+  "back": "الحقوق المدنية والسياسية (حقوق الحريات)"
+ },
+ {
+  "subject": "societal-issues",
+  "subjectName": "قضايا مجتمعية",
+  "lessonId": "1-4-أنواع-حقوق-الإنسان-3-أجيال-احفظهم-بالترتيب",
+  "front": "الثاني",
+  "back": "الحقوق الاقتصادية والاجتماعية والثقافية"
+ },
+ {
+  "subject": "societal-issues",
+  "subjectName": "قضايا مجتمعية",
+  "lessonId": "1-4-أنواع-حقوق-الإنسان-3-أجيال-احفظهم-بالترتيب",
+  "front": "الثالث",
+  "back": "الحقوق البيئية والتنموية"
+ },
+ {
+  "subject": "societal-issues",
+  "subjectName": "قضايا مجتمعية",
+  "lessonId": "1-6-آليات-الأمم-المتحدة-لحماية-حقوق-الإنسان",
+  "front": "الجمعية العامة",
+  "back": "الجهاز الرئيسي للأمم المتحدة، بتضم كل الدول الأعضاء، بتجتمع مرة في السنة في دورة عادية (سبتمبر–ديسمبر)، ويجوز اجتماعها في دورة استثنائية أو خاصة بطلب من مجلس الأمن أو أغلبية الأعضاء. بتناقش التقارير المتعلقة بحقوق الإنسان، وبتحيل أغلب الموضوعات للجنة الشؤون الاجتماعية والإنسانية والثقافية أو اللجنة القانونية. هي اللي أصدرت الإعلان العالمي والعهدين."
+ },
+ {
+  "subject": "societal-issues",
+  "subjectName": "قضايا مجتمعية",
+  "lessonId": "1-6-آليات-الأمم-المتحدة-لحماية-حقوق-الإنسان",
+  "front": "مجلس الأمن",
+  "back": "مهمته الأساسية حفظ السلم والأمن الدوليين. بيتكون من 15 عضوًا: 5 دائمين + 10 غير دائمين. قراراته بأغلبية 9 أصوات من بينها أصوات الخمسة الدائمين (حق الفيتو). اهتمامه بحقوق الإنسان زاد مع ارتباط الانتهاكات بالنزاعات العنيفة — وأنشأ المحكمتين الجنائيتين الدوليتين ليوغوسلافيا السابقة ورواندا."
+ },
+ {
+  "subject": "societal-issues",
+  "subjectName": "قضايا مجتمعية",
+  "lessonId": "1-6-آليات-الأمم-المتحدة-لحماية-حقوق-الإنسان",
+  "front": "المجلس الاقتصادي والاجتماعي",
+  "back": "بيتبع الجمعية العامة مباشرة. بيتكون من 54 دولة عضو منتخبين لمدة 3 سنوات. بيقدم توصيات لإشاعة واحترام حقوق الإنسان، وبيدعو لعقد مؤتمرات دولية، وبيعد مشاريع الاتفاقيات الدولية ويعرضها على الجمعية العامة. وهو اللي أنشأ لجنة مركز المرأة."
+ },
+ {
+  "subject": "societal-issues",
+  "subjectName": "قضايا مجتمعية",
+  "lessonId": "1-6-آليات-الأمم-المتحدة-لحماية-حقوق-الإنسان",
+  "front": "لجنة مركز المرأة",
+  "back": "أنشأها المجلس الاقتصادي والاجتماعي سنة 1946. بتتكون من 43 دولة عضو، وبتجتمع سنويًا في فيينا لمدة أسبوع على الأقل. بتهتم بإعداد الصكوك الدولية وتقديم توصيات وعقد مؤتمرات للنهوض بالمرأة."
+ },
+ {
+  "subject": "societal-issues",
+  "subjectName": "قضايا مجتمعية",
+  "lessonId": "1-6-آليات-الأمم-المتحدة-لحماية-حقوق-الإنسان",
+  "front": "المفوضية السامية لحقوق الإنسان",
+  "back": "استحدثت الجمعية العامة منصب المفوض السامي سنة 1993 (في إطار برنامج إصلاح الأمم المتحدة)، وادمج معه مركز حقوق الإنسان. مهامها: الحث على التصديق على الاتفاقات الدولية وتطبيقها، التدخل في حالة الانتهاكات الجسيمة والقيام بأعمال وقائية، تسهيل إنشاء الهياكل الوطنية للدفاع عن حقوق الإنسان، تدعيم التعاون الدولي في المجال."
+ },
+ {
+  "subject": "societal-issues",
+  "subjectName": "قضايا مجتمعية",
+  "lessonId": "1-7-الضمانات-القانونية-لحقوق-الإنسان-5-ضمانات",
+  "front": "مبدأ سيادة القانون",
+  "back": "مبدأ نادت بيه الثورة الفرنسية، والفقهاء شايفينه أساس العدالة وأهم الضمانات الأساسية. معناه: خضوع جميع المواطنين والدولة نفسها (بكل سلطاتها ومؤسساتها وإداراتها وموظفيها) للقانون، من غير امتياز أو استثناء بسبب المنصب أو الدين أو الثروة. مش كفاية النص عليه في الدساتير — لازم يتحقق فعليًا. وهو أساس مشروعية السلطة وأساس قيام النظام الديمقراطي («الدولة القانونية»). آثاره الإيجابية:…"
+ },
+ {
+  "subject": "societal-issues",
+  "subjectName": "قضايا مجتمعية",
+  "lessonId": "1-7-الضمانات-القانونية-لحقوق-الإنسان-5-ضمانات",
+  "front": "المساواة أمام القانون",
+  "back": "كل الناس متساوون أمام القانون مهما اختلفت أديانهم أو صفاتهم أو وظائفهم أو أوضاعهم الاجتماعية، دون نظر للعرق أو اللون. وبتقتضي خضوع السلطة التنفيذية للرقابة (البرلمان أو المحكمة الدستورية أو مجلس الدولة)، وغياب أي معاملة تفضيلية. أهم نتائجها: (أ) المساواة أمام القضاء — عدم اختلاف المحاكم باختلاف الوضع الاجتماعي للمتقاضين، (ب) تكافؤ الفرص، (ج) كفالة حق التقاضي — تكفل الدولة لكل…"
+ },
+ {
+  "subject": "societal-issues",
+  "subjectName": "قضايا مجتمعية",
+  "lessonId": "1-7-الضمانات-القانونية-لحقوق-الإنسان-5-ضمانات",
+  "front": "الفصل بين السلطات",
+  "back": "ضمانة أساسية بتمنع طغيان سلطة على صلاحيات سلطة تانية: مينفعش السلطة التنفيذية تتدخل في أعمال التشريعية أو القضائية. والمقصود سياسيًا: عدم الجمع بين السلطات الثلاث (التنفيذية والتشريعية والقضائية) وتركيزها في يد شخص أو هيئة واحدة — لكن الفصل مش فصل تام، بل فصل مع تعاون دائم بينهم."
+ },
+ {
+  "subject": "societal-issues",
+  "subjectName": "قضايا مجتمعية",
+  "lessonId": "1-7-الضمانات-القانونية-لحقوق-الإنسان-5-ضمانات",
+  "front": "الحماية القضائية",
+  "back": "(أ) الرقابة القضائية على دستورية القوانين: الضمانة الحقيقية للأفراد — يقدروا يلجأوا لجهة قضائية مستقلة وحصينة لإلغاء أو تعديل أو التعويض عن إجراءات السلطة العامة المخالفة للقوانين والدستور. (ب) حق الإنسان في محاكمة عادلة: حق أساسي وضمانة للدفاع عن باقي الحقوق — الفرد مش هيقدر يدفع أي انتهاك من غير محاكمة عادلة أمام قضاء نزيه ومستقل. (ج) الحماية الجنائية: مجموعة النصوص والمبادئ…"
+ },
+ {
+  "subject": "societal-issues",
+  "subjectName": "قضايا مجتمعية",
+  "lessonId": "1-7-الضمانات-القانونية-لحقوق-الإنسان-5-ضمانات",
+  "front": "الحماية الإدارية",
+  "back": "مهمة لأن الجهاز الإداري للدولة بقراراته ممكن يمس مصالح وحقوق الأفراد — فكان لازم طريق يخلي تصرفات الإدارة خاضعة لرقابة القضاء، وهو القضاء الإداري (مجلس الدولة) اللي بيراقب مشروعية قرارات السلطة ومدى اتفاقها مع القانون، وبيعوّض الأفراد عن انتهاك حقوقهم بسبب تعسف الإدارة وإساءة استعمال السلطة. وده تكريس لمبدأ المشروعية وسيادة حكم القانون."
+ },
+ {
+  "subject": "societal-issues",
+  "subjectName": "قضايا مجتمعية",
+  "lessonId": "1-10-حقوق-الإنسان-في-الإسلام-من-بنك-الأسئلة-موضوعات-بتيجي-في-الامتحان",
+  "front": "غياب الديمقراطية وتركيز السلطات",
+  "back": "فقدان الثقة في الدولة ومؤسساتها"
+ },
+ {
+  "subject": "societal-issues",
+  "subjectName": "قضايا مجتمعية",
+  "lessonId": "1-10-حقوق-الإنسان-في-الإسلام-من-بنك-الأسئلة-موضوعات-بتيجي-في-الامتحان",
+  "front": "عدم الاعتراف القانوني بالحقوق",
+  "back": "انتشار الظلم والتمييز"
+ },
+ {
+  "subject": "societal-issues",
+  "subjectName": "قضايا مجتمعية",
+  "lessonId": "1-10-حقوق-الإنسان-في-الإسلام-من-بنك-الأسئلة-موضوعات-بتيجي-في-الامتحان",
+  "front": "ضعف الرقابة على السلطة التنفيذية",
+  "back": "انتهاك الحريات (تعذيب، اعتقال تعسفي)"
+ },
+ {
+  "subject": "societal-issues",
+  "subjectName": "قضايا مجتمعية",
+  "lessonId": "1-10-حقوق-الإنسان-في-الإسلام-من-بنك-الأسئلة-موضوعات-بتيجي-في-الامتحان",
+  "front": "جهل الناس بحقوقهم",
+  "back": "عدم المطالبة بالحقوق"
+ },
+ {
+  "subject": "societal-issues",
+  "subjectName": "قضايا مجتمعية",
+  "lessonId": "2-2-أنواع-الفساد-3-أنواع",
+  "front": "الفساد المالي",
+  "back": "استغلال المال العام أو التصرف فيه بغير وجه حق"
+ },
+ {
+  "subject": "societal-issues",
+  "subjectName": "قضايا مجتمعية",
+  "lessonId": "2-2-أنواع-الفساد-3-أنواع",
+  "front": "الفساد الإداري",
+  "back": "انحرافات إدارية ووظيفية وتنظيمية تصدر عن الموظف"
+ },
+ {
+  "subject": "societal-issues",
+  "subjectName": "قضايا مجتمعية",
+  "lessonId": "2-2-أنواع-الفساد-3-أنواع",
+  "front": "الفساد السياسي",
+  "back": "سلوك يهدف للضغط على مجموعة أو أفراد لتغيير سلوكهم في موقف معين، وبيأثر على النظام الاجتماعي والسياسي والاقتصادي"
+ },
+ {
+  "subject": "societal-issues",
+  "subjectName": "قضايا مجتمعية",
+  "lessonId": "2-3-أسباب-الفساد-5-مجموعات-احفظهم",
+  "front": "(1) اقتصادية",
+  "back": "انخفاض مستوى الدخول وتدني أجر الموظف؛ عدم العدالة في توزيع الثروات على أفراد المجتمع؛ الإنفاق الحكومي الكبير؛ ضعف الرقابة على بعض موارد الدولة والإنفاق منها (ومنها ضعف الرقابة على الصناديق الخاصة بالمؤسسات — بيؤدي لإهدار المال العام)"
+ },
+ {
+  "subject": "societal-issues",
+  "subjectName": "قضايا مجتمعية",
+  "lessonId": "2-3-أسباب-الفساد-5-مجموعات-احفظهم",
+  "front": "(2) إدارية",
+  "back": "ضعف أو انعدام التنظيم للوحدات الإدارية في الدولة؛ التداخل والتشابك في الاختصاصات الإدارية أو عدم وضوحها بدقة؛ الإجراءات الإدارية المتعددة والمعقدة في تقديم الخدمات للمواطنين؛ ضعف الرقابة الداخلية للوحدات الإدارية؛ قصور نظم الترقية"
+ },
+ {
+  "subject": "societal-issues",
+  "subjectName": "قضايا مجتمعية",
+  "lessonId": "2-3-أسباب-الفساد-5-مجموعات-احفظهم",
+  "front": "(3) قانونية",
+  "back": "تعدد القوانين واللوائح والقرارات اللي بتنظم الجهاز الإداري وتداخلها في التطبيق؛ البطء في إجراءات التقاضي في جرائم الفساد (بيضعف قوة الردع وبيساعد المفسدين على التهرب من المسؤولية)؛ عدم وجود تشريعات كافية لحماية الشهود والخبراء والمجني عليهم (فالناس بتتقاعس عن الإبلاغ عن جرائم الفساد)"
+ },
+ {
+  "subject": "societal-issues",
+  "subjectName": "قضايا مجتمعية",
+  "lessonId": "2-3-أسباب-الفساد-5-مجموعات-احفظهم",
+  "front": "(4) اجتماعية",
+  "back": "انتشار الواسطة والمحسوبية؛ ضعف القيم والضوابط الأخلاقية في المجتمع؛ ضعف دور مؤسسات المجتمع في الرقابة على الجهاز الإداري؛ ضعف دور وسائل الإعلام وعدم قدرتها على كشف أوجه الفساد"
+ },
+ {
+  "subject": "societal-issues",
+  "subjectName": "قضايا مجتمعية",
+  "lessonId": "2-3-أسباب-الفساد-5-مجموعات-احفظهم",
+  "front": "(5) سياسية",
+  "back": "ضعف ممارسة الديمقراطية أو غيابها؛ قلة الوعي السياسي لدى الأفراد؛ عدم وجود الخبرة الكافية والكفاءة من جانب الجهاز الإداري؛ عدم الالتزام بمبدأ الفصل بين السلطات؛ ضعف دور مؤسسات المجتمع المدني والمؤسسات المتخصصة في محاربة الفساد؛ قلة الوعي بطبيعة الفساد وأشكاله ومخاطره والجهل بالحقوق الفردية"
+ },
+ {
+  "subject": "societal-issues",
+  "subjectName": "قضايا مجتمعية",
+  "lessonId": "2-4-آثار-الفساد-3-مستويات",
+  "front": "سياسي",
+  "back": "زعزعة الثقة في الحكم ومصداقيته على المستوى الوطني والدولي؛ إحجام الدول عن تقديم الدعم للنظام السياسي؛ تقويض الديمقراطية؛ إحداث الصراعات الداخلية؛ ضعف المشاركة السياسية؛ عدم اعتماد المواطنين على الحكومة في تلبية مطالبهم"
+ },
+ {
+  "subject": "societal-issues",
+  "subjectName": "قضايا مجتمعية",
+  "lessonId": "2-4-آثار-الفساد-3-مستويات",
+  "front": "اقتصادي",
+  "back": "هجرة الكفاءات الاقتصادية؛ التأثير على فرص جذب الاستثمار (طرد الاستثمار الأجنبي والمحلي)؛ إهدار المال العام؛ ضعف النمو الاقتصادي"
+ },
+ {
+  "subject": "societal-issues",
+  "subjectName": "قضايا مجتمعية",
+  "lessonId": "2-4-آثار-الفساد-3-مستويات",
+  "front": "اجتماعي",
+  "back": "التأثير على القيم الأخلاقية؛ زيادة نسبة البطالة؛ زيادة نسبة الفقر؛ حرمان الفقراء والمهمشين من الحصول على الخدمات؛ تراجع الاهتمام بالشأن العام"
+ },
+ {
+  "subject": "societal-issues",
+  "subjectName": "قضايا مجتمعية",
+  "lessonId": "2-5-آليات-مكافحة-الفساد-8-آليات-احفظهم-بالترتيب",
+  "front": "أجور متدنية + سوء توزيع الثروة",
+  "back": "زعزعة الثقة في الحكم"
+ },
+ {
+  "subject": "societal-issues",
+  "subjectName": "قضايا مجتمعية",
+  "lessonId": "2-5-آليات-مكافحة-الفساد-8-آليات-احفظهم-بالترتيب",
+  "front": "إجراءات معقدة + تداخل اختصاصات",
+  "back": "هجرة الكفاءات + طرد الاستثمار"
+ },
+ {
+  "subject": "societal-issues",
+  "subjectName": "قضايا مجتمعية",
+  "lessonId": "2-5-آليات-مكافحة-الفساد-8-آليات-احفظهم-بالترتيب",
+  "front": "بطء التقاضي + غياب حماية الشهود",
+  "back": "زيادة الفقر والبطالة"
+ },
+ {
+  "subject": "societal-issues",
+  "subjectName": "قضايا مجتمعية",
+  "lessonId": "2-5-آليات-مكافحة-الفساد-8-آليات-احفظهم-بالترتيب",
+  "front": "واسطة ومحسوبية + ضعف القيم",
+  "back": "إحجام الدول عن الدعم + صراعات داخلية"
+ },
+ {
+  "subject": "societal-issues",
+  "subjectName": "قضايا مجتمعية",
+  "lessonId": "2-5-آليات-مكافحة-الفساد-8-آليات-احفظهم-بالترتيب",
+  "front": "غياب الديمقراطية + ضعف الإعلام",
+  "back": "حرمان الفقراء من الخدمات"
+ },
+ {
+  "subject": "societal-issues",
+  "subjectName": "قضايا مجتمعية",
+  "lessonId": "3-1-المبحث-الأول-علم-الاجتماع-السكاني-والدراسات-السكانية",
+  "front": "الديموغرافية الوصفية",
+  "back": "«كم؟ وأين؟» — وصف السكان من حيث العدد والتوزيع والخصائص المميزة لهم"
+ },
+ {
+  "subject": "societal-issues",
+  "subjectName": "قضايا مجتمعية",
+  "lessonId": "3-1-المبحث-الأول-علم-الاجتماع-السكاني-والدراسات-السكانية",
+  "front": "الديموغرافية النظرية البحتة",
+  "back": "«إيه العلاقة بين الظواهر دي وبعضها؟» — العلاقات الكمية بين الظواهر الديموغرافية فيما بينها، من غير النظر لعلاقتها بالظواهر الأخرى (الاقتصادية والاجتماعية)"
+ },
+ {
+  "subject": "societal-issues",
+  "subjectName": "قضايا مجتمعية",
+  "lessonId": "3-1-المبحث-الأول-علم-الاجتماع-السكاني-والدراسات-السكانية",
+  "front": "التحليل السكاني / التحليل الديموغرافي (الديموغرافية الرياضية)",
+  "back": "استخدام الطرق الرياضية والمعادلات للتعبير عن العلاقات الديموغرافية والتنبؤ بيها وتطبيقها على بيانات حقيقية"
+ },
+ {
+  "subject": "societal-issues",
+  "subjectName": "قضايا مجتمعية",
+  "lessonId": "3-1-المبحث-الأول-علم-الاجتماع-السكاني-والدراسات-السكانية",
+  "front": "حجم السكان",
+  "back": "عدد الأفراد في مكان معين، ومقارنته بالماضي والتنبؤ بمستقبله"
+ },
+ {
+  "subject": "societal-issues",
+  "subjectName": "قضايا مجتمعية",
+  "lessonId": "3-1-المبحث-الأول-علم-الاجتماع-السكاني-والدراسات-السكانية",
+  "front": "تكوين السكان",
+  "back": "مش العدد بس، بل مِمَّن يتكون العدد ده: ذكور وإناث، فئات عمرية، مهن، مستويات تعليمية وزواجية وريفية وحضرية"
+ },
+ {
+  "subject": "societal-issues",
+  "subjectName": "قضايا مجتمعية",
+  "lessonId": "3-1-المبحث-الأول-علم-الاجتماع-السكاني-والدراسات-السكانية",
+  "front": "توزيع السكان",
+  "back": "كيف ينتشر السكان جغرافيًا: بين الريف والحضر، أو بين المناطق المختلفة"
+ },
+ {
+  "subject": "societal-issues",
+  "subjectName": "قضايا مجتمعية",
+  "lessonId": "3-1-المبحث-الأول-علم-الاجتماع-السكاني-والدراسات-السكانية",
+  "front": "الكثافة السكانية",
+  "back": "العلاقة بين عدد السكان ومساحة الأرض اللي يعيشون عليها (عدد الأفراد لكل كم² أو هكتار أو ميل مربع)"
+ },
+ {
+  "subject": "societal-issues",
+  "subjectName": "قضايا مجتمعية",
+  "lessonId": "3-1-المبحث-الأول-علم-الاجتماع-السكاني-والدراسات-السكانية",
+  "front": "نمو السكان",
+  "back": "مدى اختلاف حجم السكان عبر فترات زمنية متتالية — معدل الزيادة أو النقصان"
+ },
+ {
+  "subject": "societal-issues",
+  "subjectName": "قضايا مجتمعية",
+  "lessonId": "3-1-المبحث-الأول-علم-الاجتماع-السكاني-والدراسات-السكانية",
+  "front": "التحول الديموغرافي",
+  "back": "انتقال المجتمع من حالة ارتفاع الخصوبة والوفيات معًا إلى حالة انخفاضهما معًا"
+ },
+ {
+  "subject": "societal-issues",
+  "subjectName": "قضايا مجتمعية",
+  "lessonId": "3-2-المبحث-الثاني-الأبعاد-الاجتماعية-للزيادة-السكانية",
+  "front": "تحسّن وتطور الرعاية الصحية بشكل عام",
+  "back": "التوسع في علاج الأمراض الخطيرة والمزمنة قلل الوفيات لأقصى حد، فزاد عدد السكان"
+ },
+ {
+  "subject": "societal-issues",
+  "subjectName": "قضايا مجتمعية",
+  "lessonId": "3-2-المبحث-الثاني-الأبعاد-الاجتماعية-للزيادة-السكانية",
+  "front": "التطور الكبير في العناية بالصحة الإنجابية للمرأة",
+  "back": "مراكز متخصصة لمتابعة الحوامل ورعايتهن وتطور عمليات الولادة — شجّع زيادة عدد الولادات"
+ },
+ {
+  "subject": "societal-issues",
+  "subjectName": "قضايا مجتمعية",
+  "lessonId": "3-2-المبحث-الثاني-الأبعاد-الاجتماعية-للزيادة-السكانية",
+  "front": "زيادة عدد المواليد وانخفاض معدل الوفيات في آن واحد",
+  "back": "المعادلة الأساسية للزيادة"
+ },
+ {
+  "subject": "islamic-culture",
+  "subjectName": "ثقافة إسلامية وعامة",
+  "lessonId": "3-الشرح-المبسط-الفصل-الأول-درس-الحضارة",
+  "front": "نظرية شبنجلر",
+  "back": "أوسوالد شبنجلر"
+ },
+ {
+  "subject": "islamic-culture",
+  "subjectName": "ثقافة إسلامية وعامة",
+  "lessonId": "3-الشرح-المبسط-الفصل-الأول-درس-الحضارة",
+  "front": "نظرية توينبي",
+  "back": "أرنولد توينبي"
+ },
+ {
+  "subject": "islamic-culture",
+  "subjectName": "ثقافة إسلامية وعامة",
+  "lessonId": "4-الشرح-المبسط-الفصل-الثاني-أسس-التحضر-الإنساني",
+  "front": "الأقلية",
+  "back": "مجموعة إثنية أو دينية أو لغوية عددها أقل من بقية السكان (مثال: مجتمع معظمه مسيحي والأقلية يهود)."
+ },
+ {
+  "subject": "islamic-culture",
+  "subjectName": "ثقافة إسلامية وعامة",
+  "lessonId": "4-الشرح-المبسط-الفصل-الثاني-أسس-التحضر-الإنساني",
+  "front": "العدل",
+  "back": "تمكين كل ذي حق من حقه — المساواة بين الناس في توزيع الأشياء لمستحقيها."
+ },
+ {
+  "subject": "islamic-culture",
+  "subjectName": "ثقافة إسلامية وعامة",
+  "lessonId": "4-الشرح-المبسط-الفصل-الثاني-أسس-التحضر-الإنساني",
+  "front": "المسؤولية مرتبطة بالجزاء",
+  "back": "مينفعش نتصور مسؤولية من غير جزاء."
+ },
+ {
+  "subject": "islamic-culture",
+  "subjectName": "ثقافة إسلامية وعامة",
+  "lessonId": "4-الشرح-المبسط-الفصل-الثاني-أسس-التحضر-الإنساني",
+  "front": "العرف",
+  "back": "هو اتباع ما يرتضيه العقل، والتزام الجميل من الأفعال والأقوال."
+ },
+ {
+  "subject": "islamic-culture",
+  "subjectName": "ثقافة إسلامية وعامة",
+  "lessonId": "7-الشرح-المبسط-الفصل-الثالث-المشترك-الإنساني",
+  "front": "النص المتشابه / المحتمل (الظني)",
+  "back": "ما يُفهم منه يُضاف إليه، والأحكام المحتملة بتذهب فيها العقول مذاهب شتى،"
+ },
+ {
+  "subject": "islamic-culture",
+  "subjectName": "ثقافة إسلامية وعامة",
+  "lessonId": "7-الشرح-المبسط-الفصل-الثالث-المشترك-الإنساني",
+  "front": "يمكن الاجتهاد في النصوص قطعية الثبوت ظنية الدلالة",
+  "back": "خطأ حسب البنك (الاجتهاد لا يكون إلا في الظني،"
+ },
+ {
+  "subject": "islamic-culture",
+  "subjectName": "ثقافة إسلامية وعامة",
+  "lessonId": "7-الشرح-المبسط-الفصل-الثالث-المشترك-الإنساني",
+  "front": "النص الإسلامي نص تاريخي",
+  "back": "خطأ (النص القرآني المعصوم مصدره إلهي)."
+ },
+ {
+  "subject": "islamic-culture",
+  "subjectName": "ثقافة إسلامية وعامة",
+  "lessonId": "7-الشرح-المبسط-الفصل-الثالث-المشترك-الإنساني",
+  "front": "الاجتهاد لا يكون إلا في الأصول وقواعد الإسلام",
+  "back": "خطأ؛ والاجتهاد ليس فيه قول نهائي (في فاينال 2020-2021:"
+ },
+ {
+  "subject": "islamic-culture",
+  "subjectName": "ثقافة إسلامية وعامة",
+  "lessonId": "7-الشرح-المبسط-الفصل-الثالث-المشترك-الإنساني",
+  "front": "الثوابت في الإسلام نصوص محدودة",
+  "back": "صح. ومن أهم مبادئ الفقه الإسلامي: الثبات — خطأ"
+ },
+ {
+  "subject": "islamic-culture",
+  "subjectName": "ثقافة إسلامية وعامة",
+  "lessonId": "7-الشرح-المبسط-الفصل-الثالث-المشترك-الإنساني",
+  "front": "الواقعية من أهم خصائص المنهج الرباني",
+  "back": "صح؛ وواقعية النص تعني تنزيله على واقع المجتمعات الإنسانية."
+ },
+ {
+  "subject": "islamic-culture",
+  "subjectName": "ثقافة إسلامية وعامة",
+  "lessonId": "7-الشرح-المبسط-الفصل-الثالث-المشترك-الإنساني",
+  "front": "لا بد لكل حكم شرعي من علة يدركها العقل",
+  "back": "صح حسب البنك (انتبه: العبارة دي في البنك بإجابة صح)."
+ },
+ {
+  "subject": "islamic-culture",
+  "subjectName": "ثقافة إسلامية وعامة",
+  "lessonId": "7-الشرح-المبسط-الفصل-الثالث-المشترك-الإنساني",
+  "front": "العقل أهم وأول مصدر للمعرفة في الإسلام",
+  "back": "خطأ حسب البنك (الوحي هو المصدر الأول)."
+ },
+ {
+  "subject": "islamic-culture",
+  "subjectName": "ثقافة إسلامية وعامة",
+  "lessonId": "7-الشرح-المبسط-الفصل-الثالث-المشترك-الإنساني",
+  "front": "الفهم المعجمي يعين على فهم النصوص",
+  "back": "خطأ حسب البنك."
+ },
+ {
+  "subject": "islamic-culture",
+  "subjectName": "ثقافة إسلامية وعامة",
+  "lessonId": "7-الشرح-المبسط-الفصل-الثالث-المشترك-الإنساني",
+  "front": "ميدان الفقه الحضاري هو الرقي الأخلاقي الإنساني",
+  "back": "العبارة بصيغتها في البنك خطأ (الميدان أوسع من المعنى الاصطلاحي الضيق)."
+ },
+ {
+  "subject": "islamic-culture",
+  "subjectName": "ثقافة إسلامية وعامة",
+  "lessonId": "7-الشرح-المبسط-الفصل-الثالث-المشترك-الإنساني",
+  "front": "الانحراف الثقافي انحراف في الأصل",
+  "back": "خطأ حسب البنك."
+ },
+ {
+  "subject": "islamic-culture",
+  "subjectName": "ثقافة إسلامية وعامة",
+  "lessonId": "11-أنماط-الامتحانات-إيه-اللي-بيتكرر",
+  "front": "623م",
+  "back": "سنة وثيقة المدينة"
+ },
+ {
+  "subject": "islamic-culture",
+  "subjectName": "ثقافة إسلامية وعامة",
+  "lessonId": "11-أنماط-الامتحانات-إيه-اللي-بيتكرر",
+  "front": "4 تريليون دولار",
+  "back": "القيمة المضافة المتوقعة للذكاء الاصطناعي 2022"
+ },
+ {
+  "subject": "islamic-culture",
+  "subjectName": "ثقافة إسلامية وعامة",
+  "lessonId": "11-أنماط-الامتحانات-إيه-اللي-بيتكرر",
+  "front": "70%",
+  "back": "حصة الصين وأمريكا الشمالية من الأثر الاقتصادي للذكاء الاصطناعي 2030"
+ },
+ {
+  "subject": "islamic-culture",
+  "subjectName": "ثقافة إسلامية وعامة",
+  "lessonId": "11-أنماط-الامتحانات-إيه-اللي-بيتكرر",
+  "front": "50%+",
+  "back": "نسبة الحالات اللي بيسبب فيها التحرير الجيني تغييرات غير مقصودة"
+ },
+ {
+  "subject": "islamic-culture",
+  "subjectName": "ثقافة إسلامية وعامة",
+  "lessonId": "11-أنماط-الامتحانات-إيه-اللي-بيتكرر",
+  "front": "28 أكتوبر 2021",
+  "back": "تغيير فيسبوك اسمها إلى ميتا"
+ },
+ {
+  "subject": "islamic-culture",
+  "subjectName": "ثقافة إسلامية وعامة",
+  "lessonId": "11-أنماط-الامتحانات-إيه-اللي-بيتكرر",
+  "front": "7 أكتوبر 2020",
+  "back": "نوبل الكيمياء للتحرير الجيني (شاربنتييه ودودنا)"
+ },
+ {
+  "subject": "islamic-culture",
+  "subjectName": "ثقافة إسلامية وعامة",
+  "lessonId": "11-أنماط-الامتحانات-إيه-اللي-بيتكرر",
+  "front": "28 أغسطس 2020",
+  "back": "عرض ماسك لخنزير بشريحة Neuralink"
+ },
+ {
+  "subject": "islamic-culture",
+  "subjectName": "ثقافة إسلامية وعامة",
+  "lessonId": "11-أنماط-الامتحانات-إيه-اللي-بيتكرر",
+  "front": "47 مليون",
+  "back": "عدد المصابين بالزهايمر عالمياً 2019"
+ },
+ {
+  "subject": "islamic-culture",
+  "subjectName": "ثقافة إسلامية وعامة",
+  "lessonId": "12-المصطلحات-المهمة-قاموس-المادة",
+  "front": "الحضارة",
+  "back": "مجموعة المظاهر العلمية والأدبية والفنية والاجتماعية والأخلاقية في مجتمع ما"
+ },
+ {
+  "subject": "islamic-culture",
+  "subjectName": "ثقافة إسلامية وعامة",
+  "lessonId": "12-المصطلحات-المهمة-قاموس-المادة",
+  "front": "التحضر",
+  "back": "حالة ذهنية وسلوك إنساني شبيه بالتدين، يقوم على الأخلاق أولاً وآخراً"
+ },
+ {
+  "subject": "islamic-culture",
+  "subjectName": "ثقافة إسلامية وعامة",
+  "lessonId": "12-المصطلحات-المهمة-قاموس-المادة",
+  "front": "فقه التحضر",
+  "back": "الفقه الذي يجمع بين قراءة الوحي فهماً وتنزيلاً وقراءة الكون نظراً وتجديداً"
+ },
+ {
+  "subject": "islamic-culture",
+  "subjectName": "ثقافة إسلامية وعامة",
+  "lessonId": "12-المصطلحات-المهمة-قاموس-المادة",
+  "front": "الاستخلاف",
+  "back": "جعل الإنسان خليفة في الأرض لتعميرها واستغلال خيراتها لخير الإنسانية"
+ },
+ {
+  "subject": "islamic-culture",
+  "subjectName": "ثقافة إسلامية وعامة",
+  "lessonId": "12-المصطلحات-المهمة-قاموس-المادة",
+  "front": "المشترك الإنساني",
+  "back": "القيم والأمور المشتركة بين كل البشر بغض النظر عن الدين أو اللون أو اللغة"
+ },
+ {
+  "subject": "islamic-culture",
+  "subjectName": "ثقافة إسلامية وعامة",
+  "lessonId": "12-المصطلحات-المهمة-قاموس-المادة",
+  "front": "الكرامة الإنسانية",
+  "back": "تكريم ذاتي للإنسان من الله بعيداً عن اللون والجنس والديانة والعرق واللغة"
+ },
+ {
+  "subject": "islamic-culture",
+  "subjectName": "ثقافة إسلامية وعامة",
+  "lessonId": "12-المصطلحات-المهمة-قاموس-المادة",
+  "front": "مناط التكليف",
+  "back": "ما يُبنى عليه التكليف والمسؤولية — العقل والحرية"
+ },
+ {
+  "subject": "islamic-culture",
+  "subjectName": "ثقافة إسلامية وعامة",
+  "lessonId": "12-المصطلحات-المهمة-قاموس-المادة",
+  "front": "الوسطية",
+  "back": "التوازن بين مطالب الروح والجسد، وتتداخل في كل أسس التحضر الإسلامي"
+ },
+ {
+  "subject": "islamic-culture",
+  "subjectName": "ثقافة إسلامية وعامة",
+  "lessonId": "12-المصطلحات-المهمة-قاموس-المادة",
+  "front": "الشهود الحضاري",
+  "back": "ما يتحقق بتحقيق الوسطية — حضور الأمة وشاهدتها على الناس"
+ },
+ {
+  "subject": "islamic-culture",
+  "subjectName": "ثقافة إسلامية وعامة",
+  "lessonId": "12-المصطلحات-المهمة-قاموس-المادة",
+  "front": "النص المحكم",
+  "back": "النص الذي ينتج عنه فهم واحد فقط، ولا اجتهاد معه"
+ },
+ {
+  "subject": "islamic-culture",
+  "subjectName": "ثقافة إسلامية وعامة",
+  "lessonId": "12-المصطلحات-المهمة-قاموس-المادة",
+  "front": "النص المتشابه / المحتمل",
+  "back": "النص الظني الذي تذهب فيه العقول مذاهب شتى، وتعدد الصواب فيه"
+ },
+ {
+  "subject": "islamic-culture",
+  "subjectName": "ثقافة إسلامية وعامة",
+  "lessonId": "12-المصطلحات-المهمة-قاموس-المادة",
+  "front": "النص القطعي",
+  "back": "النص الثابت ثبوتاً ودلالةً قطعية، لا اجتهاد فيه"
+ },
+ {
+  "subject": "islamic-culture",
+  "subjectName": "ثقافة إسلامية وعامة",
+  "lessonId": "12-المصطلحات-المهمة-قاموس-المادة",
+  "front": "المواطنة",
+  "back": "الانتماء إلى أمة أو وطن؛ العضوية الكاملة والمتساوية في المجتمع بما يترتب عليها من حقوق وواجبات"
+ },
+ {
+  "subject": "islamic-culture",
+  "subjectName": "ثقافة إسلامية وعامة",
+  "lessonId": "12-المصطلحات-المهمة-قاموس-المادة",
+  "front": "الاستشراق",
+  "back": "دراسة علوم وفنون وآداب الشرق"
+ },
+ {
+  "subject": "islamic-culture",
+  "subjectName": "ثقافة إسلامية وعامة",
+  "lessonId": "12-المصطلحات-المهمة-قاموس-المادة",
+  "front": "الإخاء الإنساني",
+  "back": "أخوة من أصل واحد بين كل البشر (تعبير عن الطبيعة المشتركة، بخلاف المساواة كمصطلح حقوقي)"
+ },
+ {
+  "subject": "islamic-culture",
+  "subjectName": "ثقافة إسلامية وعامة",
+  "lessonId": "12-المصطلحات-المهمة-قاموس-المادة",
+  "front": "الجامعة الإنسانية",
+  "back": "الجامعة الكلية العامة التي يقوم عليها المجتمع المتحضر"
+ },
+ {
+  "subject": "islamic-culture",
+  "subjectName": "ثقافة إسلامية وعامة",
+  "lessonId": "12-المصطلحات-المهمة-قاموس-المادة",
+  "front": "النفع العام",
+  "back": "(في الاقتصاد) منفعة لا يمكن استبعاد أحد منها، واستخدام فرد لها لا ينقص توافرها للآخرين"
+ },
+ {
+  "subject": "islamic-culture",
+  "subjectName": "ثقافة إسلامية وعامة",
+  "lessonId": "12-المصطلحات-المهمة-قاموس-المادة",
+  "front": "الدافع الحضاري",
+  "back": "الإرادة الحضارية — دافع ديني يبعث الحضارة (مالك بن نبي)"
+ },
+ {
+  "subject": "islamic-culture",
+  "subjectName": "ثقافة إسلامية وعامة",
+  "lessonId": "12-المصطلحات-المهمة-قاموس-المادة",
+  "front": "تحيز المكننة",
+  "back": "إضفاء هالة من الموضوعية والعصمة من الخطأ على الخوارزميات"
+ },
+ {
+  "subject": "islamic-culture",
+  "subjectName": "ثقافة إسلامية وعامة",
+  "lessonId": "12-المصطلحات-المهمة-قاموس-المادة",
+  "front": "المقص الجيني / كريسبر",
+  "back": "طريقة لتحرير الجينات وتعديل تسلسل الحمض النووي (نوبل كيمياء 2020)"
+ },
+ {
+  "subject": "islamic-culture",
+  "subjectName": "ثقافة إسلامية وعامة",
+  "lessonId": "12-المصطلحات-المهمة-قاموس-المادة",
+  "front": "تحرير السلالة الجرثومية",
+  "back": "تغيير الحمض النووي لجنين مبكر ينتقل لأطفاله وأحفاده"
+ },
+ {
+  "subject": "islamic-culture",
+  "subjectName": "ثقافة إسلامية وعامة",
+  "lessonId": "12-المصطلحات-المهمة-قاموس-المادة",
+  "front": "الإنسان الحديدي",
+  "back": "إنسان معدل وراثياً / جندي لا ينام ولا يأكل إلا القليل (سيناريو مستقبلي مخيف)"
+ },
+ {
+  "subject": "islamic-culture",
+  "subjectName": "ثقافة إسلامية وعامة",
+  "lessonId": "12-المصطلحات-المهمة-قاموس-المادة",
+  "front": "مختبرات الخلود",
+  "back": "أبحاث إعادة البرمجة البيولوجية لإطالة العمر ورفض فكرة الموت"
+ },
+ {
+  "subject": "islamic-culture",
+  "subjectName": "ثقافة إسلامية وعامة",
+  "lessonId": "12-المصطلحات-المهمة-قاموس-المادة",
+  "front": "الميتافيرس",
+  "back": "العالم الماورائي / العوالم الافتراضية (مصطلح ظهر 1992)"
+ },
+ {
+  "subject": "islamic-culture",
+  "subjectName": "ثقافة إسلامية وعامة",
+  "lessonId": "12-المصطلحات-المهمة-قاموس-المادة",
+  "front": "الشفافية (في الذكاء الاصطناعي)",
+  "back": "فهم ماهية القرارات المتخذة ومَن قام بها، وبالتالي تحديد المسؤول"
+ },
+ {
+  "subject": "drawing",
+  "subjectName": "الرسم باليد",
+  "lessonId": "3-الشرح-المبسط-الجزء-النظري",
+  "front": "ورق الرسم (Drawing paper)",
+  "back": "ورق مصمم خصوصاً للرسم والتلوين، بييجي بألوان وخامات وأحجام مختلفة. المطلوب في المادة: اسكتش كانسون أبيض 35×50 سم (ربع فرخ) + ورق A4 للتدريب"
+ },
+ {
+  "subject": "drawing",
+  "subjectName": "الرسم باليد",
+  "lessonId": "3-الشرح-المبسط-الجزء-النظري",
+  "front": "أقلام الجرافيت (Graphite pencil)",
+  "back": "قلم الرصاص المعروف، وبييجي كمان على شكل أعواد أو مسحوق (بودرة)، والممزوج بالكربون (الفحم)، وأقلام باستيل ناعمة (أبيض وأسود)"
+ },
+ {
+  "subject": "drawing",
+  "subjectName": "الرسم باليد",
+  "lessonId": "3-الشرح-المبسط-الجزء-النظري",
+  "front": "أقلام الفحم",
+  "back": "للظلال الغامقة والتأثيرات القوية، بتحتاج مثبت كثيف"
+ },
+ {
+  "subject": "drawing",
+  "subjectName": "الرسم باليد",
+  "lessonId": "3-الشرح-المبسط-الجزء-النظري",
+  "front": "الاستيكة (Eraser)",
+  "back": "العادية للمسح، واستيكة الفحم (المطوعة / Kneaded eraser) بتتشكل بأي شكل وبتنضف من غير ما تبهدل الورقة"
+ },
+ {
+  "subject": "drawing",
+  "subjectName": "الرسم باليد",
+  "lessonId": "3-الشرح-المبسط-الجزء-النظري",
+  "front": "خالط اللون (Blender / Blending stumps)",
+  "back": "أداة مصنوعة من الورق المضغوط، بتساعد في خلط اللون وتوزيعه على سطح الورق بشكل ناعم (التسييح)"
+ },
+ {
+  "subject": "drawing",
+  "subjectName": "الرسم باليد",
+  "lessonId": "3-الشرح-المبسط-الجزء-النظري",
+  "front": "لوح الرسم (Drawing board)",
+  "back": "سطح محمول (خشب أو كرتون) لتثبيت أوراق الرسم عليها والحفاظ عليها مشدودة من غير انثناء أو تمزق"
+ },
+ {
+  "subject": "drawing",
+  "subjectName": "الرسم باليد",
+  "lessonId": "3-الشرح-المبسط-الجزء-النظري",
+  "front": "المثبت (Fixative)",
+  "back": "سائل صمغي بيضمن ثبات الرسوم، لأن رسم الفحم والرصاص غير ثابت وبيتسخ ويزول بأقل احتكاك. الفحم يحتاج مثبت كثيف، والرصاص يحتاج مثبت خفيف"
+ },
+ {
+  "subject": "drawing",
+  "subjectName": "الرسم باليد",
+  "lessonId": "3-الشرح-المبسط-الجزء-النظري",
+  "front": "الكاتر (Cutter)",
+  "back": "لبري أقلام الرصاص بالطريقة الصح (من غير ما تكسر السن)"
+ },
+ {
+  "subject": "drawing",
+  "subjectName": "الرسم باليد",
+  "lessonId": "3-الشرح-المبسط-الجزء-النظري",
+  "front": "سلوتيب ورق",
+  "back": "لتثبيت الورقة على اللوح"
+ },
+ {
+  "subject": "drawing",
+  "subjectName": "الرسم باليد",
+  "lessonId": "4-الشرح-المبسط-الجزء-التطبيقي",
+  "front": "التدرج (Graduated shading)",
+  "back": "التعاقب المستمر لدرجات الظل من المعتم للمضيء — انتقال ناعم بين الدرجات من غير فواصل حادة"
+ },
+ {
+  "subject": "drawing",
+  "subjectName": "الرسم باليد",
+  "lessonId": "4-الشرح-المبسط-الجزء-التطبيقي",
+  "front": "التهشير (Hatching)",
+  "back": "التظليل برسم خطوط مستقيمة في اتجاه واحد، قريبة من بعضها أو متباعدة — كل ما الخطوط تقرب وتتقل كل ما الظل يغمق. (سؤال: التهشير هو التظليل من خلال رسم خطوط مستقيمة في اتجاه واحد لا يفرق بين بداية الخط ونهايته = صح)"
+ },
+ {
+  "subject": "drawing",
+  "subjectName": "الرسم باليد",
+  "lessonId": "4-الشرح-المبسط-الجزء-التطبيقي",
+  "front": "التهشير العكسي (Cross-hatching)",
+  "back": "مجموعة خطوط متوازية مرسومة فوق مجموعة تانية في الاتجاه المعاكس — بيعمل ظل أغمق بكتير"
+ },
+ {
+  "subject": "drawing",
+  "subjectName": "الرسم باليد",
+  "lessonId": "4-الشرح-المبسط-الجزء-التطبيقي",
+  "front": "التسييح (Blending)",
+  "back": "دعك خطوط التظليل بأداة تسييح (منديل ورقي أو قماش أو خالط ورقي) عشان توزع الخامة على سطح الورق بشكل ناعم، وتدي إحساس بالنعومة أو الخشونة. (سؤال: \"Blending تقنية تستخدم فيها أقلام التسييح ورسم خطوط مستقيمة\" = خطأ — التسييح دعك مش خطوط)"
+ },
+ {
+  "subject": "drawing",
+  "subjectName": "الرسم باليد",
+  "lessonId": "4-الشرح-المبسط-الجزء-التطبيقي",
+  "front": "الضوء الساطع (Highlight)",
+  "back": "المنطقة الأكثر إضاءة في النموذج المرسوم، اللي بيقع عليها الضوء مباشرة، وعادة قريبة من مصدر الضوء. في رسم الكرة بتتساب بلون الورقة الأبيض"
+ },
+ {
+  "subject": "drawing",
+  "subjectName": "الرسم باليد",
+  "lessonId": "4-الشرح-المبسط-الجزء-التطبيقي",
+  "front": "مصدر الضوء (Light source)",
+  "back": "الاتجاه اللي بييجي منه الضوء (أقوى ضوء)، وهو اللي بيحدد مناطق الضوء والظل على العناصر — بناءً عليه الفنان بيوزع الدرجات في أماكنها المناسبة. (مثال في الكتاب: مصدر الضوء جاي من أعلى اليمين)"
+ },
+ {
+  "subject": "drawing",
+  "subjectName": "الرسم باليد",
+  "lessonId": "4-الشرح-المبسط-الجزء-التطبيقي",
+  "front": "الضوء المنعكس (Reflected light)",
+  "back": "ضوء خافت بيرتد من الأسطح القريبة أو المحيطة بالجسم — بيبان كجزء مضيء خفيف على الحافة السفلية للكرة مثلاً"
+ },
+ {
+  "subject": "drawing",
+  "subjectName": "الرسم باليد",
+  "lessonId": "4-الشرح-المبسط-الجزء-التطبيقي",
+  "front": "الظل الملقى (Cast shadow)",
+  "back": "جزء معتم على شيء أو سطح ما، نتيجة وجود جسم تاني حجب عنه الضوء كله أو جزء منه. درجاته بتكون أكثر عتمة بالقرب من الجسم المسبب في حجب الضوء، وبتخف كل ما تبعد عنه"
+ },
+ {
+  "subject": "drawing",
+  "subjectName": "الرسم باليد",
+  "lessonId": "8-مصطلحات-مهمة-عربي-إنجليزي",
+  "front": "الطبيعة الصامتة",
+  "back": "Still Life"
+ },
+ {
+  "subject": "drawing",
+  "subjectName": "الرسم باليد",
+  "lessonId": "8-مصطلحات-مهمة-عربي-إنجليزي",
+  "front": "التكوين",
+  "back": "Composition"
+ },
+ {
+  "subject": "drawing",
+  "subjectName": "الرسم باليد",
+  "lessonId": "8-مصطلحات-مهمة-عربي-إنجليزي",
+  "front": "المنظور",
+  "back": "Perspective"
+ },
+ {
+  "subject": "drawing",
+  "subjectName": "الرسم باليد",
+  "lessonId": "8-مصطلحات-مهمة-عربي-إنجليزي",
+  "front": "نقطة الهروب",
+  "back": "Vanishing Point"
+ },
+ {
+  "subject": "drawing",
+  "subjectName": "الرسم باليد",
+  "lessonId": "8-مصطلحات-مهمة-عربي-إنجليزي",
+  "front": "التدرج",
+  "back": "Graduated Shading"
+ },
+ {
+  "subject": "drawing",
+  "subjectName": "الرسم باليد",
+  "lessonId": "8-مصطلحات-مهمة-عربي-إنجليزي",
+  "front": "التهشير العكسي",
+  "back": "Cross-Hatching"
+ },
+ {
+  "subject": "drawing",
+  "subjectName": "الرسم باليد",
+  "lessonId": "8-مصطلحات-مهمة-عربي-إنجليزي",
+  "front": "مصدر الضوء",
+  "back": "Light Source"
+ },
+ {
+  "subject": "drawing",
+  "subjectName": "الرسم باليد",
+  "lessonId": "8-مصطلحات-مهمة-عربي-إنجليزي",
+  "front": "الضوء المنعكس",
+  "back": "Reflected Light"
+ },
+ {
+  "subject": "drawing",
+  "subjectName": "الرسم باليد",
+  "lessonId": "8-مصطلحات-مهمة-عربي-إنجليزي",
+  "front": "الظل الملقى",
+  "back": "Cast Shadow"
+ },
+ {
+  "subject": "drawing",
+  "subjectName": "الرسم باليد",
+  "lessonId": "8-مصطلحات-مهمة-عربي-إنجليزي",
+  "front": "النقطة المحورية",
+  "back": "Focal Point"
+ },
+ {
+  "subject": "drawing",
+  "subjectName": "الرسم باليد",
+  "lessonId": "8-مصطلحات-مهمة-عربي-إنجليزي",
+  "front": "قانون الأثلاث",
+  "back": "Rule of Thirds"
+ },
+ {
+  "subject": "drawing",
+  "subjectName": "الرسم باليد",
+  "lessonId": "8-مصطلحات-مهمة-عربي-إنجليزي",
+  "front": "المثلث الذهبي",
+  "back": "Golden Triangle"
+ },
+ {
+  "subject": "drawing",
+  "subjectName": "الرسم باليد",
+  "lessonId": "8-مصطلحات-مهمة-عربي-إنجليزي",
+  "front": "عجلة الألوان",
+  "back": "Color Wheel"
+ },
+ {
+  "subject": "drawing",
+  "subjectName": "الرسم باليد",
+  "lessonId": "8-مصطلحات-مهمة-عربي-إنجليزي",
+  "front": "الرسم الرقمي",
+  "back": "Digital Drawing"
+ },
+ {
+  "subject": "drawing",
+  "subjectName": "الرسم باليد",
+  "lessonId": "8-مصطلحات-مهمة-عربي-إنجليزي",
+  "front": "الرسم التنقيطي",
+  "back": "Pointillism"
+ },
+ {
+  "subject": "drawing",
+  "subjectName": "الرسم باليد",
+  "lessonId": "8-مصطلحات-مهمة-عربي-إنجليزي",
+  "front": "الرسم الكاريكاتيري",
+  "back": "Caricature"
+ },
+ {
+  "subject": "drawing",
+  "subjectName": "الرسم باليد",
+  "lessonId": "8-مصطلحات-مهمة-عربي-إنجليزي",
+  "front": "الرسم الحر",
+  "back": "Free Drawing"
+ },
+ {
+  "subject": "drawing",
+  "subjectName": "الرسم باليد",
+  "lessonId": "8-مصطلحات-مهمة-عربي-إنجليزي",
+  "front": "الاستيكة المطوعة",
+  "back": "Kneaded Eraser"
+ },
+ {
+  "subject": "drawing",
+  "subjectName": "الرسم باليد",
+  "lessonId": "8-مصطلحات-مهمة-عربي-إنجليزي",
+  "front": "خالط اللون",
+  "back": "Blender / Blending Stump"
+ },
+ {
+  "subject": "drawing",
+  "subjectName": "الرسم باليد",
+  "lessonId": "8-مصطلحات-مهمة-عربي-إنجليزي",
+  "front": "لوح الرسم",
+  "back": "Drawing Board"
+ }
+]
