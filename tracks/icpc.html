@@ -26,14 +26,14 @@
 </header>
 
 <main class="subject-page">
-  <nav class="crumbs"><a href="../index.html">الرئيسية</a> ← مسار أساسيات ICPC</nav>
+  <nav class="crumbs"><a href="../index.html">الرئيسية</a> ← مسار أساسيات <span dir="ltr" class="ltr">ICPC</span></nav>
   <div class="subject-head" style="--sc:#059669">
-    <h1>مسار أساسيات ICPC <span class="skill-badge">مهارة جديدة — مش من منهج الكلية</span></h1>
+    <h1>مسار أساسيات <span dir="ltr" class="ltr">ICPC</span> <span class="skill-badge">مهارة جديدة — مش من منهج الكلية</span></h1>
     <p class="sub-desc">مسار عملي للمذاكرة الذاتية — كل درس فيه هدف وشرح بسيط وكود تجربه وتمرين.</p>
   </div>
-  <article class="content" style="margin-top:22px"><h1>مسار أساسيات ICPC — التجهيز للمسابقات</h1>
+  <article class="content" style="margin-top:22px"><h1>مسار أساسيات <span dir="ltr" class="ltr">ICPC</span> — التجهيز للمسابقات</h1>
 <blockquote>
-<p><strong>مهارة جديدة — مش من منهج الكلية.</strong> المسار ده تجهيزك لدخول ICPC ومسابقات مشابهة بعد سنة. الأساس هنا: C++ + تفكير منظم + تدريب منتظم. متستعجلش — كل خطوة مبنية على اللي قبلها.</p>
+<p><strong>مهارة جديدة — مش من منهج الكلية.</strong> المسار ده تجهيزك لدخول <span dir="ltr" class="ltr">ICPC</span> ومسابقات مشابهة بعد سنة. الأساس هنا: <span dir="ltr" class="ltr">C++ +</span> تفكير منظم + تدريب منتظم. متستعجلش — كل خطوة مبنية على اللي قبلها.</p>
 </blockquote>
 <h2>الخطوة 1: إزاي تقرأ مسألة</h2>
 <p><strong>الهدف:</strong> تفهم المطلوب قبل ما تكتب سطر كود واحد.</p>
@@ -45,7 +45,7 @@
 <li>فكر في الحالات الحدّية: صفر؟ رقم واحد؟ أكبر رقم ممكن؟</li>
 <li>بعدين اكتب الكود.</li>
 </ol>
-<p><strong>تمرين:</strong> مسألة «اجمع رقمين»: المدخل سطر فيه <code>a b</code>، والمخرج <code>a+b</code>. مثال: المدخل <code>3 5</code> والمخرج <code>8</code>. اكتب الحل بـ C++ وجرّبه على <code>100 200</code> (المتوقع <code>300</code>) وعلى <code>0 0</code> (المتوقع <code>0</code>).</p>
+<p><strong>تمرين:</strong> مسألة «اجمع رقمين»: المدخل سطر فيه <code>a b</code>، والمخرج <code>a+b</code>. مثال: المدخل <code>3 5</code> والمخرج <code>8</code>. اكتب الحل بـ <span dir="ltr" class="ltr">C++</span> وجرّبه على <code>100 200</code> (المتوقع <code>300</code>) وعلى <code>0 0</code> (المتوقع <code>0</code>).</p>
 <h2>الخطوة 2: الإدخال والإخراج السريع</h2>
 <p><strong>الهدف:</strong> برنامجك يقرأ آلاف الأرقام بسرعة من غير ما يعدّي الوقت المسموح.</p>
 <p>في المسابقات الوقت محدود (غالباً ثانية أو ثانيتين). السطران دول في أول <code>main</code> بيسرّعوا الإدخال والإخراج بشكل كبير:</p>
@@ -69,12 +69,12 @@ int main() {
 }
 </code></pre>
 <ul>
-<li><code>ios::sync_with_stdio(false);</code> — بيفصل مزامنة C++ مع C فالإدخال يبقى أسرع.</li>
+<li><code>ios::sync_with_stdio(false);</code> — بيفصل مزامنة <span dir="ltr" class="ltr">C++</span> مع <span dir="ltr" class="ltr">C</span> فالإدخال يبقى أسرع.</li>
 <li><code>cin.tie(nullptr);</code> — بيلغي الربط بين <code>cin</code> و <code>cout</code>.</li>
-<li>استخدم <code>long long</code> لما المجموع ممكن يكبر (أكبر من 2 مليار)، و <code>&#39;\n&#39;</code> بدل <code>endl</code> (لأن <code>endl</code> بيعمل flush بطيء).</li>
+<li>استخدم <code>long long</code> لما المجموع ممكن يكبر (أكبر من 2 مليار)، و <code>&#39;\n&#39;</code> بدل <code>endl</code> (لأن <code>endl</code> بيعمل <span dir="ltr" class="ltr">flush</span> بطيء).</li>
 </ul>
 <p><strong>تمرين:</strong> اقرأ <code>n</code> ثم <code>n</code> رقم، واطبع أكبر رقم وأصغر رقم. جرّب المدخل <code>5 3 9 1 7 4</code> — المتوقع <code>9 1</code>.</p>
-<h2>الخطوة 3: التعقيد الزمني Big-O ببساطة</h2>
+<h2>الخطوة 3: التعقيد الزمني <span dir="ltr" class="ltr">Big-O</span> ببساطة</h2>
 <p><strong>الهدف:</strong> تعرف قبل ما تشغّل الكود: هل هيخلص في الوقت ولا لأ؟</p>
 <p>القاعدة العملية: الكمبيوتر بيعمل تقريباً 10^8 (مئة مليون) عملية بسيطة في الثانية. فلو عندك <code>n = 10^5</code>:</p>
 <ul>
@@ -114,12 +114,12 @@ int main() {
 <p><strong>تمرين:</strong> مسألة فيها <code>n</code> لحد <code>10^5</code> ومطلوب مجموع عناصر المصفوفة — حلقة واحدة تكفي. لو المطلوب كل زوجين <code>(i,j)</code> — ده <code>O(n²)</code> ومش هينفع لـ <code>n = 10^5</code>. فكر: إيه اللي يخلي الزوجين مش لازمين؟</p>
 <h2>الخطوة 4: القوة الغاشمة والتفكير قبل الكود</h2>
 <p><strong>الهدف:</strong> لما الحل الذكي مش واضح، جرّب كل الاحتمالات — بس بعد ما تحسب تكلفتها.</p>
-<p>القوة الغاشمة (Brute Force) يعني تجرّب كل الحلول الممكنة وتختار الصح. هي سلاح قوي لما <code>n</code> صغير، وفخ لما <code>n</code> كبير. قبل ما تكتبها اسأل نفسك: «كام احتمال؟» لو الاحتمالات بالملايين — ماشي. لو بالمليارات — فكر في حل أذكى.</p>
+<p>القوة الغاشمة <span dir="ltr" class="ltr">(Brute Force)</span> يعني تجرّب كل الحلول الممكنة وتختار الصح. هي سلاح قوي لما <code>n</code> صغير، وفخ لما <code>n</code> كبير. قبل ما تكتبها اسأل نفسك: «كام احتمال؟» لو الاحتمالات بالملايين — ماشي. لو بالمليارات — فكر في حل أذكى.</p>
 <p><strong>مثال:</strong> عايز أكبر مجموع لثلاثة أعداد مختلفة من مصفوفة فيها <code>n = 100</code> رقم. عدد الثلاثيات = <code>100×99×98 / 6 ≈ 160,000</code> — قوة غاشمة بتلات حلقات متداخلة تخلص في لحظة. لو <code>n = 10^5</code> نفس الحل يبقى مستحيل — والحل الذكي: خد أكبر 3 أرقام بس.</p>
 <p><strong>تمرين:</strong> مصفوفة فيها <code>n ≤ 100</code> رقم، أوجد أكبر فرق بين أي رقمين (القيمة المطلقة). اكتبه بالقوة الغاشمة، وبعدين فكر: هل في حل أسرع؟ (تلميح: الفرق الأكبر بين أكبر رقم وأصغر رقم.)</p>
-<h2>الخطوة 5: الترتيب والـ STL</h2>
-<p><strong>الهدف:</strong> تستخدم أدوات C++ الجاهزة بدل ما تعيد اختراع العجلة.</p>
-<p>أهم أدوات STL في المسابقات:</p>
+<h2>الخطوة 5: الترتيب والـ <span dir="ltr" class="ltr">STL</span></h2>
+<p><strong>الهدف:</strong> تستخدم أدوات <span dir="ltr" class="ltr">C++</span> الجاهزة بدل ما تعيد اختراع العجلة.</p>
+<p>أهم أدوات <span dir="ltr" class="ltr">STL</span> في المسابقات:</p>
 <pre><code class="language-cpp">#include &lt;bits/stdc++.h&gt;
 using namespace std;
 
@@ -153,10 +153,10 @@ int main() {
 </ul>
 <p><strong>منصات التدريب (روابط حقيقية):</strong></p>
 <ul>
-<li><a href="https://codeforces.com/">Codeforces</a> — أهم منصة مسابقات، وفيها مسائل مرتبة بالصعوبة ومسابقات أسبوعية.</li>
-<li><a href="https://www.codechef.com/">CodeChef</a> — مسائل للمبتدئين ومسابقات شهرية.</li>
-<li><a href="https://www.hackerrank.com/">HackerRank</a> — تمارين مرتبة بالموضوع، مناسبة للبداية.</li>
-<li><a href="https://atcoder.jp/">AtCoder</a> — مسابقات يابانية بمسائل واضحة ومباشرة.</li>
+<li><a href="https://codeforces.com/"><span dir="ltr" class="ltr">Codeforces</span></a> — أهم منصة مسابقات، وفيها مسائل مرتبة بالصعوبة ومسابقات أسبوعية.</li>
+<li><a href="https://www.codechef.com/"><span dir="ltr" class="ltr">CodeChef</span></a> — مسائل للمبتدئين ومسابقات شهرية.</li>
+<li><a href="https://www.hackerrank.com/"><span dir="ltr" class="ltr">HackerRank</span></a> — تمارين مرتبة بالموضوع، مناسبة للبداية.</li>
+<li><a href="https://atcoder.jp/"><span dir="ltr" class="ltr">AtCoder</span></a> — مسابقات يابانية بمسائل واضحة ومباشرة.</li>
 </ul>
 <p><strong>قاعدة:</strong> متحلّش مسألة صعبة وتسيبها — لو وقفت أكتر من 30 دقيقة، اقرأ تلميح أو حل، وافهمه، وحلّها بنفسك تاني. الفهم أهم من العدد.</p>
 </article>
