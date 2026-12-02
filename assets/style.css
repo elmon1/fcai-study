@@ -26,6 +26,13 @@ a:hover{text-decoration:underline}
 img{max-width:100%}
 ::selection{background:var(--accent-soft)}
 
+/* bidi: Latin runs inside Arabic lines — one visual order, no jumping words.
+   .ltr wraps English terms, units (10V) and formulas' text; code/KaTeX/SVG
+   are isolated too so the RTL paragraph never reorders their internals. */
+.ltr{direction:ltr;unicode-bidi:isolate}
+code,.katex,.circuit-svg{unicode-bidi:isolate}
+input[type="date"]{direction:ltr}
+
 /* top bar */
 .topbar{
   position:sticky; top:0; z-index:50; display:flex; justify-content:space-between; align-items:center;

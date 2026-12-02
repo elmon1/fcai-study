@@ -31,6 +31,17 @@
 
   // ---- helpers ----
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  // ---- bidi: same Latin-run wrap as the build step, for content injected at
+  // runtime (quiz, flashcards, teacher, search, plan). Protects $...$ math and
+  // HTML entities so neither is ever split by the wrap. ----
+  var LATIN_RUN = /[(\[{]?\d+(?:\.\d+)?[A-Za-z\u0391-\u03C9][A-Za-z0-9\u00C0-\u024F\u0391-\u03C9]*(?:[ \t\-–—\/.,:;×=%_('"’”]*[A-Za-z0-9\u00C0-\u024F\u0391-\u03C9\]\)+])*|[(\[{]?[A-Za-z\u00C0-\u024F][A-Za-z0-9\u00C0-\u024F\u0391-\u03C9]*(?:[ \t\-–—\/.,:;×=%_('"’”]*[A-Za-z0-9\u00C0-\u024F\u0391-\u03C9\]\)+])*/g;
+  function bidi(s) {
+    var parts = String(s).split(/(\$[^$]*\$|&[a-zA-Z]+;|&#\d+;|&#x[0-9a-fA-F]+;)/g);
+    return parts.map(function (p) {
+      if (!p || p[0] === '$' || p[0] === '&') return p;
+      return p.replace(LATIN_RUN, function (m) { return '<span dir="ltr" class="ltr">' + m + '</span>'; });
+    }).join('');
+  }
   function loadJSON(k, d) { try { return JSON.parse(localStorage.getItem(k) || JSON.stringify(d)); } catch (e) { return d; } }
   function saveJSON(k, v) { localStorage.setItem(k, JSON.stringify(v)); }
   function renderMath(el) {
@@ -160,10 +171,24 @@
   // ---- progress checkboxes (per subject page) ----
   var subject = document.body.getAttribute('data-subject') || '';
   var KEY = 'fcai2-done-v1';
-  function loadDone() { return loadJSON(KEY, {}); }
+  function loadDone() {
+    var d = loadJSON(KEY, {});
+    // one-time migration: checkboxes used to write a double prefix
+    // ("electronics:electronics:...") while the plan looks up the single one;
+    // collapse any "slug:slug:" key to "slug:" once.
+    var changed = false, out = {};
+    Object.keys(d).forEach(function (k) {
+      var nk = k.replace(/^([^:]+):\1:/, '$1:');
+      out[nk] = d[k]; if (nk !== k) changed = true;
+    });
+    if (changed) saveJSON(KEY, out);
+    return out;
+  }
   function saveDone(d) { saveJSON(KEY, d); }
   var done = loadDone();
-  function sectionKey(id) { return subject + ':' + id; }
+  // data-section in the HTML already carries the subject prefix ("slug:id"),
+  // so sectionKey must NOT add it again.
+  function sectionKey(id) { return (id.indexOf(subject + ':') === 0) ? id : subject + ':' + id; }
 
   function refreshProgress() {
     var boxes = document.querySelectorAll('.done-check input');
@@ -227,7 +252,7 @@
     if (!hits.length) { res.innerHTML = '<a>مفيش نتيجة مطابقة — جرّب كلمة تانية</a>'; }
     else {
       res.innerHTML = hits.map(function (h) {
-        return '<a href="' + h.link + '">' + esc(h.text) + '<small>' + (labels[h.type] || '') + ' • ' + esc(h.subject || '') + '</small></a>';
+        return '<a href="' + h.link + '">' + bidi(esc(h.text)) + '<small>' + (labels[h.type] || '') + ' • ' + esc(h.subject || '') + '</small></a>';
       }).join('');
     }
     res.classList.add('open');
@@ -346,7 +371,7 @@
           });
           if (!items.length && remaining.length) items = [remaining[0]];
           list.innerHTML = items.map(function (l) {
-            return '<li><a href="subjects/' + l.subject + '.html#' + l.id + '">' + esc(l.title) + '</a><span class="mins">' + esc(l.subjectName) + ' • ~' + l.minutes + ' دقيقة</span></li>';
+            return '<li><a href="subjects/' + l.subject + '.html#' + l.id + '">' + bidi(esc(l.title)) + '</a><span class="mins">' + esc(l.subjectName) + ' • ~' + l.minutes + ' دقيقة</span></li>';
           }).join('') || '<li>🎉 خلصت كل الدروس — راجع وحل امتحانات قديمة.</li>';
         }
       }
@@ -358,10 +383,17 @@
   }
 
   // ---- flashcards due count on home ----
+  // drops the stale "undefined" key written before cards had ids (it used to
+  // mark every card as reviewed at once); harmless leftovers are purged once.
+  function loadCardState() {
+    var st = loadJSON('fcai2-cards', {});
+    if (Object.prototype.hasOwnProperty.call(st, 'undefined')) { delete st.undefined; saveJSON('fcai2-cards', st); }
+    return st;
+  }
   var dueEl = document.getElementById('dueCount');
   if (dueEl) {
     fetch('data/flashcards.json').then(function (r) { return r.json(); }).then(function (cards) {
-      var st = loadJSON('fcai2-cards', {});
+      var st = loadCardState();
       var today = new Date(); today.setHours(0, 0, 0, 0);
       var due = cards.filter(function (c) {
         var nx = st[c.id];
@@ -380,7 +412,7 @@
     mount.innerHTML = '';
     var boxEl = document.createElement('div');
     boxEl.className = 'mini-quiz';
-    var t = document.createElement('div'); t.className = 'q-text'; t.textContent = q.q; boxEl.appendChild(t);
+    var t = document.createElement('div'); t.className = 'q-text'; t.innerHTML = bidi(esc(q.q)); boxEl.appendChild(t);
     if (q.diagram) {
       var dg = document.createElement('div'); dg.className = 'q-diagram';
       dg.innerHTML = circuitSVG({ type: q.diagram.type, labels: q.diagram.labels || {}, name: q.diagram.type }) +
@@ -396,7 +428,7 @@
     var choices = q.type === 'mcq' ? q.options : ['صح', 'خطأ'];
     var answered = false;
     choices.forEach(function (c, i) {
-      var b = document.createElement('button'); b.type = 'button'; b.textContent = c;
+      var b = document.createElement('button'); b.type = 'button'; b.innerHTML = bidi(esc(c));
       b.addEventListener('click', function () {
         if (answered) return; answered = true;
         var ok = q.type === 'mcq' ? (i === q.answer) : ((i === 0) === q.answer);
@@ -410,7 +442,7 @@
         fb.textContent = ok ? '✓ صح — برافو!' : '✗ مش دي — شوف الشرح:';
         boxEl.appendChild(fb);
         if (q.explanation) {
-          var ex = document.createElement('div'); ex.className = 'q-explain'; ex.textContent = q.explanation; boxEl.appendChild(ex);
+          var ex = document.createElement('div'); ex.className = 'q-explain'; ex.innerHTML = bidi(esc(q.explanation)); boxEl.appendChild(ex);
         }
         renderMath(boxEl);
         if (onDone) onDone(ok);
@@ -448,8 +480,8 @@
         if (!L) { out.textContent = 'بيانات الدرس مش متاحة.'; return; }
         if (mode === 'simple') {
           var sents = firstSentences(L.plain, 3);
-          out.innerHTML = '<strong>ببساطة:</strong><br>' + esc(sents.join(' ')) +
-            (L.terms && L.terms.length ? '<br><br><strong>كلمات مفتاحية:</strong> ' + esc(L.terms.join('، ')) : '');
+          out.innerHTML = '<strong>ببساطة:</strong><br>' + bidi(esc(sents.join(' '))) +
+            (L.terms && L.terms.length ? '<br><br><strong>كلمات مفتاحية:</strong> ' + bidi(esc(L.terms.join('، '))) : '');
         } else if (mode === 'example') {
           var ex = document.getElementById('ex-' + lid);
           out.textContent = L.hasExample ? 'المثال المحلول موجود فوق في قسم 📝 مثال محلول — هنزلك عليه دلوقتي.' : 'الدرس ده نظري أكتر — مفيهوش مثال محلول منفصل، والمثال موجود جوه الشرح الكامل تحت.';
@@ -460,8 +492,8 @@
           else { out.innerHTML = ''; renderQuestion(qs[0], out); }
         } else if (mode === 'summary') {
           var pts = (L.points || []).slice(0, 3);
-          out.innerHTML = '<strong>ملخص 5 دقائق:</strong><ul>' + pts.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>' +
-            (L.mistake ? '<strong>⚠️ انتبه:</strong> ' + esc(L.mistake) : '') + '<br><span class="muted">راجع النقط دي تاني بعد ساعة — الاسترجاع هو اللي بيثبّت.</span>';
+          out.innerHTML = '<strong>ملخص 5 دقائق:</strong><ul>' + pts.map(function (p) { return '<li>' + bidi(esc(p)) + '</li>'; }).join('') + '</ul>' +
+            (L.mistake ? '<strong>⚠️ انتبه:</strong> ' + bidi(esc(L.mistake)) : '') + '<br><span class="muted">راجع النقط دي تاني بعد ساعة — الاسترجاع هو اللي بيثبّت.</span>';
         } else if (mode === 'howto') {
           var m = L.minutes || 25;
           out.innerHTML = '<strong>إزاي تذاكر الدرس ده في ~' + m + ' دقيقة:</strong><ol>' +
@@ -572,7 +604,7 @@
     });
     function startDeck() {
       var scope = fcScope.value;
-      var st = loadJSON('fcai2-cards', {});
+      var st = loadCardState();
       var today = new Date(); today.setHours(0, 0, 0, 0);
       var pool = cards.filter(function (c) {
         if (scope === 'weakest') return c.subject === 'electronics' || c.subject === 'physics1';
@@ -590,7 +622,7 @@
       flipped = false;
       var c = deck[ci];
       var el = document.getElementById('fcCard');
-      el.innerHTML = '<div class="fc-front">' + esc(c.front) + '</div><div class="fc-hint">دوس على البطاقة عشان تشوف الإجابة</div><div class="fc-back" style="display:none">' + esc(c.back) + '</div><div class="fc-hint">' + esc(c.subjectName) + '</div>';
+      el.innerHTML = '<div class="fc-front">' + bidi(esc(c.front)) + '</div><div class="fc-hint">دوس على البطاقة عشان تشوف الإجابة</div><div class="fc-back" style="display:none">' + bidi(esc(c.back)) + '</div><div class="fc-hint">' + esc(c.subjectName) + '</div>';
       document.getElementById('fcProgress').textContent = 'بطاقة ' + (ci + 1) + ' من ' + deck.length;
       document.getElementById('fcBtns').style.display = 'none';
       renderMath(el);
@@ -603,7 +635,7 @@
     }
     function mark(known) {
       var c = deck[ci];
-      var st = loadJSON('fcai2-cards', {});
+      var st = loadCardState();
       var nx = new Date(); nx.setHours(0, 0, 0, 0);
       nx.setDate(nx.getDate() + (known ? 3 : 1)); // عارف: بعد 3 أيام — لسه: بكره (مراجعة متباعدة)
       st[c.id] = nx.toISOString().slice(0, 10);
@@ -618,5 +650,43 @@
     }
     document.getElementById('fcKnown').addEventListener('click', function () { mark(true); });
     document.getElementById('fcUnknown').addEventListener('click', function () { mark(false); });
+  }
+  // ================= GLOSSARY PAGE =================
+  var glossRoot = document.getElementById('glossaryApp');
+  if (glossRoot) {
+    var gSearch = document.getElementById('glossarySearch');
+    var gSubject = document.getElementById('glossarySubject');
+    var gCount = document.getElementById('glossaryCount');
+    var gParams = new URLSearchParams(location.search);
+    if (gParams.get('subject') && gSubject) gSubject.value = gParams.get('subject');
+    function filterGlossary() {
+      var q = (gSearch ? gSearch.value : '').trim().toLowerCase();
+      var sub = gSubject ? gSubject.value : 'all';
+      var shown = 0, total = 0;
+      document.querySelectorAll('.gloss-subject').forEach(function (sec) {
+        var secShown = 0;
+        sec.querySelectorAll('.gloss-row').forEach(function (row) {
+          total++;
+          var ok = (sub === 'all' || sec.getAttribute('data-subject') === sub) &&
+            (!q || (row.getAttribute('data-text') || '').indexOf(q) !== -1);
+          row.style.display = ok ? '' : 'none';
+          if (ok) { shown++; secShown++; }
+        });
+        sec.style.display = secShown ? '' : 'none';
+        sec.querySelectorAll('h3').forEach(function (h) {
+          var any = false;
+          var next = h.nextElementSibling;
+          if (next && next.classList.contains('gloss-list')) {
+            next.querySelectorAll('.gloss-row').forEach(function (r) { if (r.style.display !== 'none') any = true; });
+          }
+          h.style.display = any ? '' : 'none';
+          if (next && next.classList.contains('gloss-list')) next.style.display = any ? '' : 'none';
+        });
+      });
+      if (gCount) gCount.textContent = shown === total ? '' : ('الظاهر: ' + shown + ' مصطلح من ' + total);
+    }
+    if (gSearch) gSearch.addEventListener('input', filterGlossary);
+    if (gSubject) gSubject.addEventListener('change', filterGlossary);
+    filterGlossary();
   }
 })();

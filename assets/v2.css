@@ -91,6 +91,12 @@
 .pattern details summary{cursor:pointer;font-weight:700;color:var(--accent)}
 .pattern details div{white-space:pre-wrap;line-height:1.8;font-size:.97rem}
 
+/* glossary */
+.gloss-list{display:flex;flex-direction:column;gap:6px;margin:10px 0 22px}
+.gloss-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 14px}
+.gloss-term{font-weight:800;font-size:1.05rem}
+.gloss-meaning{flex:1;min-width:200px}
+
 /* circuit / shape diagrams (SVG drawn in code) */
 .circuit-svg{width:100%;max-width:460px;height:auto;display:block;margin:12px auto;background:var(--surface);border:1px solid var(--border);border-radius:10px}
 .circuit-svg .cw{stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
