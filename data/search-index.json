@@ -2029,6 +2029,96 @@
  },
  {
   "type": "quiz",
+  "text": "إذا كان A = [15, 80°] (يعني مقداره 15 وزاويته 80°) و B = 12î − 16ĵ، فما مقدار A − B؟",
+  "subject": "فيزياء 1",
+  "link": "quiz.html?subject=physics1"
+ },
+ {
+  "type": "quiz",
+  "text": "إذا كان A = 12î − 16ĵ و B = −24î + 10ĵ، فما مقدار المتجه C = 2A − B؟",
+  "subject": "فيزياء 1",
+  "link": "quiz.html?subject=physics1"
+ },
+ {
+  "type": "quiz",
+  "text": "نفس المتجهين في س20 — ما اتجاه C = 2A − B؟",
+  "subject": "فيزياء 1",
+  "link": "quiz.html?subject=physics1"
+ },
+ {
+  "type": "quiz",
+  "text": "لو A + B = 6î + ĵ و A − B = −4î + 7ĵ، فما مقدار A؟",
+  "subject": "فيزياء 1",
+  "link": "quiz.html?subject=physics1"
+ },
+ {
+  "type": "quiz",
+  "text": "متجهان على نفس الخط (collinear): مجموعهما مقداره 4.0 وفرقهما مقداره 8.0. فما مقدار كل واحد؟",
+  "subject": "فيزياء 1",
+  "link": "quiz.html?subject=physics1"
+ },
+ {
+  "type": "quiz",
+  "text": "جمل بيمشي من واحة 25 km في اتجاه 30° جنوب الغرب، وبعدين 30 km شمال لواحة تانية. إيه المسافة بين الواحتين؟ وإيه الاتجاه م",
+  "subject": "فيزياء 1",
+  "link": "quiz.html?subject=physics1"
+ },
+ {
+  "type": "quiz",
+  "text": "جسيم بيطلع من الأصل بسرعة 9.0 m/s في اتجاه y الموجب، وعجلته (2.0î − 4.0ĵ) m/s². لما إحداثي x بتاعه يبقى 15 m، سرعته كام؟",
+  "subject": "فيزياء 1",
+  "link": "quiz.html?subject=physics1"
+ },
+ {
+  "type": "quiz",
+  "text": "جسيم بيبدأ من الأصل بسرعة (16î − 12ĵ) m/s وعجلته (3.0î − 6.0ĵ) m/s². إيه سرعته عند t = 2.0 s؟",
+  "subject": "فيزياء 1",
+  "link": "quiz.html?subject=physics1"
+ },
+ {
+  "type": "quiz",
+  "text": "كرة اترمت أفقياً من فوق عمارة ارتفاعها 0.10 km، ووقعت على بعد 65 m أفقياً من نقطة الرمي. إيه سرعتها قبل ما تخبط الأرض؟",
+  "subject": "فيزياء 1",
+  "link": "quiz.html?subject=physics1"
+ },
+ {
+  "type": "quiz",
+  "text": "مقذوف اتقذف أفقياً بسرعة 30 m/s من فوق عمارة ارتفاعها 30 m. إيه سرعته قبل ما يخبط الأرض؟",
+  "subject": "فيزياء 1",
+  "link": "quiz.html?subject=physics1"
+ },
+ {
+  "type": "quiz",
+  "text": "بندقية متصوّبة أفقياً على هدف على بعد 60 m، وسرعة الرصاصة الابتدائية 240 m/s. الرصاصة هتخبط الهدف على بعد قد إيه من مركز",
+  "subject": "فيزياء 1",
+  "link": "quiz.html?subject=physics1"
+ },
+ {
+  "type": "quiz",
+  "text": "طيارة ماشية أفقياً بسرعة 300 m/s على ارتفاع 400 m. على بعد أفقي قد إيه من الهدف لازم الطيار يسيّب القنبلة؟",
+  "subject": "فيزياء 1",
+  "link": "quiz.html?subject=physics1"
+ },
+ {
+  "type": "quiz",
+  "text": "جسيم بيمشي بسرعة ثابتة في دايرة نصف قطرها 2.06 cm وبيعمل 4 لفات في الثانية. إيه مقدار عجلته؟",
+  "subject": "فيزياء 1",
+  "link": "quiz.html?subject=physics1"
+ },
+ {
+  "type": "quiz",
+  "text": "عربية سباق ماشية بسرعة ثابتة 60 m/s وبتكمل لفة حوالين تراك دائري في 50 s. إيه مقدار عجلتها؟",
+  "subject": "فيزياء 1",
+  "link": "quiz.html?subject=physics1"
+ },
+ {
+  "type": "quiz",
+  "text": "طيارة في آخر نقطة في غطسة رأسية (نصف قطر المسار 0.58 km) وسرعتها 300 km/h ومش بتتغير. إيه مقدار عجلة الطيار؟",
+  "subject": "فيزياء 1",
+  "link": "quiz.html?subject=physics1"
+ },
+ {
+  "type": "quiz",
   "text": "الدائرة/الشكل الموضح من نوع «مقذوف» وبتتحل بطريقة حركة المقذوفات — صح أم خطأ؟",
   "subject": "فيزياء 1",
   "link": "quiz.html?subject=physics1"
@@ -3163,6 +3253,12 @@
  },
  {
   "type": "quiz",
+  "text": "إزاي تجيب المجال؟",
+  "subject": "ماث 1",
+  "link": "quiz.html?subject=math1"
+ },
+ {
+  "type": "quiz",
   "text": "الدائرة/الشكل الموضح من نوع «رسم بياني — دالة جيبية» وبتتحل بطريقة التمثيل البياني — صح أم خطأ؟",
   "subject": "ماث 1",
   "link": "quiz.html?subject=math1"
@@ -3170,6 +3266,12 @@
  {
   "type": "quiz",
   "text": "النهايات الأسية واللوغاريتمية — من الحل: - lim (x→0) (eˣ − 1)/x = 1 ، lim (x→0) ln(1+x)/x = 1 ، lim (x→∞) (1 + 1/x)ˣ = e",
+  "subject": "ماث 1",
+  "link": "quiz.html?subject=math1"
+ },
+ {
+  "type": "quiz",
+  "text": "إزاي تجيب a, b, k اللي يخلوا دالة piecewise متصلة؟",
   "subject": "ماث 1",
   "link": "quiz.html?subject=math1"
  },
@@ -3457,13 +3559,13 @@
  },
  {
   "type": "quiz",
-  "text": "من أفكار درس «6) الشابتر الخامس: تطبيقات الاشتقاق»: امتى تستخدمه؟ — صح أم خطأ؟",
+  "text": "امتى تستخدمه؟",
   "subject": "ماث 1",
   "link": "quiz.html?subject=math1"
  },
  {
   "type": "quiz",
-  "text": "من أفكار درس «7) الشابتر السادس: التكامل غير المحدود Integral»: المشتقة العكسية (Anti-derivative): — صح أم خطأ؟",
+  "text": "إزاي تعرف إنها تعويض؟",
   "subject": "ماث 1",
   "link": "quiz.html?subject=math1"
  },
@@ -3493,7 +3595,151 @@
  },
  {
   "type": "quiz",
-  "text": "من أفكار درس «10) أسئلة تدريبية مع إجاباتها (من الكتاب والتمارين)»: الحل: — صح أم خطأ؟",
+  "text": "حل x² − 6x − 16 ≥ 0.؟",
+  "subject": "ماث 1",
+  "link": "quiz.html?subject=math1"
+ },
+ {
+  "type": "quiz",
+  "text": "حل |2x + 1| − 3 ≤ 12 و 8 < |2x + 1| − 3.؟",
+  "subject": "ماث 1",
+  "link": "quiz.html?subject=math1"
+ },
+ {
+  "type": "quiz",
+  "text": "لو A = {1, 2, 3}، اكتب P(A) وعدد عناصرها.؟",
+  "subject": "ماث 1",
+  "link": "quiz.html?subject=math1"
+ },
+ {
+  "type": "quiz",
+  "text": "هات مجال f(x) = √(x−1)/(x−2).؟",
+  "subject": "ماث 1",
+  "link": "quiz.html?subject=math1"
+ },
+ {
+  "type": "quiz",
+  "text": "هل f(x) = x³ − x زوجية أم فردية؟",
+  "subject": "ماث 1",
+  "link": "quiz.html?subject=math1"
+ },
+ {
+  "type": "quiz",
+  "text": "هات عكسية f(x) = (2x − 1)/3.؟",
+  "subject": "ماث 1",
+  "link": "quiz.html?subject=math1"
+ },
+ {
+  "type": "quiz",
+  "text": "lim (x→3) (x² − 9)/(x − 3) = ؟",
+  "subject": "ماث 1",
+  "link": "quiz.html?subject=math1"
+ },
+ {
+  "type": "quiz",
+  "text": "lim (x→0) (1 − cos x)/x² = ؟",
+  "subject": "ماث 1",
+  "link": "quiz.html?subject=math1"
+ },
+ {
+  "type": "quiz",
+  "text": "lim (x→∞) (3x² + 5x − 6)/(x⁴ + x² + 1) = ؟",
+  "subject": "ماث 1",
+  "link": "quiz.html?subject=math1"
+ },
+ {
+  "type": "quiz",
+  "text": "lim (x→0) sin 5x / tan 2x = ؟",
+  "subject": "ماث 1",
+  "link": "quiz.html?subject=math1"
+ },
+ {
+  "type": "quiz",
+  "text": "هل f(x) = (x²−4)/(x−2) لـ x ≠ 2 و f(2) = 3 متصلة عند 2؟",
+  "subject": "ماث 1",
+  "link": "quiz.html?subject=math1"
+ },
+ {
+  "type": "quiz",
+  "text": "اشتق y = (x² + 1)³·sin x.؟",
+  "subject": "ماث 1",
+  "link": "quiz.html?subject=math1"
+ },
+ {
+  "type": "quiz",
+  "text": "اشتق y = ln(x² + 1).؟",
+  "subject": "ماث 1",
+  "link": "quiz.html?subject=math1"
+ },
+ {
+  "type": "quiz",
+  "text": "اشتق y = xˣ.؟",
+  "subject": "ماث 1",
+  "link": "quiz.html?subject=math1"
+ },
+ {
+  "type": "quiz",
+  "text": "أوجد dy/dx لو x² + y² = 25 عند النقطة (3, 4).؟",
+  "subject": "ماث 1",
+  "link": "quiz.html?subject=math1"
+ },
+ {
+  "type": "quiz",
+  "text": "أوجد النقاط الحرجة لـ f(x) = x³ − 3x² وحدد نوعها.؟",
+  "subject": "ماث 1",
+  "link": "quiz.html?subject=math1"
+ },
+ {
+  "type": "quiz",
+  "text": "قدّر √1.1 بالتقريب الخطي لـ f(x) = √x عند c = 1.؟",
+  "subject": "ماث 1",
+  "link": "quiz.html?subject=math1"
+ },
+ {
+  "type": "quiz",
+  "text": "∫ (3x² + 2x − 5) dx = ؟",
+  "subject": "ماث 1",
+  "link": "quiz.html?subject=math1"
+ },
+ {
+  "type": "quiz",
+  "text": "∫ x·e^(x²) dx = ؟",
+  "subject": "ماث 1",
+  "link": "quiz.html?subject=math1"
+ },
+ {
+  "type": "quiz",
+  "text": "∫ tan x dx = ؟",
+  "subject": "ماث 1",
+  "link": "quiz.html?subject=math1"
+ },
+ {
+  "type": "quiz",
+  "text": "∫ ln x dx = ؟",
+  "subject": "ماث 1",
+  "link": "quiz.html?subject=math1"
+ },
+ {
+  "type": "quiz",
+  "text": "∫ dx/(x² + 9) = ؟",
+  "subject": "ماث 1",
+  "link": "quiz.html?subject=math1"
+ },
+ {
+  "type": "quiz",
+  "text": "∫[0→1] x² dx = ؟",
+  "subject": "ماث 1",
+  "link": "quiz.html?subject=math1"
+ },
+ {
+  "type": "quiz",
+  "text": "∫[−1→1] x³ dx = ؟",
+  "subject": "ماث 1",
+  "link": "quiz.html?subject=math1"
+ },
+ {
+  "type": "quiz",
+  "text": "احسب حجم الجسم الناتج من دوران y = √x على [1, 4] حول محور x.؟",
   "subject": "ماث 1",
   "link": "quiz.html?subject=math1"
  },
@@ -4021,6 +4267,30 @@
  },
  {
   "type": "quiz",
+  "text": "الحل: A\\cup B=\\{1,2,3,4,5,7\\} فمتممتها \\{6,8,9\\}. A'=\\{1,2,3,6,8,9\\}، B'=\\{5,6,7,8,9\\}، تقاطعهما \\{6,8,9\\}. — صح أم خطأ؟",
+  "subject": "ماث زيرو",
+  "link": "quiz.html?subject=math0"
+ },
+ {
+  "type": "quiz",
+  "text": "المجموعة \\{x\\in\\mathbb{R}: (x-1)^2=0\\}=\\{1\\} مفردة — — صح أم خطأ؟",
+  "subject": "ماث زيرو",
+  "link": "quiz.html?subject=math0"
+ },
+ {
+  "type": "quiz",
+  "text": "إذا كان A=\\{x\\in\\mathbb{N}: x^2-4x-5=0\\} فإن لـ A عنصراً واحداً فقط — — صح أم خطأ؟",
+  "subject": "ماث زيرو",
+  "link": "quiz.html?subject=math0"
+ },
+ {
+  "type": "quiz",
+  "text": "إذا كان A=\\{x\\in\\mathbb{Z}: x^2-2=0\\} فإن A فارغة — — صح أم خطأ؟",
+  "subject": "ماث زيرو",
+  "link": "quiz.html?subject=math0"
+ },
+ {
+  "type": "quiz",
   "text": "تعريف «X=Y (تساوي مجموعتين)» هو: العبارتان متكافئتان منطقياً — صح أم خطأ؟",
   "subject": "ماث زيرو",
   "link": "quiz.html?subject=math0"
@@ -4040,6 +4310,18 @@
  {
   "type": "quiz",
   "text": "تعريف «D>0» هو: \\mathbb{R} — صح أم خطأ؟",
+  "subject": "ماث زيرو",
+  "link": "quiz.html?subject=math0"
+ },
+ {
+  "type": "quiz",
+  "text": "الاستدلال الصحيح: الجذر التربيعي لا يكون سالباً أبداً، فلا يحقق المتباينة إلا x\\ge0؛ فيُستبعد (-\\infty,-2]. وعند x\\ge0 ي",
+  "subject": "ماث زيرو",
+  "link": "quiz.html?subject=math0"
+ },
+ {
+  "type": "quiz",
+  "text": "طريقة بديلة أسرع: بطرح 1 من الطرفين: \\frac{x}{x+1}-1=\\frac{-1}{x+1}\\ge0؛ وكسر بسطه -1 يكون غير سالب فقط عندما يكون مقامه",
   "subject": "ماث زيرو",
   "link": "quiz.html?subject=math0"
  },
@@ -4640,6 +4922,96 @@
  {
   "type": "quiz",
   "text": "تعريف «مجموع n حد» هو: مفيش مجموع (d\\neq0) — صح أم خطأ؟",
+  "subject": "ماث زيرو",
+  "link": "quiz.html?subject=math0"
+ },
+ {
+  "type": "quiz",
+  "text": "اكتب أول 5 حدود لـ a_n=3n+1.؟",
+  "subject": "ماث زيرو",
+  "link": "quiz.html?subject=math0"
+ },
+ {
+  "type": "quiz",
+  "text": "اكتب أول 5 حدود لـ a_n=(-2)^n.؟",
+  "subject": "ماث زيرو",
+  "link": "quiz.html?subject=math0"
+ },
+ {
+  "type": "quiz",
+  "text": "اكتب الحد النوني الظاهر للمتتابعة 1, 4, 7, 10, 13, \\dots؟",
+  "subject": "ماث زيرو",
+  "link": "quiz.html?subject=math0"
+ },
+ {
+  "type": "quiz",
+  "text": "اكتب أول 5 حدود للمتتابعة المعرفة بـ a1=28, a{k+1}=a_k-4.؟",
+  "subject": "ماث زيرو",
+  "link": "quiz.html?subject=math0"
+ },
+ {
+  "type": "quiz",
+  "text": "بسّط \\frac{4!}{6!}.؟",
+  "subject": "ماث زيرو",
+  "link": "quiz.html?subject=math0"
+ },
+ {
+  "type": "quiz",
+  "text": "أوجد \\sum_{i=1}^{5}(2i+1).؟",
+  "subject": "ماث زيرو",
+  "link": "quiz.html?subject=math0"
+ },
+ {
+  "type": "quiz",
+  "text": "اكتب برمز سيجما: \\frac{1}{3\\cdot1}+\\frac{1}{3\\cdot2}+\\cdots+\\frac{1}{3\\cdot9}.؟",
+  "subject": "ماث زيرو",
+  "link": "quiz.html?subject=math0"
+ },
+ {
+  "type": "quiz",
+  "text": "هل 10, 8, 6, 4, 2, \\dots حسابية؟",
+  "subject": "ماث زيرو",
+  "link": "quiz.html?subject=math0"
+ },
+ {
+  "type": "quiz",
+  "text": "صيغة an للمتتابعة الحسابية a1=1, d=3.؟",
+  "subject": "ماث زيرو",
+  "link": "quiz.html?subject=math0"
+ },
+ {
+  "type": "quiz",
+  "text": "صيغة an للمتتابعة الحسابية a1=5, a_4=15.؟",
+  "subject": "ماث زيرو",
+  "link": "quiz.html?subject=math0"
+ },
+ {
+  "type": "quiz",
+  "text": "أول 5 حدود للمتتابعة الحسابية a_1=5, d=6.؟",
+  "subject": "ماث زيرو",
+  "link": "quiz.html?subject=math0"
+ },
+ {
+  "type": "quiz",
+  "text": "المجموع الجزئي العاشر لـ 8, 20, 32, 44, \\dots؟",
+  "subject": "ماث زيرو",
+  "link": "quiz.html?subject=math0"
+ },
+ {
+  "type": "quiz",
+  "text": "مجموع أول 100 عدد فردي موجب.؟",
+  "subject": "ماث زيرو",
+  "link": "quiz.html?subject=math0"
+ },
+ {
+  "type": "quiz",
+  "text": "هل 5, 15, 45, 135, \\dots هندسية؟",
+  "subject": "ماث زيرو",
+  "link": "quiz.html?subject=math0"
+ },
+ {
+  "type": "quiz",
+  "text": "أول 5 حدود للمتتابعة الهندسية a_1=2, r=3.؟",
   "subject": "ماث زيرو",
   "link": "quiz.html?subject=math0"
  },
@@ -5287,6 +5659,48 @@
  },
  {
   "type": "quiz",
+  "text": "نظام التشغيل ساكن فين؟",
+  "subject": "أساسيات تكنولوجيا المعلومات",
+  "link": "quiz.html?subject=it-basics"
+ },
+ {
+  "type": "quiz",
+  "text": "لماذا الثنائي؟",
+  "subject": "أساسيات تكنولوجيا المعلومات",
+  "link": "quiz.html?subject=it-basics"
+ },
+ {
+  "type": "quiz",
+  "text": "متى نستخدم الثنائي كوسيط؟",
+  "subject": "أساسيات تكنولوجيا المعلومات",
+  "link": "quiz.html?subject=it-basics"
+ },
+ {
+  "type": "quiz",
+  "text": "ما هو البرنامج؟",
+  "subject": "أساسيات تكنولوجيا المعلومات",
+  "link": "quiz.html?subject=it-basics"
+ },
+ {
+  "type": "quiz",
+  "text": "ما المشترك بين كل البرامج؟",
+  "subject": "أساسيات تكنولوجيا المعلومات",
+  "link": "quiz.html?subject=it-basics"
+ },
+ {
+  "type": "quiz",
+  "text": "ما هي C؟",
+  "subject": "أساسيات تكنولوجيا المعلومات",
+  "link": "quiz.html?subject=it-basics"
+ },
+ {
+  "type": "quiz",
+  "text": "لماذا نتعلم C؟",
+  "subject": "أساسيات تكنولوجيا المعلومات",
+  "link": "quiz.html?subject=it-basics"
+ },
+ {
+  "type": "quiz",
   "text": "تعريف «01001₂ × 01011₂ (الميد + الفاينل + البنك)» هو: 1100011₂ (تظهر بصيغة 001100011) — صح أم خطأ؟",
   "subject": "أساسيات تكنولوجيا المعلومات",
   "link": "quiz.html?subject=it-basics"
@@ -5294,6 +5708,24 @@
  {
   "type": "quiz",
   "text": "تعريف «01001₂ × 01011₂ (الميد + الفاينل + البنك)» هو: −1100₂ (−12) — صح أم خطأ؟",
+  "subject": "أساسيات تكنولوجيا المعلومات",
+  "link": "quiz.html?subject=it-basics"
+ },
+ {
+  "type": "quiz",
+  "text": "وحّد عدد الـ Bits: (1101)₂ − (0111)₂. 2. الـ 1's Complement للمطروح: (1000)₂. 3. زوّد 1 → الـ 2's Complement: (1001)₂. 4",
+  "subject": "أساسيات تكنولوجيا المعلومات",
+  "link": "quiz.html?subject=it-basics"
+ },
+ {
+  "type": "quiz",
+  "text": "101101₂ − 010101₂ = ؟",
+  "subject": "أساسيات تكنولوجيا المعلومات",
+  "link": "quiz.html?subject=it-basics"
+ },
+ {
+  "type": "quiz",
+  "text": "101111₂ − 010101₂ = ؟",
   "subject": "أساسيات تكنولوجيا المعلومات",
   "link": "quiz.html?subject=it-basics"
  },
@@ -5468,6 +5900,66 @@
  {
   "type": "quiz",
   "text": "دورة جلب التعليمات (Instruction fetch cycle) ترتيبها؟ — الإجابة: — Fetch → Decode → Execute → Store. وآخر مرحلة في دورة ",
+  "subject": "أساسيات تكنولوجيا المعلومات",
+  "link": "quiz.html?subject=it-basics"
+ },
+ {
+  "type": "quiz",
+  "text": "الكمبيوتر يتعرف على 3 حالات (تشغيل/إيقاف/وسيطة)؟",
+  "subject": "أساسيات تكنولوجيا المعلومات",
+  "link": "quiz.html?subject=it-basics"
+ },
+ {
+  "type": "quiz",
+  "text": "«Cracks are nonethical»؟",
+  "subject": "أساسيات تكنولوجيا المعلومات",
+  "link": "quiz.html?subject=it-basics"
+ },
+ {
+  "type": "quiz",
+  "text": "«ASCII = American Standard Code for Internet Interchange»؟",
+  "subject": "أساسيات تكنولوجيا المعلومات",
+  "link": "quiz.html?subject=it-basics"
+ },
+ {
+  "type": "quiz",
+  "text": "«Linux is an open-source application software»؟",
+  "subject": "أساسيات تكنولوجيا المعلومات",
+  "link": "quiz.html?subject=it-basics"
+ },
+ {
+  "type": "quiz",
+  "text": "«Terminals are represented by diagonals in a flowchart»؟",
+  "subject": "أساسيات تكنولوجيا المعلومات",
+  "link": "quiz.html?subject=it-basics"
+ },
+ {
+  "type": "quiz",
+  "text": "«Any algorithm is a program»؟",
+  "subject": "أساسيات تكنولوجيا المعلومات",
+  "link": "quiz.html?subject=it-basics"
+ },
+ {
+  "type": "quiz",
+  "text": "«بعد تنفيذ الخوارزمية product=2; while(product<=1000) product=2*product يصبح product=1000»؟",
+  "subject": "أساسيات تكنولوجيا المعلومات",
+  "link": "quiz.html?subject=it-basics"
+ },
+ {
+  "type": "quiz",
+  "text": "«Windows ReadyBoost يخصص مساحة من فلاشة كذاكرة تخزين مؤقت إضافية»؟",
+  "subject": "أساسيات تكنولوجيا المعلومات",
+  "link": "quiz.html?subject=it-basics"
+ },
+ {
+  "type": "quiz",
+  "text": "«Flash memory ذاكرة غير متطايرة يمكن مسحها إلكترونياً وإعادة الكتابة عليها»؟",
+  "subject": "أساسيات تكنولوجيا المعلومات",
+  "link": "quiz.html?subject=it-basics"
+ },
+ {
+  "type": "quiz",
+  "text": "«Access time هو الوقت اللي يستغرقه المعالج لقراءة البيانات من الذاكرة»؟",
   "subject": "أساسيات تكنولوجيا المعلومات",
   "link": "quiz.html?subject=it-basics"
  },
@@ -6601,13 +7093,85 @@
  },
  {
   "type": "quiz",
-  "text": "من أفكار درس «18) Writing Paragraph (كتابة الفقرة)»: Pre-writing — صح أم خطأ؟",
+  "text": "ليه بنكتبها؟",
   "subject": "لغة إنجليزية 1",
   "link": "quiz.html?subject=english1"
  },
  {
   "type": "quiz",
-  "text": "من أفكار درس «19) Voiced and Voiceless Sounds (الأصوات المجهورة والمهموسة)»: Voiced sounds (مجهورة): — صح أم خطأ؟",
+  "text": "إزاي نكتبها؟",
+  "subject": "لغة إنجليزية 1",
+  "link": "quiz.html?subject=english1"
+ },
+ {
+  "type": "quiz",
+  "text": "«الـ \"ed\" في watched» — الإجابة: /t/ — صح أم خطأ؟",
+  "subject": "لغة إنجليزية 1",
+  "link": "quiz.html?subject=english1"
+ },
+ {
+  "type": "quiz",
+  "text": "«الـ \"ed\" في washed» — الإجابة: /t/ — صح أم خطأ؟",
+  "subject": "لغة إنجليزية 1",
+  "link": "quiz.html?subject=english1"
+ },
+ {
+  "type": "quiz",
+  "text": "«الـ \"ed\" في packed» — الإجابة: /t/ — صح أم خطأ؟",
+  "subject": "لغة إنجليزية 1",
+  "link": "quiz.html?subject=english1"
+ },
+ {
+  "type": "quiz",
+  "text": "«الـ \"ed\" في packed» — الإجابة: /d/ — صح أم خطأ؟",
+  "subject": "لغة إنجليزية 1",
+  "link": "quiz.html?subject=english1"
+ },
+ {
+  "type": "quiz",
+  "text": "«الـ \"ed\" في listened» — الإجابة: /d/ — صح أم خطأ؟",
+  "subject": "لغة إنجليزية 1",
+  "link": "quiz.html?subject=english1"
+ },
+ {
+  "type": "quiz",
+  "text": "«الـ \"ed\" في listened» — الإجابة: /s/ — صح أم خطأ؟",
+  "subject": "لغة إنجليزية 1",
+  "link": "quiz.html?subject=english1"
+ },
+ {
+  "type": "quiz",
+  "text": "«الـ \"s\" في cats» — الإجابة: /s/ — صح أم خطأ؟",
+  "subject": "لغة إنجليزية 1",
+  "link": "quiz.html?subject=english1"
+ },
+ {
+  "type": "quiz",
+  "text": "«الـ \"s\" في cats» — الإجابة: /iz/ — صح أم خطأ؟",
+  "subject": "لغة إنجليزية 1",
+  "link": "quiz.html?subject=english1"
+ },
+ {
+  "type": "quiz",
+  "text": "«الـ \"es\" في houses» — الإجابة: /iz/ — صح أم خطأ؟",
+  "subject": "لغة إنجليزية 1",
+  "link": "quiz.html?subject=english1"
+ },
+ {
+  "type": "quiz",
+  "text": "«الـ \"es\" في buzzes» — الإجابة: /iz/ — صح أم خطأ؟",
+  "subject": "لغة إنجليزية 1",
+  "link": "quiz.html?subject=english1"
+ },
+ {
+  "type": "quiz",
+  "text": "«الـ \"es\" في buzzes» — الإجابة: /id/ — صح أم خطأ؟",
+  "subject": "لغة إنجليزية 1",
+  "link": "quiz.html?subject=english1"
+ },
+ {
+  "type": "quiz",
+  "text": "«الـ \"ed\" في started» — الإجابة: /id/ — صح أم خطأ؟",
   "subject": "لغة إنجليزية 1",
   "link": "quiz.html?subject=english1"
  },
@@ -8629,7 +9193,121 @@
  },
  {
   "type": "quiz",
-  "text": "من أفكار درس «بنوك الأسئلة والتدريبات — تحليل شامل»: 40 — صح أم خطأ؟",
+  "text": "What are the four goals of organizational behavior?",
+  "subject": "سلوكيات الهيئات",
+  "link": "quiz.html?subject=ob"
+ },
+ {
+  "type": "quiz",
+  "text": "Which model of organizational behavior is characterized by a managerial orientation of authority and employee orientatio",
+  "subject": "سلوكيات الهيئات",
+  "link": "quiz.html?subject=ob"
+ },
+ {
+  "type": "quiz",
+  "text": "Which model of organizational behavior emphasizes responsible behavior and self-discipline?",
+  "subject": "سلوكيات الهيئات",
+  "link": "quiz.html?subject=ob"
+ },
+ {
+  "type": "quiz",
+  "text": "What is the term used to describe the tendency for people working abroad to become confused and disoriented as they are ",
+  "subject": "سلوكيات الهيئات",
+  "link": "quiz.html?subject=ob"
+ },
+ {
+  "type": "quiz",
+  "text": "What did the Hawthorne studies contribute to the human relations movement?",
+  "subject": "سلوكيات الهيئات",
+  "link": "quiz.html?subject=ob"
+ },
+ {
+  "type": "quiz",
+  "text": "Which of the following best defines perception?",
+  "subject": "سلوكيات الهيئات",
+  "link": "quiz.html?subject=ob"
+ },
+ {
+  "type": "quiz",
+  "text": "Which dimension of Kelly's theory of Causal Attribution refers to the extent to which other people behave in the same ma",
+  "subject": "سلوكيات الهيئات",
+  "link": "quiz.html?subject=ob"
+ },
+ {
+  "type": "quiz",
+  "text": "\"Older people don’t know how to use mobile applications\", which of the following perceptual errors reflects this stateme",
+  "subject": "سلوكيات الهيئات",
+  "link": "quiz.html?subject=ob"
+ },
+ {
+  "type": "quiz",
+  "text": "Successful person may be seen as an attractive and kind also. Which of the following perceptual errors reflects this sta",
+  "subject": "سلوكيات الهيئات",
+  "link": "quiz.html?subject=ob"
+ },
+ {
+  "type": "quiz",
+  "text": "How does the principle of closure influence perception?",
+  "subject": "سلوكيات الهيئات",
+  "link": "quiz.html?subject=ob"
+ },
+ {
+  "type": "quiz",
+  "text": "Which personality model is described as the most widely used and best-known?",
+  "subject": "سلوكيات الهيئات",
+  "link": "quiz.html?subject=ob"
+ },
+ {
+  "type": "quiz",
+  "text": "What personality trait involves willingness to manipulate others for one's own purposes?",
+  "subject": "سلوكيات الهيئات",
+  "link": "quiz.html?subject=ob"
+ },
+ {
+  "type": "quiz",
+  "text": "Which of the following statements best describes the concept of learning?",
+  "subject": "سلوكيات الهيئات",
+  "link": "quiz.html?subject=ob"
+ },
+ {
+  "type": "quiz",
+  "text": "What is operant conditioning?",
+  "subject": "سلوكيات الهيئات",
+  "link": "quiz.html?subject=ob"
+ },
+ {
+  "type": "quiz",
+  "text": "What is negative reinforcement?",
+  "subject": "سلوكيات الهيئات",
+  "link": "quiz.html?subject=ob"
+ },
+ {
+  "type": "quiz",
+  "text": "What is extinction?",
+  "subject": "سلوكيات الهيئات",
+  "link": "quiz.html?subject=ob"
+ },
+ {
+  "type": "quiz",
+  "text": "What does the cognitive component of attitudes refer to?",
+  "subject": "سلوكيات الهيئات",
+  "link": "quiz.html?subject=ob"
+ },
+ {
+  "type": "quiz",
+  "text": "What does Hofstede's Power Distance dimension measure?",
+  "subject": "سلوكيات الهيئات",
+  "link": "quiz.html?subject=ob"
+ },
+ {
+  "type": "quiz",
+  "text": "According to Herzberg's two-factor model, what are hygiene factors?",
+  "subject": "سلوكيات الهيئات",
+  "link": "quiz.html?subject=ob"
+ },
+ {
+  "type": "quiz",
+  "text": "Which theory suggests that individuals who are frustrated in satisfying one need may regress to another need?",
   "subject": "سلوكيات الهيئات",
   "link": "quiz.html?subject=ob"
  },
@@ -9787,6 +10465,12 @@
  },
  {
   "type": "quiz",
+  "text": "ما العرض البصري؟",
+  "subject": "التواصل الشخصي",
+  "link": "quiz.html?subject=communication"
+ },
+ {
+  "type": "quiz",
   "text": "ما تعريف «الاستقبال والالتقاط (Receiving)»؟",
   "subject": "التواصل الشخصي",
   "link": "quiz.html?subject=communication"
@@ -10285,7 +10969,319 @@
  },
  {
   "type": "quiz",
-  "text": "من أفكار درس «11) أسئلة تدريبية مع إجاباتها (اختبر نفسك قبل الامتحان)»: اختيار من متعدد: — صح أم خطأ؟",
+  "text": "تكرار الرسالة بيساعد على الاقتناع بها. العبارة اللي بتقول \"لا يساعد تكرار الرسالة على الاقتناع بها بل يؤدي لعدم ثقة الجم",
+  "subject": "التواصل الشخصي",
+  "link": "quiz.html?subject=communication"
+ },
+ {
+  "type": "quiz",
+  "text": "مستوى القائم بالاتصال العلمي من الأمور الهامة عند إقناع الجمهور بفكرة ما — العبارة اللي بتقول \"لا يعتبر من الأمور الهامة",
+  "subject": "التواصل الشخصي",
+  "link": "quiz.html?subject=communication"
+ },
+ {
+  "type": "quiz",
+  "text": "قدرات القائمين بالاتصال في عملية الإقناع ومهاراتهم الاتصالية ومعرفتهم ومواقفهم وخلفياتهم الاجتماعية والثقافية بتختلف — ا",
+  "subject": "التواصل الشخصي",
+  "link": "quiz.html?subject=communication"
+ },
+ {
+  "type": "quiz",
+  "text": "جمهور الاتصال الشخصي عادة هو جمهور غير متجانس؟ العبارة دي جت في الامتحان. والإجابة — صح أم خطأ؟",
+  "subject": "التواصل الشخصي",
+  "link": "quiz.html?subject=communication"
+ },
+ {
+  "type": "quiz",
+  "text": "الكلمة المكتوبة في الدول النامية أكثر كفاءة وأكثر تصديقاً من الكلمة المنطوقة؟ العبارة — صح أم خطأ؟",
+  "subject": "التواصل الشخصي",
+  "link": "quiz.html?subject=communication"
+ },
+ {
+  "type": "quiz",
+  "text": "الاتصال الشخصي من أقوى أشكال الاتصال في الدول المتقدمة؟ العبارة — صح أم خطأ؟",
+  "subject": "التواصل الشخصي",
+  "link": "quiz.html?subject=communication"
+ },
+ {
+  "type": "quiz",
+  "text": "جمهور الاتصال الشخصي عادة هو جمهور غير متجانس؟",
+  "subject": "التواصل الشخصي",
+  "link": "quiz.html?subject=communication"
+ },
+ {
+  "type": "quiz",
+  "text": "الكلمة المكتوبة في الدول النامية أكثر كفاءة وأكثر تصديقاً من الكلمة المنطوقة؟",
+  "subject": "التواصل الشخصي",
+  "link": "quiz.html?subject=communication"
+ },
+ {
+  "type": "quiz",
+  "text": "التطورات التكنولوجية المتعاقبة في مجال الاتصال جعلت وسائل الاتصال التقليدية لا تحظى بالاهتمام والتقدير؟",
+  "subject": "التواصل الشخصي",
+  "link": "quiz.html?subject=communication"
+ },
+ {
+  "type": "quiz",
+  "text": "يكفي استخدام وسيلة اتصالية واحدة كي يكون الاتصال فعالاً؟",
+  "subject": "التواصل الشخصي",
+  "link": "quiz.html?subject=communication"
+ },
+ {
+  "type": "quiz",
+  "text": "عدم وجود خصوصية في الاتصال من الصفات الأساسية للاتصال الشخصي؟",
+  "subject": "التواصل الشخصي",
+  "link": "quiz.html?subject=communication"
+ },
+ {
+  "type": "quiz",
+  "text": "معرفة رد فعل المستقبل ليست شرطاً لنجاح العملية الاتصالية؟",
+  "subject": "التواصل الشخصي",
+  "link": "quiz.html?subject=communication"
+ },
+ {
+  "type": "quiz",
+  "text": "لا يؤثر زمن توجيه الرسالة على فهم مضمونها لدى الجمهور؟",
+  "subject": "التواصل الشخصي",
+  "link": "quiz.html?subject=communication"
+ },
+ {
+  "type": "quiz",
+  "text": "الاتصال مجرد وسيلة يمكن أن يكون إيجابياً أو سلبياً؟",
+  "subject": "التواصل الشخصي",
+  "link": "quiz.html?subject=communication"
+ },
+ {
+  "type": "quiz",
+  "text": "الاتصال يشتمل على سلسلة من الأفعال اللي لها بداية وليس لها نهاية؟",
+  "subject": "التواصل الشخصي",
+  "link": "quiz.html?subject=communication"
+ },
+ {
+  "type": "quiz",
+  "text": "يعتبر الاتصال الحل السحري لبعض المشكلات؟",
+  "subject": "التواصل الشخصي",
+  "link": "quiz.html?subject=communication"
+ },
+ {
+  "type": "quiz",
+  "text": "تكمن المعاني في كلمات الرسالة الاتصالية؟",
+  "subject": "التواصل الشخصي",
+  "link": "quiz.html?subject=communication"
+ },
+ {
+  "type": "quiz",
+  "text": "يعتبر الاتصال نشاطاً مستقلاً بذاته؟",
+  "subject": "التواصل الشخصي",
+  "link": "quiz.html?subject=communication"
+ },
+ {
+  "type": "quiz",
+  "text": "الاتصال لا يتأثر كثيراً بخصائص المتصلين ويُفهم من خلال النشاط الإنساني؟",
+  "subject": "التواصل الشخصي",
+  "link": "quiz.html?subject=communication"
+ },
+ {
+  "type": "quiz",
+  "text": "يرجع فشل عملية الاتصال دايماً لضعف القدرة الاتصالية للقائمين بالاتصال؟",
+  "subject": "التواصل الشخصي",
+  "link": "quiz.html?subject=communication"
+ },
+ {
+  "type": "quiz",
+  "text": "تكييف المعلومات كما يراها الراسل وليست على أساس الشخص المرسل إليه؟",
+  "subject": "التواصل الشخصي",
+  "link": "quiz.html?subject=communication"
+ },
+ {
+  "type": "quiz",
+  "text": "الاتصال الشخصي من أقوى أشكال الاتصال في الدول المتقدمة؟",
+  "subject": "التواصل الشخصي",
+  "link": "quiz.html?subject=communication"
+ },
+ {
+  "type": "quiz",
+  "text": "أي خاصية تعني أنه \"في أي موقف يتواجد فيه فردان يصبح من المستحيل عدم التواصل\"؟",
+  "subject": "التواصل الشخصي",
+  "link": "quiz.html?subject=communication"
+ },
+ {
+  "type": "quiz",
+  "text": "نظرية بتشبّه الشخصية بطبقات البصلة، وبتبدأ من السطح للعمق عن طريق كشف الذات:؟",
+  "subject": "التواصل الشخصي",
+  "link": "quiz.html?subject=communication"
+ },
+ {
+  "type": "quiz",
+  "text": "\"مستوى مقارنة البدائل CLalt\" في نظرية التبادل الاجتماعي بيحدد:؟",
+  "subject": "التواصل الشخصي",
+  "link": "quiz.html?subject=communication"
+ },
+ {
+  "type": "quiz",
+  "text": "حسب ميهرابيان، نسبة تأثير لغة الجسد عند التناقض بين اللفظ وغير اللفظي:؟",
+  "subject": "التواصل الشخصي",
+  "link": "quiz.html?subject=communication"
+ },
+ {
+  "type": "quiz",
+  "text": "أي مما يلي من وظائف الاتصال غير اللفظي؟ \"يقول بلسانه أنا مش غضبان بينما وشه ونبرته بيقولوا العكس\":؟",
+  "subject": "التواصل الشخصي",
+  "link": "quiz.html?subject=communication"
+ },
+ {
+  "type": "quiz",
+  "text": "رفع الإبهام للأعلى للموافقة ده مثال على:؟",
+  "subject": "التواصل الشخصي",
+  "link": "quiz.html?subject=communication"
+ },
+ {
+  "type": "quiz",
+  "text": "المرحلة الرابعة من مراحل الإنصات الخمس هي:؟",
+  "subject": "التواصل الشخصي",
+  "link": "quiz.html?subject=communication"
+ },
+ {
+  "type": "quiz",
+  "text": "\"إظهار علامات الانتباه الصوري بينما الذهن مستغرق في أفكار أخرى\" ده:؟",
+  "subject": "التواصل الشخصي",
+  "link": "quiz.html?subject=communication"
+ },
+ {
+  "type": "quiz",
+  "text": "في نموذج توماس-كيلمان، استراتيجية \"تأكيدية عالية + تعاونية عالية\" هي:؟",
+  "subject": "التواصل الشخصي",
+  "link": "quiz.html?subject=communication"
+ },
+ {
+  "type": "quiz",
+  "text": "\"المعارف السطحيون والاتصالات المتباعدة اللي بتمثل جسور لمعلومات وفرص جديدة\" ده تعريف:؟",
+  "subject": "التواصل الشخصي",
+  "link": "quiz.html?subject=communication"
+ },
+ {
+  "type": "quiz",
+  "text": "تكتيك التأثير اللي بيعتمد على \"ربط أهداف المبادرة بالقيم الحاكمة والرؤية الاستراتيجية لإثارة الحماس\":؟",
+  "subject": "التواصل الشخصي",
+  "link": "quiz.html?subject=communication"
+ },
+ {
+  "type": "quiz",
+  "text": "النظرية اللي بتقول إن العلاقات الأونلاين ممكن تبقى عميقة زي المباشرة لو توفر الوقت الكافي:؟",
+  "subject": "التواصل الشخصي",
+  "link": "quiz.html?subject=communication"
+ },
+ {
+  "type": "quiz",
+  "text": "\"انشغال الفرد بهاتفه أثناء توجيه الحديث إليه في موقف حضوري مباشر\" ده:؟",
+  "subject": "التواصل الشخصي",
+  "link": "quiz.html?subject=communication"
+ },
+ {
+  "type": "quiz",
+  "text": "حسب نظرية ثراء الوسائط، القنوات الأنسب للموضوعات الحساسة وإدارة الصراعات:؟",
+  "subject": "التواصل الشخصي",
+  "link": "quiz.html?subject=communication"
+ },
+ {
+  "type": "quiz",
+  "text": "أي نوع ضوضاء بينشأ عن \"استخدام المصطلحات التخصصية المعقدة والفجوة اللغوية\"؟",
+  "subject": "التواصل الشخصي",
+  "link": "quiz.html?subject=communication"
+ },
+ {
+  "type": "quiz",
+  "text": "الحد الأدنى لنسبة التباين للنص العادي حسب WCAG:؟",
+  "subject": "التواصل الشخصي",
+  "link": "quiz.html?subject=communication"
+ },
+ {
+  "type": "quiz",
+  "text": "\"الاتصال غير الكلامي هو المسؤول عن الانطباع الأول الذي تكونه عن الآخر.\" — صح أم خطأ؟",
+  "subject": "التواصل الشخصي",
+  "link": "quiz.html?subject=communication"
+ },
+ {
+  "type": "quiz",
+  "text": "\"الاتصالات الكلامية أكثر فعالية من وجهة نظر كل من المرسل والمستقبل.\" — صح أم خطأ؟",
+  "subject": "التواصل الشخصي",
+  "link": "quiz.html?subject=communication"
+ },
+ {
+  "type": "quiz",
+  "text": "\"اللمس خاصية أساسية للتعبير عن الود والراحة والثقة.\" — صح أم خطأ؟",
+  "subject": "التواصل الشخصي",
+  "link": "quiz.html?subject=communication"
+ },
+ {
+  "type": "quiz",
+  "text": "\"عدم الرغبة في الاتصال يعتبر نوعاً من أنواع الاتصال.\" — صح أم خطأ؟",
+  "subject": "التواصل الشخصي",
+  "link": "quiz.html?subject=communication"
+ },
+ {
+  "type": "quiz",
+  "text": "\"الاتصال اللفظي هو الاتصال الأقدم والأكثر صدقاً.\" — صح أم خطأ؟",
+  "subject": "التواصل الشخصي",
+  "link": "quiz.html?subject=communication"
+ },
+ {
+  "type": "quiz",
+  "text": "\"الاتصال الشخصي من أقوى أشكال الاتصال في الدول المتقدمة.\" — صح أم خطأ؟",
+  "subject": "التواصل الشخصي",
+  "link": "quiz.html?subject=communication"
+ },
+ {
+  "type": "quiz",
+  "text": "\"الجمهور المؤيد يكون معظم الجمهور من هذا النوع والذي يمثل مجموعة متباينة من وجهات النظر.\" — صح أم خطأ؟",
+  "subject": "التواصل الشخصي",
+  "link": "quiz.html?subject=communication"
+ },
+ {
+  "type": "quiz",
+  "text": "\"الشخص الذي يستجيب دون تفكير يتميز بأنه يستخدم التفكير السلبي ويتخذ قرارات فجائية.\" — صح أم خطأ؟",
+  "subject": "التواصل الشخصي",
+  "link": "quiz.html?subject=communication"
+ },
+ {
+  "type": "quiz",
+  "text": "\"من عيوب الاتصال المكتوب: الفهم الخاطئ.\" — صح أم خطأ؟",
+  "subject": "التواصل الشخصي",
+  "link": "quiz.html?subject=communication"
+ },
+ {
+  "type": "quiz",
+  "text": "\"الإقناع عبارة عن عمليات فكرية وعلمية يحاول فيها الطرفان التأثير على الآخر.\" — صح أم خطأ؟",
+  "subject": "التواصل الشخصي",
+  "link": "quiz.html?subject=communication"
+ },
+ {
+  "type": "quiz",
+  "text": "\"تعد المناقشات من الأحداث الخاصة التي تهدف إلى تنشيط الاتصال بالجمهور وتأكيد الصلات الشخصية.\" — صح أم خطأ؟",
+  "subject": "التواصل الشخصي",
+  "link": "quiz.html?subject=communication"
+ },
+ {
+  "type": "quiz",
+  "text": "\"الاقناع عبارة عن عمليات...\" — \"سؤال من؟ يعني تحديد الشخص المستهدف من الاتصال ومعرفة خصائصه.\" — صح أم خطأ؟",
+  "subject": "التواصل الشخصي",
+  "link": "quiz.html?subject=communication"
+ },
+ {
+  "type": "quiz",
+  "text": "\"الخصوصية تعني حاجة الإنسان إلى السيطرة على مجريات حياته وعلى الوقائع التي تحدث أمامه.\" — صح أم خطأ؟",
+  "subject": "التواصل الشخصي",
+  "link": "quiz.html?subject=communication"
+ },
+ {
+  "type": "quiz",
+  "text": "\"الاتصال وحده يعتبر حلاً للمشكلات دائماً.\" — صح أم خطأ؟",
+  "subject": "التواصل الشخصي",
+  "link": "quiz.html?subject=communication"
+ },
+ {
+  "type": "quiz",
+  "text": "\"الرسالة الاتصالية التي تقدم دليلاً أو أكثر على صدق ما تتضمنه تكون أكثر إقناعاً وتأثيراً في الجماهير.\" — صح أم خطأ؟",
   "subject": "التواصل الشخصي",
   "link": "quiz.html?subject=communication"
  },
@@ -11407,6 +12403,30 @@
  },
  {
   "type": "quiz",
+  "text": "العقل vs المخ: المخ شيء مادي ملموس في المكان بيقوم بردود فعل شرطية منعكسة. والعقل شيء معنوي روحي غير مكاني بيقوم بالعملي",
+  "subject": "التفكير العلمي",
+  "link": "quiz.html?subject=scientific-thinking"
+ },
+ {
+  "type": "quiz",
+  "text": "ليه دراسة الإنسان اتأخرت علمياً؟",
+  "subject": "التفكير العلمي",
+  "link": "quiz.html?subject=scientific-thinking"
+ },
+ {
+  "type": "quiz",
+  "text": "ليه اليونان نقطة بداية العلم؟",
+  "subject": "التفكير العلمي",
+  "link": "quiz.html?subject=scientific-thinking"
+ },
+ {
+  "type": "quiz",
+  "text": "السببية: إلغاء ولا توسيع؟",
+  "subject": "التفكير العلمي",
+  "link": "quiz.html?subject=scientific-thinking"
+ },
+ {
+  "type": "quiz",
   "text": "تعريف «الغاية» هو: تفسير الظواهر والتحكم فيها — صح أم خطأ؟",
   "subject": "التفكير العلمي",
   "link": "quiz.html?subject=scientific-thinking"
@@ -11546,6 +12566,276 @@
  {
   "type": "quiz",
   "text": "هل اليقين العلمي ثابت أو نهائي؟ — الإجابة: ← لا؛ هو موضوعي ومرتكز على براهين مقنعة في ضوء حالة العلم في عصر معين، لكنه م",
+  "subject": "التفكير العلمي",
+  "link": "quiz.html?subject=scientific-thinking"
+ },
+ {
+  "type": "quiz",
+  "text": "التفكير العلمي ليس قصراً على... وحدهم؟ (أ) الرسامين (ب) المفكرين (ج) العلماء — صح أم خطأ؟",
+  "subject": "التفكير العلمي",
+  "link": "quiz.html?subject=scientific-thinking"
+ },
+ {
+  "type": "quiz",
+  "text": "الحقائق العلمية ليست كلها من درجة واحدة، بل درجات تتصاعد من حيث...؟ (أ) الماضي والحاضر (ب) الصدق والكذب (ج) التجريد والت",
+  "subject": "التفكير العلمي",
+  "link": "quiz.html?subject=scientific-thinking"
+ },
+ {
+  "type": "quiz",
+  "text": "وحدة التفكير في العلوم الطبيعية...؟ (أ) فيزيائية (ب) تحليلية (ج) تركيبية — صح أم خطأ؟",
+  "subject": "التفكير العلمي",
+  "link": "quiz.html?subject=scientific-thinking"
+ },
+ {
+  "type": "quiz",
+  "text": "دقة التفكير العلمي تتطلب تحويل مفاهيمنا إلى...؟ (أ) لحدثيات (ب) كيف (ج) كم — صح أم خطأ؟",
+  "subject": "التفكير العلمي",
+  "link": "quiz.html?subject=scientific-thinking"
+ },
+ {
+  "type": "quiz",
+  "text": "العلم لا يتجاوز حدود...؟ (أ) الواقع الميتافيزيقي (ب) الواقع المثالي (ج) الواقع التجريبي — صح أم خطأ؟",
+  "subject": "التفكير العلمي",
+  "link": "quiz.html?subject=scientific-thinking"
+ },
+ {
+  "type": "quiz",
+  "text": "يبحث العلم عن العلل...؟ (أ) الأزلية (ب) البعيدة (ج) القريبة — صح أم خطأ؟",
+  "subject": "التفكير العلمي",
+  "link": "quiz.html?subject=scientific-thinking"
+ },
+ {
+  "type": "quiz",
+  "text": "الأداة التي يعتمد عليها العلم هي...؟ (أ) القيم (ب) الوجدان (ج) العقل — صح أم خطأ؟",
+  "subject": "التفكير العلمي",
+  "link": "quiz.html?subject=scientific-thinking"
+ },
+ {
+  "type": "quiz",
+  "text": "العلم معرفة... لها ثبات وشمول؟ (أ) متشظية (ب) غامضة (ج) جلية — صح أم خطأ؟",
+  "subject": "التفكير العلمي",
+  "link": "quiz.html?subject=scientific-thinking"
+ },
+ {
+  "type": "quiz",
+  "text": "العلم يختلف عن الفن الذي يقوم على نظرية...؟ (أ) الجوهر (ب) المثل (ج) المحاكاة — صح أم خطأ؟",
+  "subject": "التفكير العلمي",
+  "link": "quiz.html?subject=scientific-thinking"
+ },
+ {
+  "type": "quiz",
+  "text": "«هي قضايا نقبلها بدون برهان لشدة وضوحها» — دي؟ (أ) البديهيات — صح أم خطأ؟",
+  "subject": "التفكير العلمي",
+  "link": "quiz.html?subject=scientific-thinking"
+ },
+ {
+  "type": "quiz",
+  "text": "«هي مجرد افتراض يفترضه العالم ويُسلِّم بصحته» — دي؟ (أ) العشوائيات (ب) التملك (ج) المصادرات — صح أم خطأ؟",
+  "subject": "التفكير العلمي",
+  "link": "quiz.html?subject=scientific-thinking"
+ },
+ {
+  "type": "quiz",
+  "text": "التفكير العلمي هو أحد أنماط التفكير الإنساني. — صح أم خطأ؟",
+  "subject": "التفكير العلمي",
+  "link": "quiz.html?subject=scientific-thinking"
+ },
+ {
+  "type": "quiz",
+  "text": "التفكير العلمي طريقة إنسانية يتميز بها الإنسان ويستخدمها للبحث عن حل المشكلة التي تواجهه. — صح أم خطأ؟",
+  "subject": "التفكير العلمي",
+  "link": "quiz.html?subject=scientific-thinking"
+ },
+ {
+  "type": "quiz",
+  "text": "التفكير العلمي هو العلامة المميزة للإنسان العاقل. — صح أم خطأ؟",
+  "subject": "التفكير العلمي",
+  "link": "quiz.html?subject=scientific-thinking"
+ },
+ {
+  "type": "quiz",
+  "text": "التفكير العلمي في الأساس غرضي موجه، محكوم في مراحله المتقدمة على الأقل بممارسة واعية. — صح أم خطأ؟",
+  "subject": "التفكير العلمي",
+  "link": "quiz.html?subject=scientific-thinking"
+ },
+ {
+  "type": "quiz",
+  "text": "ليس التفكير العلمي هو تفكير العلماء بالضرورة. — صح أم خطأ؟",
+  "subject": "التفكير العلمي",
+  "link": "quiz.html?subject=scientific-thinking"
+ },
+ {
+  "type": "quiz",
+  "text": "كان الشك هو أول الطريق نحو إزالة الأوهام أو الشبهات، فهو طريقة في النقد: نقد العقل الإنساني من جهة، ونقد المفاهيم والأقو",
+  "subject": "التفكير العلمي",
+  "link": "quiz.html?subject=scientific-thinking"
+ },
+ {
+  "type": "quiz",
+  "text": "يعتمد التفكير العلمي على ثلاثة أشياء: استخدام الأدلة التجريبية، وممارسة التفكير المنطقي، وامتلاك موقف متشكك حول المعرفة ",
+  "subject": "التفكير العلمي",
+  "link": "quiz.html?subject=scientific-thinking"
+ },
+ {
+  "type": "quiz",
+  "text": "يتصف التفكير العلمي بعدة خصائص، منها: تجريبي، موضوعي، هادف، مُنظَّم، مراقب. — صح أم خطأ؟",
+  "subject": "التفكير العلمي",
+  "link": "quiz.html?subject=scientific-thinking"
+ },
+ {
+  "type": "quiz",
+  "text": "حقائق العلم غير قابلة للتعديل أو التغيير. — صح أم خطأ؟",
+  "subject": "التفكير العلمي",
+  "link": "quiz.html?subject=scientific-thinking"
+ },
+ {
+  "type": "quiz",
+  "text": "الحقائق العلمية حقائق مطلقة وليست نسبية. — صح أم خطأ؟",
+  "subject": "التفكير العلمي",
+  "link": "quiz.html?subject=scientific-thinking"
+ },
+ {
+  "type": "quiz",
+  "text": "المعرفة العلمية لا تتجدد ولا تتطور باستمرار. — صح أم خطأ؟",
+  "subject": "التفكير العلمي",
+  "link": "quiz.html?subject=scientific-thinking"
+ },
+ {
+  "type": "quiz",
+  "text": "العلم نشاط إنساني غير عالمي. — صح أم خطأ؟",
+  "subject": "التفكير العلمي",
+  "link": "quiz.html?subject=scientific-thinking"
+ },
+ {
+  "type": "quiz",
+  "text": "التعميم هو روح العلم، فالمعرفة العلمية لا شأن لها بالظواهر في صورتها الفردية. — صح أم خطأ؟",
+  "subject": "التفكير العلمي",
+  "link": "quiz.html?subject=scientific-thinking"
+ },
+ {
+  "type": "quiz",
+  "text": "الموضوعية هي التجرد والنزاهة وتجنب كل حكم من أحكام القيمة. — صح أم خطأ؟",
+  "subject": "التفكير العلمي",
+  "link": "quiz.html?subject=scientific-thinking"
+ },
+ {
+  "type": "quiz",
+  "text": "التنبؤ هو استنتاج حقائق ووقائع جديدة ممكنة الحدوث في المستقبل من الحقائق العامة التي وصلنا إليها وعبرنا عنها بالقوانين ا",
+  "subject": "التفكير العلمي",
+  "link": "quiz.html?subject=scientific-thinking"
+ },
+ {
+  "type": "quiz",
+  "text": "اشرح مفهوم التراكمية مستخدماً تشبيه البناء المعماري.؟",
+  "subject": "التفكير العلمي",
+  "link": "quiz.html?subject=scientific-thinking"
+ },
+ {
+  "type": "quiz",
+  "text": "قارن بين العلم والفلسفة في التراكمية.؟",
+  "subject": "التفكير العلمي",
+  "link": "quiz.html?subject=scientific-thinking"
+ },
+ {
+  "type": "quiz",
+  "text": "كيف تكون الحقيقة العلمية نسبية ومطلقة معاً؟",
+  "subject": "التفكير العلمي",
+  "link": "quiz.html?subject=scientific-thinking"
+ },
+ {
+  "type": "quiz",
+  "text": "اشرح الاتجاهين الرأسي والأفقي للتراكم.؟",
+  "subject": "التفكير العلمي",
+  "link": "quiz.html?subject=scientific-thinking"
+ },
+ {
+  "type": "quiz",
+  "text": "لماذا تأخرت دراسة الإنسان علمياً؟",
+  "subject": "التفكير العلمي",
+  "link": "quiz.html?subject=scientific-thinking"
+ },
+ {
+  "type": "quiz",
+  "text": "كيف تغيرت علاقة الإنسان بالطبيعة تاريخياً؟",
+  "subject": "التفكير العلمي",
+  "link": "quiz.html?subject=scientific-thinking"
+ },
+ {
+  "type": "quiz",
+  "text": "عرّف التنظيم.؟",
+  "subject": "التفكير العلمي",
+  "link": "quiz.html?subject=scientific-thinking"
+ },
+ {
+  "type": "quiz",
+  "text": "كيف يمتد التنظيم للعالم الخارجي؟",
+  "subject": "التفكير العلمي",
+  "link": "quiz.html?subject=scientific-thinking"
+ },
+ {
+  "type": "quiz",
+  "text": "قارن بين النظام في التفكير العلمي والأسطوري/الفلسفي.؟",
+  "subject": "التفكير العلمي",
+  "link": "quiz.html?subject=scientific-thinking"
+ },
+ {
+  "type": "quiz",
+  "text": "اشرح: «المنهج هو العنصر الثابت وإن كانت المناهج متغيرة».؟",
+  "subject": "التفكير العلمي",
+  "link": "quiz.html?subject=scientific-thinking"
+ },
+ {
+  "type": "quiz",
+  "text": "اذكر مراحل المنهج العلمي بالخطوات.؟",
+  "subject": "التفكير العلمي",
+  "link": "quiz.html?subject=scientific-thinking"
+ },
+ {
+  "type": "quiz",
+  "text": "اشرح ترابط القضايا وتناسقها.؟",
+  "subject": "التفكير العلمي",
+  "link": "quiz.html?subject=scientific-thinking"
+ },
+ {
+  "type": "quiz",
+  "text": "قارن بين الخبرة والممارسة ومعرفة «لماذا».؟",
+  "subject": "التفكير العلمي",
+  "link": "quiz.html?subject=scientific-thinking"
+ },
+ {
+  "type": "quiz",
+  "text": "لماذا يعتبر اليونان نقطة بداية العلم رغم سذاجة إجاباتهم؟",
+  "subject": "التفكير العلمي",
+  "link": "quiz.html?subject=scientific-thinking"
+ },
+ {
+  "type": "quiz",
+  "text": "اشرح موقف هيوم من السببية ووظيفة العالم vs الفيلسوف.؟",
+  "subject": "التفكير العلمي",
+  "link": "quiz.html?subject=scientific-thinking"
+ },
+ {
+  "type": "quiz",
+  "text": "قارن بين العمل العلمي والفني/الشعري (اللاشخصية).؟",
+  "subject": "التفكير العلمي",
+  "link": "quiz.html?subject=scientific-thinking"
+ },
+ {
+  "type": "quiz",
+  "text": "قارن بين اليقين الذاتي والموضوعي.؟",
+  "subject": "التفكير العلمي",
+  "link": "quiz.html?subject=scientific-thinking"
+ },
+ {
+  "type": "quiz",
+  "text": "لماذا يستخدم العلماء لغة الترجيح؟",
+  "subject": "التفكير العلمي",
+  "link": "quiz.html?subject=scientific-thinking"
+ },
+ {
+  "type": "quiz",
+  "text": "اشرح دور التشكيك في المسلمات في الكشوف الكبرى.؟",
   "subject": "التفكير العلمي",
   "link": "quiz.html?subject=scientific-thinking"
  },
@@ -13159,7 +14449,55 @@
  },
  {
   "type": "quiz",
-  "text": "من أفكار درس «نمط الفاينال (Final 2023 — نموذج Microsoft Forms)»: 32 سؤالًا — صح أم خطأ؟",
+  "text": "«المادة 29 تضمنت الواجبات والقيود تجاه المجتمع؟» — صح أم خطأ؟",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "«لا يحظى الإعلان بأي قيمة قانونية على الإطلاق؟» — صح أم خطأ؟",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "«صدر الإعلان في شكل معاهدة دولية؟» — صح أم خطأ؟",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "«تتفق كل مواد الإعلان مع الشريعة الإسلامية؟» — صح أم خطأ؟",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "«كل مواد الإعلان صيغت بوضوح دون غموض؟» — صح أم خطأ؟",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "«من خصائص حقوق الإنسان أنها ثابتة وغير قابلة للتصرف؟» — صح أم خطأ؟",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "«من خصائصها أنها كل لا يتجزأ ولكن يمكن الفصل بينها؟» — صح أم خطأ؟",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "«يمكن للدولة الاحتجاج بالسيادة الوطنية للحيلولة دون احترام حقوق الإنسان؟» — صح أم خطأ؟",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "«كانت حقوق الإنسان تتمتع بطابع قانوني ودولي قبل صدور الإعلان؟» — صح أم خطأ؟",
   "subject": "قضايا مجتمعية",
   "link": "quiz.html?subject=societal-issues"
  },
@@ -13177,7 +14515,355 @@
  },
  {
   "type": "quiz",
-  "text": "من أفكار درس «أ) صح / خطأ (الإجابة بين قوسين)»: (صح) — صح أم خطأ؟",
+  "text": "يعرف علم السكان بأنه الدراسة العلمية للمجتمعات البشرية من حيث حجمها وتركيبها وتطورها. — صح أم خطأ؟",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "الديموغرافية الوصفية تبحث في وصف السكان من حيث العدد والتوزيع والخصائص المميزة لهم. — صح أم خطأ؟",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "نمو السكان هو مجموع الذكور والإناث ومختلف أفراده في فئات السن المختلفة. — صح أم خطأ؟",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "الكثافة السكانية تشير إلى العلاقة ما بين السكان ومساحة الأرض التي يقطنها هؤلاء السكان. — صح أم خطأ؟",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "التحول الديموغرافي هو العملية الخاصة بتحول السكان من حالة تكون فيها الخصوبة والوفيات منخفضة إلى حالة أخرى تتميز بانخفاض ",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "تتبلور مشكلة الزيادة السكانية في مصر في ثلاثة أبعاد رئيسية: النمو السكاني المرتفع، الخلل في توزيع السكان الجغرافي، وتدني",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "تؤدي الزيادة السكانية إلى انخفاض معدلات البطالة ويخفض من مستوى الأجور. — صح أم خطأ؟",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "تؤدي زيادة عدد السكان إلى انخفاض الادخار والاستثمار. — صح أم خطأ؟",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "من أهم الآثار المترتبة على مشكلة الزيادة السكانية انخفاض معدلات البطالة خاصة بين الخريجين الجدد. — صح أم خطأ؟",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "تحتاج الزيادة السكانية لحلول سريعة منها إصدار تشريعات جديدة واستخدام الإعلام للحد منها. — صح أم خطأ؟",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "للقطاع الخاص دور كبير في الحد من الزيادة السكانية. — صح أم خطأ؟",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "وضعت الحكومة المصرية في خطة التنمية الاقتصادية والاجتماعية ثلاثة محاور للتعامل مع الزيادة السكانية. — صح أم خطأ؟",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "يستهدف محور التدخل الخدمي رفع وعي المواطن المصري بالمفاهيم الأساسية للقضية السكانية. — صح أم خطأ؟",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "محور التحول الرقمي للقضية السكانية يستهدف الوصول الذكي للسيدات المستهدفات لتقديم الخدمة وتسهيلها ومتابعتها وتقييمها. — ص",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "من أهداف الاستراتيجية القومية للسكان والتنمية 2015–2030 استعادة مكانة الريادة الإقليمية. — صح أم خطأ؟",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "تهدف الاستراتيجية القومية للسكان والتنمية إلى تحسين جودة الحياة لجميع المصريين عن طريق ارتفاع معدلات نمو السكان. — صح أم",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "التغير الاجتماعي حدوث تغير في المجتمع في جانب من جوانب المجتمع وهذا قد يكون للأحسن أو للأسوأ. — صح أم خطأ؟",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "التنمية الاجتماعية حدوث تغير في جميع جوانب المجتمع. — صح أم خطأ؟",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "التنمية عملية إرادية غير موجهة. — صح أم خطأ؟",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "من مجالات التربية السكانية فهم خصائص علم الديموغرافية (علم السكان). — صح أم خطأ؟",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "انخفاض عدد المواليد وزيادة معدل الوفيات من أسباب مشكلة الزيادة السكانية في مصر. — صح أم خطأ؟",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "ينقسم علم السكان إلى أربعة فروع رئيسية تتمثل في الديموغرافية الوصفية والنظرية والتحليل السكاني. — صح أم خطأ؟",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "تركيب السكان يهتم بوصف السكان في لحظة زمنية معينة مثل التوزيع العمري والتوزيع الجغرافي ومستوى التعليم. — صح أم خطأ؟",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "تتمثل أهمية دراسة الظواهر السكانية في المجتمع في دور السكان في التنمية فقط. — صح أم خطأ؟",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "مشكلة الزيادة السكانية تعبر عن التوازن بين عدد السكان والموارد والخدمات. — صح أم خطأ؟",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "الزيادة السكانية ليست مشكلة في حد ذاتها بل تصبح مشكلة عندما لا يواكبها نمو اقتصادي وخدمي كافٍ. — صح أم خطأ؟",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "استراتيجية الزواج المبكر 2015–2020 تهدف إلى زيادة نسبة حالات الزواج المبكر. — صح أم خطأ؟",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "آليات مواجهة مشكلة الزيادة السكانية في مصر تعتمد على أسلوب واحد للحد من الكثافة السكانية. — صح أم خطأ؟",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "يستهدف محور التدخل الخدمي خفض الاحتياج غير المُلبَّى لدى السيدات من وسائل تنظيم الأسرة وإتاحتها مجانًا للجميع. — صح أم خ",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "تتحمل جهة واحدة مسؤولية مواجهة الزيادة السكانية. — صح أم خطأ؟",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "اتجهت الصين إلى تطبيق سياسة الطفل الواحد بطريقة إجبارية عام 1979. — صح أم خطأ؟",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "اتجهت التجربة الهندية للحد من الزيادة السكانية لعمليات تعقيم الرجال. — صح أم خطأ؟",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "يتركز نحو 99% من إجمالي سكان مصر في مناطق الدلتا والوادي. — صح أم خطأ؟",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "يمكن للدولة الاحتجاج بالسيادة الوطنية للحيلولة دون احترام حقوق الإنسان. — صح أم خطأ؟",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "تعتبر حقوق الإنسان حقوقًا اجتماعية لا تثبت للأفراد وبالتالي لا يمكن لهم الاحتجاج بها في مواجهة الدولة. — صح أم خطأ؟",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "من خصائص حقوق الإنسان أنها ثابتة وغير قابلة للتصرف. — صح أم خطأ؟",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "من خصائص حقوق الإنسان أنها كل لا يتجزأ، ولكن يمكن الفصل بينها. — صح أم خطأ؟",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "كانت حقوق الإنسان تتمتع بطابع قانوني ودولي قبل صدور الإعلان العالمي لحقوق الإنسان. — صح أم خطأ؟",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "صدر الإعلان العالمي لحقوق الإنسان في شكل معاهدة دولية موقعة من جانب الدول. — صح أم خطأ؟",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "تتفق كل مواد الإعلان العالمي لحقوق الإنسان مع أحكام الشريعة الإسلامية. — صح أم خطأ؟",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "تضمن الإعلان العالمي لحقوق الإنسان في المادة 29 الواجبات والقيود التي يجب على الفرد الالتزام بها تجاه المجتمع. — صح أم خ",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "يتكون مجلس الأمن من 15 عضوًا عشرة منهم دائمون وخمسة غير دائمين. — صح أم خطأ؟",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "يتم اتخاذ قرارات مجلس الأمن بأغلبية 9 أصوات ولا يشترط من بينها الخمسة الدائمين. — صح أم خطأ؟",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "تتكون لجنة القضاء على التمييز ضد المرأة من 23 خبيرًا ينتخبون من الدول الأعضاء لمدة أربع سنوات. — صح أم خطأ؟",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "تكفل الدولة حق الأفراد في الإضراب ولا يجوز إخضاع أفراد القوات المسلحة أو رجال الشرطة لقيود قانونية على ممارستهم لهذا الح",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "طبقًا لحق كل شخص في محاكمة عادلة: لا جريمة ولا عقوبة إلا بنص قانوني. — صح أم خطأ؟",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "لكل شخص الحق في التمتع بالجنسية، ولا يجوز إسقاطها عنه بشكل تعسفي أو غير قانوني. — صح أم خطأ؟",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "يعتبر العرف مصدرًا هامًا من مصادر حقوق الإنسان على الصعيد الدولي. — صح أم خطأ؟",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "تعتبر كل القرارات التي تصدر عن المنظمات الدولية إلزامية. — صح أم خطأ؟",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "البطء في إجراءات التقاضي من أهم أسباب انتشار الفساد. — صح أم خطأ؟",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "تدني أجر الموظف من الأسباب الاقتصادية التي تؤدي إلى انتشار الفساد. — صح أم خطأ؟",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "المحاباة مظهر من مظاهر الفساد المالي. — صح أم خطأ؟",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "يترتب على الفساد زعزعة الثقة في الحكم ومصداقيته على المستوى الدولي والوطني. — صح أم خطأ؟",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "استقلال القضاء ونزاهته من وسائل مكافحة الفساد المالي. — صح أم خطأ؟",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "تعد ظاهرة الفساد المالي والإداري ظاهرة عالمية واسعة الانتشار. — صح أم خطأ؟",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "التهرب الضريبي من مظاهر الفساد الإداري. — صح أم خطأ؟",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "من آثار الفساد السياسي تفويض الديمقراطية وإحداث الصراعات الداخلية وضعف المشاركة السياسية. — صح أم خطأ؟",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "من آثار الفساد على المستوى الاجتماعي هجرة الكفاءات الاقتصادية. — صح أم خطأ؟",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "احترم الإسلام المرأة وكرمها وأعلى من شأنها. (صح) — وحرم الإسلام المرأة من الميراث؟ — صح أم خطأ؟",
   "subject": "قضايا مجتمعية",
   "link": "quiz.html?subject=societal-issues"
  },
@@ -13262,6 +14948,258 @@
  {
   "type": "quiz",
   "text": "تعريف «عدم قابلية التصرف» هو: الحقوق كل مترابط ولا يمكن الفصل بينها — صح أم خطأ؟",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "يعرف ......... علم السكان بأنه دراسة السكان والتغيرات التي تطرأ على المجتمع وعليهم نتيجة التفاعل بين المواليد والوفيات و",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "......... تلك الجهود العلمية لاستثمار وتعبئة كافة الموارد والإمكانيات المادية والبشرية لتحقيق أهداف المجتمع.",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "من خصائص التنمية المستدامة أنها .........",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "الهدف الأول من أهداف التنمية المستدامة .........",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "العدالة من ركائز التنمية .........",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "تتبع ......... إلى أغنى المصادر القانونية لحقوق الإنسان وأغزرها.",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "صدر الإعلان العالمي لحقوق الإنسان في .........",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "يتكون العهد الدولي للحقوق المدنية والسياسية من ديباجة و......... مادة.",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "يعتبر العرف المصدر الرسمي ......... من مصادر القانون الدولي.",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "من هيئات الأمم المتحدة المهتمة بحقوق الإنسان ......... ومهمتها الأساسية ضمان الحفاظ على السلم والأمن الدوليين.",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "يتكون المجلس الاقتصادي والاجتماعي من ......... دولة.",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "استُحدث منصب المفوض السامي لحقوق الإنسان بقرار من .........",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "من أهم نتائج مبدأ المساواة أمام القانون ......... ويقصد بها عدم اختلاف المحاكم التي تنفصل في الجرائم أو المنازعات المدني",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "الإعلان العالمي الإسلامي لحقوق الإنسان اعتُمد في ......... في العام 1990 من قبل الدول الأعضاء في منظمة التعاون الإسلامي.",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "......... ضمانة قانونية أساسية لحقوق الإنسان تمنع طغيان سلطة على صلاحيات سلطة أخرى.",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "صدقت مصر على اتفاقية مكافحة الفساد سنة .........",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "الفساد المالي والإداري هو .........",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "كل ما يأتي يؤدي إلى الفساد ما عدا .........",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "كل ما يأتي من آليات مكافحة الفساد ما عدا .........",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "من أنواع الظواهر السكانية .........",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "......... تبحث في وصف السكان من حيث العدد والتوزيع والخصائص المميزة لهم.",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "......... تتناول العلاقات الكمية بين الظواهر الديموغرافية فيما بينها دون النظر في علاقاتها بالظواهر الأخرى.",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "......... يشمل هذا الجزء من الديموغرافية النظرية الذي تستخدم فيه الطرق الرياضية.",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "ارتفاع معدلات الأمية خاصة بين النساء وعمالة الأطفال يعتبرا من .........",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "تركز الرؤية الخاصة بإستراتيجية ......... على ضمان تحسين جودة الحياة للأطفال والأمهات ورفاهيتهم وتقديم الدعم والحماية الم",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "تتمثل الرؤية وراء إستراتيجية ......... في تحقيق مجتمع واعٍ يتسم بالصحة البدنية والنفسية ويؤمن بمفهوم الأسرة القوية والمس",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "......... هي الإجراءات الصريحة أو العلنية التي تتخذها حكومة ما للتأثير في حجم السكان ونموهم وتركيبهم.",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "يقصد بـ ......... السكانية عدد المواليد الأحياء في أي مجتمع سكاني.",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "علم السكان يهتم بدراسة السكان والتغيرات التي تطرأ على المجتمع وعليهم نتيجة التفاعل بين .........",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "علم السكان يعنى بدراسة السكان في كل الحالات .........",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "اتجهت ......... إلى تطبيق سياسة الطفل الواحد بطريقة إجبارية عام 1979.",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "يشير ......... إلى العلاقة ما بين السكان ومساحة الأرض التي يقطنها هؤلاء السكان.",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "مشكلة الزيادة السكانية تعبر عن عدم التوازن بين .........",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "تتبلور مشكلة الزيادة السكانية في مصر في ......... أبعاد أساسية.",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "أحد حلول الزيادة السكانية إدراج ......... في المدارس والجامعات المصرية.",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "محور ......... للقضية السكانية يستهدف الوصول الذكي للسيدات المستهدفات لتقديم الخدمة وتسهيلها ومتابعتها وتقييمها.",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "استراتيجية الزواج المبكر 2015–2020 تهدف لخفض نسبة حالات الزواج المبكر إلى ......... على مدى خمس سنوات.",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "العماد ......... لرؤية مصر 2030 يهدف إلى تأمين بيئة معيشية أفضل.",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "من مظاهر الفساد المالي .........",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "من واجبات رئيس الدولة في الإسلام .........",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "من مواصفات السجون في الإسلام .........",
+  "subject": "قضايا مجتمعية",
+  "link": "quiz.html?subject=societal-issues"
+ },
+ {
+  "type": "quiz",
+  "text": "من شروط تملك الأجانب للعقارات المبنية والأراضي الفضاء .........",
   "subject": "قضايا مجتمعية",
   "link": "quiz.html?subject=societal-issues"
  },
@@ -14083,85 +16021,145 @@
  },
  {
   "type": "quiz",
-  "text": "ما تعريف ««...بركة الوحي إنما هي جعل القوة الإنسانية عملاً شرعياً لا غير» — القائل»؟",
+  "text": "«...بركة الوحي إنما هي جعل القوة الإنسانية عملاً شرعياً لا غير» — القائل؟",
   "subject": "ثقافة إسلامية وعامة",
   "link": "quiz.html?subject=islamic-culture"
  },
  {
   "type": "quiz",
-  "text": "ما تعريف «كتاب «أصول النظام الاجتماعي في الإسلام» لـ»؟",
+  "text": "كتاب «أصول النظام الاجتماعي في الإسلام» لـ؟",
   "subject": "ثقافة إسلامية وعامة",
   "link": "quiz.html?subject=islamic-culture"
  },
  {
   "type": "quiz",
-  "text": "ما تعريف «المسؤولية في الإسلام تبدأ فردية وتنتهي...»؟",
+  "text": "وردت كلمة «الناس» في القرآن ... مرة؟",
   "subject": "ثقافة إسلامية وعامة",
   "link": "quiz.html?subject=islamic-culture"
  },
  {
   "type": "quiz",
-  "text": "ما تعريف «التحضر الإسلامي تحضر أخلاقي ينطلق من مرجعية»؟",
+  "text": "... من مصادر التشريع التبعية؟",
   "subject": "ثقافة إسلامية وعامة",
   "link": "quiz.html?subject=islamic-culture"
  },
  {
   "type": "quiz",
-  "text": "ما تعريف ««والمقصود من اجتماع الناس وتعاشرهم التعاون على البر والتقوى» — القائل»؟",
+  "text": "المسؤولية في الإسلام تبدأ فردية وتنتهي...؟",
   "subject": "ثقافة إسلامية وعامة",
   "link": "quiz.html?subject=islamic-culture"
  },
  {
   "type": "quiz",
-  "text": "ما تعريف «تعدد الصواب يكون في الأحكام»؟",
+  "text": "التحضر الإسلامي تحضر أخلاقي ينطلق من مرجعية؟",
   "subject": "ثقافة إسلامية وعامة",
   "link": "quiz.html?subject=islamic-culture"
  },
  {
   "type": "quiz",
-  "text": "ما تعريف ««لا إكراه في الدين» قال السعدي»؟",
+  "text": "«والمقصود من اجتماع الناس وتعاشرهم التعاون على البر والتقوى» — القائل؟",
   "subject": "ثقافة إسلامية وعامة",
   "link": "quiz.html?subject=islamic-culture"
  },
  {
   "type": "quiz",
-  "text": "ما تعريف ««من ترك الفرض فقد ظلم نفسه، ومن خرب الأرض فقد ظلم غيره» — القائل»؟",
+  "text": "تعدد الصواب يكون في الأحكام؟",
   "subject": "ثقافة إسلامية وعامة",
   "link": "quiz.html?subject=islamic-culture"
  },
  {
   "type": "quiz",
-  "text": "تعريف ««...بركة الوحي إنما هي جعل القوة الإنسانية عملاً شرعياً لا غير» — القائل» هو: رضوان السيد / المنفلوطي / الرافعي —",
+  "text": "«لا إكراه في الدين» قال السعدي؟",
   "subject": "ثقافة إسلامية وعامة",
   "link": "quiz.html?subject=islamic-culture"
  },
  {
   "type": "quiz",
-  "text": "تعريف ««...بركة الوحي إنما هي جعل القوة الإنسانية عملاً شرعياً لا غير» — القائل» هو: ابن عاشور / عمر عبيد حسنة / طه جابر",
+  "text": "«من ترك الفرض فقد ظلم نفسه، ومن خرب الأرض فقد ظلم غيره» — القائل؟",
   "subject": "ثقافة إسلامية وعامة",
   "link": "quiz.html?subject=islamic-culture"
  },
  {
   "type": "quiz",
-  "text": "تعريف «كتاب «أصول النظام الاجتماعي في الإسلام» لـ» هو: ابن عاشور / عمر عبيد حسنة / طه جابر العلواني — صح أم خطأ؟",
+  "text": "كرامة الإنسان معتبرة في الإسلام اعتباراً...؟",
   "subject": "ثقافة إسلامية وعامة",
   "link": "quiz.html?subject=islamic-culture"
  },
  {
   "type": "quiz",
-  "text": "تعريف «كتاب «أصول النظام الاجتماعي في الإسلام» لـ» هو: 70 / 240 / 63 — صح أم خطأ؟",
+  "text": "العقلانية الإسلامية تنطلق من...؟",
   "subject": "ثقافة إسلامية وعامة",
   "link": "quiz.html?subject=islamic-culture"
  },
  {
   "type": "quiz",
-  "text": "تعريف «المسؤولية في الإسلام تبدأ فردية وتنتهي...» هو: بالفردية / بالجماعية / بالإنسانية — صح أم خطأ؟",
+  "text": "من التكريم منح الإنسان؟",
   "subject": "ثقافة إسلامية وعامة",
   "link": "quiz.html?subject=islamic-culture"
  },
  {
   "type": "quiz",
-  "text": "تعريف «المسؤولية في الإسلام تبدأ فردية وتنتهي...» هو: إسلامية / فلسفية / لا شيء مما سبق — صح أم خطأ؟",
+  "text": "الإنسان حر في؟",
+  "subject": "ثقافة إسلامية وعامة",
+  "link": "quiz.html?subject=islamic-culture"
+ },
+ {
+  "type": "quiz",
+  "text": "الكرامة الإنسانية تضمن للناس جميعاً حقهم في؟",
+  "subject": "ثقافة إسلامية وعامة",
+  "link": "quiz.html?subject=islamic-culture"
+ },
+ {
+  "type": "quiz",
+  "text": "الحرية في الأديان؟",
+  "subject": "ثقافة إسلامية وعامة",
+  "link": "quiz.html?subject=islamic-culture"
+ },
+ {
+  "type": "quiz",
+  "text": "إرسال الرسل من؟",
+  "subject": "ثقافة إسلامية وعامة",
+  "link": "quiz.html?subject=islamic-culture"
+ },
+ {
+  "type": "quiz",
+  "text": "وظيفة العقل؟",
+  "subject": "ثقافة إسلامية وعامة",
+  "link": "quiz.html?subject=islamic-culture"
+ },
+ {
+  "type": "quiz",
+  "text": "احترام حقوق الأقليات يظهر في؟",
+  "subject": "ثقافة إسلامية وعامة",
+  "link": "quiz.html?subject=islamic-culture"
+ },
+ {
+  "type": "quiz",
+  "text": "من التكريم منح الإنسان: حرية الفكر / حرية الرأي والإبداع / جميع ما سبق — صح أم خطأ؟",
+  "subject": "ثقافة إسلامية وعامة",
+  "link": "quiz.html?subject=islamic-culture"
+ },
+ {
+  "type": "quiz",
+  "text": "الإنسان حر في: عقيدته / تفكيره / كلاهما — صح أم خطأ؟",
+  "subject": "ثقافة إسلامية وعامة",
+  "link": "quiz.html?subject=islamic-culture"
+ },
+ {
+  "type": "quiz",
+  "text": "إرسال الرسل من: التكريم / العدل الإلهي / جميع ما سبق — صح أم خطأ؟",
+  "subject": "ثقافة إسلامية وعامة",
+  "link": "quiz.html?subject=islamic-culture"
+ },
+ {
+  "type": "quiz",
+  "text": "وظيفة العقل: التفكر / التدبر / كلاهما — صح أم خطأ؟",
+  "subject": "ثقافة إسلامية وعامة",
+  "link": "quiz.html?subject=islamic-culture"
+ },
+ {
+  "type": "quiz",
+  "text": "احترام حقوق الأقليات يظهر في: حق المواطنة / حق الحياة / كلاهما — صح أم خطأ؟",
   "subject": "ثقافة إسلامية وعامة",
   "link": "quiz.html?subject=islamic-culture"
  },
@@ -14425,7 +16423,163 @@
  },
  {
   "type": "quiz",
-  "text": "من أفكار درس «17) إضافات من تقريري الكتاب والصور (تفاصيل جديدة)»: المؤلف: — صح أم خطأ؟",
+  "text": "الكرامة بالنسبة للفرد...؟",
+  "subject": "ثقافة إسلامية وعامة",
+  "link": "quiz.html?subject=islamic-culture"
+ },
+ {
+  "type": "quiz",
+  "text": "من أنواع التكريم...؟",
+  "subject": "ثقافة إسلامية وعامة",
+  "link": "quiz.html?subject=islamic-culture"
+ },
+ {
+  "type": "quiz",
+  "text": "حرية في الدين...؟",
+  "subject": "ثقافة إسلامية وعامة",
+  "link": "quiz.html?subject=islamic-culture"
+ },
+ {
+  "type": "quiz",
+  "text": "مظهر من مظاهر الرقي الإنساني...؟",
+  "subject": "ثقافة إسلامية وعامة",
+  "link": "quiz.html?subject=islamic-culture"
+ },
+ {
+  "type": "quiz",
+  "text": "أساس الفعل الحضاري...؟",
+  "subject": "ثقافة إسلامية وعامة",
+  "link": "quiz.html?subject=islamic-culture"
+ },
+ {
+  "type": "quiz",
+  "text": "التعارف يستلزم...؟",
+  "subject": "ثقافة إسلامية وعامة",
+  "link": "quiz.html?subject=islamic-culture"
+ },
+ {
+  "type": "quiz",
+  "text": "إرسال الرسل...؟",
+  "subject": "ثقافة إسلامية وعامة",
+  "link": "quiz.html?subject=islamic-culture"
+ },
+ {
+  "type": "quiz",
+  "text": "من مناط التكليف وتحمّل المسؤولية...؟",
+  "subject": "ثقافة إسلامية وعامة",
+  "link": "quiz.html?subject=islamic-culture"
+ },
+ {
+  "type": "quiz",
+  "text": "من الأسس المتعلقة بحقوق الإنسان...؟",
+  "subject": "ثقافة إسلامية وعامة",
+  "link": "quiz.html?subject=islamic-culture"
+ },
+ {
+  "type": "quiz",
+  "text": "من الأسس التي تتعلق بالآخر؟",
+  "subject": "ثقافة إسلامية وعامة",
+  "link": "quiz.html?subject=islamic-culture"
+ },
+ {
+  "type": "quiz",
+  "text": "الكرامة تضمن للإنسان...؟",
+  "subject": "ثقافة إسلامية وعامة",
+  "link": "quiz.html?subject=islamic-culture"
+ },
+ {
+  "type": "quiz",
+  "text": "وظيفة العقل...؟",
+  "subject": "ثقافة إسلامية وعامة",
+  "link": "quiz.html?subject=islamic-culture"
+ },
+ {
+  "type": "quiz",
+  "text": "احترام حقوق الأقليات عن طريق حق...؟",
+  "subject": "ثقافة إسلامية وعامة",
+  "link": "quiz.html?subject=islamic-culture"
+ },
+ {
+  "type": "quiz",
+  "text": "العقل العربي... عن العقل الغربي؟",
+  "subject": "ثقافة إسلامية وعامة",
+  "link": "quiz.html?subject=islamic-culture"
+ },
+ {
+  "type": "quiz",
+  "text": "أجمل شيء تم منحه للإنسان...؟",
+  "subject": "ثقافة إسلامية وعامة",
+  "link": "quiz.html?subject=islamic-culture"
+ },
+ {
+  "type": "quiz",
+  "text": "من أسس التحضر الإنساني المتعلقة بحقوق الإنسان...؟",
+  "subject": "ثقافة إسلامية وعامة",
+  "link": "quiz.html?subject=islamic-culture"
+ },
+ {
+  "type": "quiz",
+  "text": "قبول التعددية يؤدي لرعاية التنوع والاختلاف — صح أم خطأ؟",
+  "subject": "ثقافة إسلامية وعامة",
+  "link": "quiz.html?subject=islamic-culture"
+ },
+ {
+  "type": "quiz",
+  "text": "لا كرامة مع الإكراه — صح أم خطأ؟",
+  "subject": "ثقافة إسلامية وعامة",
+  "link": "quiz.html?subject=islamic-culture"
+ },
+ {
+  "type": "quiz",
+  "text": "الاختلاف في الأديان لا يحول دون البر والصلة — صح أم خطأ؟",
+  "subject": "ثقافة إسلامية وعامة",
+  "link": "quiz.html?subject=islamic-culture"
+ },
+ {
+  "type": "quiz",
+  "text": "العقل هو المسؤول عن الفهم والتلقي — صح أم خطأ؟",
+  "subject": "ثقافة إسلامية وعامة",
+  "link": "quiz.html?subject=islamic-culture"
+ },
+ {
+  "type": "quiz",
+  "text": "قديماً لم تعرف البشرية الحق الإنساني للمرأة — صح أم خطأ؟",
+  "subject": "ثقافة إسلامية وعامة",
+  "link": "quiz.html?subject=islamic-culture"
+ },
+ {
+  "type": "quiz",
+  "text": "الاستخلاف والتعمير يؤديان إلى تكوين الحضارات — صح أم خطأ؟",
+  "subject": "ثقافة إسلامية وعامة",
+  "link": "quiz.html?subject=islamic-culture"
+ },
+ {
+  "type": "quiz",
+  "text": "الإحسان إلى الناس من أسباب السعادة — صح أم خطأ؟",
+  "subject": "ثقافة إسلامية وعامة",
+  "link": "quiz.html?subject=islamic-culture"
+ },
+ {
+  "type": "quiz",
+  "text": "احترام حقوق الأقليات عن طريق حقوق المواطنة، اختيار الدين، الحياة — صح أم خطأ؟",
+  "subject": "ثقافة إسلامية وعامة",
+  "link": "quiz.html?subject=islamic-culture"
+ },
+ {
+  "type": "quiz",
+  "text": "41. «ينبغي أن تبحث في حضارة من الحضارات عن أصلها الديني» القائل؟ (لوبون / توينبي / مالك بن نبي / عبد الحليم عويس) — الطا",
+  "subject": "ثقافة إسلامية وعامة",
+  "link": "quiz.html?subject=islamic-culture"
+ },
+ {
+  "type": "quiz",
+  "text": "51. جميع هذه الأسس من مرتكزات التحضر ما عدا (الاستخلاف / الدافع الحضاري / السلام / رعاية الوجدان) — الطالب: رعاية الوجدا",
+  "subject": "ثقافة إسلامية وعامة",
+  "link": "quiz.html?subject=islamic-culture"
+ },
+ {
+  "type": "quiz",
+  "text": "52. الانفتاح والدعوة إلى السلام من أسس التحضر المتعلقة بحقوق الإنسان — الطالب: صح — صح أم خطأ؟",
   "subject": "ثقافة إسلامية وعامة",
   "link": "quiz.html?subject=islamic-culture"
  },
@@ -14533,144 +16687,6 @@
  },
  {
   "type": "card",
-  "text": "«...بركة الوحي إنما هي جعل القوة الإنسانية عملاً شرعياً لا غير» — القائل",
-  "subject": "ثقافة إسلامية وعامة",
-  "link": "flashcards.html?scope=islamic-culture"
- },
- {
-  "type": "card",
-  "text": "كتاب «أصول النظام الاجتماعي في الإسلام» لـ",
-  "subject": "ثقافة إسلامية وعامة",
-  "link": "flashcards.html?scope=islamic-culture"
- },
- {
-  "type": "card",
-  "text": "وردت كلمة «الناس» في القرآن ... مرة",
-  "subject": "ثقافة إسلامية وعامة",
-  "link": "flashcards.html?scope=islamic-culture"
- },
- {
-  "type": "card",
-  "text": "... من مصادر التشريع التبعية",
-  "subject": "ثقافة إسلامية وعامة",
-  "link": "flashcards.html?scope=islamic-culture"
- },
- {
-  "type": "card",
-  "text": "المسؤولية في الإسلام تبدأ فردية وتنتهي...",
-  "subject": "ثقافة إسلامية وعامة",
-  "link": "flashcards.html?scope=islamic-culture"
- },
- {
-  "type": "card",
-  "text": "التحضر الإسلامي تحضر أخلاقي ينطلق من مرجعية",
-  "subject": "ثقافة إسلامية وعامة",
-  "link": "flashcards.html?scope=islamic-culture"
- },
- {
-  "type": "card",
-  "text": "«والمقصود من اجتماع الناس وتعاشرهم التعاون على البر والتقوى» — القائل",
-  "subject": "ثقافة إسلامية وعامة",
-  "link": "flashcards.html?scope=islamic-culture"
- },
- {
-  "type": "card",
-  "text": "تعدد الصواب يكون في الأحكام",
-  "subject": "ثقافة إسلامية وعامة",
-  "link": "flashcards.html?scope=islamic-culture"
- },
- {
-  "type": "card",
-  "text": "«لا إكراه في الدين» قال السعدي",
-  "subject": "ثقافة إسلامية وعامة",
-  "link": "flashcards.html?scope=islamic-culture"
- },
- {
-  "type": "card",
-  "text": "«من ترك الفرض فقد ظلم نفسه، ومن خرب الأرض فقد ظلم غيره» — القائل",
-  "subject": "ثقافة إسلامية وعامة",
-  "link": "flashcards.html?scope=islamic-culture"
- },
- {
-  "type": "card",
-  "text": "كرامة الإنسان معتبرة في الإسلام اعتباراً...",
-  "subject": "ثقافة إسلامية وعامة",
-  "link": "flashcards.html?scope=islamic-culture"
- },
- {
-  "type": "card",
-  "text": "العقلانية الإسلامية تنطلق من...",
-  "subject": "ثقافة إسلامية وعامة",
-  "link": "flashcards.html?scope=islamic-culture"
- },
- {
-  "type": "card",
-  "text": "لا تقوم الحضارة إلا بـ...",
-  "subject": "ثقافة إسلامية وعامة",
-  "link": "flashcards.html?scope=islamic-culture"
- },
- {
-  "type": "card",
-  "text": "من الأسس المتعلقة بمرتكزات التحضر وخصوصيته",
-  "subject": "ثقافة إسلامية وعامة",
-  "link": "flashcards.html?scope=islamic-culture"
- },
- {
-  "type": "card",
-  "text": "من الأسس المرتبطة بعلاقة الإسلام بالآخر",
-  "subject": "ثقافة إسلامية وعامة",
-  "link": "flashcards.html?scope=islamic-culture"
- },
- {
-  "type": "card",
-  "text": "من الأسس المتعلقة بحقوق الإنسان",
-  "subject": "ثقافة إسلامية وعامة",
-  "link": "flashcards.html?scope=islamic-culture"
- },
- {
-  "type": "card",
-  "text": "«الحضارة المطلوب في مجتمعاتنا المعاصرة هي: قوانين وإجراءات إدارية...» — القائل",
-  "subject": "ثقافة إسلامية وعامة",
-  "link": "flashcards.html?scope=islamic-culture"
- },
- {
-  "type": "card",
-  "text": "واقعية النص تعني",
-  "subject": "ثقافة إسلامية وعامة",
-  "link": "flashcards.html?scope=islamic-culture"
- },
- {
-  "type": "card",
-  "text": "«كان للحضارة الإسلامية تأثير عظيم في العالم، وإن هذا التأثير خاص بالعرب…",
-  "subject": "ثقافة إسلامية وعامة",
-  "link": "flashcards.html?scope=islamic-culture"
- },
- {
-  "type": "card",
-  "text": "لا يستقل بتفسير القرآن إلا...",
-  "subject": "ثقافة إسلامية وعامة",
-  "link": "flashcards.html?scope=islamic-culture"
- },
- {
-  "type": "card",
-  "text": "من الأسس المتعلقة بطبيعة النص الديني",
-  "subject": "ثقافة إسلامية وعامة",
-  "link": "flashcards.html?scope=islamic-culture"
- },
- {
-  "type": "card",
-  "text": "القرآن الكريم كتاب",
-  "subject": "ثقافة إسلامية وعامة",
-  "link": "flashcards.html?scope=islamic-culture"
- },
- {
-  "type": "card",
-  "text": "الوسطية في الإسلام محققة لمعنى الإنسانية بالتوازن بين مطالب... ومطالب...",
-  "subject": "ثقافة إسلامية وعامة",
-  "link": "flashcards.html?scope=islamic-culture"
- },
- {
-  "type": "card",
   "text": "623م",
   "subject": "ثقافة إسلامية وعامة",
   "link": "flashcards.html?scope=islamic-culture"
@@ -14726,6 +16742,144 @@
  {
   "type": "card",
   "text": "التحضر",
+  "subject": "ثقافة إسلامية وعامة",
+  "link": "flashcards.html?scope=islamic-culture"
+ },
+ {
+  "type": "card",
+  "text": "فقه التحضر",
+  "subject": "ثقافة إسلامية وعامة",
+  "link": "flashcards.html?scope=islamic-culture"
+ },
+ {
+  "type": "card",
+  "text": "الاستخلاف",
+  "subject": "ثقافة إسلامية وعامة",
+  "link": "flashcards.html?scope=islamic-culture"
+ },
+ {
+  "type": "card",
+  "text": "المشترك الإنساني",
+  "subject": "ثقافة إسلامية وعامة",
+  "link": "flashcards.html?scope=islamic-culture"
+ },
+ {
+  "type": "card",
+  "text": "الكرامة الإنسانية",
+  "subject": "ثقافة إسلامية وعامة",
+  "link": "flashcards.html?scope=islamic-culture"
+ },
+ {
+  "type": "card",
+  "text": "مناط التكليف",
+  "subject": "ثقافة إسلامية وعامة",
+  "link": "flashcards.html?scope=islamic-culture"
+ },
+ {
+  "type": "card",
+  "text": "الوسطية",
+  "subject": "ثقافة إسلامية وعامة",
+  "link": "flashcards.html?scope=islamic-culture"
+ },
+ {
+  "type": "card",
+  "text": "الشهود الحضاري",
+  "subject": "ثقافة إسلامية وعامة",
+  "link": "flashcards.html?scope=islamic-culture"
+ },
+ {
+  "type": "card",
+  "text": "النص المحكم",
+  "subject": "ثقافة إسلامية وعامة",
+  "link": "flashcards.html?scope=islamic-culture"
+ },
+ {
+  "type": "card",
+  "text": "النص المتشابه / المحتمل",
+  "subject": "ثقافة إسلامية وعامة",
+  "link": "flashcards.html?scope=islamic-culture"
+ },
+ {
+  "type": "card",
+  "text": "النص القطعي",
+  "subject": "ثقافة إسلامية وعامة",
+  "link": "flashcards.html?scope=islamic-culture"
+ },
+ {
+  "type": "card",
+  "text": "المواطنة",
+  "subject": "ثقافة إسلامية وعامة",
+  "link": "flashcards.html?scope=islamic-culture"
+ },
+ {
+  "type": "card",
+  "text": "الاستشراق",
+  "subject": "ثقافة إسلامية وعامة",
+  "link": "flashcards.html?scope=islamic-culture"
+ },
+ {
+  "type": "card",
+  "text": "الإخاء الإنساني",
+  "subject": "ثقافة إسلامية وعامة",
+  "link": "flashcards.html?scope=islamic-culture"
+ },
+ {
+  "type": "card",
+  "text": "الجامعة الإنسانية",
+  "subject": "ثقافة إسلامية وعامة",
+  "link": "flashcards.html?scope=islamic-culture"
+ },
+ {
+  "type": "card",
+  "text": "النفع العام",
+  "subject": "ثقافة إسلامية وعامة",
+  "link": "flashcards.html?scope=islamic-culture"
+ },
+ {
+  "type": "card",
+  "text": "الدافع الحضاري",
+  "subject": "ثقافة إسلامية وعامة",
+  "link": "flashcards.html?scope=islamic-culture"
+ },
+ {
+  "type": "card",
+  "text": "تحيز المكننة",
+  "subject": "ثقافة إسلامية وعامة",
+  "link": "flashcards.html?scope=islamic-culture"
+ },
+ {
+  "type": "card",
+  "text": "المقص الجيني / كريسبر",
+  "subject": "ثقافة إسلامية وعامة",
+  "link": "flashcards.html?scope=islamic-culture"
+ },
+ {
+  "type": "card",
+  "text": "تحرير السلالة الجرثومية",
+  "subject": "ثقافة إسلامية وعامة",
+  "link": "flashcards.html?scope=islamic-culture"
+ },
+ {
+  "type": "card",
+  "text": "الإنسان الحديدي",
+  "subject": "ثقافة إسلامية وعامة",
+  "link": "flashcards.html?scope=islamic-culture"
+ },
+ {
+  "type": "card",
+  "text": "مختبرات الخلود",
+  "subject": "ثقافة إسلامية وعامة",
+  "link": "flashcards.html?scope=islamic-culture"
+ },
+ {
+  "type": "card",
+  "text": "الميتافيرس",
+  "subject": "ثقافة إسلامية وعامة",
+  "link": "flashcards.html?scope=islamic-culture"
+ },
+ {
+  "type": "card",
+  "text": "الشفافية (في الذكاء الاصطناعي)",
   "subject": "ثقافة إسلامية وعامة",
   "link": "flashcards.html?scope=islamic-culture"
  },
@@ -14881,6 +17035,30 @@
  },
  {
   "type": "quiz",
+  "text": "\"التكوين المنحني هو أكثر أنواع التكوين التي ترمز إلى الرسوخ والدوام والاستقرار البصري\" = — صح أم خطأ؟",
+  "subject": "الرسم باليد",
+  "link": "quiz.html?subject=drawing"
+ },
+ {
+  "type": "quiz",
+  "text": "\"التكوين الهرمي هو ترتيب العناصر التشكيلية في شكل انتشاري من نقطة مركزية واحدة\" = — صح أم خطأ؟",
+  "subject": "الرسم باليد",
+  "link": "quiz.html?subject=drawing"
+ },
+ {
+  "type": "quiz",
+  "text": "\"التكوين العشوائي هو الغير منتظم\" = — صح أم خطأ؟",
+  "subject": "الرسم باليد",
+  "link": "quiz.html?subject=drawing"
+ },
+ {
+  "type": "quiz",
+  "text": "ليه مهم؟",
+  "subject": "الرسم باليد",
+  "link": "quiz.html?subject=drawing"
+ },
+ {
+  "type": "quiz",
   "text": "ما تعريف «التدرج (Graduated shading)»؟",
   "subject": "الرسم باليد",
   "link": "quiz.html?subject=drawing"
@@ -14996,6 +17174,24 @@
  {
   "type": "quiz",
   "text": "اللون: تأثير فسيولوجي ناتج عن شبكية العين. خواص اللون الثلاثة: (أ) خاصية اللون (Hue): أصل اللون — الصفة اللي بنميز ونفرق",
+  "subject": "الرسم باليد",
+  "link": "quiz.html?subject=drawing"
+ },
+ {
+  "type": "quiz",
+  "text": "\"مصدر الضوء هو الاتجاه الذي يأتي منه الضوء والذي يحدد مناطق الضوء والظل على العناصر\" = — صح أم خطأ؟",
+  "subject": "الرسم باليد",
+  "link": "quiz.html?subject=drawing"
+ },
+ {
+  "type": "quiz",
+  "text": "علاقة الضوء والظل من أساسيات الرسم عن الطبيعة = — صح أم خطأ؟",
+  "subject": "الرسم باليد",
+  "link": "quiz.html?subject=drawing"
+ },
+ {
+  "type": "quiz",
+  "text": "الضوء المنعكس هو الذي يرتد من الأسطح القريبة أو المحيطة بها = — صح أم خطأ؟",
   "subject": "الرسم باليد",
   "link": "quiz.html?subject=drawing"
  },
@@ -15296,6 +17492,294 @@
  {
   "type": "quiz",
   "text": "من العناصر التصميمية، وتدل على المكان وحده، لا أبعاد لها من الناحية الهندسية، أي ليس لها طول وعرض أو عمق ...؟ — الإجابة:",
+  "subject": "الرسم باليد",
+  "link": "quiz.html?subject=drawing"
+ },
+ {
+  "type": "quiz",
+  "text": "التكوين المنحني هو أكثر أنواع التكوين التي ترمز إلى الرسوخ والدوام والاستقرار البصري — صح أم خطأ؟",
+  "subject": "الرسم باليد",
+  "link": "quiz.html?subject=drawing"
+ },
+ {
+  "type": "quiz",
+  "text": "يعد الرسم وسيلة تعبيرية مهمة يمكن استعمالها كوسيلة للتعبير عن الخواطر والأفكار — صح أم خطأ؟",
+  "subject": "الرسم باليد",
+  "link": "quiz.html?subject=drawing"
+ },
+ {
+  "type": "quiz",
+  "text": "تحت مستوى النظر هو أحد مستويات المجسمات الهندسية — صح أم خطأ؟",
+  "subject": "الرسم باليد",
+  "link": "quiz.html?subject=drawing"
+ },
+ {
+  "type": "quiz",
+  "text": "الرسم التنقيطي يقوم على أسلوب التلوين والتظليل باستخدام نقاط صغيرة من الألوان — صح أم خطأ؟",
+  "subject": "الرسم باليد",
+  "link": "quiz.html?subject=drawing"
+ },
+ {
+  "type": "quiz",
+  "text": "الرسوم التحضيرية هي عبارة عن رسوم تختص بتمثيل الأجسام ثلاثية الأبعاد بطريقة تترك انطباعاً واقعياً في النفس — صح أم خطأ؟",
+  "subject": "الرسم باليد",
+  "link": "quiz.html?subject=drawing"
+ },
+ {
+  "type": "quiz",
+  "text": "يعتمد ظهور الرسم من الفنون الحديثة وليس له أصول في القدم — صح أم خطأ؟",
+  "subject": "الرسم باليد",
+  "link": "quiz.html?subject=drawing"
+ },
+ {
+  "type": "quiz",
+  "text": "الرسم يقوم على التعبير عن الأحاسيس بواسطة الأشكال والخطوط والألوان — صح أم خطأ؟",
+  "subject": "الرسم باليد",
+  "link": "quiz.html?subject=drawing"
+ },
+ {
+  "type": "quiz",
+  "text": "يعتمد الفنان في تحديد الظل والضوء بناءً على مستوى النظر — صح أم خطأ؟",
+  "subject": "الرسم باليد",
+  "link": "quiz.html?subject=drawing"
+ },
+ {
+  "type": "quiz",
+  "text": "منطقة الظل في المجسمات والعناصر هي المقابلة لمصدر الضوء — صح أم خطأ؟",
+  "subject": "الرسم باليد",
+  "link": "quiz.html?subject=drawing"
+ },
+ {
+  "type": "quiz",
+  "text": "مصدر الضوء هو الاتجاه الذي يأتي منه الضوء والذي يحدد مناطق الضوء والظل على العناصر — صح أم خطأ؟",
+  "subject": "الرسم باليد",
+  "link": "quiz.html?subject=drawing"
+ },
+ {
+  "type": "quiz",
+  "text": "التكوين الهرمي هو ترتيب العناصر التشكيلية في شكل انتشاري من نقطة مركزية واحدة — صح أم خطأ؟",
+  "subject": "الرسم باليد",
+  "link": "quiz.html?subject=drawing"
+ },
+ {
+  "type": "quiz",
+  "text": "الضوء هو الذي يحدد نوع وشكل الملامس على المجسم — صح أم خطأ؟",
+  "subject": "الرسم باليد",
+  "link": "quiz.html?subject=drawing"
+ },
+ {
+  "type": "quiz",
+  "text": "الرسم بمعناه المطلق هو إحداث أثر بأي أداة كانت عن طريق السحب على أي سطح كان — صح أم خطأ؟",
+  "subject": "الرسم باليد",
+  "link": "quiz.html?subject=drawing"
+ },
+ {
+  "type": "quiz",
+  "text": "الرسم هو عند تحريك القلم عشوائياً على الورق يحدث أثر يسمى رسماً — صح أم خطأ؟",
+  "subject": "الرسم باليد",
+  "link": "quiz.html?subject=drawing"
+ },
+ {
+  "type": "quiz",
+  "text": "يمكن تقسيم الرسم إلى خمسة أنواع — صح أم خطأ؟",
+  "subject": "الرسم باليد",
+  "link": "quiz.html?subject=drawing"
+ },
+ {
+  "type": "quiz",
+  "text": "الرسوم البسيطة (السريعة) هي عمل فني منتهي مستقل قائم بذاته — صح أم خطأ؟",
+  "subject": "الرسم باليد",
+  "link": "quiz.html?subject=drawing"
+ },
+ {
+  "type": "quiz",
+  "text": "الرسوم التحضيرية: هي رسوم تمهيدية لوسيلة أخرى من وسائل التحضير كالتصوير والنحت — صح أم خطأ؟",
+  "subject": "الرسم باليد",
+  "link": "quiz.html?subject=drawing"
+ },
+ {
+  "type": "quiz",
+  "text": "من أدوات الرسم (الورق – أقلام الرصاص) — صح أم خطأ؟",
+  "subject": "الرسم باليد",
+  "link": "quiz.html?subject=drawing"
+ },
+ {
+  "type": "quiz",
+  "text": "أقلام الرصاص الصلبة H: وهي أقلام خفيفة في ألوانها، تستخدم لتظليل المناطق المعتمة — صح أم خطأ؟",
+  "subject": "الرسم باليد",
+  "link": "quiz.html?subject=drawing"
+ },
+ {
+  "type": "quiz",
+  "text": "علاقة الضوء والظل من أساسيات الرسم عن الطبيعة — صح أم خطأ؟",
+  "subject": "الرسم باليد",
+  "link": "quiz.html?subject=drawing"
+ },
+ {
+  "type": "quiz",
+  "text": "من القواعد الفنية عدم تحديد أحد العناصر كنقطة ارتكاز يتم من خلاله تحديد النسب والمقارنة — صح أم خطأ؟",
+  "subject": "الرسم باليد",
+  "link": "quiz.html?subject=drawing"
+ },
+ {
+  "type": "quiz",
+  "text": "لا تختلف طريقة الإمساك بالقلم عند الكتابة عنها عند الرسم — صح أم خطأ؟",
+  "subject": "الرسم باليد",
+  "link": "quiz.html?subject=drawing"
+ },
+ {
+  "type": "quiz",
+  "text": "تقنية التهشير Hatching هي التظليل من خلال رسم خطوط مستقيمة في اتجاه واحد لا يفرق بين بداية الخط ونهايته — صح أم خطأ؟",
+  "subject": "الرسم باليد",
+  "link": "quiz.html?subject=drawing"
+ },
+ {
+  "type": "quiz",
+  "text": "Blending تقنية تستخدم فيها أقلام التسييح ورسم خطوط مستقيمة — صح أم خطأ؟",
+  "subject": "الرسم باليد",
+  "link": "quiz.html?subject=drawing"
+ },
+ {
+  "type": "quiz",
+  "text": "المنظور هو تمثيل الأجسام المرئية على سطح منبسط (اللوحة) كما هي في الواقع، ولا كما تبدو لعين الناظر في وضع معين — صح أم خ",
+  "subject": "الرسم باليد",
+  "link": "quiz.html?subject=drawing"
+ },
+ {
+  "type": "quiz",
+  "text": "الضوء المنعكس هو الذي يرتد منه الضوء من الأسطح القريبة أو المحيطة بها — صح أم خطأ؟",
+  "subject": "الرسم باليد",
+  "link": "quiz.html?subject=drawing"
+ },
+ {
+  "type": "quiz",
+  "text": "من مبادئ التصميم وعناصره: الوحدة – الاتزان – التضاد – التماثل – التناغم – التكرار – التركيز – الحركة — صح أم خطأ؟",
+  "subject": "الرسم باليد",
+  "link": "quiz.html?subject=drawing"
+ },
+ {
+  "type": "quiz",
+  "text": "التكوين الأفقي يعتمد على العناصر مختلفة الارتفاعات — صح أم خطأ؟",
+  "subject": "الرسم باليد",
+  "link": "quiz.html?subject=drawing"
+ },
+ {
+  "type": "quiz",
+  "text": "الملمس هو تعبير يدل على المظهر الخارجي المميز لأسطح المواد، أي الصفة المميزة لخصائص أسطح المواد — صح أم خطأ؟",
+  "subject": "الرسم باليد",
+  "link": "quiz.html?subject=drawing"
+ },
+ {
+  "type": "quiz",
+  "text": "من الشروط التي يجب مراعاتها عند البدء في رسم الطبيعة الصامتة، عدم الاهتمام بالمنظور وعدم تحقيق النسبة والتناسب — صح أم خ",
+  "subject": "الرسم باليد",
+  "link": "quiz.html?subject=drawing"
+ },
+ {
+  "type": "quiz",
+  "text": "الخط المنحني هو الذي يحدث من تفاعل الخطوط المختلفة — صح أم خطأ؟",
+  "subject": "الرسم باليد",
+  "link": "quiz.html?subject=drawing"
+ },
+ {
+  "type": "quiz",
+  "text": "التكوين الأفقي يعتمد على ترتيب مجموعة من العناصر والأشكال بشكل أفقي ويدل على القوة والثبات والهدوء والاستقرار — صح أم خط",
+  "subject": "الرسم باليد",
+  "link": "quiz.html?subject=drawing"
+ },
+ {
+  "type": "quiz",
+  "text": "الفن هو كل ما يخرجه الإنسان من عالم الخيال إلى عالم الأحلام — صح أم خطأ؟",
+  "subject": "الرسم باليد",
+  "link": "quiz.html?subject=drawing"
+ },
+ {
+  "type": "quiz",
+  "text": "من مميزات المصمم أن يكون شديد الاهتمام بأدق التفاصيل — صح أم خطأ؟",
+  "subject": "الرسم باليد",
+  "link": "quiz.html?subject=drawing"
+ },
+ {
+  "type": "quiz",
+  "text": "يعتبر (HB) نوع من أنواع الأقلام المتوسطة والجيدة التي يستخدم في الرسم كثيراً — صح أم خطأ؟",
+  "subject": "الرسم باليد",
+  "link": "quiz.html?subject=drawing"
+ },
+ {
+  "type": "quiz",
+  "text": "الطبيعة الصامتة هي عبارة عن عناصر متنوعة الأشكال والأحجام والخامات مثل المكعب والأسطوانة والمخروط والكرة — صح أم خطأ؟",
+  "subject": "الرسم باليد",
+  "link": "quiz.html?subject=drawing"
+ },
+ {
+  "type": "quiz",
+  "text": "الخط المائل هو الذي يحدث من تحرك نقطة في اتجاهات متعددة — صح أم خطأ؟",
+  "subject": "الرسم باليد",
+  "link": "quiz.html?subject=drawing"
+ },
+ {
+  "type": "quiz",
+  "text": "دراسة وقواعد الأكاديمية لرسم نماذج من التشريح الآدمي هو ما يسمى بالطبيعة الصامتة — صح أم خطأ؟",
+  "subject": "الرسم باليد",
+  "link": "quiz.html?subject=drawing"
+ },
+ {
+  "type": "quiz",
+  "text": "مبادئ الرسم هي دراسة أساليب إكساب الطالب المهارات الذهنية والعملية — صح أم خطأ؟",
+  "subject": "الرسم باليد",
+  "link": "quiz.html?subject=drawing"
+ },
+ {
+  "type": "quiz",
+  "text": "الرسم ليس الطريقة الصحيحة لترجمة الأفكار وتفريغها على سطح اللوحة باستخدام القلم الرصاص — صح أم خطأ؟",
+  "subject": "الرسم باليد",
+  "link": "quiz.html?subject=drawing"
+ },
+ {
+  "type": "quiz",
+  "text": "الرسوم الخطية هي التخطيطات السريعة التي تسجل لحظة بلحظة مثل عمل اسكتشات سريعة لتكوين من الطبيعة الصامتة وكروكيات من العن",
+  "subject": "الرسم باليد",
+  "link": "quiz.html?subject=drawing"
+ },
+ {
+  "type": "quiz",
+  "text": "الرسوم المتحركة تعتمد على جمع العديد من الرسوم وتصويرها بسرعة لإعطاء انطباع الحركة — صح أم خطأ؟",
+  "subject": "الرسم باليد",
+  "link": "quiz.html?subject=drawing"
+ },
+ {
+  "type": "quiz",
+  "text": "الرسم الحر يعتمد بشكل أساسي على الرسم الواقعي دون أي حرية إبداعية — صح أم خطأ؟",
+  "subject": "الرسم باليد",
+  "link": "quiz.html?subject=drawing"
+ },
+ {
+  "type": "quiz",
+  "text": "المنظور هو تمثيل الأجسام المرئية على سطح اللوحة بنسب كما تُرى بعين الرأي (الناظر) في وضع معين — صح أم خطأ؟",
+  "subject": "الرسم باليد",
+  "link": "quiz.html?subject=drawing"
+ },
+ {
+  "type": "quiz",
+  "text": "من الشروط التي يجب مراعاتها في رسم الطبيعة الصامتة عدم التوازن للعناصر — صح أم خطأ؟",
+  "subject": "الرسم باليد",
+  "link": "quiz.html?subject=drawing"
+ },
+ {
+  "type": "quiz",
+  "text": "من الأقلام الصلبة (B) بدرجاته — صح أم خطأ؟",
+  "subject": "الرسم باليد",
+  "link": "quiz.html?subject=drawing"
+ },
+ {
+  "type": "quiz",
+  "text": "النقطة هي أبسط العناصر التي تدخل في التصميم وهي أصغر وحدة في الشكل الهندسي لا أبعاد لها هندسياً — صح أم خطأ؟",
+  "subject": "الرسم باليد",
+  "link": "quiz.html?subject=drawing"
+ },
+ {
+  "type": "quiz",
+  "text": "التصميم هو عمل غير إبداعي — صح أم خطأ؟",
   "subject": "الرسم باليد",
   "link": "quiz.html?subject=drawing"
  },
