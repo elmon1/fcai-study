@@ -253,22 +253,120 @@
   });
   refreshProgress();
 
-  // ---- home cards progress ----
+  // ---- home cards progress (dashboard) ----
+  // ملحوظة: العدد الكلي من window.SITE_TOTALS (كل دروس المادة) — مش من
+  // مفاتيح التقدم نفسها (اللي فيها بس الدروس المعلمة)، وإلا النسبة كانت
+  // تطلع 100% دايماً. وبيتحدث مع كل تعليم درس ✅.
   function refreshCards() {
     var d = loadDone();
+    var totals = window.SITE_TOTALS || {};
+    function countsFor(slug) {
+      var total = totals[slug] || 0, n = 0;
+      Object.keys(d).forEach(function (k) { if (k.indexOf(slug + ':') === 0 && d[k]) n++; });
+      return { total: total, n: n, pct: total ? Math.round(n / total * 100) : 0 };
+    }
     document.querySelectorAll('.card-progress[data-subject]').forEach(function (el) {
-      var slug = el.getAttribute('data-subject');
-      var total = 0, n = 0;
-      Object.keys(d).forEach(function (k) {
-        if (k.indexOf(slug + ':') === 0) { total++; if (d[k]) n++; }
-      });
-      el.style.setProperty('--p', (total ? Math.round(n / total * 100) : 0) + '%');
-      el.setAttribute('title', total ? ('تقدّمك: ' + n + ' / ' + total) : 'ابدأ المذاكرة من هنا');
+      var c = countsFor(el.getAttribute('data-subject'));
+      el.style.setProperty('--p', c.pct + '%');
+      el.setAttribute('title', c.total ? ('تقدّمك: ' + c.n + ' / ' + c.total) : 'ابدأ المذاكرة من هنا');
     });
+    document.querySelectorAll('[data-subject-label]').forEach(function (el) {
+      var c = countsFor(el.getAttribute('data-subject-label'));
+      el.textContent = c.total ? (c.pct + '% • خلصت ' + c.n + ' من ' + c.total + ' درس') : 'لسه مبدأتش';
+    });
+    refreshDashboard();
   }
   refreshCards();
 
-  // ---- search (home, v2 index: lessons + quiz + flashcards) ----
+  // ---- DASHBOARD: النسبة الكلية + ذاكر إيه دلوقتي + نقاط ضعفك ----
+  // قراءة بس من التقدم المحفوظ أصلاً (checkboxes + نتائج اختبارات) — مفيش
+  // أي تقدم بيتغير هنا. بتتحدث مع كل تعليم درس ✅ ومع تغيير التخزين.
+  var DASH_RING_C = 327; // محيط الدائرة (r=52)
+  function refreshDashboard() {
+    var pctEl = document.getElementById('dashPct');
+    if (!pctEl) return; // مش صفحة الداشبورد
+    var d = loadDone();
+    var totals = window.SITE_TOTALS || {};
+    var names = window.SITE_NAMES || {};
+    var totalAll = 0, doneAll = 0;
+    var perSubject = [];
+    Object.keys(totals).forEach(function (slug) {
+      var total = totals[slug], n = 0;
+      Object.keys(d).forEach(function (k) { if (k.indexOf(slug + ':') === 0 && d[k]) n++; });
+      totalAll += total; doneAll += n;
+      perSubject.push({ slug: slug, name: names[slug] || slug, n: n, total: total, pct: total ? Math.round(n / total * 100) : 0 });
+    });
+    var pct = totalAll ? Math.round(doneAll / totalAll * 100) : 0;
+    pctEl.textContent = pct + '%';
+    var ring = document.getElementById('dashRingFg');
+    if (ring) ring.style.strokeDashoffset = String(DASH_RING_C * (1 - pct / 100));
+    var dd = document.getElementById('dashDone'); if (dd) dd.textContent = doneAll;
+    var dl = document.getElementById('dashLeft'); if (dl) dl.textContent = totalAll - doneAll;
+    var st = document.getElementById('dashStreak'); if (st) st.textContent = streak + ' يوم';
+    // ذاكر إيه دلوقتي: الدروس المتبقية بالترتيب — الأضعف أولاً (من PLAN_META)
+    var nl = document.getElementById('nextList');
+    if (nl) {
+      var getLessons = window.getPlanLessons;
+      if (!getLessons) { nl.innerHTML = '<li class="muted">بيتحمل…</li>'; }
+      else {
+        var next = getLessons().filter(function (l) { return !d[l.subject + ':' + l.id]; }).slice(0, 5);
+        if (!next.length) nl.innerHTML = '<li>🎉 خلصت كل الدروس — راجع وحل امتحانات قديمة، وبالتوفيق في الفاينل!</li>';
+        else nl.innerHTML = next.map(function (l) {
+          var marks = (l.exam ? ' ⭐' : '') + (l.hasDeletions ? ' 🗑️' : '');
+          return '<li><a href="subjects/' + l.subject + '.html#' + l.id + '">' + bidi(esc(l.title)) + marks + '</a><span class="mins">' + esc(l.subjectName) + ' • ~' + l.minutes + ' دقيقة</span></li>';
+        }).join('');
+      }
+    }
+    // نقاط ضعفك: أقل المواد إنجازاً + أفضل نتيجة اختبار لكل مادة.
+    // عند تساوي النسبة، الأضعف في الخطة أولاً (إلكترونيات ثم فيزياء 1).
+    var wl = document.getElementById('weakList');
+    if (wl) {
+      var best = loadJSON('fcai2-quiz-best', {});
+      var wmap = {};
+      if (window.PLAN_META) window.PLAN_META.subjects.forEach(function (s) { wmap[s.slug] = s.weight; });
+      perSubject.sort(function (a, b) { return (a.pct - b.pct) || ((wmap[b.slug] || 0) - (wmap[a.slug] || 0)); });
+      var weak = perSubject.filter(function (r) { return r.total > 0; }).slice(0, 4);
+      if (weak.every(function (r) { return r.pct === 100; })) {
+        wl.innerHTML = '<p>🎉 مفيش نقاط ضعف واضحة — كل المواد 100%! راجع وحل امتحانات قديمة.</p>';
+      } else {
+        wl.innerHTML = weak.map(function (r) {
+          var b = best[r.slug];
+          var note = (b === undefined) ? 'لسه مختبرتش نفسك فيها' : ('أفضل نتيجة اختبار: ' + b + '%' + (b < 60 ? ' — محتاجة مراجعة' : ''));
+          return '<div class="weak-card"><div class="weak-head"><strong>' + esc(r.name) + '</strong><span>' + r.n + '/' + r.total + ' (' + r.pct + '%)</span></div>' +
+            '<div class="weak-bar"><div class="weak-fill" style="width:' + r.pct + '%"></div></div>' +
+            '<p class="muted">' + esc(note) + ' — <a href="subjects/' + r.slug + '.html">ابدأ من هنا ←</a></p></div>';
+        }).join('');
+      }
+    }
+  }
+  window.addEventListener('storage', function () { done = loadDone(); refreshCards(); });
+  // صفحة الفهرس الكامل: علّم الدروس المخلّصة وعدّاد كل مادة
+  (function refreshAllLessons() {
+    var root = document.getElementById('allLessonsApp');
+    if (!root) return;
+    var d = loadDone();
+    var totals = window.SITE_TOTALS || {};
+    root.querySelectorAll('.all-subject').forEach(function (sec) {
+      var slug = sec.getAttribute('data-subject');
+      var total = totals[slug] || 0, n = 0;
+      sec.querySelectorAll('a[data-lesson]').forEach(function (a) {
+        var on = !!d[slug + ':' + a.getAttribute('data-lesson')];
+        a.classList.toggle('done', on);
+        if (on) n++;
+      });
+      var c = sec.querySelector('[data-count]');
+      if (c) c.textContent = total ? ('• خلصت ' + n + ' من ' + total + ' درس') : '';
+    });
+  })();
+  window.addEventListener('storage', function () {
+    var root = document.getElementById('allLessonsApp');
+    if (root) location.reload();
+  });
+
+  // ---- search (header, all pages: lessons + quiz + flashcards) ----
+  // الروابط في الفهرس نسبية من جذر الموقع — فمن صفحات المواد (عمق 1)
+  // بتتضاف بادئة window.SITE_BASE (../) للرابط ولملف الفهرس نفسه.
+  var BASE = window.SITE_BASE || '';
   var box = document.getElementById('searchBox'), res = document.getElementById('searchResults');
   var index = null;
   function doSearch(q) {
@@ -276,7 +374,7 @@
     if (!res) return;
     if (q.length < 2) { res.classList.remove('open'); res.innerHTML = ''; return; }
     if (!index) {
-      fetch('data/search-index.json').then(function (r) { return r.json(); }).then(function (j) {
+      fetch(BASE + 'data/search-index.json').then(function (r) { return r.json(); }).then(function (j) {
         index = j; doSearch(q);
       }).catch(function () { index = []; });
       return;
@@ -289,14 +387,14 @@
     if (!hits.length) { res.innerHTML = '<a>مفيش نتيجة مطابقة — جرّب كلمة تانية</a>'; }
     else {
       res.innerHTML = hits.map(function (h) {
-        return '<a href="' + h.link + '">' + bidi(esc(h.text)) + '<small>' + (labels[h.type] || '') + ' • ' + esc(h.subject || '') + '</small></a>';
+        return '<a href="' + BASE + h.link + '">' + bidi(esc(h.text)) + '<small>' + (labels[h.type] || '') + ' • ' + esc(h.subject || '') + '</small></a>';
       }).join('');
     }
     res.classList.add('open');
   }
   if (box) {
     box.addEventListener('input', function () { doSearch(box.value); });
-    document.addEventListener('click', function (e) { if (!e.target.closest('.hero-search')) res.classList.remove('open'); });
+    document.addEventListener('click', function (e) { if (!e.target.closest('.top-search, .hero-search')) res.classList.remove('open'); });
   }
 
   // ---- TOC active highlight + back to top ----
@@ -351,6 +449,8 @@
       out.sort(function (a, b) { return (b.weight - a.weight) || (a.subject < b.subject ? -1 : 1); });
       return out;
     }
+    // الداشبورد بيستخدم نفس ترتيب الدروس (الأضعف أولاً) في «ذاكر إيه دلوقتي»
+    window.getPlanLessons = allLessons;
 
     function renderPlan() {
       var d = loadDone();
@@ -417,7 +517,8 @@
       if (fr) fr.textContent = 'يوم الجمعة 6 ساعات: ' + (learnDays === 0 ? 'مراجعة وحل فاينلات قديمة.' : 'كمّل دروس الأسبوع + مراجعة أسبوعية وحل امتحان قديم كامل.');
     }
     renderPlan();
-    window.addEventListener('storage', function () { done = loadDone(); renderPlan(); });
+    refreshDashboard(); // بعد ما getPlanLessons اتعرّف — عشان «ذاكر إيه دلوقتي» يتملي
+    window.addEventListener('storage', function () { done = loadDone(); renderPlan(); refreshDashboard(); });
   }
 
   // ---- flashcards due count on home ----

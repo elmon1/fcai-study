@@ -18,7 +18,12 @@
 <body data-subject="">
 <header class="topbar">
   <a class="brand" href="index.html">📚 <span>FCAI</span> موقع المذاكرة <small style="color:var(--muted)">v2</small></a>
+  <div class="top-search">
+    <input id="searchBox" type="search" placeholder="ابحث في الدروس والأسئلة والبطاقات…" aria-label="ابحث في الموقع">
+    <div id="searchResults" class="search-results"></div>
+  </div>
   <div class="top-actions">
+    <a class="top-quiet" href="plan.html" title="خطتي للفاينل — تاريخ الفاينل والساعات ومهام النهاردة">📅 خطتي</a>
     <button id="levelBtn" title="متابعة مستواك">🏅 مستواك</button>
     <button id="fontMinus" title="تصغير الخط">أ−</button>
     <button id="fontPlus" title="تكبير الخط">أ+</button>
@@ -59,6 +64,15 @@
   </div>
 </main>
 <footer class="site-footer">
+  <nav class="footer-links" aria-label="روابط ثانوية">
+    <a href="plan.html">📅 خطتي للفاينل</a>
+    <a href="all-lessons.html">📑 الفهرس الكامل</a>
+    <a href="glossary.html">📖 القاموس</a>
+    <a href="quiz.html">🧪 بنك الأسئلة</a>
+    <a href="flashcards.html">🗂️ البطاقات</a>
+    <a href="tracks/cpp.html">مسار C++</a>
+    <a href="tracks/icpc.html">مسار ICPC</a>
+  </nav>
   <p>نسخة v2 — نموذج أولي للمراجعة (مش الموقع الحي). الشرح تلخيص مبسط من ملفات منهج FCAI سنة أولى. بالتوفيق والامتياز 🎓</p>
 </footer>
 
@@ -72,7 +86,7 @@
   </div>
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
-<script>window.SITE_TOTALS = {"electronics":13,"physics1":15,"math1":12,"math0":12,"it-basics":7,"english1":18,"ob":23,"communication":11,"scientific-thinking":5,"societal-issues":30,"islamic-culture":14,"drawing":7}; window.SITE_NAMES = {"electronics":"إلكترونيات","physics1":"فيزياء 1","math1":"ماث 1","math0":"ماث زيرو","it-basics":"أساسيات تكنولوجيا المعلومات","english1":"لغة إنجليزية 1","ob":"سلوكيات الهيئات","communication":"التواصل الشخصي","scientific-thinking":"التفكير العلمي","societal-issues":"قضايا مجتمعية","islamic-culture":"ثقافة إسلامية وعامة","drawing":"الرسم باليد"};</script>
+<script>window.SITE_BASE = ""; window.SITE_TOTALS = {"electronics":13,"physics1":15,"math1":12,"math0":12,"it-basics":7,"english1":18,"ob":23,"communication":11,"scientific-thinking":5,"societal-issues":30,"islamic-culture":14,"drawing":7}; window.SITE_NAMES = {"electronics":"إلكترونيات","physics1":"فيزياء 1","math1":"ماث 1","math0":"ماث زيرو","it-basics":"أساسيات تكنولوجيا المعلومات","english1":"لغة إنجليزية 1","ob":"سلوكيات الهيئات","communication":"التواصل الشخصي","scientific-thinking":"التفكير العلمي","societal-issues":"قضايا مجتمعية","islamic-culture":"ثقافة إسلامية وعامة","drawing":"الرسم باليد"};</script>
 <script src="assets/app.js"></script>
 </body>
 </html>

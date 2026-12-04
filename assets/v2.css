@@ -208,3 +208,65 @@
   /* الرسومات لازم تظهر كاملة من غير أنيميشن — وإلا الخطوط تفضل مخفية */
   .q-diagram .circuit-svg .cw,.q-diagram .circuit-svg .cbox{stroke-dashoffset:0 !important}
 }
+
+/* ---- الداشبورد (2026-12-04): واجهة واحدة نظيفة، الخطة والفهرس برّه الوش ---- */
+
+/* الهيدر: بحث مدمج + لينك الخطة الهادي */
+.topbar{flex-wrap:wrap;gap:10px}
+.top-search{flex:1;min-width:180px;max-width:460px;position:relative}
+.top-search input{width:100%;font-family:inherit;font-size:.95rem;padding:8px 16px;border-radius:999px;border:2px solid var(--border);background:var(--surface2);color:var(--text);outline:none}
+.top-search input:focus{border-color:var(--accent);background:var(--surface)}
+.top-quiet{font-size:.9rem;color:var(--muted);padding:6px 10px;border-radius:999px;white-space:nowrap}
+.top-quiet:hover{color:var(--accent);text-decoration:none;background:var(--surface2)}
+.footer-links{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;margin-bottom:10px}
+.footer-links a{color:var(--muted);font-size:.92rem}
+.footer-links a:hover{color:var(--accent)}
+
+/* الداشبورد */
+.dash-head{display:flex;gap:26px;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px 28px;box-shadow:var(--shadow);margin:26px 0 8px}
+.dash-ring-wrap{position:relative;width:120px;height:120px;flex-shrink:0}
+.dash-ring{width:120px;height:120px;transform:rotate(-90deg)}
+.dash-ring-bg{fill:none;stroke:var(--surface2);stroke-width:10}
+.dash-ring-fg{fill:none;stroke:var(--accent);stroke-width:10;stroke-linecap:round;stroke-dasharray:327;stroke-dashoffset:327;transition:stroke-dashoffset .6s ease}
+.dash-ring-label{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.dash-ring-label strong{font-size:1.6rem}
+.dash-ring-label span{font-size:.85rem;color:var(--muted)}
+.dash-intro h1{margin:0 0 6px;font-size:1.7rem}
+.dash-summary{font-size:1.1rem;margin:4px 0}
+.dash-stats{display:flex;gap:22px;flex-wrap:wrap;margin-top:12px;color:var(--muted)}
+.dash-stats strong{color:var(--text);font-size:1.15rem}
+.dash-section{margin:30px 0}
+.dash-section h2{margin:0 0 4px}
+.next-list{list-style:none;margin:10px 0;padding:0;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
+.next-list li{display:flex;justify-content:space-between;gap:10px;padding:11px 16px;border-bottom:1px solid var(--border)}
+.next-list li:last-child{border-bottom:none}
+.next-list li a{color:var(--text);font-weight:700}
+.next-list .mins{white-space:nowrap;color:var(--muted);font-size:.88rem}
+.weak-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:12px}
+.weak-card{background:var(--surface);border:1px solid var(--border);border-right:4px solid #dc2626;border-radius:12px;padding:14px 16px;box-shadow:var(--shadow)}
+.weak-head{display:flex;justify-content:space-between;gap:8px;font-size:1rem}
+.weak-bar{height:8px;background:var(--surface2);border-radius:99px;overflow:hidden;margin:10px 0 6px}
+.weak-fill{height:100%;background:#dc2626;border-radius:99px;transition:width .3s}
+.weak-card p{margin:4px 0 0;font-size:.92rem}
+.tools-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:12px}
+.tools-grid a{display:block;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 16px;color:var(--text);box-shadow:var(--shadow)}
+.tools-grid a:hover{border-color:var(--accent);text-decoration:none}
+.tools-grid a strong{display:block;font-size:1.05rem}
+.tools-grid a span{font-size:.9rem;color:var(--muted)}
+
+/* صفحة الفهرس الكامل */
+.all-subject{margin:26px 0}
+.all-subject h2{margin-bottom:8px}
+.all-lessons-list{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
+.all-lessons-list li{padding:9px 16px;border-bottom:1px solid var(--border);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.all-lessons-list li:last-child{border-bottom:none}
+.all-lessons-list li a{color:var(--text);font-weight:700}
+.all-lessons-list li a.done{opacity:.55;text-decoration:line-through}
+.all-lessons-list .mins{color:var(--muted);font-size:.85rem}
+.deleted-lesson-item{opacity:.6}
+
+@media (max-width:900px){
+  .top-search{order:3;flex-basis:100%;max-width:none}
+  .dash-head{flex-direction:column;text-align:center;padding:20px}
+  .dash-stats{justify-content:center}
+}
