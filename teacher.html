@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<script>try{var t=localStorage.getItem('fcai-theme');if(t&&t!=='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<title>المعلم — إزاي تذاكر وتحل | FCAI — موقع المذاكرة v2</title>
+<meta name="description" content="مذاكرة مركزة لسنة أولى FCAI: دروس مركزة، أسئلة تفاعلية، بطاقات مراجعة، ومعلم مدمج — مع خطة فاينل بالأضعف أولاً.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="assets/style.css?v=5">
+<link rel="stylesheet" href="assets/v2.css?v=5">
+
+</head>
+<body data-subject="">
+<header class="topbar">
+  <a class="brand" href="index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 9.5 12 5 2 9.5l10 4.5 10-4.5z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5"/><line x1="22" y1="9.5" x2="22" y2="15"/></svg></span><span>FCAI</span> موقع المذاكرة <small>v2</small></a>
+  <div class="top-search">
+    <input id="searchBox" type="search" placeholder="ابحث في الدروس والأسئلة والبطاقات…" aria-label="ابحث في الموقع">
+    <div id="searchResults" class="search-results"></div>
+  </div>
+  <div class="top-actions">
+    <a class="top-quiet" href="plan.html" title="خطتي للفاينل — تاريخ الفاينل والساعات ومهام النهاردة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> خطتي</a>
+    <button id="levelBtn" title="متابعة مستواك"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></svg> مستواك</button>
+    <button id="soundBtn" class="icon-only" title="الصوت (تشغيل/كتم)" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
+    <button id="fontMinus" class="icon-only" title="تصغير الخط">أ−</button>
+    <button id="fontPlus" class="icon-only" title="تكبير الخط">أ+</button>
+    <button id="themeBtn" class="icon-only" title="تغيير المظهر" aria-label="تغيير المظهر"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg></button>
+  </div>
+</header>
+
+<main class="home">
+  <nav class="crumbs"><a href="index.html">الرئيسية</a> ← <a href="skills.html">المهارات</a> ← المعلم</nav>
+  <h1>المعلم — إزاي تذاكر وتحل</h1>
+  <p class="muted">مساعد قواعد من نص الدروس نفسها — مش <span dir="ltr" class="ltr">AI</span> حي ولا بيتصل بسيرفر. دي الطريقة العامة، والتفاصيل لكل درس جوه صفحة الدرس نفسها (زرار «المعلم»).</p>
+  <section class="dash-section"><h2>إزاي تذاكر أي درس (~25 دقيقة)</h2>
+  <ol>
+    <li>اقرأ الهدف في سطر واحد (دقيقتين) — اعرف إنت رايح فين.</li>
+    <li>اقرأ «الفكرة ببساطة» بس (5 دقائق) — متدخلش في التفاصيل الأول.</li>
+    <li>غطّ المثال وحاول تحلّه بنفسك قبل ما تشوف الحل (~10 دقائق).</li>
+    <li>اختبر نفسك فوراً من أسئلة الدرس (5 دقائق) — من غير ما تبص على الشرح.</li>
+    <li>اكتب من ذاكرتك سطرين: الفكرة + الخطأ الشائع (3 دقائق).</li>
+  </ol>
+  <p class="muted">لو وقفت في خطوة، اسأل عبد بالزرار اللي تحت المعلم في صفحة الدرس.</p></section>
+  <section class="dash-section"><h2>إزاي تحل أي سؤال — الأفكار العامة</h2>
+  <div class="pattern"><h4>طريقة عامة لحل أسئلة الدرس ده <span class="review-badge">طريقة عامة — مش من المصدر</span></h4><ol><li>اقرأ السؤال وحدّد المطلوب بالظبط (إيه اللي عايزه؟ وإيه المعطى؟)</li><li>افتكر التعريف أو القانون المرتبط بالفكرة من «الفكرة ببساطة»</li><li>عوّض بالمعطيات خطوة بخطوة — متقفزش خطوة</li><li>تحقق من الناتج: الوحدة صح؟ والإشارة منطقية؟ وقارنه بالمثال المحلول</li></ol><details><summary>المثال المحلول الكامل</summary><div>الدرس ده مفيهوش مثال محلول منفصل في الملاحظات — الطريقة دي خطوات مذاكرة عامة، مش مثال من ملفات المنهج.</div></details></div>
+  </section>
+  <section class="dash-section"><h2>المعلم جوه كل درس</h2>
+  <p>كل درس فيه زرار «المعلم» — بيشرح ببساطة، وبيشرح بمثال، وبيختبرك، وبيلخّص في 5 دقائق، وبيقولك تذاكر الدرس إزاي — كل ده من نص الدرس نفسه. وزرار «اسأل عبد» بينسخ سؤال جاهز تبعته لعبد.</p></section>
+</main>
+<footer class="site-footer">
+  <nav class="footer-links" aria-label="روابط ثانوية">
+    <a href="plan.html">خطتي للفاينل</a>
+    <a href="all-lessons.html">الفهرس الكامل</a>
+    <a href="questions.html">مركز الأسئلة</a>
+    <a href="subjects.html">المواد</a>
+    <a href="dev.html">التطوير</a>
+    <a href="skills.html">المهارات</a>
+    <a href="glossary.html">القاموس</a>
+    <a href="quiz.html">بنك الأسئلة</a>
+    <a href="flashcards.html">البطاقات</a>
+    <a href="tracks/cpp.html">مسار C++</a>
+    <a href="tracks/icpc.html">مسار ICPC</a>
+  </nav>
+  <p>نسخة v2 — نموذج أولي للمراجعة (مش الموقع الحي). الشرح تلخيص مبسط من ملفات منهج FCAI سنة أولى. بالتوفيق والامتياز</p>
+</footer>
+
+<div class="level-modal" id="levelModal" hidden>
+  <div class="level-sheet" role="dialog" aria-modal="true" aria-labelledby="levelTitle">
+    <button type="button" class="level-close" id="levelClose" aria-label="إغلاق">✕</button>
+    <h2 id="levelTitle">متابعة مستواك</h2>
+    <div id="levelBody"><p class="muted">بيتحمل…</p></div>
+  </div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<nav class="tabbar" aria-label="التنقل الرئيسي"><a href="subjects.html" data-tab="subjects"><span class="tab-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span class="tab-badge" data-badge="subjects" hidden></span></span><span class="tab-lb">مواد</span></a><a href="index.html" data-tab="dashboard"><span class="tab-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></svg></span><span class="tab-lb">داشبورد</span></a><a href="dev.html" data-tab="dev"><span class="tab-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span><span class="tab-lb">تطوير</span></a><a href="skills.html" data-tab="skills" aria-current="page" class="active"><span class="tab-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg></span><span class="tab-lb">مهارات</span></a><a href="questions.html" data-tab="questions"><span class="tab-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span class="tab-badge" data-badge="questions" hidden></span></span><span class="tab-lb">اسئلة</span></a></nav>
+<script>window.SITE_BASE = ""; window.ASSET_V = "5"; window.SITE_TOTALS = {"electronics":13,"physics1":15,"math1":12,"math0":12,"it-basics":7,"english1":18,"ob":23,"communication":11,"scientific-thinking":5,"societal-issues":30,"islamic-culture":14,"drawing":7}; window.SITE_NAMES = {"electronics":"إلكترونيات","physics1":"فيزياء 1","math1":"ماث 1","math0":"ماث زيرو","it-basics":"أساسيات تكنولوجيا المعلومات","english1":"لغة إنجليزية 1","ob":"سلوكيات الهيئات","communication":"التواصل الشخصي","scientific-thinking":"التفكير العلمي","societal-issues":"قضايا مجتمعية","islamic-culture":"ثقافة إسلامية وعامة","drawing":"الرسم باليد"};</script>
+<script src="assets/app.js?v=5"></script>
+</body>
+</html>

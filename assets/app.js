@@ -29,6 +29,42 @@
   if (fp) fp.addEventListener('click', function () { fs = Math.min(24, fs + 1); applyFont(); });
   if (fm) fm.addEventListener('click', function () { fs = Math.max(15, fs - 1); applyFont(); });
 
+  // ---- sound: نغمات خفيفة (زي المعمل) مع زرار كتم في الهيدر ----
+  var SOUND_KEY = 'fcai2-sound';
+  var soundOn = true;
+  try { soundOn = localStorage.getItem(SOUND_KEY) !== '0'; } catch (e) {}
+  var SOUND_SVG_ON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+  var SOUND_SVG_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>';
+  function beep(freq, dur) {
+    if (!soundOn) return;
+    try {
+      var ac = beep._ac || (beep._ac = new (window.AudioContext || window.webkitAudioContext)());
+      var o = ac.createOscillator(), g = ac.createGain();
+      o.frequency.value = freq || 660; o.type = 'sine';
+      g.gain.setValueAtTime(0.05, ac.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + (dur || 0.15));
+      o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + (dur || 0.15));
+    } catch (e) {}
+  }
+  function beepOk() { beep(880, 0.12); }
+  function beepBad() { beep(200, 0.2); }
+  function beepTick() { beep(520, 0.07); }
+  function beepWin() { var i = 0; [523, 659, 784].forEach(function (f) { setTimeout(function () { beep(f, 0.14); }, i++ * 110); }); }
+  var soundBtn = document.getElementById('soundBtn');
+  function renderSoundBtn() {
+    if (!soundBtn) return;
+    soundBtn.innerHTML = soundOn ? SOUND_SVG_ON : SOUND_SVG_OFF;
+    soundBtn.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
+    soundBtn.style.opacity = soundOn ? '1' : '.45';
+  }
+  if (soundBtn) soundBtn.addEventListener('click', function () {
+    soundOn = !soundOn;
+    try { localStorage.setItem(SOUND_KEY, soundOn ? '1' : '0'); } catch (e) {}
+    renderSoundBtn();
+    if (soundOn) beepOk();
+  });
+  renderSoundBtn();
+
   // ---- helpers ----
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   // ---- bidi: same Latin-run wrap as the build step, for content injected at
@@ -62,6 +98,40 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2600);
   }
+  // ---- حركة حية: عدّ تصاعدي + احتفال خفيف (يحترم prefers-reduced-motion) ----
+  var REDUCED = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var AV = window.ASSET_V ? '?v=' + window.ASSET_V : '';
+  function animateNum(el, to, suffix) {
+    if (!el) return;
+    suffix = suffix || '';
+    var from = parseInt(el.textContent, 10); if (isNaN(from)) from = 0;
+    if (REDUCED || from === to) { el.textContent = to + suffix; return; }
+    var t0 = null, dur = 600;
+    function step(ts) {
+      if (!t0) t0 = ts;
+      var p = Math.min(1, (ts - t0) / dur);
+      el.textContent = Math.round(from + (to - from) * (1 - Math.pow(1 - p, 3))) + suffix;
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  function celebrate(msg) {
+    showToast(msg);
+    beepWin();
+    if (REDUCED) return;
+    var colors = ['#4141d8', '#ff5a36', '#059669', '#f59e0b', '#7c3aed', '#ff8a70'];
+    for (var i = 0; i < 28; i++) {
+      var s = document.createElement('span');
+      s.className = 'confetti-bit';
+      s.style.left = (Math.random() * 100) + 'vw';
+      s.style.background = colors[i % colors.length];
+      s.style.width = (6 + Math.random() * 6) + 'px';
+      s.style.height = (8 + Math.random() * 8) + 'px';
+      s.style.animationDelay = (Math.random() * 0.25) + 's';
+      document.body.appendChild(s);
+      (function (el) { setTimeout(function () { el.remove(); }, 2000); })(s);
+    }
+  }
   function todayKey(d) {
     d = d || new Date();
     return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
@@ -82,7 +152,7 @@
   var visit = recordVisit();
   var streak = streakOf(visit.days);
   if (visit.isNew && (streak === 3 || streak === 7 || streak === 14 || streak === 30)) {
-    showToast('🔥 ستريك ' + streak + ' أيام متتالية — كمّل، إنت ماشي صح!');
+    showToast('ستريك ' + streak + ' أيام متتالية — كمّل، إنت ماشي صح!');
   }
 
   // ---- SVG circuit / shape diagrams (drawn in code; values come from the notes
@@ -243,12 +313,26 @@
   document.querySelectorAll('.done-check input').forEach(function (b) {
     b.addEventListener('change', function () {
       var k = sectionKey(b.getAttribute('data-section'));
-      if (b.checked) {
-        done[k] = true;
-        var cheers = ['👏 درس كمان خلص — كمّل!', '💪 خطوة تانية نحو الفاينل!', '🎯 برافو — الاستمرارية هي اللي بتفرق.', '🔥 ماشي صح — درس ورا درس.'];
-        showToast(cheers[Math.floor(Math.random() * cheers.length)]);
-      } else delete done[k];
+      var slug = subject;
+      var totals = window.SITE_TOTALS || {};
+      var beforeTotal = Object.keys(done).filter(function (x) { return done[x]; }).length;
+      var beforeSubj = Object.keys(done).filter(function (x) { return done[x] && x.indexOf(slug + ':') === 0; }).length;
+      if (b.checked) done[k] = true; else delete done[k];
       saveDone(done); refreshProgress(); refreshCards();
+      if (!b.checked) return;
+      var afterTotal = Object.keys(done).filter(function (x) { return done[x]; }).length;
+      var afterSubj = Object.keys(done).filter(function (x) { return done[x] && x.indexOf(slug + ':') === 0; }).length;
+      var total = totals[slug] || 0;
+      if (total && afterSubj >= total && beforeSubj < total) {
+        celebrate('خلصت مادة ' + ((window.SITE_NAMES && window.SITE_NAMES[slug]) || slug) + ' كاملة!');
+      } else if (afterTotal === 167) {
+        celebrate('خلصت المنهج كله — 167 درس! بالتوفيق في الفاينل!');
+      } else if ([10, 50, 100].indexOf(afterTotal) >= 0 && beforeTotal < afterTotal) {
+        celebrate(afterTotal + ' درس خلصوا — كمّل، إنت ماشي صح!');
+      } else {
+        var cheers = ['درس كمان خلص — كمّل!', 'خطوة تانية نحو الفاينل!', 'برافو — الاستمرارية هي اللي بتفرق.', 'ماشي صح — درس ورا درس.'];
+        showToast(cheers[Math.floor(Math.random() * cheers.length)]);
+      }
     });
   });
   refreshProgress();
@@ -256,7 +340,35 @@
   // ---- home cards progress (dashboard) ----
   // ملحوظة: العدد الكلي من window.SITE_TOTALS (كل دروس المادة) — مش من
   // مفاتيح التقدم نفسها (اللي فيها بس الدروس المعلمة)، وإلا النسبة كانت
-  // تطلع 100% دايماً. وبيتحدث مع كل تعليم درس ✅.
+  // تطلع 100% دايماً. وبيتحدث مع كل تعليم درس .
+  // ---- شارات التبويبات السفلية (على طراز واتساب) ----
+  // «مواد»: عدد الدروس المتبقية — بتتحدث حياً مع كل .
+  // «اسئلة»: الأسئلة الجديدة (+414 من الاستخراج الأخير) — بتختفي بعد أول
+  // زيارة لصفحة الأسئلة.
+  var NEW_Q_COUNT = 414;
+  function refreshTabBadges() {
+    var d = loadDone();
+    var totals = window.SITE_TOTALS || {};
+    var totalAll = 0, doneAll = 0;
+    Object.keys(totals).forEach(function (slug) {
+      var n = 0;
+      Object.keys(d).forEach(function (k) { if (k.indexOf(slug + ':') === 0 && d[k]) n++; });
+      totalAll += totals[slug]; doneAll += n;
+    });
+    var rem = totalAll - doneAll;
+    var sb = document.querySelector('.tab-badge[data-badge="subjects"]');
+    if (sb) { if (rem > 0) { sb.textContent = rem; sb.hidden = false; } else sb.hidden = true; }
+    var qb = document.querySelector('.tab-badge[data-badge="questions"]');
+    if (qb) {
+      var onQ = !!document.querySelector('.tabbar a[data-tab="questions"].active');
+      var seen = false;
+      try { seen = localStorage.getItem('fcai2-seen-new-q') === '1'; } catch (e) {}
+      if (onQ && !seen) { try { localStorage.setItem('fcai2-seen-new-q', '1'); } catch (e) {} seen = true; }
+      if (seen) qb.hidden = true;
+      else { qb.textContent = NEW_Q_COUNT; qb.hidden = false; }
+    }
+  }
+
   function refreshCards() {
     var d = loadDone();
     var totals = window.SITE_TOTALS || {};
@@ -275,13 +387,15 @@
       el.textContent = c.total ? (c.pct + '% • خلصت ' + c.n + ' من ' + c.total + ' درس') : 'لسه مبدأتش';
     });
     refreshDashboard();
+    refreshTabBadges();
   }
   refreshCards();
 
   // ---- DASHBOARD: النسبة الكلية + ذاكر إيه دلوقتي + نقاط ضعفك ----
   // قراءة بس من التقدم المحفوظ أصلاً (checkboxes + نتائج اختبارات) — مفيش
-  // أي تقدم بيتغير هنا. بتتحدث مع كل تعليم درس ✅ ومع تغيير التخزين.
-  var DASH_RING_C = 327; // محيط الدائرة (r=52)
+  // أي تقدم بيتغير هنا. بتتحدث مع كل تعليم درس  ومع تغيير التخزين.
+  var DASH_RING_C = 326.7; // محيط الدائرة (r=52)
+  var dashFirst = true;
   function refreshDashboard() {
     var pctEl = document.getElementById('dashPct');
     if (!pctEl) return; // مش صفحة الداشبورد
@@ -297,12 +411,34 @@
       perSubject.push({ slug: slug, name: names[slug] || slug, n: n, total: total, pct: total ? Math.round(n / total * 100) : 0 });
     });
     var pct = totalAll ? Math.round(doneAll / totalAll * 100) : 0;
-    pctEl.textContent = pct + '%';
+    animateNum(pctEl, pct, '%');
     var ring = document.getElementById('dashRingFg');
-    if (ring) ring.style.strokeDashoffset = String(DASH_RING_C * (1 - pct / 100));
-    var dd = document.getElementById('dashDone'); if (dd) dd.textContent = doneAll;
-    var dl = document.getElementById('dashLeft'); if (dl) dl.textContent = totalAll - doneAll;
+    if (ring) {
+      var off = String(DASH_RING_C * (1 - pct / 100));
+      if (dashFirst) {
+        // أول رسم: استنى فريمين عشان الـ transition يبان والحلقة تتملي بأنيميشن
+        dashFirst = false;
+        requestAnimationFrame(function () { requestAnimationFrame(function () { ring.style.strokeDashoffset = off; }); });
+      } else ring.style.strokeDashoffset = off;
+    }
+    animateNum(document.getElementById('dashDone'), doneAll);
+    animateNum(document.getElementById('dashLeft'), totalAll - doneAll);
     var st = document.getElementById('dashStreak'); if (st) st.textContent = streak + ' يوم';
+    // نسب المواد في الداشبورد نفسها — كل مادة ونسبتها وشريطها والمخلّص فيها.
+    var sp = document.getElementById('subjPctList');
+    if (sp) {
+      var wmapSp = {};
+      if (window.PLAN_META) window.PLAN_META.subjects.forEach(function (s) { wmapSp[s.slug] = s.weight; });
+      var rows = perSubject.slice().sort(function (a, b) { return (wmapSp[b.slug] || 0) - (wmapSp[a.slug] || 0); });
+      sp.innerHTML = rows.map(function (r) {
+        return '<div class="subj-pct-row"><div class="subj-pct-head"><strong>' + esc(r.name) + '</strong><span>' + r.pct + '%</span></div>' +
+          '<div class="subj-pct-bar"><div class="subj-pct-fill" data-w="' + r.pct + '" style="width:0%"></div></div>' +
+          '<div class="subj-pct-meta">خلصت ' + r.n + ' من ' + r.total + ' درس</div></div>';
+      }).join('');
+      requestAnimationFrame(function () {
+        sp.querySelectorAll('.subj-pct-fill').forEach(function (f) { f.style.width = f.getAttribute('data-w') + '%'; });
+      });
+    }
     // ذاكر إيه دلوقتي: الدروس المتبقية بالترتيب — الأضعف أولاً (من PLAN_META)
     var nl = document.getElementById('nextList');
     if (nl) {
@@ -310,9 +446,9 @@
       if (!getLessons) { nl.innerHTML = '<li class="muted">بيتحمل…</li>'; }
       else {
         var next = getLessons().filter(function (l) { return !d[l.subject + ':' + l.id]; }).slice(0, 5);
-        if (!next.length) nl.innerHTML = '<li>🎉 خلصت كل الدروس — راجع وحل امتحانات قديمة، وبالتوفيق في الفاينل!</li>';
+        if (!next.length) nl.innerHTML = '<li>خلصت كل الدروس — راجع وحل امتحانات قديمة، وبالتوفيق في الفاينل!</li>';
         else nl.innerHTML = next.map(function (l) {
-          var marks = (l.exam ? ' ⭐' : '') + (l.hasDeletions ? ' 🗑️' : '');
+          var marks = (l.exam ? ' ★' : '') + (l.hasDeletions ? ' (حذف)' : '');
           return '<li><a href="subjects/' + l.subject + '.html#' + l.id + '">' + bidi(esc(l.title)) + marks + '</a><span class="mins">' + esc(l.subjectName) + ' • ~' + l.minutes + ' دقيقة</span></li>';
         }).join('');
       }
@@ -327,7 +463,7 @@
       perSubject.sort(function (a, b) { return (a.pct - b.pct) || ((wmap[b.slug] || 0) - (wmap[a.slug] || 0)); });
       var weak = perSubject.filter(function (r) { return r.total > 0; }).slice(0, 4);
       if (weak.every(function (r) { return r.pct === 100; })) {
-        wl.innerHTML = '<p>🎉 مفيش نقاط ضعف واضحة — كل المواد 100%! راجع وحل امتحانات قديمة.</p>';
+        wl.innerHTML = '<p>مفيش نقاط ضعف واضحة — كل المواد 100%! راجع وحل امتحانات قديمة.</p>';
       } else {
         wl.innerHTML = weak.map(function (r) {
           var b = best[r.slug];
@@ -374,7 +510,7 @@
     if (!res) return;
     if (q.length < 2) { res.classList.remove('open'); res.innerHTML = ''; return; }
     if (!index) {
-      fetch(BASE + 'data/search-index.json').then(function (r) { return r.json(); }).then(function (j) {
+      fetch(BASE + 'data/search-index.json' + AV).then(function (r) { return r.json(); }).then(function (j) {
         index = j; doSearch(q);
       }).catch(function () { index = []; });
       return;
@@ -383,7 +519,7 @@
     var hits = index.filter(function (e) {
       return (e.text || '').toLowerCase().indexOf(ql) !== -1 || (e.subject || '').indexOf(q) !== -1;
     }).slice(0, 12);
-    var labels = { lesson: '📖 درس', quiz: '🧪 سؤال', card: '🗂️ بطاقة' };
+    var labels = { lesson: 'درس', quiz: 'سؤال', card: 'بطاقة' };
     if (!hits.length) { res.innerHTML = '<a>مفيش نتيجة مطابقة — جرّب كلمة تانية</a>'; }
     else {
       res.innerHTML = hits.map(function (h) {
@@ -497,10 +633,10 @@
       var list = el('todayList');
       if (list) {
         if (learnDays === 0) {
-          list.innerHTML = '<li><span>📝 حل فاينل قديم كامل من قسم «أنماط الامتحانات» في الإلكترونيات</span><span class="mins">~60 دقيقة</span></li>' +
-            '<li><span>📝 حل فاينل قديم كامل من قسم «أنماط الامتحانات» في فيزياء 1</span><span class="mins">~60 دقيقة</span></li>' +
-            '<li><span>🗂️ <a href="flashcards.html?scope=weakest">مراجعة بطاقات الإلكترونيات والفيزياء (15 دقيقة)</a></span><span class="mins">15 دقيقة</span></li>' +
-            '<li><span>🧪 <a href="quiz.html?scope=weakest">اختبار سريع على الأضعف</a></span><span class="mins">20 دقيقة</span></li>';
+          list.innerHTML = '<li><span>حل فاينل قديم كامل من قسم «أنماط الامتحانات» في الإلكترونيات</span><span class="mins">~60 دقيقة</span></li>' +
+            '<li><span>حل فاينل قديم كامل من قسم «أنماط الامتحانات» في فيزياء 1</span><span class="mins">~60 دقيقة</span></li>' +
+            '<li><span><a href="flashcards.html?scope=weakest">مراجعة بطاقات الإلكترونيات والفيزياء (15 دقيقة)</a></span><span class="mins">15 دقيقة</span></li>' +
+            '<li><span><a href="quiz.html?scope=weakest">اختبار سريع على الأضعف</a></span><span class="mins">20 دقيقة</span></li>';
         } else {
           var items = [], mins = 0;
           remaining.forEach(function (l) {
@@ -508,9 +644,9 @@
           });
           if (!items.length && remaining.length) items = [remaining[0]];
           list.innerHTML = items.map(function (l) {
-            var marks = (l.exam ? ' ⭐' : '') + (l.hasDeletions ? ' 🗑️' : '');
+            var marks = (l.exam ? ' ★' : '') + (l.hasDeletions ? ' (حذف)' : '');
             return '<li><a href="subjects/' + l.subject + '.html#' + l.id + '">' + bidi(esc(l.title)) + marks + '</a><span class="mins">' + esc(l.subjectName) + ' • ~' + l.minutes + ' دقيقة</span></li>';
-          }).join('') || '<li>🎉 خلصت كل الدروس — راجع وحل امتحانات قديمة.</li>';
+          }).join('') || '<li>خلصت كل الدروس — راجع وحل امتحانات قديمة.</li>';
         }
       }
       var fr = el('planFriday');
@@ -518,7 +654,7 @@
     }
     renderPlan();
     refreshDashboard(); // بعد ما getPlanLessons اتعرّف — عشان «ذاكر إيه دلوقتي» يتملي
-    window.addEventListener('storage', function () { done = loadDone(); renderPlan(); refreshDashboard(); });
+    window.addEventListener('storage', function () { done = loadDone(); renderPlan(); refreshDashboard(); refreshTabBadges(); });
   }
 
   // ---- flashcards due count on home ----
@@ -531,7 +667,7 @@
   }
   var dueEl = document.getElementById('dueCount');
   if (dueEl) {
-    fetch('data/flashcards.json').then(function (r) { return r.json(); }).then(function (cards) {
+    fetch('data/flashcards.json' + AV).then(function (r) { return r.json(); }).then(function (cards) {
       var st = loadCardState();
       var today = new Date(); today.setHours(0, 0, 0, 0);
       var due = cards.filter(function (c) {
@@ -556,12 +692,28 @@
       var dg = document.createElement('div'); dg.className = 'q-diagram';
       dg.innerHTML = circuitSVG({ type: q.diagram.type, labels: q.diagram.labels || {}, name: q.diagram.type }) +
         '<div class="diagram-note">' + (q.diagram.generic
-          ? '⚠️ رسمة توضيحية عامة لنوع المسألة — مش رسمة المسألة الأصلية من ملفات المنهج (المسألة دي محتاجة رسمتها من ملف المصدر).'
+          ? 'رسمة توضيحية عامة لنوع المسألة — مش رسمة المسألة الأصلية من ملفات المنهج (المسألة دي محتاجة رسمتها من ملف المصدر).'
           : '✓ الرسمة مرسومة من قيم المسألة في الملاحظات.') + '</div>';
       boxEl.appendChild(dg);
     }
     if (q.source === 'review') {
       var rb = document.createElement('span'); rb.className = 'review-badge'; rb.textContent = 'سؤال مراجعة من عنوان الدرس'; boxEl.appendChild(rb);
+    }
+    if (q.type === 'open') {
+      var showBtn = document.createElement('button');
+      showBtn.type = 'button'; showBtn.className = 'ask-abd'; showBtn.textContent = 'أظهر الإجابة النموذجية';
+      showBtn.addEventListener('click', function () {
+        if (showBtn.parentNode) showBtn.parentNode.removeChild(showBtn);
+        var ex = document.createElement('div'); ex.className = 'q-explain';
+        ex.innerHTML = '<strong>الإجابة النموذجية:</strong> ' + bidi(esc(q.answer || '')) + (q.explanation ? '<br><span class="muted">' + bidi(esc(q.explanation)) + '</span>' : '');
+        boxEl.appendChild(ex);
+        renderMath(boxEl);
+        if (onDone) onDone(null);
+      });
+      boxEl.appendChild(showBtn);
+      mount.appendChild(boxEl);
+      renderMath(boxEl);
+      return;
     }
     var opts = document.createElement('div'); opts.className = 'opts';
     var choices = q.type === 'mcq' ? q.options : ['صح', 'خطأ'];
@@ -571,6 +723,7 @@
       b.addEventListener('click', function () {
         if (answered) return; answered = true;
         var ok = q.type === 'mcq' ? (i === q.answer) : ((i === 0) === q.answer);
+        if (ok) beepOk(); else beepBad();
         b.classList.add(ok ? 'correct' : 'wrong');
         if (!ok) {
           var ci = q.type === 'mcq' ? q.answer : (q.answer ? 0 : 1);
@@ -618,6 +771,7 @@
     panels.forEach(function (p, i) { p.classList.toggle('active', i === idx); });
     pills.forEach(function (p, i) {
       p.classList.toggle('active', i === idx);
+      p.classList.toggle('done', i < idx);
       p.setAttribute('aria-current', i === idx ? 'step' : 'false');
     });
     var fill = container.querySelector('.steps-fill');
@@ -628,11 +782,11 @@
     var next = container.querySelector('.step-next');
     if (prev) prev.disabled = idx === 0;
     if (next) {
-      if (idx === panels.length - 1) { next.disabled = true; next.textContent = '🎉 دي آخر خطوة'; }
+      if (idx === panels.length - 1) { next.disabled = true; next.textContent = 'أكملت كل الخطوات'; }
       else {
         next.disabled = false;
         var nt = pills[idx + 1] ? pills[idx + 1].getAttribute('data-title') : '';
-        next.textContent = 'الخطوة التالية (' + nt + ') ◀';
+        next.textContent = 'التالي: ' + nt;
       }
     }
     container.setAttribute('data-current', String(idx));
@@ -640,13 +794,13 @@
   document.querySelectorAll('.lesson-steps').forEach(function (container) {
     var pills = container.querySelectorAll('.step-pill');
     pills.forEach(function (pill, i) {
-      pill.addEventListener('click', function () { activateStep(container, i); });
+      pill.addEventListener('click', function () { beepTick(); activateStep(container, i); });
     });
     var prev = container.querySelector('.step-prev');
     var next = container.querySelector('.step-next');
     function cur() { return parseInt(container.getAttribute('data-current') || '0', 10); }
-    if (prev) prev.addEventListener('click', function () { activateStep(container, cur() - 1); });
-    if (next) next.addEventListener('click', function () { activateStep(container, cur() + 1); });
+    if (prev) prev.addEventListener('click', function () { beepTick(); activateStep(container, cur() - 1); });
+    if (next) next.addEventListener('click', function () { beepTick(); activateStep(container, cur() + 1); });
     container.addEventListener('keydown', function (e) {
       if (e.key === 'ArrowLeft') { e.preventDefault(); activateStep(container, cur() + 1); }
       else if (e.key === 'ArrowRight') { e.preventDefault(); activateStep(container, cur() - 1); }
@@ -685,7 +839,7 @@
             (L.terms && L.terms.length ? '<br><br><strong>كلمات مفتاحية:</strong> ' + bidi(esc(L.terms.join('، '))) : '');
         } else if (mode === 'example') {
           var ex = document.getElementById('ex-' + lid);
-          out.textContent = L.hasExample ? 'المثال المحلول موجود فوق في قسم 📝 مثال محلول — هنزلك عليه دلوقتي.' : 'الدرس ده نظري أكتر — مفيهوش مثال محلول منفصل، والمثال موجود جوه الشرح الكامل تحت.';
+          out.textContent = L.hasExample ? 'المثال المحلول موجود فوق في قسم «مثال محلول» — هنزلك عليه دلوقتي.' : 'الدرس ده نظري أكتر — مفيهوش مثال محلول منفصل، والمثال موجود جوه الشرح الكامل تحت.';
           if (ex) {
             var stp = ex.closest('.lesson-step');
             if (stp) { var cnt = stp.closest('.lesson-steps'); if (cnt) activateStep(cnt, parseInt(stp.getAttribute('data-step'), 10)); }
@@ -698,7 +852,7 @@
         } else if (mode === 'summary') {
           var pts = (L.points || []).slice(0, 3);
           out.innerHTML = '<strong>ملخص 5 دقائق:</strong><ul>' + pts.map(function (p) { return '<li>' + bidi(esc(p)) + '</li>'; }).join('') + '</ul>' +
-            (L.mistake ? '<strong>⚠️ انتبه:</strong> ' + bidi(esc(L.mistake)) : '') + '<br><span class="muted">راجع النقط دي تاني بعد ساعة — الاسترجاع هو اللي بيثبّت.</span>';
+            (L.mistake ? '<strong>انتبه:</strong> ' + bidi(esc(L.mistake)) : '') + '<br><span class="muted">راجع النقط دي تاني بعد ساعة — الاسترجاع هو اللي بيثبّت.</span>';
         } else if (mode === 'howto') {
           var m = L.minutes || 25;
           out.innerHTML = '<strong>إزاي تذاكر الدرس ده في ~' + m + ' دقيقة:</strong><ol>' +
@@ -734,9 +888,10 @@
   // ================= QUIZ PAGE =================
   var quizRoot = document.getElementById('quizApp');
   if (quizRoot) {
-    var allQ = null, session = [], qi = 0, score = 0;
+    var allQ = null, session = [], qi = 0, score = 0, scored = 0;
     var qEl = document.getElementById('quizCard');
     var scoreEl = document.getElementById('quizScore');
+    var listWrap = document.getElementById('quizListWrap');
     var params = new URLSearchParams(location.search);
     var scopeSel = document.getElementById('quizScope');
     var typeSel = document.getElementById('quizType');
@@ -745,11 +900,63 @@
     if (params.get('scope')) scopeSel.value = params.get('scope');
     if (params.get('subject')) scopeSel.value = params.get('subject');
     if (params.get('exam') && sourceSel) sourceSel.value = 'exam';
-    fetch('data/quizzes.json').then(function (r) { return r.json(); }).then(function (j) {
+    var paper = params.get('paper'); // mid | final — ورقة مجمعة من بنك الميد/الفاينل
+    if (paper && sourceSel) sourceSel.value = 'exam';
+    if (paper) countSel.value = 'all';
+    qEl.classList.add('is-loading');
+    fetch('data/quizzes.json' + AV).then(function (r) { return r.json(); }).then(function (j) {
       allQ = j;
+      qEl.classList.remove('is-loading');
       document.getElementById('quizStart').addEventListener('click', startQuiz);
-      qEl.innerHTML = '<p class="muted">اختار النطاق واضغط «ابدأ الاختبار». عدد الأسئلة المتاح: <strong>' + allQ.length + '</strong> سؤال.</p>';
-    });
+      if (paper) {
+        var pk = paperPool();
+        qEl.innerHTML = '<p><strong>' + (paper === 'mid' ? 'ورقة ميد مجمعة' : 'ورقة فاينل مجمعة') + ' — ' + pk.length + ' سؤال</strong></p>' +
+          '<p class="muted">أسئلة مجمعة من بنك الميد/الفاينل والتدريب في الملاحظات — مش ورقة امتحان حرفية كاملة. دوس «ابدأ الاختبار» عشان تحلها سؤال ورا سؤال، أو تصفّحها كلها تحت.</p>';
+        renderQuizList(pk, listWrap);
+      } else if (params.get('lesson')) {
+        var lk = allQ.filter(function (q) { return q.subject === scopeSel.value && q.lessonId === params.get('lesson'); });
+        qEl.innerHTML = '<p class="muted">اختار النطاق واضغط «ابدأ الاختبار». عدد الأسئلة المتاح: <strong>' + allQ.length + '</strong> سؤال — وأسئلة الدرس ده: <strong>' + lk.length + '</strong> سؤال، وكلها متصفحّة تحت.</p>';
+        renderQuizList(lk, listWrap);
+      } else {
+        qEl.innerHTML = '<p class="muted">اختار النطاق واضغط «ابدأ الاختبار». عدد الأسئلة المتاح: <strong>' + allQ.length + '</strong> سؤال.</p>';
+      }
+    }).catch(function () { qEl.classList.remove('is-loading'); qEl.innerHTML = '<p>الأسئلة متحملتش — حدّث الصفحة وحاول تاني.</p>'; });
+    // ورقة الميد/الفاينل: أسئلة موسومة «ميد سابق»/«فاينل سابق»؛ ولو مفيش، كل
+    // أسئلة الامتحانات/البنوك في المادة (مع وسم صريح في الصفحة إنها مجمعة).
+    function paperPool() {
+      var kind = paper === 'mid' ? 'ميد سابق' : 'فاينل سابق';
+      var pool = allQ.filter(function (q) { return q.subject === scopeSel.value; });
+      var pk = pool.filter(function (q) { return q.examKind === kind; });
+      if (!pk.length) pk = pool.filter(function (q) { return q.exam; });
+      return pk;
+    }
+    // قائمة كل الأسئلة قابلة للتصفح (10 في الصفحة) — الإجابة مخبية في <details>.
+    function renderQuizList(pool, mount) {
+      if (!mount) return;
+      if (!pool.length) { mount.innerHTML = ''; return; }
+      var per = 10, page = 0;
+      function draw() {
+        var total = pool.length, pages = Math.ceil(total / per);
+        var slice = pool.slice(page * per, (page + 1) * per);
+        var html = '<h3>كل الأسئلة (' + total + ' سؤال)</h3><ol class="q-list" start="' + (page * per + 1) + '">' +
+          slice.map(function (q, i) {
+            var idx = page * per + i;
+            var opts = q.type === 'mcq' && q.options ? '<ol class="q-list-opts">' + q.options.map(function (o) { return '<li>' + esc(o) + '</li>'; }).join('') + '</ol>' : '';
+            var ans = q.type === 'open' ? ('الإجابة النموذجية: ' + esc(q.answer || '')) : q.type === 'mcq' ? ('الإجابة: ' + esc(q.options[q.answer] || '')) : (q.answer ? 'الإجابة: صح' : 'الإجابة: خطأ');
+            return '<li class="q-list-item"><div class="q-list-q"><strong>' + (idx + 1) + '.</strong> ' + bidi(esc(q.q)) + '</div>' + opts +
+              '<details class="q-list-ans"><summary>الإجابة والشرح</summary><p>' + ans + (q.explanation ? ' — ' + bidi(esc(q.explanation)) : '') + '</p>' + (q.sourceNote ? '<p class="muted">(' + esc(q.sourceNote) + ')</p>' : '') + '</details></li>';
+          }).join('') + '</ol>';
+        if (pages > 1) {
+          html += '<div class="steps-foot"><button type="button" id="qlPrev"' + (page === 0 ? ' disabled' : '') + '>▶ السابق</button><span class="steps-label">صفحة ' + (page + 1) + ' من ' + pages + '</span><button type="button" id="qlNext"' + (page === pages - 1 ? ' disabled' : '') + '>التالية ◀</button></div>';
+        }
+        mount.innerHTML = html;
+        var pv = document.getElementById('qlPrev'), nx = document.getElementById('qlNext');
+        if (pv) pv.addEventListener('click', function () { if (page > 0) { page--; draw(); } });
+        if (nx) nx.addEventListener('click', function () { if (page < pages - 1) { page++; draw(); } });
+        renderMath(mount);
+      }
+      draw();
+    }
     function startQuiz() {
       var scope = scopeSel.value, type = typeSel.value;
       var pool = allQ.filter(function (q) {
@@ -757,14 +964,15 @@
         if (scope !== 'all') return q.subject === scope;
         return true;
       });
+      if (paper) pool = paperPool();
       if (params.get('lesson')) pool = pool.filter(function (q) { return q.lessonId === params.get('lesson'); });
       if (type !== 'all') pool = pool.filter(function (q) { return q.type === type; });
       var src = sourceSel ? sourceSel.value : 'all';
       if (src === 'exam') pool = pool.filter(function (q) { return q.exam; });
       else if (src === 'review') pool = pool.filter(function (q) { return q.source === 'review'; });
-      pool = pool.slice().sort(function () { return Math.random() - 0.5; });
+      if (!paper) pool = pool.slice().sort(function () { return Math.random() - 0.5; });
       var n = countSel.value === 'all' ? pool.length : parseInt(countSel.value, 10);
-      session = pool.slice(0, n); qi = 0; score = 0;
+      session = pool.slice(0, n); qi = 0; score = 0; scored = 0;
       if (!session.length) { qEl.innerHTML = '<p>مفيش أسئلة في النطاق ده.</p>'; return; }
       showQ();
     }
@@ -773,10 +981,11 @@
       scoreEl.textContent = 'السؤال ' + (qi + 1) + ' من ' + session.length + ' • النتيجة: ' + score + ' صح';
       renderQuestion(q, qEl, function (ok) {
         if (ok) score++;
+        if (q.type !== 'open') scored++;
         var nav = document.createElement('div'); nav.style.marginTop = '12px';
         var solve = document.createElement('a');
         solve.href = 'subjects/' + q.subject + '.html#solve-' + q.lessonId;
-        solve.textContent = '🧩 شوف طريقة حل أسئلة الدرس ده';
+        solve.textContent = 'شوف طريقة حل أسئلة الدرس ده';
         solve.style.display = 'block'; solve.style.marginBottom = '8px';
         nav.appendChild(solve);
         var nb = document.createElement('button'); nb.className = 'ask-abd'; nb.textContent = qi + 1 < session.length ? 'السؤال اللي بعده ←' : 'شوف النتيجة';
@@ -790,10 +999,12 @@
       });
     }
     function finishQuiz() {
-      var pct = session.length ? Math.round(score / session.length * 100) : 0;
-      qEl.innerHTML = '<h3>النتيجة: ' + score + ' / ' + session.length + ' (' + pct + '%)</h3>' +
-        '<p>' + (pct >= 85 ? '🎉 ممتاز — الدرس ده متثبّت. كمّل اللي بعده.' : pct >= 60 ? '👍 كويس — راجع الأخطاء من الشرح وارجع اختبر نفسك تاني.' : '📖 لسه محتاج مذاكرة — ارجع للدرس واقرأ «الفكرة ببساطة» والمثال، وبعدين عيد الاختبار.') + '</p>' +
+      var pct = scored ? Math.round(score / scored * 100) : 100;
+      var head = scored ? ('النتيجة: ' + score + ' / ' + scored + ' (' + pct + '%)') : ('راجعت ' + session.length + ' سؤال مقالي — قارن إجاباتك بالإجابات النموذجية.');
+      var msg = !scored ? 'كمّل باقي الأسئلة المقالية بنفس الطريقة — اكتب إجابتك الأول وبعدين قارن بالنموذجية.' : pct >= 85 ? 'ممتاز — الدرس ده متثبّت. كمّل اللي بعده.' : pct >= 60 ? 'كويس — راجع الأخطاء من الشرح وارجع اختبر نفسك تاني.' : 'لسه محتاج مذاكرة — ارجع للدرس واقرأ «الفكرة ببساطة» والمثال، وبعدين عيد الاختبار.';
+      qEl.innerHTML = '<h3>' + head + '</h3><p>' + msg + '</p>' +
         '<p><a href="quiz.html">اختبار جديد</a> • <a href="index.html">ارجع للخطة</a></p>';
+      if (!scored) return;
       var best = loadJSON('fcai2-quiz-best', {});
       var key = scopeSel.value;
       if (!best[key] || pct > best[key]) { best[key] = pct; saveJSON('fcai2-quiz-best', best); }
@@ -807,7 +1018,7 @@
     var params2 = new URLSearchParams(location.search);
     var fcScope = document.getElementById('fcScope');
     if (params2.get('scope')) fcScope.value = params2.get('scope');
-    fetch('data/flashcards.json').then(function (r) { return r.json(); }).then(function (j) {
+    fetch('data/flashcards.json' + AV).then(function (r) { return r.json(); }).then(function (j) {
       cards = j;
       document.getElementById('fcStart').addEventListener('click', startDeck);
       document.getElementById('fcCard').innerHTML = '<p class="muted">عدد البطاقات: <strong>' + cards.length + '</strong> — دوس «ابدأ مراجعة 15 دقيقة».</p>';
@@ -838,6 +1049,7 @@
       renderMath(el);
       el.onclick = function () {
         if (flipped) return; flipped = true;
+        beepTick();
         el.querySelector('.fc-front').style.display = 'none';
         el.querySelector('.fc-back').style.display = 'block';
         document.getElementById('fcBtns').style.display = 'flex';
@@ -853,7 +1065,7 @@
       ci++;
       if (ci < deck.length) showCard();
       else {
-        document.getElementById('fcCard').innerHTML = '<h3>🎉 خلصت مراجعة اليوم!</h3><p>راجعت ' + deck.length + ' بطاقة. البطاقات اللي عرفتها هترجع بعد 3 أيام، واللي لسه هترجع بكره.</p>';
+        document.getElementById('fcCard').innerHTML = '<h3>خلصت مراجعة اليوم!</h3><p>راجعت ' + deck.length + ' بطاقة. البطاقات اللي عرفتها هترجع بعد 3 أيام، واللي لسه هترجع بكره.</p>';
         document.getElementById('fcBtns').style.display = 'none';
         document.getElementById('fcProgress').textContent = '';
       }
@@ -927,37 +1139,37 @@
       rows.push({ slug: slug, name: names[slug] || slug, n: n, total: total, pct: pct });
     });
     rows.sort(function (a, b) { return b.pct - a.pct; });
-    var level = totalDone >= 167 ? '🏆 أسطورة الفاينل' : totalDone >= 100 ? '🥇 قريب من القمة' : totalDone >= 50 ? '🥈 متفوق' : totalDone >= 20 ? '🥉 مثابر' : totalDone >= 5 ? '💪 مجتهد' : '🌱 مبتدئ';
+    var level = totalDone >= 167 ? 'أسطورة الفاينل' : totalDone >= 100 ? 'قريب من القمة' : totalDone >= 50 ? 'متفوق' : totalDone >= 20 ? 'مثابر' : totalDone >= 5 ? 'مجتهد' : 'مبتدئ';
     var best = loadJSON('fcai2-quiz-best', {});
     var bestPct = 0;
     Object.keys(best).forEach(function (k) { if (best[k] > bestPct) bestPct = best[k]; });
     var cardsDone = Object.keys(loadJSON('fcai2-cards', {})).length;
     var badges = [
-      { t: '👣 أول خطوة', ok: totalDone >= 1 },
-      { t: '📖 10 دروس', ok: totalDone >= 10 },
-      { t: '📚 50 درساً', ok: totalDone >= 50 },
-      { t: '🎓 100 درس', ok: totalDone >= 100 },
-      { t: '⭐ أول مادة كاملة', ok: rows.some(function (r) { return r.total && r.n === r.total; }) },
-      { t: '🔥 ستريك 3 أيام', ok: streak >= 3 },
-      { t: '🔥🔥 ستريك 7 أيام', ok: streak >= 7 },
-      { t: '🎯 نتيجة 85%+ في اختبار', ok: bestPct >= 85 },
-      { t: '🗂️ راجعت 5 بطاقات', ok: cardsDone >= 5 },
+      { t: 'أول خطوة', ok: totalDone >= 1 },
+      { t: '10 دروس', ok: totalDone >= 10 },
+      { t: '50 درساً', ok: totalDone >= 50 },
+      { t: '100 درس', ok: totalDone >= 100 },
+      { t: 'أول مادة كاملة', ok: rows.some(function (r) { return r.total && r.n === r.total; }) },
+      { t: 'ستريك 3 أيام', ok: streak >= 3 },
+      { t: 'ستريك 7 أيام', ok: streak >= 7 },
+      { t: 'نتيجة 85%+ في اختبار', ok: bestPct >= 85 },
+      { t: 'راجعت 5 بطاقات', ok: cardsDone >= 5 },
     ];
     levelBody.innerHTML =
-      '<p class="level-summary"><strong>' + level + '</strong> • خلصت <strong>' + totalDone + ' / ' + totalAll + '</strong> درس • <strong>' + totalStars + ' ⭐</strong> • ستريك <strong>' + streak + ' يوم</strong>' + (streak ? ' 🔥' : '') + '</p>' +
+      '<p class="level-summary"><strong>' + level + '</strong> • خلصت <strong>' + totalDone + ' / ' + totalAll + '</strong> درس • <strong>' + totalStars + ' نجمة</strong> • ستريك <strong>' + streak + ' يوم</strong>' + '</p>' +
       '<p class="muted">' + (streak ? 'بتذاكر كل يوم — الاستمرارية هي اللي بتفرق، مش عدد الساعات.' : 'ابدأ النهاردة: درس واحد بس يفتح الستريك.') + '</p>' +
       rows.map(function (r) {
         return '<div class="level-row"><span>' + esc(r.name) + '</span><span class="stars">' + starsFor(r.pct, r.total) + '</span><span>' + r.n + '/' + r.total + ' (' + r.pct + '%)</span></div>';
       }).join('') +
-      '<h3>🏅 شارات الإنجاز</h3><div class="badge-grid">' +
-      badges.map(function (b) { return '<span class="badge' + (b.ok ? ' earned' : ' locked') + '">' + (b.ok ? '✓ ' : '🔒 ') + esc(b.t) + '</span>'; }).join('') +
+      '<h3>شارات الإنجاز</h3><div class="badge-grid">' +
+      badges.map(function (b) { return '<span class="badge' + (b.ok ? ' earned' : ' locked') + '">' + (b.ok ? '✓ ' : '') + esc(b.t) + '</span>'; }).join('') +
       '</div>' +
-      '<p class="muted">التقدم ده مبني على علامات ✅ اللي علمتها في الدروس — مفيش حاجة اتغيرت في تقدّمك الحالي.</p>' +
-      '<button type="button" class="ask-abd" id="levelReset">🗑️ تصفير التقدم (من الأول)</button>';
+      '<p class="muted">التقدم ده مبني على علامات الانتهاء اللي علمتها في الدروس — مفيش حاجة اتغيرت في تقدّمك الحالي.</p>' +
+      '<button type="button" class="ask-abd" id="levelReset">تصفير التقدم (من الأول)</button>';
     var rs = document.getElementById('levelReset');
     if (rs) rs.addEventListener('click', function () {
       if (!confirm('هتمسح كل التقدم المحفوظ (الدروس والبطاقات ونتائج الاختبارات والستريك) وتبدأ من الأول؟')) return;
-      ['fcai2-done-v1', 'fcai2-cards', 'fcai2-quiz-best', 'fcai2-visit-days'].forEach(function (k) { localStorage.removeItem(k); });
+      ['fcai2-done-v1', 'fcai2-cards', 'fcai2-quiz-best', 'fcai2-visit-days', 'fcai2-seen-new-q'].forEach(function (k) { localStorage.removeItem(k); });
       location.reload();
     });
   }
