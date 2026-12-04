@@ -11,30 +11,31 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<link rel="stylesheet" href="assets/style.css">
-<link rel="stylesheet" href="assets/v2.css">
+<link rel="stylesheet" href="assets/style.css?v=5">
+<link rel="stylesheet" href="assets/v2.css?v=5">
 
 </head>
 <body data-subject="">
 <header class="topbar">
-  <a class="brand" href="index.html">📚 <span>FCAI</span> موقع المذاكرة <small style="color:var(--muted)">v2</small></a>
+  <a class="brand" href="index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 9.5 12 5 2 9.5l10 4.5 10-4.5z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5"/><line x1="22" y1="9.5" x2="22" y2="15"/></svg></span><span>FCAI</span> موقع المذاكرة <small>v2</small></a>
   <div class="top-search">
     <input id="searchBox" type="search" placeholder="ابحث في الدروس والأسئلة والبطاقات…" aria-label="ابحث في الموقع">
     <div id="searchResults" class="search-results"></div>
   </div>
   <div class="top-actions">
-    <a class="top-quiet" href="plan.html" title="خطتي للفاينل — تاريخ الفاينل والساعات ومهام النهاردة">📅 خطتي</a>
-    <button id="levelBtn" title="متابعة مستواك">🏅 مستواك</button>
-    <button id="fontMinus" title="تصغير الخط">أ−</button>
-    <button id="fontPlus" title="تكبير الخط">أ+</button>
-    <button id="themeBtn" title="تغيير المظهر">🌓 المظهر</button>
+    <a class="top-quiet" href="plan.html" title="خطتي للفاينل — تاريخ الفاينل والساعات ومهام النهاردة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> خطتي</a>
+    <button id="levelBtn" title="متابعة مستواك"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></svg> مستواك</button>
+    <button id="soundBtn" class="icon-only" title="الصوت (تشغيل/كتم)" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
+    <button id="fontMinus" class="icon-only" title="تصغير الخط">أ−</button>
+    <button id="fontPlus" class="icon-only" title="تكبير الخط">أ+</button>
+    <button id="themeBtn" class="icon-only" title="تغيير المظهر" aria-label="تغيير المظهر"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg></button>
   </div>
 </header>
 
 <main class="quiz-wrap" id="glossaryApp">
   <nav class="crumbs"><a href="index.html">الرئيسية</a> ← قاموس المصطلحات</nav>
-  <h1>📖 قاموس المصطلحات الإنجليزية</h1>
-  <p class="muted">أهم المصطلحات الإنجليزية في كل مادة وشابتر، ومعناها بالعربي — مستخرجة من جداول التعريفات وقوائم المصطلحات في ملاحظات المنهج. المصطلحات الموسومة ⭐ ظهرت في امتحانات سابقة. المصطلحات الموسومة «معنى عام» معناها مش من الملاحظات. (2507 مصطلح)</p>
+  <h1>قاموس المصطلحات الإنجليزية</h1>
+  <p class="muted">أهم المصطلحات الإنجليزية في كل مادة وشابتر، ومعناها بالعربي — مستخرجة من جداول التعريفات وقوائم المصطلحات في ملاحظات المنهج. المصطلحات الموسومة ★ ظهرت في امتحانات سابقة. المصطلحات الموسومة «معنى عام» معناها مش من الملاحظات. (2507 مصطلح)</p>
   <div class="quiz-controls">
     <label>ابحث (إنجليزي أو عربي)
       <input type="search" id="glossarySearch" placeholder="مثلاً: Kirchhoff أو كيرشوف أو idiom…">
@@ -1406,7 +1407,7 @@
 </div>
 </section>
 <section class="gloss-subject" data-subject="physics1" id="sub-physics1">
-<h2>فيزياء 1 <span class="muted">(250 مصطلح • ⭐ 10 مهم للامتحان)</span></h2>
+<h2>فيزياء 1 <span class="muted">(250 مصطلح • ★ 10 مهم للامتحان)</span></h2>
 <h3>مقاييس درجة الحرارة والتحويل بينها؛ مصطلحات إنجليزي / عربي</h3>
 <div class="gloss-list">
 <div class="gloss-row" id="g-2246-Absolute-zero" data-text="absolute zero الصفر المطلق: 0 k = −273.15°c:** أبرد درجة حرارة ممكنة نظرياً، عندها حركة الجزيئات بتقف (مستحيل توصلها عملياً)">
@@ -2111,7 +2112,7 @@
 <div class="gloss-row" id="g-2458-Supplementary" data-text="supplementary المكمّلة — زي ما جت في الشرائح: الراديان rad للزاوية، والستيراديان sr للزاوية المجسمة، والبيكريل bq للنشاط الإشعاعي. (ملحوظة: في التعريف الحديث للـ si الراديان)">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">Supplementary</span></span>
 <span class="gloss-meaning">المكمّلة — زي ما جت في الشرائح: الراديان <span dir="ltr" class="ltr">rad</span> للزاوية، والستيراديان <span dir="ltr" class="ltr">sr</span> للزاوية المجسمة، والبيكريل <span dir="ltr" class="ltr">Bq</span> للنشاط الإشعاعي. (ملحوظة: في التعريف الحديث للـ <span dir="ltr" class="ltr">SI</span> الراديان)</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 </div>
@@ -2417,19 +2418,19 @@
 <div class="gloss-row" id="g-2289-collinear" data-text="collinear متجهان على نفس الخط — مجموعهما مقداره 4.0 وفرقهما مقداره 8.0. فما مقدار كل واحد؟ →">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">collinear</span></span>
 <span class="gloss-meaning">متجهان على نفس الخط — مجموعهما مقداره 4.0 وفرقهما مقداره 8.0. فما مقدار كل واحد؟ →</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-2326-Ferris-wheel" data-text="ferris wheel عجلة دوّارة — نصف قطرها 15 m وبتعمل 5 لفات في الدقيقة. إيه عجلة الراكب في أدنى نقطة؟ →">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">Ferris wheel</span></span>
 <span class="gloss-meaning">عجلة دوّارة — نصف قطرها 15 <span dir="ltr" class="ltr">m</span> وبتعمل 5 لفات في الدقيقة. إيه عجلة الراكب في أدنى نقطة؟ →</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-2408-parabola" data-text="parabola الإجابة: قطع مكافئ">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">parabola</span></span>
 <span class="gloss-meaning">الإجابة: قطع مكافئ</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 </div>
@@ -2495,13 +2496,13 @@
 <div class="gloss-row" id="g-2311-diathermal" data-text="diathermal مفصولين بحيطة ثنائية الحرارة — وفي اتزان حراري — لازم يكون">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">diathermal</span></span>
 <span class="gloss-meaning">مفصولين بحيطة ثنائية الحرارة — وفي اتزان حراري — لازم يكون</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-2468-Tf" data-text="tf أقرب لـ b عشان سعتها أكبر (400 k)">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">Tf</span></span>
 <span class="gloss-meaning">أقرب لـ <span dir="ltr" class="ltr">B</span> عشان سعتها أكبر (400 <span dir="ltr" class="ltr">K)</span></span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 </div>
@@ -2882,7 +2883,7 @@
 <div class="gloss-row" id="g-2385-Matching" data-text="matching توصيل — + مسألتين">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">Matching</span></span>
 <span class="gloss-meaning">توصيل — + مسألتين</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 </div>
@@ -2891,7 +2892,7 @@
 <div class="gloss-row" id="g-2387-MCQ" data-text="mcq اختياري بس">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">MCQ</span></span>
 <span class="gloss-meaning">اختياري بس</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 </div>
@@ -3026,7 +3027,7 @@
 <div class="gloss-row" id="g-2448-speed" data-text="speed السرعة القياسية — قياسية؛ السرعة المتجهة (velocity) هي اللي متجهة">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">speed</span></span>
 <span class="gloss-meaning">السرعة القياسية — قياسية؛ السرعة المتجهة <span dir="ltr" class="ltr">(Velocity)</span> هي اللي متجهة</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 </div>
@@ -3131,7 +3132,7 @@
 <div class="gloss-row" id="g-2487-velocity" data-text="velocity السرعة — ✓ — مش الـ speed ولا الزمن">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">velocity</span></span>
 <span class="gloss-meaning">السرعة — ✓ — مش الـ <span dir="ltr" class="ltr">speed</span> ولا الزمن</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 </div>
@@ -3164,7 +3165,7 @@
 </div>
 </section>
 <section class="gloss-subject" data-subject="math1" id="sub-math1">
-<h2>ماث 1 <span class="muted">(102 مصطلح • ⭐ 1 مهم للامتحان)</span></h2>
+<h2>ماث 1 <span class="muted">(102 مصطلح • ★ 1 مهم للامتحان)</span></h2>
 <h3>مصادر تعليمية مقترحة على يوتيوب (ابحث بالعناوين دي)</h3>
 <div class="gloss-list">
 <div class="gloss-row" id="g-1257-3Blue1Brown-Essence-of-Calculus" data-text="3blue1brown — essence of calculus للفهم البصري العميق (ليه المشتقة والتكامل بيشتغلوا كده)">
@@ -3725,7 +3726,7 @@
 <div class="gloss-row" id="g-1307-LIATE" data-text="liate التكامل بالتجزيئ">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">LIATE</span></span>
 <span class="gloss-meaning">التكامل بالتجزيئ</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 </div>
@@ -3902,7 +3903,7 @@
 </div>
 </section>
 <section class="gloss-subject" data-subject="math0" id="sub-math0">
-<h2>ماث زيرو <span class="muted">(99 مصطلح • ⭐ 3 مهم للامتحان)</span></h2>
+<h2>ماث زيرو <span class="muted">(99 مصطلح • ★ 3 مهم للامتحان)</span></h2>
 <h3>القيمة المطلقة <span dir="ltr" class="ltr">Absolute value</span>؛ مصطلحات إنجليزي/عربي مهمة</h3>
 <div class="gloss-list">
 <div class="gloss-row" id="g-1158-Absolute-value" data-text="absolute value القيمة المطلقة">
@@ -4361,7 +4362,7 @@
 <div class="gloss-row" id="g-1165-Binomial-Series" data-text="binomial series المتسلسلة ذات الحدين لأي أس">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">Binomial Series</span></span>
 <span class="gloss-meaning">المتسلسلة ذات الحدين لأي أس</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 </div>
@@ -4556,7 +4557,7 @@
 <div class="gloss-row" id="g-1238-Short-Questions" data-text="short questions أسئلة قصيرة">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">Short Questions</span></span>
 <span class="gloss-meaning">أسئلة قصيرة</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 </div>
@@ -4565,7 +4566,7 @@
 <div class="gloss-row" id="g-1247-Symmetric-difference" data-text="symmetric difference من تلخيص الميد">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">Symmetric difference</span></span>
 <span class="gloss-meaning">من تلخيص الميد</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 </div>
@@ -4580,7 +4581,7 @@
 </div>
 </section>
 <section class="gloss-subject" data-subject="it-basics" id="sub-it-basics">
-<h2>أساسيات تكنولوجيا المعلومات <span class="muted">(400 مصطلح • ⭐ 8 مهم للامتحان)</span></h2>
+<h2>أساسيات تكنولوجيا المعلومات <span class="muted">(400 مصطلح • ★ 8 مهم للامتحان)</span></h2>
 <h3>قاموس المصطلحات — إنجليزي / عربي</h3>
 <div class="gloss-list">
 <div class="gloss-row" id="g-758-1-s-Complement" data-text="1's complement مكمّل الواحد">
@@ -6689,25 +6690,25 @@
 <div class="gloss-row" id="g-848-d-d" data-text="d d 100 = كود 'd">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">d d</span></span>
 <span class="gloss-meaning">100 = كود '<span dir="ltr" class="ltr">d</span></span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-883-Echo" data-text="echo صدى الإدخال">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">Echo</span></span>
 <span class="gloss-meaning">صدى الإدخال</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-898-fall-through" data-text="fall-through بتكمل ورا بعض — بعد أول حالة مطابقة">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">fall-through</span></span>
 <span class="gloss-meaning">بتكمل ورا بعض — بعد أول حالة مطابقة</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-940-Infinite-loop" data-text="infinite loop حلقة لانهائية">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">Infinite loop</span></span>
 <span class="gloss-meaning">حلقة لانهائية</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 </div>
@@ -6998,7 +6999,7 @@
 <div class="gloss-row" id="g-979-Mainframe-Supercomputer" data-text="mainframe/supercomputer أنواع الكمبيوتر">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">Mainframe/Supercomputer</span></span>
 <span class="gloss-meaning">أنواع الكمبيوتر</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 </div>
@@ -7007,7 +7008,7 @@
 <div class="gloss-row" id="g-980-MCQ" data-text="mcq الغالبية الساحقة: اختيار من متعدد — كل الفاينلات والميدات إلكترونية">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">MCQ</span></span>
 <span class="gloss-meaning">الغالبية الساحقة: اختيار من متعدد — كل الفاينلات والميدات إلكترونية</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 </div>
@@ -7088,7 +7089,7 @@
 <div class="gloss-row" id="g-1081-Short-answer" data-text="short answer مقالي قصير — موجود بس في ملفات المراجعة (بنك الميد الـ 113 سؤالاً + «بعض الأسئلة الهامة») — مش في الامتحانات الإلكترونية الفعلية">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">Short answer</span></span>
 <span class="gloss-meaning">مقالي قصير — موجود بس في ملفات المراجعة (بنك الميد الـ 113 سؤالاً + «بعض الأسئلة الهامة») — مش في الامتحانات الإلكترونية الفعلية</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-1125-True-False" data-text="true/false صح/خطأ — موجود في بنك 2020 (38 سؤالاً)، وفاينل 2020-2021 (20 سؤالاً)، وفاينل 2021-2022 (أسئلة عن الخوارزميات)">
@@ -7121,7 +7122,7 @@
 <div class="gloss-row" id="g-1109-System-Clock" data-text="system clock ساعة النظام — تتحكم في توقيت كل العمليات؛ تولّد نبضات إلكترونية منتظمة (ticks). سرعة الساعة تُقاس بالـ جيجاهرتز (ghz) — 1 ghz = مليار نبضة في الثانية. سرعة المعالج تقاس أيضاً بـ mips (ملايين التعليمات في الثانية)">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">System Clock</span></span>
 <span class="gloss-meaning">ساعة النظام — تتحكم في توقيت كل العمليات؛ تولّد نبضات إلكترونية منتظمة <span dir="ltr" class="ltr">(Ticks)</span>. سرعة الساعة تُقاس بالـ جيجاهرتز <span dir="ltr" class="ltr">(GHz) — 1 GHz</span> = مليار نبضة في الثانية. سرعة المعالج تقاس أيضاً بـ <span dir="ltr" class="ltr">MIPS</span> (ملايين التعليمات في الثانية)</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 </div>
@@ -7145,169 +7146,169 @@
 </div>
 </section>
 <section class="gloss-subject" data-subject="english1" id="sub-english1">
-<h2>لغة إنجليزية 1 <span class="muted">(244 مصطلح • ⭐ 89 مهم للامتحان)</span></h2>
+<h2>لغة إنجليزية 1 <span class="muted">(244 مصطلح • ★ 89 مهم للامتحان)</span></h2>
 <h3>المحاضرة 1: الـ <span dir="ltr" class="ltr">Idioms</span></h3>
 <div class="gloss-list">
 <div class="gloss-row" id="g-509-A-wild-goose-chase" data-text="a wild goose chase جري ورا سراب / نشاط ملوش لازمة">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">A wild goose chase</span></span>
 <span class="gloss-meaning">جري ورا سراب / نشاط ملوش لازمة</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-536-Break-a-leg" data-text="break a leg! بالتوفيق! (قبل عرض أو امتحان)">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">Break a leg</span>!</span>
 <span class="gloss-meaning">بالتوفيق! (قبل عرض أو امتحان)</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-538-By-heart" data-text="by heart عن ظهر قلب / بالحفظ">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">By heart</span></span>
 <span class="gloss-meaning">عن ظهر قلب / بالحفظ</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-552-Cut-and-dried" data-text="cut and dried متوقَّع / معروف مسبقاً / ممل">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">Cut and dried</span></span>
 <span class="gloss-meaning">متوقَّع / معروف مسبقاً / ممل</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-562-Don-t-beat-around-the-bush" data-text="don't beat around the bush ما تلفّش وتدور — خش في الموضوع">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">Don't beat around the bush</span></span>
 <span class="gloss-meaning">ما تلفّش وتدور — خش في الموضوع</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-580-Few-and-far-between" data-text="few and far between نادر / مش بيحصل كتير">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">Few and far between</span></span>
 <span class="gloss-meaning">نادر / مش بيحصل كتير</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-599-He-is-the-bee-s-knees" data-text="he is the bee's knees هو الأفضل / أحسن حاجة">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">He is the bee's knees</span></span>
 <span class="gloss-meaning">هو الأفضل / أحسن حاجة</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-601-I-have-butterflies-in-my-stomach" data-text="i have butterflies in my stomach أنا متوتر / قلقان">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">I have butterflies in my stomach</span></span>
 <span class="gloss-meaning">أنا متوتر / قلقان</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-603-Idiom" data-text="idiom تعبير إنجليزي معناه مش حرفي — مينفعش تترجمه كلمة كلمة، لازم تحفظ المعنى كله على بعضه">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">Idiom</span></span>
 <span class="gloss-meaning">تعبير إنجليزي معناه مش حرفي — مينفعش تترجمه كلمة كلمة، لازم تحفظ المعنى كله على بعضه</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-605-Ill-at-ease" data-text="ill at ease مش مرتاح / قلقان في موقف">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">Ill at ease</span></span>
 <span class="gloss-meaning">مش مرتاح / قلقان في موقف</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-608-In-no-time-at-all" data-text="in no time (at all) بسرعة جداً (at all للتأكيد)">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">In no time (at all)</span></span>
 <span class="gloss-meaning">بسرعة جداً <span dir="ltr" class="ltr">(at all</span> للتأكيد)</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-625-It-costs-an-arm-and-a-leg" data-text="it costs an arm and a leg غالي جداً">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">It costs an arm and a leg</span></span>
 <span class="gloss-meaning">غالي جداً</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-626-It-stands-to-reason-that" data-text="it stands to reason (that...) من المنطقي / واضح إنه">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">It stands to reason (that...)</span></span>
 <span class="gloss-meaning">من المنطقي / واضح إنه</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-627-It-s-raining-cats-and-dogs" data-text="it's raining cats and dogs بتمطر جامد أوي">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">It's raining cats and dogs</span></span>
 <span class="gloss-meaning">بتمطر جامد أوي</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-649-Once-in-a-blue-moon" data-text="once in a blue moon نادراً جداً">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">Once in a blue moon</span></span>
 <span class="gloss-meaning">نادراً جداً</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-653-Out-of-order" data-text="out of order عطلان / مش شغال">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">Out of order</span></span>
 <span class="gloss-meaning">عطلان / مش شغال</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-654-Out-of-the-question" data-text="out of the question مستحيل / مش وارد أصلاً">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">Out of the question</span></span>
 <span class="gloss-meaning">مستحيل / مش وارد أصلاً</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-718-To-be-get-carried-away" data-text="to be / get carried away ينجرف ورا مشاعر قوية">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">To be / get carried away</span></span>
 <span class="gloss-meaning">ينجرف ورا مشاعر قوية</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-719-To-be-up" data-text="to be up الوقت خلص — بييجي بس مع time كفاعل">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">To be up</span></span>
 <span class="gloss-meaning">الوقت خلص — بييجي بس مع <span dir="ltr" class="ltr">time</span> كفاعل</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-720-To-brush-up-on" data-text="to brush up on يراجع حاجة عشان يفتكرها">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">To brush up on</span></span>
 <span class="gloss-meaning">يراجع حاجة عشان يفتكرها</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-721-To-call-it-a-day-a-night" data-text="to call it a day / a night يبطّل شغل لباقي اليوم ويروح">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">To call it a day / a night</span></span>
 <span class="gloss-meaning">يبطّل شغل لباقي اليوم ويروح</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-722-To-cut-down-on-cut-back-on" data-text="to cut down on / cut back on يقلّل من">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">To cut down on / cut back on</span></span>
 <span class="gloss-meaning">يقلّل من</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-723-To-hang-up" data-text="to hang up (1) يعلّق هدوم (2) يقفل التليفون">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">To hang up</span></span>
 <span class="gloss-meaning">(1) يعلّق هدوم (2) يقفل التليفون</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-724-To-have-get-one-s-way" data-text="to have / get one's way يمشّي اللي هو عايزه">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">To have / get one's way</span></span>
 <span class="gloss-meaning">يمشّي اللي هو عايزه</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-725-To-make-out" data-text="to make out ينجح / يعمل إيه (أخباره إيه)">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">To make out</span></span>
 <span class="gloss-meaning">ينجح / يعمل إيه (أخباره إيه)</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-726-To-take-turns" data-text="to take turns يتبادلوا الدور">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">To take turns</span></span>
 <span class="gloss-meaning">يتبادلوا الدور</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-735-Under-the-weather" data-text="under the weather تعبان / عيّان">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">Under the weather</span></span>
 <span class="gloss-meaning">تعبان / عيّان</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 </div>
@@ -7571,13 +7572,13 @@
 <div class="gloss-row" id="g-520-Allusion-×-Illusion" data-text="allusion × illusion allusion = تلميح/إشارة لشيء معروف (أدب)؛ illusion = وهم/خداع بصري">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">Allusion × Illusion</span></span>
 <span class="gloss-meaning"><span dir="ltr" class="ltr">Allusion</span> = تلميح/إشارة لشيء معروف (أدب)؛ <span dir="ltr" class="ltr">Illusion</span> = وهم/خداع بصري</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-523-Among-×-Between" data-text="among × between among = بين 3 أو أكتر؛ between = بين حاجتين بس (وفي lecture 9: amongst = نفس معنى among)">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">Among × Between</span></span>
 <span class="gloss-meaning"><span dir="ltr" class="ltr">Among</span> = بين 3 أو أكتر؛ <span dir="ltr" class="ltr">Between</span> = بين حاجتين بس (وفي <span dir="ltr" class="ltr">Lecture 9: Amongst</span> = نفس معنى <span dir="ltr" class="ltr">Among)</span></span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-565-Effect" data-text="effect التأثير/النتيجة (اسم)">
@@ -7589,7 +7590,7 @@
 <div class="gloss-row" id="g-566-Effect-×-Affect" data-text="effect × affect effect = اسم (التأثير/النتيجة)؛ affect = فعل (يؤثّر على). وeffect كفعل = يُحدث (effected the change)">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">Effect × Affect</span></span>
 <span class="gloss-meaning"><span dir="ltr" class="ltr">Effect</span> = اسم (التأثير/النتيجة)؛ <span dir="ltr" class="ltr">Affect</span> = فعل (يؤثّر على). و<span dir="ltr" class="ltr">effect</span> كفعل = يُحدث <span dir="ltr" class="ltr">(effected the change)</span></span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-567-effected-the-change" data-text="effected the change يُحدث">
@@ -7601,67 +7602,67 @@
 <div class="gloss-row" id="g-581-Fewer-×-Less" data-text="fewer × less fewer = أقل مع المعدود؛ less = أقل مع غير المعدود">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">Fewer × Less</span></span>
 <span class="gloss-meaning"><span dir="ltr" class="ltr">Fewer</span> = أقل مع المعدود؛ <span dir="ltr" class="ltr">Less</span> = أقل مع غير المعدود</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-598-Hanged-×-Hung" data-text="hanged × hung hanged = اتشنق (إعدام — للبني آدمين)؛ hung = علّق (حاجة على الحيطة)">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">Hanged × Hung</span></span>
 <span class="gloss-meaning"><span dir="ltr" class="ltr">Hanged</span> = اتشنق (إعدام — للبني آدمين)؛ <span dir="ltr" class="ltr">Hung</span> = علّق (حاجة على الحيطة)</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-607-Imply-×-Infer" data-text="imply × infer imply = يلمّح (المتكلم هو اللي بيلمّح)؛ infer = يستنتج (السامع هو اللي بيستنتج)">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">Imply × Infer</span></span>
 <span class="gloss-meaning"><span dir="ltr" class="ltr">Imply</span> = يلمّح (المتكلم هو اللي بيلمّح)؛ <span dir="ltr" class="ltr">Infer</span> = يستنتج (السامع هو اللي بيستنتج)</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-629-Lie-×-Lay" data-text="lie × lay lie = يستلقي (من غير مفعول: lie–lay–lain)؛ lay = يحطّ (محتاج مفعول: lay–laid–laid). انتبه: الماضي بتاع lie هو lay! وlie ليها معنى تالت: يكذب">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">Lie × Lay</span></span>
 <span class="gloss-meaning"><span dir="ltr" class="ltr">Lie</span> = يستلقي (من غير مفعول: <span dir="ltr" class="ltr">lie–lay–lain)</span>؛ <span dir="ltr" class="ltr">Lay</span> = يحطّ (محتاج مفعول: <span dir="ltr" class="ltr">lay–laid–laid)</span>. انتبه: الماضي بتاع <span dir="ltr" class="ltr">lie</span> هو <span dir="ltr" class="ltr">lay</span>! و<span dir="ltr" class="ltr">lie</span> ليها معنى تالت: يكذب</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-633-Many-×-Much" data-text="many × much many = كتير مع المعدود؛ much = كتير مع غير المعدود">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">Many × Much</span></span>
 <span class="gloss-meaning"><span dir="ltr" class="ltr">Many</span> = كتير مع المعدود؛ <span dir="ltr" class="ltr">Much</span> = كتير مع غير المعدود</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-683-Rise-×-Raise" data-text="rise × raise rise = يرتفع لوحده (من غير مفعول: rise–rose–risen)؛ raise = يرفع حاجة (محتاج مفعول: raise–raised–raised)">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">Rise × Raise</span></span>
 <span class="gloss-meaning"><span dir="ltr" class="ltr">Rise</span> = يرتفع لوحده (من غير مفعول: <span dir="ltr" class="ltr">rise–rose–risen)</span>؛ <span dir="ltr" class="ltr">Raise</span> = يرفع حاجة (محتاج مفعول: <span dir="ltr" class="ltr">raise–raised–raised)</span></span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-711-Than-×-Then" data-text="than × then than = للمقارنة (من)؛ then = بعد كده / وقتها (ترتيب زمني)">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">Than × Then</span></span>
 <span class="gloss-meaning"><span dir="ltr" class="ltr">Than</span> = للمقارنة (من)؛ <span dir="ltr" class="ltr">Then</span> = بعد كده / وقتها (ترتيب زمني)</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-717-Their-×-They-re-×-There" data-text="their × they're × there their = ملكية (بتاعهم)؛ they're = they are؛ there = هناك / يوجد">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">Their × They're × There</span></span>
 <span class="gloss-meaning"><span dir="ltr" class="ltr">Their</span> = ملكية (بتاعهم)؛ <span dir="ltr" class="ltr">They're = They are</span>؛ <span dir="ltr" class="ltr">There</span> = هناك / يوجد</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-727-To-×-Too" data-text="to × too to = حرف جر / مع المصدر (إلى/أن)؛ too = جداً / أيضاً">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">To × Too</span></span>
 <span class="gloss-meaning"><span dir="ltr" class="ltr">To</span> = حرف جر / مع المصدر (إلى/أن)؛ <span dir="ltr" class="ltr">Too</span> = جداً / أيضاً</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-747-Who-×-Whom" data-text="who × whom who = فاعل؛ whom = مفعول. اختبار سريع: لو الإجابة he يبقى who، ولو him يبقى whom">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">Who × Whom</span></span>
 <span class="gloss-meaning"><span dir="ltr" class="ltr">Who</span> = فاعل؛ <span dir="ltr" class="ltr">Whom</span> = مفعول. اختبار سريع: لو الإجابة <span dir="ltr" class="ltr">he</span> يبقى <span dir="ltr" class="ltr">who</span>، ولو <span dir="ltr" class="ltr">him</span> يبقى <span dir="ltr" class="ltr">whom</span></span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-748-Whose-×-Who-s" data-text="whose × who's whose = ملكية (بتاع مين)؛ who's = who is / who has">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">Whose × Who's</span></span>
 <span class="gloss-meaning"><span dir="ltr" class="ltr">Whose</span> = ملكية (بتاع مين)؛ <span dir="ltr" class="ltr">Who's = Who is / Who has</span></span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 </div>
@@ -7682,7 +7683,7 @@
 <div class="gloss-row" id="g-597-hanged-vs-hung" data-text="hanged vs hung hanged للإنسان (إعدام)، hung للأشياء — وبييجي في كل امتحان تقريباً">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">hanged vs hung</span></span>
 <span class="gloss-meaning"><span dir="ltr" class="ltr">hanged</span> للإنسان (إعدام)، <span dir="ltr" class="ltr">hung</span> للأشياء — وبييجي في كل امتحان تقريباً</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-628-less-vs-fewer" data-text="less vs fewer less لغير المعدود (time, patience, chlorine)، fewer للمعدود">
@@ -7703,187 +7704,187 @@
 <div class="gloss-row" id="g-522-ambiguous" data-text="ambiguous غامض (unclear)">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">ambiguous</span></span>
 <span class="gloss-meaning">غامض <span dir="ltr" class="ltr">(unclear)</span></span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-528-authentic" data-text="authentic أصلي/حقيقي (genuine, or real)">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">authentic</span></span>
 <span class="gloss-meaning">أصلي/حقيقي <span dir="ltr" class="ltr">(genuine, or real)</span></span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-531-banished" data-text="banished منفي (exiled)">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">banished</span></span>
 <span class="gloss-meaning">منفي <span dir="ltr" class="ltr">(exiled)</span></span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-539-carry-out" data-text="carry out ينفّذ">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">carry out</span></span>
 <span class="gloss-meaning">ينفّذ</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-545-Compact" data-text="compact اتفاقية (an agreement)">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">Compact</span></span>
 <span class="gloss-meaning">اتفاقية <span dir="ltr" class="ltr">(an agreement)</span></span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-551-cotton-gin" data-text="cotton gin آلة فصل بذور القطن (eli whitney) (a machine)">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">cotton gin</span></span>
 <span class="gloss-meaning">آلة فصل بذور القطن <span dir="ltr" class="ltr">(Eli Whitney) (a machine)</span></span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-553-daunting" data-text="daunting مخيف/مرهب (frighten or intimidate)">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">daunting</span></span>
 <span class="gloss-meaning">مخيف/مرهب <span dir="ltr" class="ltr">(frighten or intimidate)</span></span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-558-design" data-text="design يصمّم">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">design</span></span>
 <span class="gloss-meaning">يصمّم</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-560-dispute" data-text="dispute خلاف/نزاع (disagreement)">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">dispute</span></span>
 <span class="gloss-meaning">خلاف/نزاع <span dir="ltr" class="ltr">(disagreement)</span></span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-561-divert" data-text="divert يحوّل مسار (change the direction of)">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">divert</span></span>
 <span class="gloss-meaning">يحوّل مسار <span dir="ltr" class="ltr">(change the direction of)</span></span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-564-edible-inedible" data-text="edible / inedible صالح / غير صالح للأكل (fit / not fit to be eaten)">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">edible / inedible</span></span>
 <span class="gloss-meaning">صالح / غير صالح للأكل <span dir="ltr" class="ltr">(fit / not fit to be eaten)</span></span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-572-encounter" data-text="encounter يقابل (meet)">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">encounter</span></span>
 <span class="gloss-meaning">يقابل <span dir="ltr" class="ltr">(meet)</span></span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-575-exiled" data-text="exiled منفي">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">exiled</span></span>
 <span class="gloss-meaning">منفي</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-576-extensive" data-text="extensive واسع/كبير (large amount)">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">extensive</span></span>
 <span class="gloss-meaning">واسع/كبير <span dir="ltr" class="ltr">(large amount)</span></span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-577-fabrication" data-text="fabrication اختلاق/تزوير (fake)">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">fabrication</span></span>
 <span class="gloss-meaning">اختلاق/تزوير <span dir="ltr" class="ltr">(fake)</span></span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-587-foremost" data-text="foremost الأول/الرئيسي (the first or main one)">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">foremost</span></span>
 <span class="gloss-meaning">الأول/الرئيسي <span dir="ltr" class="ltr">(The first or main one)</span></span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-591-frozen" data-text="frozen واقفة ثابتة (مش &quot;بردانة&quot;) (not moving)">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">frozen</span></span>
 <span class="gloss-meaning">واقفة ثابتة (مش &quot;بردانة&quot;) <span dir="ltr" class="ltr">(not moving)</span></span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-613-inferred" data-text="inferred استنتج (surmised)">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">inferred</span></span>
 <span class="gloss-meaning">استنتج <span dir="ltr" class="ltr">(surmised)</span></span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-616-intelligence" data-text="intelligence حكمة">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">intelligence</span></span>
 <span class="gloss-meaning">حكمة</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-621-introvert" data-text="introvert انطوائي/خجول (shy)">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">introvert</span></span>
 <span class="gloss-meaning">انطوائي/خجول <span dir="ltr" class="ltr">(shy)</span></span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-622-intrude-intruder" data-text="intrude / intruder يتطفل (go where one is not wanted)">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">intrude / intruder</span></span>
 <span class="gloss-meaning">يتطفل <span dir="ltr" class="ltr">(go where one is not wanted)</span></span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-652-original" data-text="original الأوائل/الأصليون (first)">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">original</span></span>
 <span class="gloss-meaning">الأوائل/الأصليون <span dir="ltr" class="ltr">(first)</span></span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-667-promise" data-text="promise يعد">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">promise</span></span>
 <span class="gloss-meaning">يعد</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-675-rash" data-text="rash متهوّر (with little thought or consideration)">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">rash</span></span>
 <span class="gloss-meaning">متهوّر <span dir="ltr" class="ltr">(with little thought or consideration)</span></span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-682-reverts" data-text="reverts بيرجع لطفولته (goes back to being what he was)">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">reverts</span></span>
 <span class="gloss-meaning">بيرجع لطفولته <span dir="ltr" class="ltr">(goes back to being what he was)</span></span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-687-selfless" data-text="selfless ناكرة لذاتها (cares more about others than herself)">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">selfless</span></span>
 <span class="gloss-meaning">ناكرة لذاتها <span dir="ltr" class="ltr">(cares more about others than herself)</span></span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-703-suffrage" data-text="suffrage حق التصويت (the right to vote)">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">suffrage</span></span>
 <span class="gloss-meaning">حق التصويت <span dir="ltr" class="ltr">(the right to vote)</span></span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-707-surmised" data-text="surmised استنتج">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">surmised</span></span>
 <span class="gloss-meaning">استنتج</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-730-trivial" data-text="trivial تافه/غير مهم (unimportant)">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">trivial</span></span>
 <span class="gloss-meaning">تافه/غير مهم <span dir="ltr" class="ltr">(unimportant)</span></span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-732-ubiquitous" data-text="ubiquitous منتشر في كل مكان (it is everywhere)">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">ubiquitous</span></span>
 <span class="gloss-meaning">منتشر في كل مكان <span dir="ltr" class="ltr">(it is everywhere)</span></span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-734-unclear" data-text="unclear غامض">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">unclear</span></span>
 <span class="gloss-meaning">غامض</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 </div>
@@ -8165,13 +8166,13 @@
 <div class="gloss-row" id="g-546-compound" data-text="compound 3 جمل مستقلة، مفيش تابعة">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">compound</span></span>
 <span class="gloss-meaning">3 جمل مستقلة، مفيش تابعة</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-692-simple" data-text="simple جملة استفهامية بسيطة">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">simple</span></span>
 <span class="gloss-meaning">جملة استفهامية بسيطة</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 </div>
@@ -8225,43 +8226,43 @@
 <div class="gloss-row" id="g-549-Confused-words" data-text="confused words الكلمات المربكة">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">Confused words</span></span>
 <span class="gloss-meaning">الكلمات المربكة</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-604-Idioms" data-text="idioms المصطلحات الاصطلاحية">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">Idioms</span></span>
 <span class="gloss-meaning">المصطلحات الاصطلاحية</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-636-Meaning-from-context" data-text="meaning from context فهم المعنى من السياق">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">Meaning from context</span></span>
 <span class="gloss-meaning">فهم المعنى من السياق</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-671-Punctuation" data-text="punctuation علامات الترقيم">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">Punctuation</span></span>
 <span class="gloss-meaning">علامات الترقيم</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-690-Sentence-types" data-text="sentence types أنواع الجمل">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">Sentence types</span></span>
 <span class="gloss-meaning">أنواع الجمل</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-706-Supporting-sentences" data-text="supporting sentences الجملة الرئيسية والجمل الداعمة">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">Supporting sentences</span></span>
 <span class="gloss-meaning">الجملة الرئيسية والجمل الداعمة</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-728-Topic-Supporting-sentences" data-text="topic / supporting sentences الجملة الرئيسية والجمل الداعمة">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">Topic / Supporting sentences</span></span>
 <span class="gloss-meaning">الجملة الرئيسية والجمل الداعمة</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 </div>
@@ -8423,7 +8424,7 @@
 <div class="gloss-row" id="g-578-FANBOYS" data-text="fanboys أداة ربط">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">FANBOYS</span></span>
 <span class="gloss-meaning">أداة ربط</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 </div>
@@ -8579,7 +8580,7 @@
 <div class="gloss-row" id="g-635-MCQ" data-text="mcq المنهج كله اختيار من متعدد — مفيش سؤال كتابة فقرة في أي امتحان أو كويز أو بنك أسئلة">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">MCQ</span></span>
 <span class="gloss-meaning">المنهج كله اختيار من متعدد — مفيش سؤال كتابة فقرة في أي امتحان أو كويز أو بنك أسئلة</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 </div>
@@ -8588,7 +8589,7 @@
 <div class="gloss-row" id="g-655-Parallelism" data-text="parallelism التوازي">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">Parallelism</span></span>
 <span class="gloss-meaning">التوازي</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 </div>
@@ -8633,7 +8634,7 @@
 <div class="gloss-row" id="g-680-REM" data-text="rem النوم — بيحصل 4-5 مرات في الليلة؛ فترة الـ 40 دقيقة غالباً هي الرابعة (الأخيرة)؛ الـ n في nrem = non">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">REM</span></span>
 <span class="gloss-meaning">النوم — بيحصل 4-5 مرات في الليلة؛ فترة الـ 40 دقيقة غالباً هي الرابعة (الأخيرة)؛ الـ <span dir="ltr" class="ltr">N</span> في <span dir="ltr" class="ltr">NREM = Non</span></span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 </div>
@@ -8651,7 +8652,7 @@
 <div class="gloss-row" id="g-695-Skim" data-text="skim القطعة بسرعة عشان تعرف الفكرة الرئيسية والتنظيم العام — مش كل التفاصيل">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">Skim</span></span>
 <span class="gloss-meaning">القطعة بسرعة عشان تعرف الفكرة الرئيسية والتنظيم العام — مش كل التفاصيل</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 </div>
@@ -8660,7 +8661,7 @@
 <div class="gloss-row" id="g-699-Subject-Verb-Agreement" data-text="subject-verb agreement مطابقة الفعل مع الفاعل">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">Subject-Verb Agreement</span></span>
 <span class="gloss-meaning">مطابقة الفعل مع الفاعل</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 </div>
@@ -8687,7 +8688,7 @@
 <div class="gloss-row" id="g-710-takes" data-text="takes الأقرب group">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">takes</span></span>
 <span class="gloss-meaning">الأقرب <span dir="ltr" class="ltr">group</span></span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 </div>
@@ -8795,7 +8796,7 @@
 </div>
 </section>
 <section class="gloss-subject" data-subject="ob" id="sub-ob">
-<h2>سلوكيات الهيئات <span class="muted">(887 مصطلح • ⭐ 33 مهم للامتحان)</span></h2>
+<h2>سلوكيات الهيئات <span class="muted">(887 مصطلح • ★ 33 مهم للامتحان)</span></h2>
 <h3>مصطلحات الفصل 10</h3>
 <div class="gloss-list">
 <div class="gloss-row" id="g-1359-360-Degree-Feedback" data-text="360-degree feedback تغذية راجعة 360 درجة">
@@ -9545,43 +9546,43 @@
 <div class="gloss-row" id="g-1384-Aggression" data-text="aggression العدوان — هجوم مباشر على مصدر الإحباط">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">Aggression</span></span>
 <span class="gloss-meaning">العدوان — هجوم مباشر على مصدر الإحباط</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-1865-Negativism" data-text="negativism السلبية — الفرد بيرفض يهاجم المشكلة أو العقبة اللي بتواجهه؛ بدل كده بيبقى متناقض وعنيد، غير متعاون، وبيعمل عكس اللي المفروض يتعمل">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">Negativism</span></span>
 <span class="gloss-meaning">السلبية — الفرد بيرفض يهاجم المشكلة أو العقبة اللي بتواجهه؛ بدل كده بيبقى متناقض وعنيد، غير متعاون، وبيعمل عكس اللي المفروض يتعمل</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-2015-Rationalization" data-text="rationalization التبرير — لما الفرد يقدم سبب لسلوكه مقبول اجتماعياً أكتر من السبب الحقيقي. مثال: إدراك الأداء الضعيف كنتيجة لمعدات قديمة بدل النقص الشخصي">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">Rationalization</span></span>
 <span class="gloss-meaning">التبرير — لما الفرد يقدم سبب لسلوكه مقبول اجتماعياً أكتر من السبب الحقيقي. مثال: إدراك الأداء الضعيف كنتيجة لمعدات قديمة بدل النقص الشخصي</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-2023-Regression" data-text="regression النكوص / الارتداد — الرجوع لأشكال سلوك طفولية (عياط، شخبطة...)؛ دايماً بيعني شكل سلوك أقل نضجاً من المتوقع من الفرد">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">Regression</span></span>
 <span class="gloss-meaning">النكوص / الارتداد — الرجوع لأشكال سلوك طفولية (عياط، شخبطة...)؛ دايماً بيعني شكل سلوك أقل نضجاً من المتوقع من الفرد</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-2035-Repression" data-text="repression الكبت — بيتقال عليه النسيان الانتقائي (selective forgetting). هو أكتر آلية دفاع فائدة في مساعدة الفرد على السيطرة على التهديد وتقليله، عن طريق منع الأفكار غير السارة من الوصول للوعي. فموقف غير سار مع رئيس ممكن «يتنسي» بسرعة من المرؤوس">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">Repression</span></span>
 <span class="gloss-meaning">الكبت — بيتقال عليه النسيان الانتقائي <span dir="ltr" class="ltr">(selective forgetting)</span>. هو أكتر آلية دفاع فائدة في مساعدة الفرد على السيطرة على التهديد وتقليله، عن طريق منع الأفكار غير السارة من الوصول للوعي. فموقف غير سار مع رئيس ممكن «يتنسي» بسرعة من المرؤوس</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-2057-selective-forgetting" data-text="selective forgetting بيتقال عليه النسيان الانتقائي — هو أكتر آلية دفاع فائدة في مساعدة الفرد على السيطرة على التهديد وتقليله">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">selective forgetting</span></span>
 <span class="gloss-meaning">بيتقال عليه النسيان الانتقائي — هو أكتر آلية دفاع فائدة في مساعدة الفرد على السيطرة على التهديد وتقليله</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-2236-Withdrawal" data-text="withdrawal الانسحاب — ممكن ينعكس في غياب مفرط أو تأخير أو دوران">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">Withdrawal</span></span>
 <span class="gloss-meaning">الانسحاب — ممكن ينعكس في غياب مفرط أو تأخير أو دوران</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 </div>
@@ -10391,25 +10392,25 @@
 <div class="gloss-row" id="g-1397-Arousal" data-text="arousal الإثارة — الدافع أو الطاقة ورا أفعال الناس (مثال: ترك انطباع جيد عند الآخرين، النجاح...)">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">Arousal</span></span>
 <span class="gloss-meaning">الإثارة — الدافع أو الطاقة ورا أفعال الناس (مثال: ترك انطباع جيد عند الآخرين، النجاح...)</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-1466-Components" data-text="components مكونات الدافعية">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">Components</span></span>
 <span class="gloss-meaning">مكونات الدافعية</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-1524-Direction" data-text="direction التوجيه — الاختيارات اللي الناس بتعملها (مثال: عشان تترك انطباع جيد عند المشرفين: تمدحهم، تعملهم خدمات خاصة، تشتغل بجد...)">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">Direction</span></span>
 <span class="gloss-meaning">التوجيه — الاختيارات اللي الناس بتعملها (مثال: عشان تترك انطباع جيد عند المشرفين: تمدحهم، تعملهم خدمات خاصة، تشتغل بجد...)</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-1801-Maintenance" data-text="maintenance الاستمرارية / الحفاظ — مدة استمرار الناس في محاولة تحقيق أهدافها — الناس اللي مش مثابرة مش متحفزة بدرجة عالية">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">Maintenance</span></span>
 <span class="gloss-meaning">الاستمرارية / الحفاظ — مدة استمرار الناس في محاولة تحقيق أهدافها — الناس اللي مش مثابرة مش متحفزة بدرجة عالية</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 </div>
@@ -10970,13 +10971,13 @@
 <div class="gloss-row" id="g-1436-career-guidance" data-text="career guidance تقديم الإرشاد المهني">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">career guidance</span></span>
 <span class="gloss-meaning">تقديم الإرشاد المهني</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-2060-self-awareness" data-text="self-awareness لزيادة الوعي الذاتي — وتقديم الإرشاد المهني (career guidance)">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">self-awareness</span></span>
 <span class="gloss-meaning">لزيادة الوعي الذاتي — وتقديم الإرشاد المهني <span dir="ltr" class="ltr">(career guidance)</span></span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 </div>
@@ -11045,7 +11046,7 @@
 <div class="gloss-row" id="g-1738-Internal-Causes" data-text="internal causes أسباب داخلية — أفعال الشخص مسؤول عنها، وتحت سيطرته الشخصية. مثال: طالب معتقد إنه جاب درجة عالية في الامتحان لأنه ذاكر بجد. ومثال الكتاب: مدير فصل زميل — السبب الداخلي يكون إن الزميل خالف قواعد سلوك الشركة">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">Internal Causes</span></span>
 <span class="gloss-meaning">أسباب داخلية — أفعال الشخص مسؤول عنها، وتحت سيطرته الشخصية. مثال: طالب معتقد إنه جاب درجة عالية في الامتحان لأنه ذاكر بجد. ومثال الكتاب: مدير فصل زميل — السبب الداخلي يكون إن الزميل خالف قواعد سلوك الشركة</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 </div>
@@ -11570,7 +11571,7 @@
 <div class="gloss-row" id="g-1465-compensation" data-text="compensation التعويض — المبالغة في مجال أو نشاط عشان يعوّض النقص في مجال تاني. مثال: موظف محبط لأنه مش ناجح في شغله ممكن يعوّض بشكل مبالغ فيه بمحاولات النجاح في مجالات تانية (زي الرياضة)">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">compensation</span></span>
 <span class="gloss-meaning">التعويض — المبالغة في مجال أو نشاط عشان يعوّض النقص في مجال تاني. مثال: موظف محبط لأنه مش ناجح في شغله ممكن يعوّض بشكل مبالغ فيه بمحاولات النجاح في مجالات تانية (زي الرياضة)</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 </div>
@@ -11708,13 +11709,13 @@
 <div class="gloss-row" id="g-1478-Consensus" data-text="consensus الإجماع — مدى تصرّف الآخرين بنفس الطريقة اللي بيتصرف بيها الشخص اللي بنحكم عليه. لو طلاب كتير أدّوا كويس في الامتحان، ده إجماع عالٍ. (الآخرون يتصرفون بشكل مشابه ← إجماع عالٍ.)">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">Consensus</span></span>
 <span class="gloss-meaning">الإجماع — مدى تصرّف الآخرين بنفس الطريقة اللي بيتصرف بيها الشخص اللي بنحكم عليه. لو طلاب كتير أدّوا كويس في الامتحان، ده إجماع عالٍ. (الآخرون يتصرفون بشكل مشابه ← إجماع عالٍ.)</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-1481-Consistency" data-text="consistency الاتساق — مدى تصرّف الشخص اللي بنحكم عليه بنفس الطريقة في أوقات تانية. لو طالب بيأدي كويس في الامتحانات باستمرار، ده اتساق عالٍ. (الشخص يتصرف بنفس الطريقة في أوقات أخرى ← اتساق عالٍ.)">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">Consistency</span></span>
 <span class="gloss-meaning">الاتساق — مدى تصرّف الشخص اللي بنحكم عليه بنفس الطريقة في أوقات تانية. لو طالب بيأدي كويس في الامتحانات باستمرار، ده اتساق عالٍ. (الشخص يتصرف بنفس الطريقة في أوقات أخرى ← اتساق عالٍ.)</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-1536-Distinctiveness" data-text="distinctiveness التميّز — مدى تفرّد سلوك الشخص بموقف معين — أي: هل السلوك ده خاص بالموقف ده بس، ولا بيتكرر في مواقف تانية؟ الكتاب بيصيغها كـ «مدى تصرف الشخص بنفس الطريقة في مواقف أخرى»، وبيقول: الشخص بيتصرف بنفس الطريقة في مواقف أخرى ← تميّز منخفض. والمحاضرات بتوضّحها بمثال: لو طالب أدّى كويس في امتحان معين بس وحش في غيره، ده تميّز عالٍ. الخلاصة اللي لازم تتحفظ: تميّز عالٍ = السلوك خاص بالموقف ده بس (مش بيتكرر)…">
@@ -12470,19 +12471,19 @@
 <div class="gloss-row" id="g-1523-difficulty-of-interpretation" data-text="difficulty of interpretation صعوبة التفسير">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">difficulty of interpretation</span></span>
 <span class="gloss-meaning">صعوبة التفسير</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-2203-unrelated-to-job-performance" data-text="unrelated to job performance عدم الارتباط بالأداء الوظيفي">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">unrelated to job performance</span></span>
 <span class="gloss-meaning">عدم الارتباط بالأداء الوظيفي</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-2232-Weaknesses-of-the-MBTI" data-text="weaknesses of the mbti نقاط ضعف المقياس">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">Weaknesses of the MBTI</span></span>
 <span class="gloss-meaning">نقاط ضعف المقياس</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 </div>
@@ -12698,7 +12699,7 @@
 <div class="gloss-row" id="g-1549-Education" data-text="education التعليم — والتدريب (training) في الفصل">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">Education</span></span>
 <span class="gloss-meaning">التعليم — والتدريب <span dir="ltr" class="ltr">(Training)</span> في الفصل</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 </div>
@@ -13214,7 +13215,7 @@
 <div class="gloss-row" id="g-1621-Festinger" data-text="festinger اسم فستنغر — مش مذكور في النصوص رغم إن التنافر المعرفي نظريته؛ والمسار المركزي/الطرفي مش مسمّيين في نظرية احتمالية التفصيل">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">Festinger</span></span>
 <span class="gloss-meaning">اسم فستنغر — مش مذكور في النصوص رغم إن التنافر المعرفي نظريته؛ والمسار المركزي/الطرفي مش مسمّيين في نظرية احتمالية التفصيل</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 </div>
@@ -13964,7 +13965,7 @@
 <div class="gloss-row" id="g-1778-Learning-Styles" data-text="learning styles أساليب/أنماط التعلّم (عنوان الفصل — بلا نموذج وارد فيه)">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">Learning Styles</span></span>
 <span class="gloss-meaning">أساليب/أنماط التعلّم (عنوان الفصل — بلا نموذج وارد فيه)</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 </div>
@@ -14057,7 +14058,7 @@
 <div class="gloss-row" id="g-1818-MCQ" data-text="mcq اختيار من متعدد — + صح/خطأ (true/false)">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">MCQ</span></span>
 <span class="gloss-meaning">اختيار من متعدد — + صح/خطأ <span dir="ltr" class="ltr">(True/False)</span></span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 </div>
@@ -14237,7 +14238,7 @@
 <div class="gloss-row" id="g-1870-non-core" data-text="non-core غير الأساسية — وتحتفظ بالأساسية لنفسها. لو جاء السؤال في الامتحان، غالباً هيتصحح حسب مفتاح البنك (a) — لكنها نقطة خطأ موثقة">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">non-core</span></span>
 <span class="gloss-meaning">غير الأساسية — وتحتفظ بالأساسية لنفسها. لو جاء السؤال في الامتحان، غالباً هيتصحح حسب مفتاح البنك <span dir="ltr" class="ltr">(a)</span> — لكنها نقطة خطأ موثقة</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 </div>
@@ -14507,13 +14508,13 @@
 <div class="gloss-row" id="g-1945-personal-interviews" data-text="personal interviews المقابلات الشخصية — كتقنيات لتقييم دافعية الموظف باستمرار. فلو جه سؤال امتحان عن القياس">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">personal interviews</span></span>
 <span class="gloss-meaning">المقابلات الشخصية — كتقنيات لتقييم دافعية الموظف باستمرار. فلو جه سؤال امتحان عن القياس</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-2010-questionnaire" data-text="questionnaire الاستبيان — والمقابلات الشخصية (personal interviews) كتقنيات لتقييم دافعية الموظف باستمرار. فلو جه سؤال امتحان عن القياس">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">questionnaire</span></span>
 <span class="gloss-meaning">الاستبيان — والمقابلات الشخصية <span dir="ltr" class="ltr">(personal interviews)</span> كتقنيات لتقييم دافعية الموظف باستمرار. فلو جه سؤال امتحان عن القياس</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 </div>
@@ -14621,7 +14622,7 @@
 <div class="gloss-row" id="g-1996-Projection" data-text="projection الإسقاط — من أكثر الأخطاء الإدراكية شيوعاً — إسقاط اتجاهاتك أو شخصيتك أو سلوكك أنت على شخص تاني. اللي بيعمل إسقاط بيدرك الآخرين حسب ما هو نفسه عليه، مش حسب ما هم عليه فعلاً. مثال: «بالنسبة لكل الناس الصادقين، كل الناس صادقين">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">Projection</span></span>
 <span class="gloss-meaning">الإسقاط — من أكثر الأخطاء الإدراكية شيوعاً — إسقاط اتجاهاتك أو شخصيتك أو سلوكك أنت على شخص تاني. اللي بيعمل إسقاط بيدرك الآخرين حسب ما هو نفسه عليه، مش حسب ما هم عليه فعلاً. مثال: «بالنسبة لكل الناس الصادقين، كل الناس صادقين</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 </div>
@@ -14765,13 +14766,13 @@
 <div class="gloss-row" id="g-2031-Reliability" data-text="reliability مشكلة الثبات/الموثوقية — عندما يعيد الناس الاختبار، غالباً ما يحصلون على نتائج مختلفة">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">Reliability</span></span>
 <span class="gloss-meaning">مشكلة الثبات/الموثوقية — عندما يعيد الناس الاختبار، غالباً ما يحصلون على نتائج مختلفة</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-2207-validity" data-text="validity الأدلة مختلطة حول صلاحيته — كمقياس للشخصية">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">validity</span></span>
 <span class="gloss-meaning">الأدلة مختلطة حول صلاحيته — كمقياس للشخصية</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 </div>
@@ -14831,7 +14832,7 @@
 <div class="gloss-row" id="g-2078-Similarity-Closure-Continuity" data-text="similarity / closure / continuity مبادئ الجشطالت">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">Similarity / Closure / Continuity</span></span>
 <span class="gloss-meaning">مبادئ الجشطالت</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 </div>
@@ -14963,7 +14964,7 @@
 <div class="gloss-row" id="g-2156-Terminal-Instrumental" data-text="terminal/instrumental روكيتش">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">Terminal/Instrumental</span></span>
 <span class="gloss-meaning">روكيتش</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 </div>
@@ -14999,7 +15000,7 @@
 <div class="gloss-row" id="g-2181-Training" data-text="training التدريب — في الفصل">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">Training</span></span>
 <span class="gloss-meaning">التدريب — في الفصل</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 </div>
@@ -15068,7 +15069,7 @@
 </div>
 </section>
 <section class="gloss-subject" data-subject="communication" id="sub-communication">
-<h2>التواصل الشخصي <span class="muted">(267 مصطلح • ⭐ 13 مهم للامتحان)</span></h2>
+<h2>التواصل الشخصي <span class="muted">(267 مصطلح • ★ 13 مهم للامتحان)</span></h2>
 <h3>الوظائف الاتصالية الست للسلوك غير اللفظي (حفظ!)</h3>
 <div class="gloss-list">
 <div class="gloss-row" id="g-0-Accentuation" data-text="accentuation التأكيد والتعزيز">
@@ -15260,31 +15261,31 @@
 <div class="gloss-row" id="g-11-Ambushing" data-text="ambushing الاستماع الترصدي / الهجومي">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">Ambushing</span></span>
 <span class="gloss-meaning">الاستماع الترصدي / الهجومي</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-67-Defensive-Listening" data-text="defensive listening الاستماع الدفاعي">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">Defensive Listening</span></span>
 <span class="gloss-meaning">الاستماع الدفاعي</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-194-Pseudolistening" data-text="pseudolistening الاستماع الزائف">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">Pseudolistening</span></span>
 <span class="gloss-meaning">الاستماع الزائف</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-218-Selective-Listening" data-text="selective listening الاستماع الانتقائي">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">Selective Listening</span></span>
 <span class="gloss-meaning">الاستماع الانتقائي</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-236-Stage-Hogging" data-text="stage-hogging الاستماع المتمركز حول الذات">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">Stage-Hogging</span></span>
 <span class="gloss-meaning">الاستماع المتمركز حول الذات</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 </div>
@@ -15884,7 +15885,7 @@
 <div class="gloss-row" id="g-38-Co-owner" data-text="co-owner مالك مشارك — ولازم يلتزم بقواعد السرية اللي اتفقتوا عليها. خرق القواعد دي (زي إنه يحكي سرك لحد تالت) بيعمل اضطراب حاد في العلاقة">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">Co-owner</span></span>
 <span class="gloss-meaning">مالك مشارك — ولازم يلتزم بقواعد السرية اللي اتفقتوا عليها. خرق القواعد دي (زي إنه يحكي سرك لحد تالت) بيعمل اضطراب حاد في العلاقة</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 </div>
@@ -16058,7 +16059,7 @@
 <div class="gloss-row" id="g-58-Contradicting" data-text="contradicting التناقض والمخالفة">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">Contradicting</span></span>
 <span class="gloss-meaning">التناقض والمخالفة</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 </div>
@@ -16292,7 +16293,7 @@
 <div class="gloss-row" id="g-87-Emblems" data-text="emblems المشعرات / الشفرات البديلة">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">Emblems</span></span>
 <span class="gloss-meaning">المشعرات / الشفرات البديلة</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 </div>
@@ -16556,7 +16557,7 @@
 <div class="gloss-row" id="g-128-Inevitability" data-text="inevitability الحتمية">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">Inevitability</span></span>
 <span class="gloss-meaning">الحتمية</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 </div>
@@ -16919,7 +16920,7 @@
 <div class="gloss-row" id="g-221-Self-Disclosure" data-text="self-disclosure كشف الذات — مشاركة آراء ومشاعر خاصة. كده الاتصال بيتحول من سطحي لعميق وشخصي">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">Self-Disclosure</span></span>
 <span class="gloss-meaning">كشف الذات — مشاركة آراء ومشاعر خاصة. كده الاتصال بيتحول من سطحي لعميق وشخصي</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 </div>
@@ -16928,7 +16929,7 @@
 <div class="gloss-row" id="g-227-Social-Distance" data-text="social distance المسافة الاجتماعية — حسب إدوارد هول">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">Social Distance</span></span>
 <span class="gloss-meaning">المسافة الاجتماعية — حسب إدوارد هول</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 </div>
@@ -16937,7 +16938,7 @@
 <div class="gloss-row" id="g-228-Social-Exchange-Theory" data-text="social exchange theory نظرية التبادل الاجتماعي">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">Social Exchange Theory</span></span>
 <span class="gloss-meaning">نظرية التبادل الاجتماعي</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 </div>
@@ -16946,7 +16947,7 @@
 <div class="gloss-row" id="g-231-Social-Penetration-Theory" data-text="social penetration theory نظرية التغلغل الاجتماعي">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">Social Penetration Theory</span></span>
 <span class="gloss-meaning">نظرية التغلغل الاجتماعي</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 </div>
@@ -17087,7 +17088,7 @@
 </div>
 </section>
 <section class="gloss-subject" data-subject="islamic-culture" id="sub-islamic-culture">
-<h2>ثقافة إسلامية وعامة <span class="muted">(5 مصطلح • ⭐ 2 مهم للامتحان)</span></h2>
+<h2>ثقافة إسلامية وعامة <span class="muted">(5 مصطلح • ★ 2 مهم للامتحان)</span></h2>
 <h3>(أ) الذكاء الاصطناعي: المخاطر والأمن العالمي</h3>
 <div class="gloss-list">
 <div class="gloss-row" id="g-753-Automation-Bias" data-text="automation bias تحيز المكننة — الناس بتضفي على الخوارزميات هالة من الموضوعية والعصمة من الخطأ — خطأ. أخطاء خوارزمية في الترفيه تأثيرها محدود (موعد غرامي مع شخص غير متوافق)، لكن في البنية التحتية (شبكات كهرباء، أنظمة دفاع، أسواق مالية) ممكن تشكل مخاطر شديدة على الأمن العالمي">
@@ -17102,13 +17103,13 @@
 <div class="gloss-row" id="g-754-False" data-text="false أو خطأ — إذا كانت الإجابة خطأ (10 درجات)">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">False</span></span>
 <span class="gloss-meaning">أو خطأ — إذا كانت الإجابة خطأ (10 درجات)</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 <div class="gloss-row" id="g-757-True" data-text="true صح — أو خطأ (false) — إذا كانت الإجابة خطأ (10 درجات)">
 <span dir="ltr" class="ltr gloss-term"><span dir="ltr" class="ltr">True</span></span>
 <span class="gloss-meaning">صح — أو خطأ <span dir="ltr" class="ltr">(False)</span> — إذا كانت الإجابة خطأ (10 درجات)</span>
-<span class="weak-badge">⭐ مهم للامتحان</span>
+<span class="weak-badge">★ مهم للامتحان</span>
 
 </div>
 </div>
@@ -17497,26 +17498,31 @@
 </main>
 <footer class="site-footer">
   <nav class="footer-links" aria-label="روابط ثانوية">
-    <a href="plan.html">📅 خطتي للفاينل</a>
-    <a href="all-lessons.html">📑 الفهرس الكامل</a>
-    <a href="glossary.html">📖 القاموس</a>
-    <a href="quiz.html">🧪 بنك الأسئلة</a>
-    <a href="flashcards.html">🗂️ البطاقات</a>
+    <a href="plan.html">خطتي للفاينل</a>
+    <a href="all-lessons.html">الفهرس الكامل</a>
+    <a href="questions.html">مركز الأسئلة</a>
+    <a href="subjects.html">المواد</a>
+    <a href="dev.html">التطوير</a>
+    <a href="skills.html">المهارات</a>
+    <a href="glossary.html">القاموس</a>
+    <a href="quiz.html">بنك الأسئلة</a>
+    <a href="flashcards.html">البطاقات</a>
     <a href="tracks/cpp.html">مسار C++</a>
     <a href="tracks/icpc.html">مسار ICPC</a>
   </nav>
-  <p>نسخة v2 — نموذج أولي للمراجعة (مش الموقع الحي). الشرح تلخيص مبسط من ملفات منهج FCAI سنة أولى. بالتوفيق والامتياز 🎓</p>
+  <p>نسخة v2 — نموذج أولي للمراجعة (مش الموقع الحي). الشرح تلخيص مبسط من ملفات منهج FCAI سنة أولى. بالتوفيق والامتياز</p>
 </footer>
 
 <div class="level-modal" id="levelModal" hidden>
   <div class="level-sheet" role="dialog" aria-modal="true" aria-labelledby="levelTitle">
     <button type="button" class="level-close" id="levelClose" aria-label="إغلاق">✕</button>
-    <h2 id="levelTitle">🏅 متابعة مستواك</h2>
+    <h2 id="levelTitle">متابعة مستواك</h2>
     <div id="levelBody"><p class="muted">بيتحمل…</p></div>
   </div>
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
-<script>window.SITE_BASE = ""; window.SITE_TOTALS = {"electronics":13,"physics1":15,"math1":12,"math0":12,"it-basics":7,"english1":18,"ob":23,"communication":11,"scientific-thinking":5,"societal-issues":30,"islamic-culture":14,"drawing":7}; window.SITE_NAMES = {"electronics":"إلكترونيات","physics1":"فيزياء 1","math1":"ماث 1","math0":"ماث زيرو","it-basics":"أساسيات تكنولوجيا المعلومات","english1":"لغة إنجليزية 1","ob":"سلوكيات الهيئات","communication":"التواصل الشخصي","scientific-thinking":"التفكير العلمي","societal-issues":"قضايا مجتمعية","islamic-culture":"ثقافة إسلامية وعامة","drawing":"الرسم باليد"};</script>
-<script src="assets/app.js"></script>
+<nav class="tabbar" aria-label="التنقل الرئيسي"><a href="subjects.html" data-tab="subjects"><span class="tab-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span class="tab-badge" data-badge="subjects" hidden></span></span><span class="tab-lb">مواد</span></a><a href="index.html" data-tab="dashboard"><span class="tab-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></svg></span><span class="tab-lb">داشبورد</span></a><a href="dev.html" data-tab="dev"><span class="tab-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span><span class="tab-lb">تطوير</span></a><a href="skills.html" data-tab="skills" aria-current="page" class="active"><span class="tab-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg></span><span class="tab-lb">مهارات</span></a><a href="questions.html" data-tab="questions"><span class="tab-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span class="tab-badge" data-badge="questions" hidden></span></span><span class="tab-lb">اسئلة</span></a></nav>
+<script>window.SITE_BASE = ""; window.ASSET_V = "5"; window.SITE_TOTALS = {"electronics":13,"physics1":15,"math1":12,"math0":12,"it-basics":7,"english1":18,"ob":23,"communication":11,"scientific-thinking":5,"societal-issues":30,"islamic-culture":14,"drawing":7}; window.SITE_NAMES = {"electronics":"إلكترونيات","physics1":"فيزياء 1","math1":"ماث 1","math0":"ماث زيرو","it-basics":"أساسيات تكنولوجيا المعلومات","english1":"لغة إنجليزية 1","ob":"سلوكيات الهيئات","communication":"التواصل الشخصي","scientific-thinking":"التفكير العلمي","societal-issues":"قضايا مجتمعية","islamic-culture":"ثقافة إسلامية وعامة","drawing":"الرسم باليد"};</script>
+<script src="assets/app.js?v=5"></script>
 </body>
 </html>
