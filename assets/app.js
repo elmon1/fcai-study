@@ -52,6 +52,39 @@
     }
   }
 
+  // ---- toast + ستريك أيام المذاكرة (للمتابعة والتحفيز) ----
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2600);
+  }
+  function todayKey(d) {
+    d = d || new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function recordVisit() {
+    var days = loadJSON('fcai2-visit-days', []);
+    var k = todayKey();
+    var isNew = days.indexOf(k) === -1;
+    if (isNew) { days.push(k); days = days.slice(-90); saveJSON('fcai2-visit-days', days); }
+    return { days: days, isNew: isNew };
+  }
+  function streakOf(days) {
+    var set = {}; days.forEach(function (d) { set[d] = 1; });
+    var n = 0, d = new Date();
+    while (set[todayKey(d)]) { n++; d.setDate(d.getDate() - 1); }
+    return n;
+  }
+  var visit = recordVisit();
+  var streak = streakOf(visit.days);
+  if (visit.isNew && (streak === 3 || streak === 7 || streak === 14 || streak === 30)) {
+    showToast('🔥 ستريك ' + streak + ' أيام متتالية — كمّل، إنت ماشي صح!');
+  }
+
   // ---- SVG circuit / shape diagrams (drawn in code; values come from the notes
   // problem when parsed, otherwise the diagram is a generic illustration and
   // is labelled as such) ----
@@ -210,7 +243,11 @@
   document.querySelectorAll('.done-check input').forEach(function (b) {
     b.addEventListener('change', function () {
       var k = sectionKey(b.getAttribute('data-section'));
-      if (b.checked) done[k] = true; else delete done[k];
+      if (b.checked) {
+        done[k] = true;
+        var cheers = ['👏 درس كمان خلص — كمّل!', '💪 خطوة تانية نحو الفاينل!', '🎯 برافو — الاستمرارية هي اللي بتفرق.', '🔥 ماشي صح — درس ورا درس.'];
+        showToast(cheers[Math.floor(Math.random() * cheers.length)]);
+      } else delete done[k];
       saveDone(done); refreshProgress(); refreshCards();
     });
   });
@@ -308,7 +345,7 @@
       var out = [];
       planMeta.subjects.forEach(function (s) {
         s.lessons.forEach(function (l) {
-          out.push({ subject: s.slug, subjectName: s.name, weight: s.weight, id: l.id, title: l.title, minutes: l.minutes });
+          out.push({ subject: s.slug, subjectName: s.name, weight: s.weight, id: l.id, title: l.title, minutes: l.minutes, exam: !!l.exam, hasDeletions: !!l.hasDeletions });
         });
       });
       out.sort(function (a, b) { return (b.weight - a.weight) || (a.subject < b.subject ? -1 : 1); });
@@ -371,7 +408,8 @@
           });
           if (!items.length && remaining.length) items = [remaining[0]];
           list.innerHTML = items.map(function (l) {
-            return '<li><a href="subjects/' + l.subject + '.html#' + l.id + '">' + bidi(esc(l.title)) + '</a><span class="mins">' + esc(l.subjectName) + ' • ~' + l.minutes + ' دقيقة</span></li>';
+            var marks = (l.exam ? ' ⭐' : '') + (l.hasDeletions ? ' 🗑️' : '');
+            return '<li><a href="subjects/' + l.subject + '.html#' + l.id + '">' + bidi(esc(l.title)) + marks + '</a><span class="mins">' + esc(l.subjectName) + ' • ~' + l.minutes + ' دقيقة</span></li>';
           }).join('') || '<li>🎉 خلصت كل الدروس — راجع وحل امتحانات قديمة.</li>';
         }
       }
@@ -467,6 +505,68 @@
     if (nextBtn) nextBtn.addEventListener('click', function () { idx++; show(); });
   });
 
+  // ================= LESSON STEPS: درس خطوة بخطوة =================
+  // حبوب خطوات + سابق/تالي + أسهم الكيبورد (في RTL السهم الأيسر بيقدّم،
+  // زي الموقع المرجعي) + شريط تقدم + «الخطوة X من N». الروابط العميقة
+  // (#solve-<lessonId> من بنك الأسئلة) بتفتح الخطوة الصح قبل التمرير.
+  function activateStep(container, idx) {
+    var panels = container.querySelectorAll('.lesson-step');
+    var pills = container.querySelectorAll('.step-pill');
+    if (!panels.length) return;
+    idx = Math.max(0, Math.min(panels.length - 1, idx));
+    panels.forEach(function (p, i) { p.classList.toggle('active', i === idx); });
+    pills.forEach(function (p, i) {
+      p.classList.toggle('active', i === idx);
+      p.setAttribute('aria-current', i === idx ? 'step' : 'false');
+    });
+    var fill = container.querySelector('.steps-fill');
+    if (fill) fill.style.width = ((idx + 1) / panels.length * 100) + '%';
+    var label = container.querySelector('.steps-label');
+    if (label) label.textContent = 'الخطوة ' + (idx + 1) + ' من ' + panels.length;
+    var prev = container.querySelector('.step-prev');
+    var next = container.querySelector('.step-next');
+    if (prev) prev.disabled = idx === 0;
+    if (next) {
+      if (idx === panels.length - 1) { next.disabled = true; next.textContent = '🎉 دي آخر خطوة'; }
+      else {
+        next.disabled = false;
+        var nt = pills[idx + 1] ? pills[idx + 1].getAttribute('data-title') : '';
+        next.textContent = 'الخطوة التالية (' + nt + ') ◀';
+      }
+    }
+    container.setAttribute('data-current', String(idx));
+  }
+  document.querySelectorAll('.lesson-steps').forEach(function (container) {
+    var pills = container.querySelectorAll('.step-pill');
+    pills.forEach(function (pill, i) {
+      pill.addEventListener('click', function () { activateStep(container, i); });
+    });
+    var prev = container.querySelector('.step-prev');
+    var next = container.querySelector('.step-next');
+    function cur() { return parseInt(container.getAttribute('data-current') || '0', 10); }
+    if (prev) prev.addEventListener('click', function () { activateStep(container, cur() - 1); });
+    if (next) next.addEventListener('click', function () { activateStep(container, cur() + 1); });
+    container.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); activateStep(container, cur() + 1); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); activateStep(container, cur() - 1); }
+    });
+    activateStep(container, 0);
+  });
+  // روابط عميقة: #solve-<lessonId> أو #ex-<lessonId> بتفتح خطوتها الأول
+  (function revealHashTarget() {
+    var hashId = '';
+    try { hashId = decodeURIComponent(location.hash.slice(1)); } catch (e) { hashId = location.hash.slice(1); }
+    if (!hashId) return;
+    var target = document.getElementById(hashId);
+    if (!target) return;
+    var step = target.closest ? target.closest('.lesson-step') : null;
+    if (step) {
+      var cont = step.closest('.lesson-steps');
+      if (cont) activateStep(cont, parseInt(step.getAttribute('data-step'), 10));
+    }
+    setTimeout(function () { if (target.scrollIntoView) target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
+  })();
+
   document.querySelectorAll('.teacher').forEach(function (panel) {
     var lid = panel.getAttribute('data-lesson');
     var L = (window.LESSON_DATA && window.LESSON_DATA[lid]) || null;
@@ -485,7 +585,11 @@
         } else if (mode === 'example') {
           var ex = document.getElementById('ex-' + lid);
           out.textContent = L.hasExample ? 'المثال المحلول موجود فوق في قسم 📝 مثال محلول — هنزلك عليه دلوقتي.' : 'الدرس ده نظري أكتر — مفيهوش مثال محلول منفصل، والمثال موجود جوه الشرح الكامل تحت.';
-          if (ex) { ex.scrollIntoView({ behavior: 'smooth', block: 'center' }); ex.style.outline = '3px solid var(--accent)'; setTimeout(function () { ex.style.outline = ''; }, 2500); }
+          if (ex) {
+            var stp = ex.closest('.lesson-step');
+            if (stp) { var cnt = stp.closest('.lesson-steps'); if (cnt) activateStep(cnt, parseInt(stp.getAttribute('data-step'), 10)); }
+            if (ex.scrollIntoView) ex.scrollIntoView({ behavior: 'smooth', block: 'center' }); ex.style.outline = '3px solid var(--accent)'; setTimeout(function () { ex.style.outline = ''; }, 2500);
+          }
         } else if (mode === 'quiz') {
           var qs = (window.LESSON_QUIZ && window.LESSON_QUIZ[lid]) || [];
           if (!qs.length) { out.textContent = 'مفيش سؤال مربوط بالدرس ده دلوقتي.'; }
@@ -536,8 +640,10 @@
     var scopeSel = document.getElementById('quizScope');
     var typeSel = document.getElementById('quizType');
     var countSel = document.getElementById('quizCount');
+    var sourceSel = document.getElementById('quizSource');
     if (params.get('scope')) scopeSel.value = params.get('scope');
     if (params.get('subject')) scopeSel.value = params.get('subject');
+    if (params.get('exam') && sourceSel) sourceSel.value = 'exam';
     fetch('data/quizzes.json').then(function (r) { return r.json(); }).then(function (j) {
       allQ = j;
       document.getElementById('quizStart').addEventListener('click', startQuiz);
@@ -552,6 +658,9 @@
       });
       if (params.get('lesson')) pool = pool.filter(function (q) { return q.lessonId === params.get('lesson'); });
       if (type !== 'all') pool = pool.filter(function (q) { return q.type === type; });
+      var src = sourceSel ? sourceSel.value : 'all';
+      if (src === 'exam') pool = pool.filter(function (q) { return q.exam; });
+      else if (src === 'review') pool = pool.filter(function (q) { return q.source === 'review'; });
       pool = pool.slice().sort(function () { return Math.random() - 0.5; });
       var n = countSel.value === 'all' ? pool.length : parseInt(countSel.value, 10);
       session = pool.slice(0, n); qi = 0; score = 0;
@@ -688,5 +797,74 @@
     if (gSearch) gSearch.addEventListener('input', filterGlossary);
     if (gSubject) gSubject.addEventListener('change', filterGlossary);
     filterGlossary();
+  }
+    // ================= LEVEL MODAL: متابعة مستواك =================
+  // نجوم لكل مادة + ستريك أيام + مستوى + شارات — كلها محسوبة من التقدم
+  // المحفوظ أصلاً (checkboxes في fcai2-done-v1 + نتائج الاختبارات +
+  // البطاقات). مفيش أي تقدم بيتغير أو بيتكسر هنا — قراءة بس.
+  var levelBtn = document.getElementById('levelBtn');
+  var levelModal = document.getElementById('levelModal');
+  var levelBody = document.getElementById('levelBody');
+  function starsFor(pct, total) {
+    if (!total) return '☆☆☆☆☆';
+    var n = pct >= 100 ? 5 : Math.floor(pct / 20);
+    return '★★★★★'.slice(0, n) + '☆☆☆☆☆'.slice(0, 5 - n);
+  }
+  function renderLevel() {
+    if (!levelBody) return;
+    var d = loadDone();
+    var totals = window.SITE_TOTALS || {};
+    var names = window.SITE_NAMES || {};
+    var rows = [], totalDone = 0, totalAll = 0, totalStars = 0;
+    Object.keys(totals).forEach(function (slug) {
+      var total = totals[slug];
+      var n = 0;
+      Object.keys(d).forEach(function (k) { if (k.indexOf(slug + ':') === 0 && d[k]) n++; });
+      totalDone += n; totalAll += total;
+      var pct = total ? Math.round(n / total * 100) : 0;
+      totalStars += pct >= 100 ? 5 : Math.floor(pct / 20);
+      rows.push({ slug: slug, name: names[slug] || slug, n: n, total: total, pct: pct });
+    });
+    rows.sort(function (a, b) { return b.pct - a.pct; });
+    var level = totalDone >= 167 ? '🏆 أسطورة الفاينل' : totalDone >= 100 ? '🥇 قريب من القمة' : totalDone >= 50 ? '🥈 متفوق' : totalDone >= 20 ? '🥉 مثابر' : totalDone >= 5 ? '💪 مجتهد' : '🌱 مبتدئ';
+    var best = loadJSON('fcai2-quiz-best', {});
+    var bestPct = 0;
+    Object.keys(best).forEach(function (k) { if (best[k] > bestPct) bestPct = best[k]; });
+    var cardsDone = Object.keys(loadJSON('fcai2-cards', {})).length;
+    var badges = [
+      { t: '👣 أول خطوة', ok: totalDone >= 1 },
+      { t: '📖 10 دروس', ok: totalDone >= 10 },
+      { t: '📚 50 درساً', ok: totalDone >= 50 },
+      { t: '🎓 100 درس', ok: totalDone >= 100 },
+      { t: '⭐ أول مادة كاملة', ok: rows.some(function (r) { return r.total && r.n === r.total; }) },
+      { t: '🔥 ستريك 3 أيام', ok: streak >= 3 },
+      { t: '🔥🔥 ستريك 7 أيام', ok: streak >= 7 },
+      { t: '🎯 نتيجة 85%+ في اختبار', ok: bestPct >= 85 },
+      { t: '🗂️ راجعت 5 بطاقات', ok: cardsDone >= 5 },
+    ];
+    levelBody.innerHTML =
+      '<p class="level-summary"><strong>' + level + '</strong> • خلصت <strong>' + totalDone + ' / ' + totalAll + '</strong> درس • <strong>' + totalStars + ' ⭐</strong> • ستريك <strong>' + streak + ' يوم</strong>' + (streak ? ' 🔥' : '') + '</p>' +
+      '<p class="muted">' + (streak ? 'بتذاكر كل يوم — الاستمرارية هي اللي بتفرق، مش عدد الساعات.' : 'ابدأ النهاردة: درس واحد بس يفتح الستريك.') + '</p>' +
+      rows.map(function (r) {
+        return '<div class="level-row"><span>' + esc(r.name) + '</span><span class="stars">' + starsFor(r.pct, r.total) + '</span><span>' + r.n + '/' + r.total + ' (' + r.pct + '%)</span></div>';
+      }).join('') +
+      '<h3>🏅 شارات الإنجاز</h3><div class="badge-grid">' +
+      badges.map(function (b) { return '<span class="badge' + (b.ok ? ' earned' : ' locked') + '">' + (b.ok ? '✓ ' : '🔒 ') + esc(b.t) + '</span>'; }).join('') +
+      '</div>' +
+      '<p class="muted">التقدم ده مبني على علامات ✅ اللي علمتها في الدروس — مفيش حاجة اتغيرت في تقدّمك الحالي.</p>' +
+      '<button type="button" class="ask-abd" id="levelReset">🗑️ تصفير التقدم (من الأول)</button>';
+    var rs = document.getElementById('levelReset');
+    if (rs) rs.addEventListener('click', function () {
+      if (!confirm('هتمسح كل التقدم المحفوظ (الدروس والبطاقات ونتائج الاختبارات والستريك) وتبدأ من الأول؟')) return;
+      ['fcai2-done-v1', 'fcai2-cards', 'fcai2-quiz-best', 'fcai2-visit-days'].forEach(function (k) { localStorage.removeItem(k); });
+      location.reload();
+    });
+  }
+  if (levelBtn && levelModal) {
+    levelBtn.addEventListener('click', function () { renderLevel(); levelModal.hidden = false; });
+    var lc = document.getElementById('levelClose');
+    if (lc) lc.addEventListener('click', function () { levelModal.hidden = true; });
+    levelModal.addEventListener('click', function (e) { if (e.target === levelModal) levelModal.hidden = true; });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') levelModal.hidden = true; });
   }
 })();

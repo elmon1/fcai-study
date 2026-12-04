@@ -19,6 +19,7 @@
 <header class="topbar">
   <a class="brand" href="index.html">📚 <span>FCAI</span> موقع المذاكرة <small style="color:var(--muted)">v2</small></a>
   <div class="top-actions">
+    <button id="levelBtn" title="متابعة مستواك">🏅 مستواك</button>
     <button id="fontMinus" title="تصغير الخط">أ−</button>
     <button id="fontPlus" title="تكبير الخط">أ+</button>
     <button id="themeBtn" title="تغيير المظهر">🌓 المظهر</button>
@@ -63,6 +64,15 @@
 
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<div class="level-modal" id="levelModal" hidden>
+  <div class="level-sheet" role="dialog" aria-modal="true" aria-labelledby="levelTitle">
+    <button type="button" class="level-close" id="levelClose" aria-label="إغلاق">✕</button>
+    <h2 id="levelTitle">🏅 متابعة مستواك</h2>
+    <div id="levelBody"><p class="muted">بيتحمل…</p></div>
+  </div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>window.SITE_TOTALS = {"electronics":13,"physics1":15,"math1":12,"math0":12,"it-basics":7,"english1":18,"ob":23,"communication":11,"scientific-thinking":5,"societal-issues":30,"islamic-culture":14,"drawing":7}; window.SITE_NAMES = {"electronics":"إلكترونيات","physics1":"فيزياء 1","math1":"ماث 1","math0":"ماث زيرو","it-basics":"أساسيات تكنولوجيا المعلومات","english1":"لغة إنجليزية 1","ob":"سلوكيات الهيئات","communication":"التواصل الشخصي","scientific-thinking":"التفكير العلمي","societal-issues":"قضايا مجتمعية","islamic-culture":"ثقافة إسلامية وعامة","drawing":"الرسم باليد"};</script>
 <script src="assets/app.js"></script>
 </body>
 </html>

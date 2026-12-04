@@ -19,6 +19,7 @@
 <header class="topbar">
   <a class="brand" href="../index.html">📚 <span>FCAI</span> موقع المذاكرة <small style="color:var(--muted)">v2</small></a>
   <div class="top-actions">
+    <button id="levelBtn" title="متابعة مستواك">🏅 مستواك</button>
     <button id="fontMinus" title="تصغير الخط">أ−</button>
     <button id="fontPlus" title="تكبير الخط">أ+</button>
     <button id="themeBtn" title="تغيير المظهر">🌓 المظهر</button>
@@ -190,13 +191,22 @@ int main() {
 }
 </code></pre>
 <p><strong>تحدي إضافي:</strong> حدد عدد المحاولات بـ 7 محاولات بس — لو خلصوا يطبع الرقم الصح ويخلص البرنامج.</p>
-</article>
+<section class="videos"><h2>🎥 فيديوهات المسار</h2><p class="muted">بلاي ليست من لينكات مينا — تقدر تشوفها من هنا على طول.</p><div class="video-grid"><figure class="video"><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=PLV1Si5G7ePRA" title="سي بلس بلس (بلاي ليست)" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div><figcaption><strong><a href="https://www.youtube.com/playlist?list=PLV1Si5G7ePRA" target="_blank" rel="noopener">سي بلس بلس (بلاي ليست)</a></strong><span class="v-topic">كورس <span dir="ltr" class="ltr">C++</span> — المتغيرات وأنواع البيانات، المصفوفات، الدوال، الحلقات، وكورس متكامل في 5 ساعات</span><span class="v-mina">📩 من لينكات مينا</span></figcaption></figure><figure class="video"><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=PLDoPjvoNmBAx8xKvAXpb6f0Urj98Xo7zg" title="ما قبل تعلم البرمجة (بلاي ليست)" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div><figcaption><strong><a href="https://www.youtube.com/playlist?list=PLDoPjvoNmBAx8xKvAXpb6f0Urj98Xo7zg" target="_blank" rel="noopener">ما قبل تعلم البرمجة (بلاي ليست)</a></strong><span class="v-topic">ما قبل تعلم البرمجة — يعني إيه برمجة، <span dir="ltr" class="ltr">Text Editor</span> و <span dir="ltr" class="ltr">IDE</span>، متغيرات ودوال</span><span class="v-mina">📩 من لينكات مينا</span></figcaption></figure></div></section></article>
   <button id="toTop" title="ارجع لفوق">↑</button>
 </main>
 <footer class="site-footer">
   <p>نسخة v2 — نموذج أولي للمراجعة (مش الموقع الحي). الشرح تلخيص مبسط من ملفات منهج FCAI سنة أولى. بالتوفيق والامتياز 🎓</p>
 </footer>
 
+<div class="level-modal" id="levelModal" hidden>
+  <div class="level-sheet" role="dialog" aria-modal="true" aria-labelledby="levelTitle">
+    <button type="button" class="level-close" id="levelClose" aria-label="إغلاق">✕</button>
+    <h2 id="levelTitle">🏅 متابعة مستواك</h2>
+    <div id="levelBody"><p class="muted">بيتحمل…</p></div>
+  </div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>window.SITE_TOTALS = {"electronics":13,"physics1":15,"math1":12,"math0":12,"it-basics":7,"english1":18,"ob":23,"communication":11,"scientific-thinking":5,"societal-issues":30,"islamic-culture":14,"drawing":7}; window.SITE_NAMES = {"electronics":"إلكترونيات","physics1":"فيزياء 1","math1":"ماث 1","math0":"ماث زيرو","it-basics":"أساسيات تكنولوجيا المعلومات","english1":"لغة إنجليزية 1","ob":"سلوكيات الهيئات","communication":"التواصل الشخصي","scientific-thinking":"التفكير العلمي","societal-issues":"قضايا مجتمعية","islamic-culture":"ثقافة إسلامية وعامة","drawing":"الرسم باليد"};</script>
 <script src="../assets/app.js"></script>
 </body>
 </html>
