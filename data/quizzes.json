@@ -777,7 +777,9 @@
   "answer": false,
   "explanation": "غلط — الأنود والكاثود",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q50",
@@ -790,7 +792,9 @@
   "answer": false,
   "explanation": "غلط — راجع الشرح في الدرس.",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q51",
@@ -803,7 +807,9 @@
   "answer": true,
   "explanation": "صح.",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q52",
@@ -816,7 +822,9 @@
   "answer": false,
   "explanation": "غلط — بيظهر كدائرة مفتوحة",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q53",
@@ -829,7 +837,9 @@
   "answer": true,
   "explanation": "صح.",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q54",
@@ -842,7 +852,9 @@
   "answer": false,
   "explanation": "غلط — نفس التردد — دي الموجة الكاملة",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q55",
@@ -855,7 +867,9 @@
   "answer": true,
   "explanation": "صح.",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q56",
@@ -868,7 +882,9 @@
   "answer": true,
   "explanation": "صح.",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q57",
@@ -881,7 +897,9 @@
   "answer": true,
   "explanation": "صح.",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q58",
@@ -894,7 +912,9 @@
   "answer": true,
   "explanation": "صح.",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q59",
@@ -907,7 +927,9 @@
   "answer": true,
   "explanation": "صح.",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q60",
@@ -920,7 +942,9 @@
   "answer": true,
   "explanation": "صح.",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q61",
@@ -933,7 +957,9 @@
   "answer": true,
   "explanation": "صح.",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q62",
@@ -946,7 +972,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: I = Q/t = 300/30 = 10 A. ✅",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q63",
@@ -959,7 +987,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: R = V/I = 110/11 = 10 Ω. ✅",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q64",
@@ -972,7 +1002,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: I = P/V = 30/220 = 0.136 A = 136 mA (التقريب في الاختيارات 137 mA). ✅",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q65",
@@ -985,7 +1017,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: V = W/Q = 200/5 = 40 V. ✅",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q66",
@@ -998,7 +1032,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: W = ½Li² = 0.5×0.001×10000 = 5 J. ✅",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q67",
@@ -1011,7 +1047,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: C = 2W/(V₂²−V₁²) = 15/(10000−2500) = 2 mF. ✅",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q68",
@@ -1024,7 +1062,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: Q = I·t = 10×60 = 600 C",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q69",
@@ -1037,7 +1077,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: لا — **التوصيلية (Conductivity)** هي عكس المقاومية. والمقاومة عكس **التوصيلية (Conductance)**",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q70",
@@ -1061,7 +1103,9 @@
     "I": "0.857A"
    },
    "generic": false
-  }
+  },
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q71",
@@ -1086,7 +1130,9 @@
     "I": "4.66A"
    },
    "generic": false
-  }
+  },
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q72",
@@ -1099,7 +1145,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: Rth = 6 Ω (أقصى قدرة لما RL = Rth)",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q73",
@@ -1112,7 +1160,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: I = P/V = 0.96/12 = 0.08 A = 80 mA، والمقاومة المكافئة R = V/I = 12/0.08 = 150 Ω، والعنصر **بيمتص** (P موجبة باتفاقية الإشارة السلبية). ✅ (كويز 1)",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q74",
@@ -1125,7 +1175,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: q(0) = C·v(0) = 8µ×3 = 24 µC. وv(t) = v(0) + (1/C)∫₀ᵗ i dt = 3 + (1/8µ)·∫2e^(−500t)mA dt = 3 + 0.5(1−e^(−500t)) = 3.5 − 0.5e^(−500t) V. ولما t→∞: v = 3.5 V. ✅ (كويز 1)",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q75",
@@ -1145,7 +1197,9 @@
     "L": "40mH"
    },
    "generic": false
-  }
+  },
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q76",
@@ -1158,7 +1212,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: 26 V",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q77",
@@ -1171,7 +1227,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: 14×√2×2 ≈ 39.6 mA",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q78",
@@ -1184,7 +1242,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: T = 20/10 = 2 µs",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q79",
@@ -1197,7 +1257,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: 0 V",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q80",
@@ -1210,7 +1272,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: Im = 200 A، f = 314/(2π) = 50 Hz",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q81",
@@ -1223,7 +1287,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: **90°**",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q82",
@@ -1236,7 +1302,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: I = 220/20 = 11 A",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q83",
@@ -1249,7 +1317,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: 60 Ω",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q84",
@@ -1262,7 +1332,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: **القاعدة (Base)**",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q85",
@@ -1275,7 +1347,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: **الرابعة**",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q86",
@@ -1288,7 +1362,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: **LED**",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q87",
@@ -1301,7 +1377,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: **الإلكترونات**",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q88",
@@ -1314,7 +1392,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: في مقوم نصف الموجة: **180°**",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q89",
@@ -1327,7 +1407,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: **0 W** (الدائرة اتفتحت ومفيش تيار)",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q90",
@@ -1924,7 +2006,9 @@
   "answer": true,
   "explanation": "صح.",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q130",
@@ -1937,7 +2021,9 @@
   "answer": false,
   "explanation": "غلط — مقدار بس",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q131",
@@ -1950,7 +2036,9 @@
   "answer": false,
   "explanation": "غلط — السنتيمتر",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q132",
@@ -1963,7 +2051,9 @@
   "answer": true,
   "explanation": "صح.",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q133",
@@ -1976,7 +2066,9 @@
   "answer": false,
   "explanation": "غلط — رقم + اتجاه",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q134",
@@ -1989,7 +2081,9 @@
   "answer": true,
   "explanation": "صح.",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q135",
@@ -2002,7 +2096,9 @@
   "answer": true,
   "explanation": "صح.",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q136",
@@ -2015,7 +2111,9 @@
   "answer": true,
   "explanation": "صح.",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q137",
@@ -2028,7 +2126,9 @@
   "answer": false,
   "explanation": "غلط — الكلفن",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q138",
@@ -2041,7 +2141,9 @@
   "answer": true,
   "explanation": "صح.",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q139",
@@ -2054,7 +2156,9 @@
   "answer": true,
   "explanation": "صح.",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q140",
@@ -2067,7 +2171,9 @@
   "answer": true,
   "explanation": "صح.",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q141",
@@ -2080,7 +2186,9 @@
   "answer": false,
   "explanation": "غلط — راجع الشرح في الدرس.",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q142",
@@ -2093,7 +2201,9 @@
   "answer": true,
   "explanation": "صح.",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q143",
@@ -2106,7 +2216,9 @@
   "answer": true,
   "explanation": "صح.",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q144",
@@ -2119,7 +2231,9 @@
   "answer": true,
   "explanation": "صح.",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q145",
@@ -2132,7 +2246,9 @@
   "answer": false,
   "explanation": "غلط — مشتقة: L³",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q146",
@@ -2145,7 +2261,9 @@
   "answer": true,
   "explanation": "صح.",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q147",
@@ -2158,7 +2276,9 @@
   "answer": true,
   "explanation": "صح.",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q148",
@@ -2171,7 +2291,9 @@
   "answer": false,
   "explanation": "غلط — 7 أساسية",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q149",
@@ -2184,7 +2306,9 @@
   "answer": false,
   "explanation": "غلط — المسافات بين الذرات بتفرق",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q150",
@@ -2197,7 +2321,9 @@
   "answer": true,
   "explanation": "صح.",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q151",
@@ -2210,7 +2336,9 @@
   "answer": false,
   "explanation": "غلط — التناسب صح — قانون أفوجادرو — لكن «ثابت التناسب هو عدد أفوجادرو» صياغة غير دقيقة",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q152",
@@ -2223,7 +2351,9 @@
   "answer": false,
   "explanation": "غلط — الثوابت العددية مبتطلعش من الأبعاد",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q153",
@@ -2236,7 +2366,9 @@
   "answer": false,
   "explanation": "غلط — راجع الشرح في الدرس.",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q154",
@@ -2249,7 +2381,9 @@
   "answer": true,
   "explanation": "صح.",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q155",
@@ -2262,7 +2396,9 @@
   "answer": true,
   "explanation": "صح.",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q156",
@@ -2275,7 +2411,9 @@
   "answer": true,
   "explanation": "صح.",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q157",
@@ -2288,7 +2426,9 @@
   "answer": true,
   "explanation": "صح.",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q158",
@@ -2301,7 +2441,9 @@
   "answer": true,
   "explanation": "صح.",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q159",
@@ -2314,7 +2456,9 @@
   "answer": true,
   "explanation": "صح.",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q160",
@@ -2327,7 +2471,9 @@
   "answer": false,
   "explanation": "غلط — راجع الشرح في الدرس.",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q161",
@@ -2346,7 +2492,9 @@
   "answer": 2,
   "explanation": "النيوتن وحدة مشتقة.",
   "source": "notes",
-  "sourceNote": "من سؤال اختيار من متعدد في الملاحظات."
+  "sourceNote": "من سؤال اختيار من متعدد في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q162",
@@ -2359,7 +2507,9 @@
   "answer": true,
   "explanation": "250 × 0.4536 ≈ ← الإجابة من الملاحظات: 112.5 kg",
   "source": "notes",
-  "sourceNote": "من مسألة محلولة في الملاحظات."
+  "sourceNote": "من مسألة محلولة في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q163",
@@ -2372,7 +2522,9 @@
   "answer": true,
   "explanation": "60 × 1.609 ≈ ← الإجابة من الملاحظات: 96 km/h",
   "source": "notes",
-  "sourceNote": "من مسألة محلولة في الملاحظات."
+  "sourceNote": "من مسألة محلولة في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q164",
@@ -2385,7 +2537,9 @@
   "answer": true,
   "explanation": "1.5 ft = 0.4572 m → V = (0.4572)³ = ← الإجابة من الملاحظات: 0.0955 m³",
   "source": "notes",
-  "sourceNote": "من مسألة محلولة في الملاحظات."
+  "sourceNote": "من مسألة محلولة في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q165",
@@ -2398,7 +2552,9 @@
   "answer": true,
   "explanation": "0.65 × 1000 = ← الإجابة من الملاحظات: 650 mm³",
   "source": "notes",
-  "sourceNote": "من مسألة محلولة في الملاحظات."
+  "sourceNote": "من مسألة محلولة في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q166",
@@ -2411,7 +2567,9 @@
   "answer": true,
   "explanation": "100 × 10⁻⁶ = ← الإجابة من الملاحظات: 1 × 10⁻⁴ m",
   "source": "notes",
-  "sourceNote": "من مسألة محلولة في الملاحظات."
+  "sourceNote": "من مسألة محلولة في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q167",
@@ -2424,7 +2582,9 @@
   "answer": true,
   "explanation": "الإجابة من الملاحظات: 5.59 × 10³ kg/m³",
   "source": "notes",
-  "sourceNote": "من مسألة محلولة في الملاحظات."
+  "sourceNote": "من مسألة محلولة في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q168",
@@ -2437,7 +2597,9 @@
   "answer": true,
   "explanation": "55.9 / (6.02×10²³) = ← الإجابة من الملاحظات: 9.3 × 10⁻²³ g",
   "source": "notes",
-  "sourceNote": "من مسألة محلولة في الملاحظات."
+  "sourceNote": "من مسألة محلولة في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q169",
@@ -2450,7 +2612,9 @@
   "answer": true,
   "explanation": "[MLT⁻²]/[L²] = ← الإجابة من الملاحظات: ML⁻¹T⁻²",
   "source": "notes",
-  "sourceNote": "من مسألة محلولة في الملاحظات."
+  "sourceNote": "من مسألة محلولة في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q170",
@@ -2463,7 +2627,9 @@
   "answer": true,
   "explanation": "[ct³] = L → [c] = ← الإجابة من الملاحظات: LT⁻³",
   "source": "notes",
-  "sourceNote": "من مسألة محلولة في الملاحظات."
+  "sourceNote": "من مسألة محلولة في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q171",
@@ -2476,7 +2642,9 @@
   "answer": true,
   "explanation": "من الأسس: 2n+m=1 ، −n+2m=1 → ← الإجابة من الملاحظات: n=1/5 ، m=3/5",
   "source": "notes",
-  "sourceNote": "من مسألة محلولة في الملاحظات."
+  "sourceNote": "من مسألة محلولة في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q172",
@@ -2489,7 +2657,9 @@
   "answer": true,
   "explanation": "x سالبة و y موجبة → ← الإجابة من الملاحظات: الربع الثاني",
   "source": "notes",
-  "sourceNote": "من مسألة محلولة في الملاحظات."
+  "sourceNote": "من مسألة محلولة في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q173",
@@ -2502,7 +2672,9 @@
   "answer": true,
   "explanation": "|A| = √8 = ← الإجابة من الملاحظات: 2.83 ، θ = tan⁻¹(−2/2) = 315°",
   "source": "notes",
-  "sourceNote": "من مسألة محلولة في الملاحظات."
+  "sourceNote": "من مسألة محلولة في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q174",
@@ -2515,7 +2687,9 @@
   "answer": true,
   "explanation": "C = 3î − 2ĵ → θ = tan⁻¹(−2/3) = ← الإجابة من الملاحظات: 326.3°",
   "source": "notes",
-  "sourceNote": "من مسألة محلولة في الملاحظات."
+  "sourceNote": "من مسألة محلولة في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q175",
@@ -2528,7 +2702,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: (من بنك الأسئلة) — السلسلة اللي فيها (5280 ft/mi) × (12 in/ft) × (2.54 cm/in) × (1 m/100 cm) × (1 h/3600 s) ✓",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q176",
@@ -2541,7 +2717,9 @@
   "answer": true,
   "explanation": "60 × 24 × 365 ≈ 5×10⁵ → ← الإجابة من الملاحظات: 500,000 ميل",
   "source": "notes",
-  "sourceNote": "من مسألة محلولة في الملاحظات."
+  "sourceNote": "من مسألة محلولة في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q177",
@@ -2554,7 +2732,9 @@
   "answer": true,
   "explanation": "[M L⁻³][L²T⁻²] = ← الإجابة من الملاحظات: ML⁻¹T⁻²",
   "source": "notes",
-  "sourceNote": "من مسألة محلولة في الملاحظات."
+  "sourceNote": "من مسألة محلولة في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q178",
@@ -2567,7 +2747,9 @@
   "answer": true,
   "explanation": "286.6/10 = ← الإجابة من الملاحظات: 28.66 cm",
   "source": "notes",
-  "sourceNote": "من مسألة محلولة في الملاحظات."
+  "sourceNote": "من مسألة محلولة في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q179",
@@ -2580,7 +2762,9 @@
   "answer": true,
   "explanation": "الإجابة من الملاحظات: 10⁻³ kg",
   "source": "notes",
-  "sourceNote": "من مسألة محلولة في الملاحظات."
+  "sourceNote": "من مسألة محلولة في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q180",
@@ -2593,7 +2777,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: [a] = L/T (عشان at بُعدها L) ، [b] = L/T² ✓",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q181",
@@ -2606,7 +2792,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: (أ) v_f = v_i + ax → **غلط** (الأيمن فيه حد بُعده L²T⁻²) ؛ (ب) y = (2 m)cos(kx) حيث k=2 m⁻¹ → **صح** (kx بلا أبعاد)",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q182",
@@ -2619,7 +2807,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: **m³/(kg·s²)** أي M⁻¹L³T⁻² (شوف قسم 1-6)",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q183",
@@ -2632,7 +2822,9 @@
   "answer": true,
   "explanation": "x(1)=37 ، x(3)=33 → v̄ = (33−37)/2 = ← الإجابة من الملاحظات: −2.0 m/s",
   "source": "notes",
-  "sourceNote": "من مسألة محلولة في الملاحظات."
+  "sourceNote": "من مسألة محلولة في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q184",
@@ -2645,7 +2837,9 @@
   "answer": true,
   "explanation": "الإجابة من الملاحظات: −550 km/s²",
   "source": "notes",
-  "sourceNote": "من مسألة محلولة في الملاحظات."
+  "sourceNote": "من مسألة محلولة في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q185",
@@ -2658,7 +2852,9 @@
   "answer": true,
   "explanation": "v = 12t − 3t² ، أقصى سرعة لما a = 12 − 6t = 0 → t=2 s → x = 24 − 8 = ← الإجابة من الملاحظات: 16 m",
   "source": "notes",
-  "sourceNote": "من مسألة محلولة في الملاحظات."
+  "sourceNote": "من مسألة محلولة في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q186",
@@ -2671,7 +2867,9 @@
   "answer": true,
   "explanation": "أقصى إزاحة لما v=0 → 32t − 2t³ = 0 → t=4 s → a = 32 − 6(16) = ← الإجابة من الملاحظات: −64.0 m/s²",
   "source": "notes",
-  "sourceNote": "من مسألة محلولة في الملاحظات."
+  "sourceNote": "من مسألة محلولة في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q187",
@@ -2684,7 +2882,9 @@
   "answer": true,
   "explanation": "v = 3t² − 6t + 6 ، أقل سرعة لما a = 6t − 6 = 0 → t=1 s → x = 1 − 3 + 6 = ← الإجابة من الملاحظات: 4 m",
   "source": "notes",
-  "sourceNote": "من مسألة محلولة في الملاحظات."
+  "sourceNote": "من مسألة محلولة في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q188",
@@ -2697,7 +2897,9 @@
   "answer": true,
   "explanation": "الإجابة من الملاحظات: 0 km/h²",
   "source": "notes",
-  "sourceNote": "من مسألة محلولة في الملاحظات."
+  "sourceNote": "من مسألة محلولة في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q189",
@@ -2710,7 +2912,9 @@
   "answer": true,
   "explanation": "الإجابة من الملاحظات: اللحظية (instantaneous)",
   "source": "notes",
-  "sourceNote": "من مسألة محلولة في الملاحظات."
+  "sourceNote": "من مسألة محلولة في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q190",
@@ -2723,7 +2927,9 @@
   "answer": true,
   "explanation": "الإجابة من الملاحظات: المسافة والزمن",
   "source": "notes",
-  "sourceNote": "من مسألة محلولة في الملاحظات."
+  "sourceNote": "من مسألة محلولة في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q191",
@@ -2736,7 +2942,9 @@
   "answer": true,
   "explanation": "الإجابة من الملاحظات: السرعة (velocity)",
   "source": "notes",
-  "sourceNote": "من مسألة محلولة في الملاحظات."
+  "sourceNote": "من مسألة محلولة في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q192",
@@ -2749,7 +2957,9 @@
   "answer": true,
   "explanation": "الإجابة من الملاحظات: مقدار واتجاه",
   "source": "notes",
-  "sourceNote": "من مسألة محلولة في الملاحظات."
+  "sourceNote": "من مسألة محلولة في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q193",
@@ -8797,7 +9007,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: — (1010)₂. (10 = 8+2)",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q577",
@@ -8810,7 +9022,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: — (145.12)₈. (قسّم كل 3 بتات من العلامة: 001 100 101 . 001 010)",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q578",
@@ -8823,7 +9037,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: — E. (1110₂ = 14₁₀ = E₁₆)",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q579",
@@ -8836,7 +9052,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: — 21. (16+4+1)",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q580",
@@ -8849,7 +9067,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: — 0.625. (0.5 + 0.125)",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q581",
@@ -8862,7 +9082,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: — أي عدد فيه رقم غير 0/1، مثل 11E أو (124)₂",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q582",
@@ -8875,7 +9097,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: — 99.9A (حرف A سداسي عشري مش عشري)",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q583",
@@ -8888,7 +9112,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: — 100",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q584",
@@ -8901,7 +9127,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: — 1000. (المكمّل الأحادي 0111 + 1 = 1000)",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q585",
@@ -8914,7 +9142,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: — 1011",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q586",
@@ -8927,7 +9157,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: — **-27**. (أول بت 1 يعني سالب: اقلب البتات 00011010 + 1 = 00011011 = 27)",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q587",
@@ -8940,7 +9172,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: — 4F219E",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q588",
@@ -8953,7 +9187,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: — (15.04)₈. (1101.0001₂ ← قسّم ثلاثات: 001 101 . 000 100)",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q589",
@@ -8966,7 +9202,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: — (36.246)₈",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q590",
@@ -8979,7 +9217,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: — (1A9.2A)₁₆",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q591",
@@ -8992,7 +9232,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: — 2ⁿ. (لبوابة 3 مداخل = 8، ولدائرة 4 مداخل = 16 صفاً في جدول الحقيقة)",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q592",
@@ -9005,7 +9247,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: — 1. **و A(A+B) = ؟** — A. **و (A+B)(A'B') = ؟** — 0",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q593",
@@ -9018,7 +9262,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: — AND و OR و NOT معاً. والتعبير المنطقي لـ XOR هو X = AB' + A'B",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q594",
@@ -9031,7 +9277,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: — 00 فقط",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q595",
@@ -9044,7 +9292,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: — قيم المدخلات فقط (من غير حالة/ذاكرة)",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q596",
@@ -9057,7 +9307,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: — بوابتا AND وبوابتا OR (بفرض بوابات بمدخلين)",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q597",
@@ -9070,7 +9322,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: — عملية إدخال/إخراج (Input/Output). **والمستطيل؟** — معالجة (Process). **والمعيّن؟** — قرار/مقارنة (Decision). **والسداسي؟** — حلقة (Loop). **والبيضاوي؟** — بداية/نهاية (Start/Stop)",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q598",
@@ -9083,7 +9337,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: — رسم يوضح تسلسل عمليات البرنامج (Diagram that depicts the flow of a program)",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q599",
@@ -9096,7 +9352,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: — برنامجاً (Program). **وأي خوارزمية هي برنامج؟** — **خطأ (False)** — مش كل خوارزمية برنامج",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q600",
@@ -9109,7 +9367,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: — تطبع «3 4» ثم «4 4». (النسخة بـ +2: تطبع «3 4» بس، لأن a=5 > 4 بعد أول طباعة)",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q601",
@@ -9122,7 +9382,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: — تقرأ 5 أرقام وتطبع مجموعها (ولو قسّمت على 5 وطبعت المتوسط يبقى بتحسب المتوسط)",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q602",
@@ -9135,7 +9397,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: — وحدة المعالجة المركزية CPU — **وهو «مخ» الكمبيوتر**. **وإغلاق الكمبيوتر يمسح البيانات من...؟** — RAM. **ومنطقة التخزين المؤقتة عالية السرعة اللي بتحفظ التعليمات والبيانات؟** — الـ Register. (أو RAM حسب صياغة السؤال — الـ Register داخل المعالج، والـ RAM ذاكرة مؤقتة)",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q603",
@@ -9148,7 +9412,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: — مجموعة برامج تنسّق كل أنشطة أجهزة الكمبيوتر وتسمح بتشغيل البرمجيات التطبيقية. **وما الفرق بين البرمجيات مفتوحة المصدر ومغلقة المصدر؟** — مفتوح المصدر: المستخدم له حق تعديل الكود المصدري (مثل Linux)؛ مغلق المصدر: لا",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q604",
@@ -9161,7 +9427,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: — Fetch → Decode → Execute → Store. **وآخر مرحلة في دورة حياة تطوير البرمجيات SDLC؟** — Documentation (التوثيق)",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q605",
@@ -9180,7 +9448,9 @@
   "answer": 3,
   "explanation": "«تحويلات أنظمة العد (ثنائي/ثماني/عشري/سداسي + كسور)»: بنك 2020، فاينل 2021-2022، فاينل 2020-2021، Sheet 3، بنك الميد",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات."
+  "sourceNote": "من جدول تعريفات في الملاحظات.",
+  "exam": true,
+  "examKind": "أنماط امتحانات"
  },
  {
   "id": "q606",
@@ -9199,7 +9469,9 @@
   "answer": 2,
   "explanation": "«الخوارزميات وتتبّع الحلقات (a=3,b=4، المجموع، N1..N10، المضروب)»: كل الفاينلات + البنك + الميد",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات."
+  "sourceNote": "من جدول تعريفات في الملاحظات.",
+  "exam": true,
+  "examKind": "أنماط امتحانات"
  },
  {
   "id": "q607",
@@ -9218,7 +9490,9 @@
   "answer": 1,
   "explanation": "«المخططات الانسيابية (أشكالها + «المخطط ده بيعمل إيه؟» + Fine)»: كل الفاينلات + البنك + الميد + أسئلة هامة",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات."
+  "sourceNote": "من جدول تعريفات في الملاحظات.",
+  "exam": true,
+  "examKind": "أنماط امتحانات"
  },
  {
   "id": "q608",
@@ -9237,7 +9511,9 @@
   "answer": 1,
   "explanation": "«الجبر البولياني وقوانينه (De Morgan، A+1، الامتصاص)»: بنك 2020، فاينل 2021-2022، فاينل 2022-2023، امتحان 2021",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات."
+  "sourceNote": "من جدول تعريفات في الملاحظات.",
+  "exam": true,
+  "examKind": "أنماط امتحانات"
  },
  {
   "id": "q609",
@@ -9256,7 +9532,9 @@
   "answer": 0,
   "explanation": "«الدوائر المنطقية وجداول الحقيقة (قراءة دائرة، XOR، NOR، عدد التركيبات 2ⁿ)»: بنك 2020، الفاينلات، الميد",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات."
+  "sourceNote": "من جدول تعريفات في الملاحظات.",
+  "exam": true,
+  "examKind": "أنماط امتحانات"
  },
  {
   "id": "q610",
@@ -9275,7 +9553,9 @@
   "answer": 0,
   "explanation": "«العمليات الحسابية الثنائية (جمع/طرح/ضرب/قسمة + 2's complement)»: بنك 2020، الفاينلات، الميد، Sheet 2 و3",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات."
+  "sourceNote": "من جدول تعريفات في الملاحظات.",
+  "exam": true,
+  "examKind": "أنماط امتحانات"
  },
  {
   "id": "q611",
@@ -9294,7 +9574,9 @@
   "answer": 3,
   "explanation": "«لغة C (أنواع، printf/scanf، حلقات، switch، مخرجات أكواد)»: فاينل 2022-2023، بنك الفاينل 2",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات."
+  "sourceNote": "من جدول تعريفات في الملاحظات.",
+  "exam": true,
+  "examKind": "أنماط امتحانات"
  },
  {
   "id": "q612",
@@ -9313,7 +9595,9 @@
   "answer": 0,
   "explanation": "«الهاردوير: CPU والذاكرة ووحدة النظام (Registers، Cache، RAM/ROM، Motherboard،…»: فاينل 2022-2023، فاينل 2020-2021، الميد، بنك الميد",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات."
+  "sourceNote": "من جدول تعريفات في الملاحظات.",
+  "exam": true,
+  "examKind": "أنماط امتحانات"
  },
  {
   "id": "q613",
@@ -9326,7 +9610,9 @@
   "answer": true,
   "explanation": "صح — التعريف ده من الملاحظات فعلاً.",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات."
+  "sourceNote": "من جدول تعريفات في الملاحظات.",
+  "exam": true,
+  "examKind": "أنماط امتحانات"
  },
  {
   "id": "q614",
@@ -9339,7 +9625,9 @@
   "answer": false,
   "explanation": "خطأ — التعريف الصحيح لـ«تحويلات أنظمة العد (ثنائي/ثماني/عشري/سداسي + كسور)»: بنك 2020، فاينل 2021-2022، فاينل 2020-2021، Sheet 3، بنك الميد",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات (التعريف البديل ده تعريف مصطلح تاني)."
+  "sourceNote": "من جدول تعريفات في الملاحظات (التعريف البديل ده تعريف مصطلح تاني).",
+  "exam": true,
+  "examKind": "أنماط امتحانات"
  },
  {
   "id": "q615",
@@ -9352,7 +9640,9 @@
   "answer": true,
   "explanation": "صح — التعريف ده من الملاحظات فعلاً.",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات."
+  "sourceNote": "من جدول تعريفات في الملاحظات.",
+  "exam": true,
+  "examKind": "أنماط امتحانات"
  },
  {
   "id": "q616",
@@ -9365,7 +9655,9 @@
   "answer": false,
   "explanation": "خطأ — التعريف الصحيح لـ«الخوارزميات وتتبّع الحلقات (a=3,b=4، المجموع، N1..N10، المضروب)»: كل الفاينلات + البنك + الميد",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات (التعريف البديل ده تعريف مصطلح تاني)."
+  "sourceNote": "من جدول تعريفات في الملاحظات (التعريف البديل ده تعريف مصطلح تاني).",
+  "exam": true,
+  "examKind": "أنماط امتحانات"
  },
  {
   "id": "q617",
@@ -9378,7 +9670,9 @@
   "answer": true,
   "explanation": "صح — التعريف ده من الملاحظات فعلاً.",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات."
+  "sourceNote": "من جدول تعريفات في الملاحظات.",
+  "exam": true,
+  "examKind": "أنماط امتحانات"
  },
  {
   "id": "q618",
@@ -9391,7 +9685,9 @@
   "answer": false,
   "explanation": "خطأ — التعريف الصحيح لـ«المخططات الانسيابية (أشكالها + «المخطط ده بيعمل إيه؟» + Fine)»: كل الفاينلات + البنك + الميد + أسئلة هامة",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات (التعريف البديل ده تعريف مصطلح تاني)."
+  "sourceNote": "من جدول تعريفات في الملاحظات (التعريف البديل ده تعريف مصطلح تاني).",
+  "exam": true,
+  "examKind": "أنماط امتحانات"
  },
  {
   "id": "q619",
@@ -9404,7 +9700,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: - متوازي أضلاع = إدخال/إخراج. - مستطيل = معالجة. - معيّن = قرار.",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أنماط امتحانات"
  },
  {
   "id": "q620",
@@ -9417,7 +9715,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: - ASCII = **Information** مش Internet. - الكمبيوتر حالتان مش 3. - Linux نظام تشغيل مش Application.",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أنماط امتحانات"
  },
  {
   "id": "q621",
@@ -11096,7 +11396,9 @@
   "answer": 3,
   "explanation": "«اختيار من متعدد 3 اختيارات (A/B/C)»: بنك الأسئلة (أسئلة 1–74) + Exam",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات."
+  "sourceNote": "من جدول تعريفات في الملاحظات.",
+  "exam": true,
+  "examKind": "أنماط امتحانات"
  },
  {
   "id": "q728",
@@ -11115,7 +11417,9 @@
   "answer": 2,
   "explanation": "«اختيار من متعدد 4 اختيارات (A/B/C/D)»: الكويزات، الميدتيرمات، بنك الأسئلة (75–124)",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات."
+  "sourceNote": "من جدول تعريفات في الملاحظات.",
+  "exam": true,
+  "examKind": "أنماط امتحانات"
  },
  {
   "id": "q729",
@@ -11134,7 +11438,9 @@
   "answer": 0,
   "explanation": "«فقرة + أسئلة فهم مقروء»: بنك الأسئلة فقط (أسئلة 97–124)",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات."
+  "sourceNote": "من جدول تعريفات في الملاحظات.",
+  "exam": true,
+  "examKind": "أنماط امتحانات"
  },
  {
   "id": "q730",
@@ -11153,7 +11459,9 @@
   "answer": 1,
   "explanation": "«أسئلة تدريبية بدون إجابات معلَّمة»: ملفات التمارين (Idioms / Sentences / SVA / Parallelism / Meaning)",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات."
+  "sourceNote": "من جدول تعريفات في الملاحظات.",
+  "exam": true,
+  "examKind": "أنماط امتحانات"
  },
  {
   "id": "q731",
@@ -11166,7 +11474,9 @@
   "answer": true,
   "explanation": "صح — التعريف ده من الملاحظات فعلاً.",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات."
+  "sourceNote": "من جدول تعريفات في الملاحظات.",
+  "exam": true,
+  "examKind": "أنماط امتحانات"
  },
  {
   "id": "q732",
@@ -11179,7 +11489,9 @@
   "answer": false,
   "explanation": "خطأ — التعريف الصحيح لـ«اختيار من متعدد 3 اختيارات (A/B/C)»: بنك الأسئلة (أسئلة 1–74) + Exam",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات (التعريف البديل ده تعريف مصطلح تاني)."
+  "sourceNote": "من جدول تعريفات في الملاحظات (التعريف البديل ده تعريف مصطلح تاني).",
+  "exam": true,
+  "examKind": "أنماط امتحانات"
  },
  {
   "id": "q733",
@@ -11192,7 +11504,9 @@
   "answer": true,
   "explanation": "صح — التعريف ده من الملاحظات فعلاً.",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات."
+  "sourceNote": "من جدول تعريفات في الملاحظات.",
+  "exam": true,
+  "examKind": "أنماط امتحانات"
  },
  {
   "id": "q734",
@@ -11205,7 +11519,9 @@
   "answer": false,
   "explanation": "خطأ — التعريف الصحيح لـ«اختيار من متعدد 4 اختيارات (A/B/C/D)»: الكويزات، الميدتيرمات، بنك الأسئلة (75–124)",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات (التعريف البديل ده تعريف مصطلح تاني)."
+  "sourceNote": "من جدول تعريفات في الملاحظات (التعريف البديل ده تعريف مصطلح تاني).",
+  "exam": true,
+  "examKind": "أنماط امتحانات"
  },
  {
   "id": "q735",
@@ -11218,7 +11534,9 @@
   "answer": true,
   "explanation": "صح — التعريف ده من الملاحظات فعلاً.",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات."
+  "sourceNote": "من جدول تعريفات في الملاحظات.",
+  "exam": true,
+  "examKind": "أنماط امتحانات"
  },
  {
   "id": "q736",
@@ -11231,7 +11549,9 @@
   "answer": false,
   "explanation": "خطأ — التعريف الصحيح لـ«فقرة + أسئلة فهم مقروء»: بنك الأسئلة فقط (أسئلة 97–124)",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات (التعريف البديل ده تعريف مصطلح تاني)."
+  "sourceNote": "من جدول تعريفات في الملاحظات (التعريف البديل ده تعريف مصطلح تاني).",
+  "exam": true,
+  "examKind": "أنماط امتحانات"
  },
  {
   "id": "q737",
@@ -11244,7 +11564,9 @@
   "answer": true,
   "explanation": "صح — التعريف ده من الملاحظات فعلاً.",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات."
+  "sourceNote": "من جدول تعريفات في الملاحظات.",
+  "exam": true,
+  "examKind": "أنماط امتحانات"
  },
  {
   "id": "q738",
@@ -11257,7 +11579,9 @@
   "answer": false,
   "explanation": "خطأ — التعريف الصحيح لـ«فهم المعنى من السياق (Meaning from context)»: 3 في البنك (72–74) + 32 سؤالاً في ملف التمرين الخاص بيه",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات (التعريف البديل ده تعريف مصطلح تاني)."
+  "sourceNote": "من جدول تعريفات في الملاحظات (التعريف البديل ده تعريف مصطلح تاني).",
+  "exam": true,
+  "examKind": "أنماط امتحانات"
  },
  {
   "id": "q739",
@@ -11276,7 +11600,9 @@
   "answer": 0,
   "explanation": "«الحجم والزمن»: 25 سؤال، 60 دقيقة، 25 درجة",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات."
+  "sourceNote": "من جدول تعريفات في الملاحظات.",
+  "exam": true,
+  "examKind": "أنماط امتحانات"
  },
  {
   "id": "q740",
@@ -11295,7 +11621,9 @@
   "answer": 2,
   "explanation": "«Topic sentences»: 3 فقرات (clam chowder، التصوير، الرياضيات)",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات."
+  "sourceNote": "من جدول تعريفات في الملاحظات.",
+  "exam": true,
+  "examKind": "أنماط امتحانات"
  },
  {
   "id": "q741",
@@ -11314,7 +11642,9 @@
   "answer": 1,
   "explanation": "«Idioms»: 5 (brush up، under the weather، call it a day، wild goose chase، stands to reason)",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات."
+  "sourceNote": "من جدول تعريفات في الملاحظات.",
+  "exam": true,
+  "examKind": "أنماط امتحانات"
  },
  {
   "id": "q742",
@@ -11333,7 +11663,9 @@
   "answer": 2,
   "explanation": "«Confused words»: 5–6 (imply، rising، lie، its، hung، allusion)",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات."
+  "sourceNote": "من جدول تعريفات في الملاحظات.",
+  "exam": true,
+  "examKind": "أنماط امتحانات"
  },
  {
   "id": "q743",
@@ -11346,7 +11678,9 @@
   "answer": true,
   "explanation": "صح — التعريف ده من الملاحظات فعلاً.",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات."
+  "sourceNote": "من جدول تعريفات في الملاحظات.",
+  "exam": true,
+  "examKind": "أنماط امتحانات"
  },
  {
   "id": "q744",
@@ -11359,7 +11693,9 @@
   "answer": false,
   "explanation": "خطأ — التعريف الصحيح لـ«الحجم والزمن»: 25 سؤال، 60 دقيقة، 25 درجة",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات (التعريف البديل ده تعريف مصطلح تاني)."
+  "sourceNote": "من جدول تعريفات في الملاحظات (التعريف البديل ده تعريف مصطلح تاني).",
+  "exam": true,
+  "examKind": "أنماط امتحانات"
  },
  {
   "id": "q745",
@@ -11372,7 +11708,9 @@
   "answer": true,
   "explanation": "صح — التعريف ده من الملاحظات فعلاً.",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات."
+  "sourceNote": "من جدول تعريفات في الملاحظات.",
+  "exam": true,
+  "examKind": "أنماط امتحانات"
  },
  {
   "id": "q746",
@@ -11385,7 +11723,9 @@
   "answer": false,
   "explanation": "خطأ — التعريف الصحيح لـ«Topic sentences»: 3 فقرات (clam chowder، التصوير، الرياضيات)",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات (التعريف البديل ده تعريف مصطلح تاني)."
+  "sourceNote": "من جدول تعريفات في الملاحظات (التعريف البديل ده تعريف مصطلح تاني).",
+  "exam": true,
+  "examKind": "أنماط امتحانات"
  },
  {
   "id": "q747",
@@ -11398,7 +11738,9 @@
   "answer": true,
   "explanation": "صح — التعريف ده من الملاحظات فعلاً.",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات."
+  "sourceNote": "من جدول تعريفات في الملاحظات.",
+  "exam": true,
+  "examKind": "أنماط امتحانات"
  },
  {
   "id": "q748",
@@ -11411,7 +11753,9 @@
   "answer": false,
   "explanation": "خطأ — التعريف الصحيح لـ«Idioms»: 5 (brush up، under the weather، call it a day، wild goose chase، stands to reason)",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات (التعريف البديل ده تعريف مصطلح تاني)."
+  "sourceNote": "من جدول تعريفات في الملاحظات (التعريف البديل ده تعريف مصطلح تاني).",
+  "exam": true,
+  "examKind": "أنماط امتحانات"
  },
  {
   "id": "q749",
@@ -18470,7 +18814,9 @@
   "answer": 1,
   "explanation": "«الجمهور المؤيد»: معظم الجمهور من هذا النوع — مجموعة متباينة من وجهات النظر (العبارة اللي بتقول كده خاطئة في صياغة الامتحان لأن الوصف ده مش دقيق للمؤيد)",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات."
+  "sourceNote": "من جدول تعريفات في الملاحظات.",
+  "exam": true,
+  "examKind": "بنك أسئلة"
  },
  {
   "id": "q1196",
@@ -18489,7 +18835,9 @@
   "answer": 3,
   "explanation": "«الجمهور المحايد»: بيفهم الموضوع لكن لا يؤيد ولا يعارض — محتاج مزيد من الشرح حتى يستطيع القائم بالاتصال إقناعه",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات."
+  "sourceNote": "من جدول تعريفات في الملاحظات.",
+  "exam": true,
+  "examKind": "بنك أسئلة"
  },
  {
   "id": "q1197",
@@ -18508,7 +18856,9 @@
   "answer": 2,
   "explanation": "«الجمهور غير المهتم»: بيفهم الموضوع ولكنه لا يؤيد ولا يعارض، وبحاجة لمزيد من الشرح — (في الامتحان الوصف ده اتقال على \"غير المهتم\"، والصح إن الوصف ده أقرب للمحايد؛ انتبه للفخ)",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات."
+  "sourceNote": "من جدول تعريفات في الملاحظات.",
+  "exam": true,
+  "examKind": "بنك أسئلة"
  },
  {
   "id": "q1198",
@@ -18527,7 +18877,9 @@
   "answer": 3,
   "explanation": "«الجمهور غير المُعلَن / اللي تنقصه المعلومات»: اللي تنقصه المعلومات ولا يدري كيف يتصرف حيال الموضوع",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات."
+  "sourceNote": "من جدول تعريفات في الملاحظات.",
+  "exam": true,
+  "examKind": "بنك أسئلة"
  },
  {
   "id": "q1199",
@@ -18540,7 +18892,9 @@
   "answer": true,
   "explanation": "صح — التعريف ده من الملاحظات فعلاً.",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات."
+  "sourceNote": "من جدول تعريفات في الملاحظات.",
+  "exam": true,
+  "examKind": "بنك أسئلة"
  },
  {
   "id": "q1200",
@@ -18553,7 +18907,9 @@
   "answer": false,
   "explanation": "خطأ — التعريف الصحيح لـ«الجمهور المؤيد»: معظم الجمهور من هذا النوع — مجموعة متباينة من وجهات النظر (العبارة اللي بتقول كده خاطئة في صياغة الامتحان لأن الوصف ده مش دقيق للمؤيد)",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات (التعريف البديل ده تعريف مصطلح تاني)."
+  "sourceNote": "من جدول تعريفات في الملاحظات (التعريف البديل ده تعريف مصطلح تاني).",
+  "exam": true,
+  "examKind": "بنك أسئلة"
  },
  {
   "id": "q1201",
@@ -18566,7 +18922,9 @@
   "answer": true,
   "explanation": "صح — التعريف ده من الملاحظات فعلاً.",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات."
+  "sourceNote": "من جدول تعريفات في الملاحظات.",
+  "exam": true,
+  "examKind": "بنك أسئلة"
  },
  {
   "id": "q1202",
@@ -18579,7 +18937,9 @@
   "answer": false,
   "explanation": "خطأ — التعريف الصحيح لـ«الجمهور المحايد»: بيفهم الموضوع لكن لا يؤيد ولا يعارض — محتاج مزيد من الشرح حتى يستطيع القائم بالاتصال إقناعه",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات (التعريف البديل ده تعريف مصطلح تاني)."
+  "sourceNote": "من جدول تعريفات في الملاحظات (التعريف البديل ده تعريف مصطلح تاني).",
+  "exam": true,
+  "examKind": "بنك أسئلة"
  },
  {
   "id": "q1203",
@@ -18592,7 +18952,9 @@
   "answer": true,
   "explanation": "صح — التعريف ده من الملاحظات فعلاً.",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات."
+  "sourceNote": "من جدول تعريفات في الملاحظات.",
+  "exam": true,
+  "examKind": "بنك أسئلة"
  },
  {
   "id": "q1204",
@@ -18605,7 +18967,9 @@
   "answer": false,
   "explanation": "خطأ — التعريف الصحيح لـ«الجمهور غير المهتم»: بيفهم الموضوع ولكنه لا يؤيد ولا يعارض، وبحاجة لمزيد من الشرح — (في الامتحان الوصف ده اتقال على \"غير المهتم\"، والصح إن الوصف ده أقرب للمحايد؛ انتبه للفخ)",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات (التعريف البديل ده تعريف مصطلح تاني)."
+  "sourceNote": "من جدول تعريفات في الملاحظات (التعريف البديل ده تعريف مصطلح تاني).",
+  "exam": true,
+  "examKind": "بنك أسئلة"
  },
  {
   "id": "q1205",
@@ -18637,7 +19001,9 @@
   "answer": 1,
   "explanation": "«ميدتيرم 2023-2024 (د. سماح جمال، 18/4/2024، ساعة)»: MS Forms: صح/خطأ + MCQ من 3 اختيارات",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات."
+  "sourceNote": "من جدول تعريفات في الملاحظات.",
+  "exam": true,
+  "examKind": "أنماط امتحانات"
  },
  {
   "id": "q1207",
@@ -18656,7 +19022,9 @@
   "answer": 0,
   "explanation": "«فاينال 2020-2021»: MS Forms: صح/خطأ + MCQ من 3 اختيارات",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات."
+  "sourceNote": "من جدول تعريفات في الملاحظات.",
+  "exam": true,
+  "examKind": "أنماط امتحانات"
  },
  {
   "id": "q1208",
@@ -18675,7 +19043,9 @@
   "answer": 0,
   "explanation": "«فاينال 2022-2023 (د. حنان موسى، 30/5/2023، ساعتين، 50 درجة)»: MS Forms: صح/خطأ + MCQ من 3 اختيارات",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات."
+  "sourceNote": "من جدول تعريفات في الملاحظات.",
+  "exam": true,
+  "examKind": "أنماط امتحانات"
  },
  {
   "id": "q1209",
@@ -18694,7 +19064,9 @@
   "answer": 0,
   "explanation": "«فاينال 2023-2024 (د. سماح جمال، 9/6/2024، ساعتين)»: MS Forms: صح/خطأ + MCQ من 3 اختيارات",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات."
+  "sourceNote": "من جدول تعريفات في الملاحظات.",
+  "exam": true,
+  "examKind": "أنماط امتحانات"
  },
  {
   "id": "q1210",
@@ -18713,7 +19085,9 @@
   "answer": 1,
   "explanation": "«Test Bank القديم (أ.د أميمة عمران + د. حنان موسى)»: 20 صح/خطأ + 60 MCQ من 3 اختيارات",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات."
+  "sourceNote": "من جدول تعريفات في الملاحظات.",
+  "exam": true,
+  "examKind": "أنماط امتحانات"
  },
  {
   "id": "q1211",
@@ -18726,7 +19100,9 @@
   "answer": true,
   "explanation": "صح — التعريف ده من الملاحظات فعلاً.",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات."
+  "sourceNote": "من جدول تعريفات في الملاحظات.",
+  "exam": true,
+  "examKind": "أنماط امتحانات"
  },
  {
   "id": "q1212",
@@ -18739,7 +19115,9 @@
   "answer": true,
   "explanation": "صح — التعريف ده من الملاحظات فعلاً.",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات."
+  "sourceNote": "من جدول تعريفات في الملاحظات.",
+  "exam": true,
+  "examKind": "أنماط امتحانات"
  },
  {
   "id": "q1213",
@@ -18752,7 +19130,9 @@
   "answer": true,
   "explanation": "صح — التعريف ده من الملاحظات فعلاً.",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات."
+  "sourceNote": "من جدول تعريفات في الملاحظات.",
+  "exam": true,
+  "examKind": "أنماط امتحانات"
  },
  {
   "id": "q1214",
@@ -18765,7 +19145,9 @@
   "answer": true,
   "explanation": "صح — التعريف ده من الملاحظات فعلاً.",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات."
+  "sourceNote": "من جدول تعريفات في الملاحظات.",
+  "exam": true,
+  "examKind": "أنماط امتحانات"
  },
  {
   "id": "q1215",
@@ -18778,7 +19160,9 @@
   "answer": false,
   "explanation": "خطأ — التعريف الصحيح لـ«فاينال 2023-2024 (د. سماح جمال، 9/6/2024، ساعتين)»: MS Forms: صح/خطأ + MCQ من 3 اختيارات",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات (التعريف البديل ده تعريف مصطلح تاني)."
+  "sourceNote": "من جدول تعريفات في الملاحظات (التعريف البديل ده تعريف مصطلح تاني).",
+  "exam": true,
+  "examKind": "أنماط امتحانات"
  },
  {
   "id": "q1216",
@@ -18791,7 +19175,9 @@
   "answer": true,
   "explanation": "صح — التعريف ده من الملاحظات فعلاً.",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات."
+  "sourceNote": "من جدول تعريفات في الملاحظات.",
+  "exam": true,
+  "examKind": "أنماط امتحانات"
  },
  {
   "id": "q1217",
@@ -18804,7 +19190,9 @@
   "answer": false,
   "explanation": "خطأ — التعريف الصحيح لـ«Test Bank القديم (أ.د أميمة عمران + د. حنان موسى)»: 20 صح/خطأ + 60 MCQ من 3 اختيارات",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات (التعريف البديل ده تعريف مصطلح تاني)."
+  "sourceNote": "من جدول تعريفات في الملاحظات (التعريف البديل ده تعريف مصطلح تاني).",
+  "exam": true,
+  "examKind": "أنماط امتحانات"
  },
  {
   "id": "q1218",
@@ -20824,7 +21212,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: ← الجديدة بتحل محلها حلاً شاملاً والقديمة بتبقى «حدث تاريخي» يهم مؤرخ العلم؛ فيزياء نيوتن سادت قرنين واتظنّت الحقيقة المطلقة لحد ما أينشتاين ابتلعها وتجاوزها؛ وفي معظم الحالات الجديدة بتوسّع القديمة مش بتلغيها",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q1348",
@@ -20837,7 +21227,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: ← نسبية لأنها بتتطور وبيتجاوزها رأي جديد؛ مطلقة لأنها في إطارها الخاص بتفرض نفسها على كل عقل وبتصدق على كل الظواهر (مثال الماء أكسجين وهيدروجين 1:2 — لكن الإطار ممكن يتغير زي الأوزان على القمر أو الماء الثقيل)",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q1349",
@@ -20850,7 +21242,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: ← أشد تعقيداً وبتمس ما يُعد مقدساً (الروح والعقل والعواطف) فبتثير تحفظ وهيبة، ولتشابك العلاقات السببية في السلوك؛ النهضة بدأت بدراسة الطبيعة ولحقتها دراسة الإنسان بعد قرنين على الأقل",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q1350",
@@ -20863,7 +21257,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: ← بدأ بتشبيه الطبيعة بنفسه وتفسير حوادثها بما جواه، وبعدين مع العلم الحديث بقى بيطبق المناهج التجريبية على العقل والنفس",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q1351",
@@ -20876,7 +21272,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: ← الواقع مليان حوادث متشابكة مش متقسمة لعلوم، ودور الباحث انتقاء وعزل الوقائع اللي تهم ميدانه (مثال المؤرخ)",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q1352",
@@ -20889,7 +21287,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: ← التجريب بيحط الظواهر تحت ظروف موجهة للتوصل لقوانين جزئية؛ لكنها جزئية ومحدودة ومنفصلة، فبيتدخل التركيب العقلي يربطها في نظريات شاملة؛ التجربة مادة خام والعقل بيدّي وحدة النسق والتعميم",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q1353",
@@ -20902,7 +21302,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: ← تصور العلم مجرد منهج وقواعد صلبة تضمن حل أي مشكلة وإن الناس متساويين في الاستعدادات؛ الواقع إن القواعد مش كفاية من غير موهبة واستعداد وقدرة على الإبداع والتركيب",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q1354",
@@ -20915,7 +21317,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: ← نظري (إرضاء حب الاستطلاع وفهم الحقائق) وعملي تطبيقي وهو الأهم (السيطرة على الظواهر والتحكم فيها — الموجات الصوتية ← الهاتف والراديو؛ أسباب الأمراض ← الأنسولين)",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q1355",
@@ -20928,7 +21332,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: ← نقطة التحول للتفكير العقلي الواعي؛ قبلها تصرفات محكومة بالدوافع، وبعدها بيبدأ السؤال عن الأسباب فتتراكم المعرفة بشكل منظم",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q1356",
@@ -20941,7 +21347,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: ← لجرأتهم على التساؤل والبحث عن الأسباب؛ طرح السؤال هو الخطوة الأولى والأهم",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q1357",
@@ -20954,7 +21362,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: ← تفسير الظواهر بالغايات والأهداف وتصورها كأنها بتتصرف برغبات بشرية؛ صرف الباحثين عن الأسباب المادية وجمّد البحث التجريبي",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q1358",
@@ -20967,7 +21377,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: ← توسيع مش إلغاء؛ العلاقة المباشرة الواضحة (جرثومة ومرض) بتفضل بالسببية التقليدية، والظواهر المعقدة بقت بالقوانين الإحصائية والاحتمالية",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q1359",
@@ -20980,7 +21392,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: ← لأنهم بيدركوا إن الحقائق بتتغير وإن المؤكد اليوم ممكن يبقى مشكوك فيه بكرة؛ محدودو الثقافة بيتوهموا امتلاك الحقيقة وبيتكلموا بلغة قاطعة",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q1360",
@@ -20993,7 +21407,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: ← لا؛ هو موضوعي ومرتكز على براهين مقنعة في ضوء حالة العلم في عصر معين، لكنه مرحلي قابل للتوسيع أو التبديل؛ مفيش حقائق نهائية خالدة جامدة",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q1361",
@@ -21006,7 +21422,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: - درجات الحقيقة العلمية (التجريد والتعميم). - الأحكام التقريرية vs المعيارية. - العلل القريبة.",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أنماط امتحانات"
  },
  {
   "id": "q1362",
@@ -21872,7 +22290,9 @@
   "answer": true,
   "explanation": "صح — التعريف ده من الملاحظات فعلاً.",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات."
+  "sourceNote": "من جدول تعريفات في الملاحظات.",
+  "exam": true,
+  "examKind": "بنك أسئلة"
  },
  {
   "id": "q1418",
@@ -21885,7 +22305,9 @@
   "answer": false,
   "explanation": "خطأ — التعريف الصحيح لـ«غياب الديمقراطية وتركيز السلطات»: فقدان الثقة في الدولة ومؤسساتها",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات (التعريف البديل ده تعريف مصطلح تاني)."
+  "sourceNote": "من جدول تعريفات في الملاحظات (التعريف البديل ده تعريف مصطلح تاني).",
+  "exam": true,
+  "examKind": "بنك أسئلة"
  },
  {
   "id": "q1419",
@@ -21898,7 +22320,9 @@
   "answer": true,
   "explanation": "صح — التعريف ده من الملاحظات فعلاً.",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات."
+  "sourceNote": "من جدول تعريفات في الملاحظات.",
+  "exam": true,
+  "examKind": "بنك أسئلة"
  },
  {
   "id": "q1420",
@@ -21911,7 +22335,9 @@
   "answer": false,
   "explanation": "خطأ — التعريف الصحيح لـ«ضعف الرقابة على السلطة التنفيذية»: انتهاك الحريات (تعذيب، اعتقال تعسفي)",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات (التعريف البديل ده تعريف مصطلح تاني)."
+  "sourceNote": "من جدول تعريفات في الملاحظات (التعريف البديل ده تعريف مصطلح تاني).",
+  "exam": true,
+  "examKind": "بنك أسئلة"
  },
  {
   "id": "q1421",
@@ -24581,7 +25007,9 @@
   "answer": true,
   "explanation": "صح. (صح)",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "بنك أسئلة"
  },
  {
   "id": "q1595",
@@ -24594,7 +25022,9 @@
   "answer": true,
   "explanation": "صح. (صح)",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "بنك أسئلة"
  },
  {
   "id": "q1596",
@@ -24607,7 +25037,9 @@
   "answer": true,
   "explanation": "صح. (صح)",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "بنك أسئلة"
  },
  {
   "id": "q1597",
@@ -24620,7 +25052,9 @@
   "answer": false,
   "explanation": "غلط — خطأ",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "بنك أسئلة"
  },
  {
   "id": "q1598",
@@ -24633,7 +25067,9 @@
   "answer": false,
   "explanation": "غلط — خطأ",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "بنك أسئلة"
  },
  {
   "id": "q1599",
@@ -24646,7 +25082,9 @@
   "answer": true,
   "explanation": "صح. (صح)",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "بنك أسئلة"
  },
  {
   "id": "q1600",
@@ -24659,7 +25097,9 @@
   "answer": true,
   "explanation": "صح. (صح)",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "بنك أسئلة"
  },
  {
   "id": "q1601",
@@ -24672,7 +25112,9 @@
   "answer": true,
   "explanation": "صح. (صح)",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "بنك أسئلة"
  },
  {
   "id": "q1602",
@@ -24685,7 +25127,9 @@
   "answer": true,
   "explanation": "صح. (صح)",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "بنك أسئلة"
  },
  {
   "id": "q1603",
@@ -24698,7 +25142,9 @@
   "answer": true,
   "explanation": "صح. (صح)",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "بنك أسئلة"
  },
  {
   "id": "q1604",
@@ -24711,7 +25157,9 @@
   "answer": true,
   "explanation": "صح. (صح)",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "بنك أسئلة"
  },
  {
   "id": "q1605",
@@ -24724,7 +25172,9 @@
   "answer": false,
   "explanation": "غلط — خطأ",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "بنك أسئلة"
  },
  {
   "id": "q1606",
@@ -24737,7 +25187,9 @@
   "answer": false,
   "explanation": "غلط — خطأ",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "بنك أسئلة"
  },
  {
   "id": "q1607",
@@ -24750,7 +25202,9 @@
   "answer": true,
   "explanation": "صح. (صح)",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "بنك أسئلة"
  },
  {
   "id": "q1608",
@@ -24763,7 +25217,9 @@
   "answer": false,
   "explanation": "غلط — خطأ (تبع حقوق الإنسان)",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "بنك أسئلة"
  },
  {
   "id": "q1609",
@@ -24776,7 +25232,9 @@
   "answer": true,
   "explanation": "صح. (صح)",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "بنك أسئلة"
  },
  {
   "id": "q1610",
@@ -24789,7 +25247,9 @@
   "answer": false,
   "explanation": "غلط — خطأ (هي الأولى)",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "بنك أسئلة"
  },
  {
   "id": "q1611",
@@ -24802,7 +25262,9 @@
   "answer": false,
   "explanation": "غلط — خطأ",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "بنك أسئلة"
  },
  {
   "id": "q1612",
@@ -24815,7 +25277,9 @@
   "answer": false,
   "explanation": "غلط — خطأ",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "بنك أسئلة"
  },
  {
   "id": "q1613",
@@ -24828,7 +25292,9 @@
   "answer": false,
   "explanation": "غلط — خطأ (تنتهي جماعية/بالإنسانية)",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "بنك أسئلة"
  },
  {
   "id": "q1614",
@@ -24841,7 +25307,9 @@
   "answer": true,
   "explanation": "صح. (صح)",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "بنك أسئلة"
  },
  {
   "id": "q1615",
@@ -24854,7 +25322,9 @@
   "answer": false,
   "explanation": "غلط — خطأ",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "بنك أسئلة"
  },
  {
   "id": "q1616",
@@ -24867,7 +25337,9 @@
   "answer": true,
   "explanation": "صح. (صح)",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "بنك أسئلة"
  },
  {
   "id": "q1617",
@@ -24880,7 +25352,9 @@
   "answer": true,
   "explanation": "صح. (صح)",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "بنك أسئلة"
  },
  {
   "id": "q1618",
@@ -24893,7 +25367,9 @@
   "answer": false,
   "explanation": "غلط — خطأ (العقل والروح معاً — الصياغة بـ«فقط» هي الخطأ؛ راجع: لا تقوم الحضارة إلا بالعقل والروح كلاهما)",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "بنك أسئلة"
  },
  {
   "id": "q1619",
@@ -24906,7 +25382,9 @@
   "answer": false,
   "explanation": "غلط — خطأ",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "بنك أسئلة"
  },
  {
   "id": "q1620",
@@ -24919,7 +25397,9 @@
   "answer": true,
   "explanation": "صح. (صح)",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "بنك أسئلة"
  },
  {
   "id": "q1621",
@@ -24932,7 +25412,9 @@
   "answer": true,
   "explanation": "صح. (صح)",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "بنك أسئلة"
  },
  {
   "id": "q1622",
@@ -24945,7 +25427,9 @@
   "answer": false,
   "explanation": "غلط — خطأ",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "بنك أسئلة"
  },
  {
   "id": "q1623",
@@ -24958,7 +25442,9 @@
   "answer": false,
   "explanation": "غلط — خطأ",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "بنك أسئلة"
  },
  {
   "id": "q1624",
@@ -24971,7 +25457,9 @@
   "answer": false,
   "explanation": "غلط — خطأ",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "بنك أسئلة"
  },
  {
   "id": "q1625",
@@ -24984,7 +25472,9 @@
   "answer": false,
   "explanation": "غلط — خطأ",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "بنك أسئلة"
  },
  {
   "id": "q1626",
@@ -24997,7 +25487,9 @@
   "answer": false,
   "explanation": "غلط — خطأ",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "بنك أسئلة"
  },
  {
   "id": "q1627",
@@ -25010,7 +25502,9 @@
   "answer": false,
   "explanation": "غلط — خطأ",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "بنك أسئلة"
  },
  {
   "id": "q1628",
@@ -25023,7 +25517,9 @@
   "answer": false,
   "explanation": "غلط — خطأ",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "بنك أسئلة"
  },
  {
   "id": "q1629",
@@ -25036,7 +25532,9 @@
   "answer": true,
   "explanation": "صح. (صح)",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "بنك أسئلة"
  },
  {
   "id": "q1630",
@@ -25049,7 +25547,9 @@
   "answer": true,
   "explanation": "صح. (صح)",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "بنك أسئلة"
  },
  {
   "id": "q1631",
@@ -25062,7 +25562,9 @@
   "answer": true,
   "explanation": "صح. (صح)",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "بنك أسئلة"
  },
  {
   "id": "q1632",
@@ -25075,7 +25577,9 @@
   "answer": false,
   "explanation": "غلط — خطأ",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "بنك أسئلة"
  },
  {
   "id": "q1633",
@@ -25088,7 +25592,9 @@
   "answer": false,
   "explanation": "غلط — خطأ",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "بنك أسئلة"
  },
  {
   "id": "q1634",
@@ -25101,7 +25607,9 @@
   "answer": true,
   "explanation": "صح. (صح)",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "بنك أسئلة"
  },
  {
   "id": "q1635",
@@ -25114,7 +25622,9 @@
   "answer": true,
   "explanation": "صح. (صح)",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "بنك أسئلة"
  },
  {
   "id": "q1636",
@@ -25127,7 +25637,9 @@
   "answer": true,
   "explanation": "صح. (صح)",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "بنك أسئلة"
  },
  {
   "id": "q1637",
@@ -25140,7 +25652,9 @@
   "answer": true,
   "explanation": "صح. (صح)",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "بنك أسئلة"
  },
  {
   "id": "q1638",
@@ -25153,7 +25667,9 @@
   "answer": true,
   "explanation": "صح. (صح)",
   "source": "notes",
-  "sourceNote": "من جدول صح/غلط في الملاحظات."
+  "sourceNote": "من جدول صح/غلط في الملاحظات.",
+  "exam": true,
+  "examKind": "بنك أسئلة"
  },
  {
   "id": "q1639",
@@ -25172,7 +25688,9 @@
   "answer": 2,
   "explanation": "««...بركة الوحي إنما هي جعل القوة الإنسانية عملاً شرعياً لا غير» — القائل»: رضوان السيد / المنفلوطي / الرافعي",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات."
+  "sourceNote": "من جدول تعريفات في الملاحظات.",
+  "exam": true,
+  "examKind": "بنك أسئلة"
  },
  {
   "id": "q1640",
@@ -25191,7 +25709,9 @@
   "answer": 3,
   "explanation": "«كتاب «أصول النظام الاجتماعي في الإسلام» لـ»: ابن عاشور / عمر عبيد حسنة / طه جابر العلواني",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات."
+  "sourceNote": "من جدول تعريفات في الملاحظات.",
+  "exam": true,
+  "examKind": "بنك أسئلة"
  },
  {
   "id": "q1641",
@@ -25210,7 +25730,9 @@
   "answer": 3,
   "explanation": "«المسؤولية في الإسلام تبدأ فردية وتنتهي...»: بالفردية / بالجماعية / بالإنسانية",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات."
+  "sourceNote": "من جدول تعريفات في الملاحظات.",
+  "exam": true,
+  "examKind": "بنك أسئلة"
  },
  {
   "id": "q1642",
@@ -25229,7 +25751,9 @@
   "answer": 0,
   "explanation": "«التحضر الإسلامي تحضر أخلاقي ينطلق من مرجعية»: إسلامية / فلسفية / لا شيء مما سبق",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات."
+  "sourceNote": "من جدول تعريفات في الملاحظات.",
+  "exam": true,
+  "examKind": "بنك أسئلة"
  },
  {
   "id": "q1643",
@@ -25248,7 +25772,9 @@
   "answer": 3,
   "explanation": "««والمقصود من اجتماع الناس وتعاشرهم التعاون على البر والتقوى» — القائل»: ابن جزي / ابن تيمية / ابن قيم الجوزية",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات."
+  "sourceNote": "من جدول تعريفات في الملاحظات.",
+  "exam": true,
+  "examKind": "بنك أسئلة"
  },
  {
   "id": "q1644",
@@ -25267,7 +25793,9 @@
   "answer": 3,
   "explanation": "«تعدد الصواب يكون في الأحكام»: القطعية / المحكمة / الظنية",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات."
+  "sourceNote": "من جدول تعريفات في الملاحظات.",
+  "exam": true,
+  "examKind": "بنك أسئلة"
  },
  {
   "id": "q1645",
@@ -25286,7 +25814,9 @@
   "answer": 0,
   "explanation": "««لا إكراه في الدين» قال السعدي»: بيان لكمال الدين الإسلامي / لا تكرهوا أحداً على الدخول في دين الإسلام / لا سلطان على أحد في مسألة الإيمان",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات."
+  "sourceNote": "من جدول تعريفات في الملاحظات.",
+  "exam": true,
+  "examKind": "بنك أسئلة"
  },
  {
   "id": "q1646",
@@ -25305,7 +25835,9 @@
   "answer": 3,
   "explanation": "««من ترك الفرض فقد ظلم نفسه، ومن خرب الأرض فقد ظلم غيره» — القائل»: المناوي / الماوردي / الطبري",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات."
+  "sourceNote": "من جدول تعريفات في الملاحظات.",
+  "exam": true,
+  "examKind": "بنك أسئلة"
  },
  {
   "id": "q1647",
@@ -25318,7 +25850,9 @@
   "answer": true,
   "explanation": "صح — التعريف ده من الملاحظات فعلاً.",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات."
+  "sourceNote": "من جدول تعريفات في الملاحظات.",
+  "exam": true,
+  "examKind": "بنك أسئلة"
  },
  {
   "id": "q1648",
@@ -25331,7 +25865,9 @@
   "answer": false,
   "explanation": "خطأ — التعريف الصحيح لـ««...بركة الوحي إنما هي جعل القوة الإنسانية عملاً شرعياً لا غير» — القائل»: رضوان السيد / المنفلوطي / الرافعي",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات (التعريف البديل ده تعريف مصطلح تاني)."
+  "sourceNote": "من جدول تعريفات في الملاحظات (التعريف البديل ده تعريف مصطلح تاني).",
+  "exam": true,
+  "examKind": "بنك أسئلة"
  },
  {
   "id": "q1649",
@@ -25344,7 +25880,9 @@
   "answer": true,
   "explanation": "صح — التعريف ده من الملاحظات فعلاً.",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات."
+  "sourceNote": "من جدول تعريفات في الملاحظات.",
+  "exam": true,
+  "examKind": "بنك أسئلة"
  },
  {
   "id": "q1650",
@@ -25357,7 +25895,9 @@
   "answer": false,
   "explanation": "خطأ — التعريف الصحيح لـ«كتاب «أصول النظام الاجتماعي في الإسلام» لـ»: ابن عاشور / عمر عبيد حسنة / طه جابر العلواني",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات (التعريف البديل ده تعريف مصطلح تاني)."
+  "sourceNote": "من جدول تعريفات في الملاحظات (التعريف البديل ده تعريف مصطلح تاني).",
+  "exam": true,
+  "examKind": "بنك أسئلة"
  },
  {
   "id": "q1651",
@@ -25370,7 +25910,9 @@
   "answer": true,
   "explanation": "صح — التعريف ده من الملاحظات فعلاً.",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات."
+  "sourceNote": "من جدول تعريفات في الملاحظات.",
+  "exam": true,
+  "examKind": "بنك أسئلة"
  },
  {
   "id": "q1652",
@@ -25383,7 +25925,9 @@
   "answer": false,
   "explanation": "خطأ — التعريف الصحيح لـ«المسؤولية في الإسلام تبدأ فردية وتنتهي...»: بالفردية / بالجماعية / بالإنسانية",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات (التعريف البديل ده تعريف مصطلح تاني)."
+  "sourceNote": "من جدول تعريفات في الملاحظات (التعريف البديل ده تعريف مصطلح تاني).",
+  "exam": true,
+  "examKind": "بنك أسئلة"
  },
  {
   "id": "q1653",
@@ -25402,7 +25946,9 @@
   "answer": 0,
   "explanation": "«4 تريليون دولار»: القيمة المضافة المتوقعة للذكاء الاصطناعي 2022",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات."
+  "sourceNote": "من جدول تعريفات في الملاحظات.",
+  "exam": true,
+  "examKind": "أنماط امتحانات"
  },
  {
   "id": "q1654",
@@ -25421,7 +25967,9 @@
   "answer": 2,
   "explanation": "«70%»: حصة الصين وأمريكا الشمالية من الأثر الاقتصادي للذكاء الاصطناعي 2030",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات."
+  "sourceNote": "من جدول تعريفات في الملاحظات.",
+  "exam": true,
+  "examKind": "أنماط امتحانات"
  },
  {
   "id": "q1655",
@@ -25440,7 +25988,9 @@
   "answer": 0,
   "explanation": "«50%+»: نسبة الحالات اللي بيسبب فيها التحرير الجيني تغييرات غير مقصودة",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات."
+  "sourceNote": "من جدول تعريفات في الملاحظات.",
+  "exam": true,
+  "examKind": "أنماط امتحانات"
  },
  {
   "id": "q1656",
@@ -25459,7 +26009,9 @@
   "answer": 1,
   "explanation": "«28 أكتوبر 2021»: تغيير فيسبوك اسمها إلى ميتا",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات."
+  "sourceNote": "من جدول تعريفات في الملاحظات.",
+  "exam": true,
+  "examKind": "أنماط امتحانات"
  },
  {
   "id": "q1657",
@@ -25478,7 +26030,9 @@
   "answer": 3,
   "explanation": "«7 أكتوبر 2020»: نوبل الكيمياء للتحرير الجيني (شاربنتييه ودودنا)",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات."
+  "sourceNote": "من جدول تعريفات في الملاحظات.",
+  "exam": true,
+  "examKind": "أنماط امتحانات"
  },
  {
   "id": "q1658",
@@ -25497,7 +26051,9 @@
   "answer": 1,
   "explanation": "«28 أغسطس 2020»: عرض ماسك لخنزير بشريحة Neuralink",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات."
+  "sourceNote": "من جدول تعريفات في الملاحظات.",
+  "exam": true,
+  "examKind": "أنماط امتحانات"
  },
  {
   "id": "q1659",
@@ -25516,7 +26072,9 @@
   "answer": 3,
   "explanation": "«47 مليون»: عدد المصابين بالزهايمر عالمياً 2019",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات."
+  "sourceNote": "من جدول تعريفات في الملاحظات.",
+  "exam": true,
+  "examKind": "أنماط امتحانات"
  },
  {
   "id": "q1660",
@@ -25529,7 +26087,9 @@
   "answer": true,
   "explanation": "صح — التعريف ده من الملاحظات فعلاً.",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات."
+  "sourceNote": "من جدول تعريفات في الملاحظات.",
+  "exam": true,
+  "examKind": "أنماط امتحانات"
  },
  {
   "id": "q1661",
@@ -25542,7 +26102,9 @@
   "answer": false,
   "explanation": "خطأ — التعريف الصحيح لـ«4 تريليون دولار»: القيمة المضافة المتوقعة للذكاء الاصطناعي 2022",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات (التعريف البديل ده تعريف مصطلح تاني)."
+  "sourceNote": "من جدول تعريفات في الملاحظات (التعريف البديل ده تعريف مصطلح تاني).",
+  "exam": true,
+  "examKind": "أنماط امتحانات"
  },
  {
   "id": "q1662",
@@ -25555,7 +26117,9 @@
   "answer": true,
   "explanation": "صح — التعريف ده من الملاحظات فعلاً.",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات."
+  "sourceNote": "من جدول تعريفات في الملاحظات.",
+  "exam": true,
+  "examKind": "أنماط امتحانات"
  },
  {
   "id": "q1663",
@@ -25568,7 +26132,9 @@
   "answer": false,
   "explanation": "خطأ — التعريف الصحيح لـ«70%»: حصة الصين وأمريكا الشمالية من الأثر الاقتصادي للذكاء الاصطناعي 2030",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات (التعريف البديل ده تعريف مصطلح تاني)."
+  "sourceNote": "من جدول تعريفات في الملاحظات (التعريف البديل ده تعريف مصطلح تاني).",
+  "exam": true,
+  "examKind": "أنماط امتحانات"
  },
  {
   "id": "q1664",
@@ -25581,7 +26147,9 @@
   "answer": true,
   "explanation": "صح — التعريف ده من الملاحظات فعلاً.",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات."
+  "sourceNote": "من جدول تعريفات في الملاحظات.",
+  "exam": true,
+  "examKind": "أنماط امتحانات"
  },
  {
   "id": "q1665",
@@ -25594,7 +26162,9 @@
   "answer": false,
   "explanation": "خطأ — التعريف الصحيح لـ«50%+»: نسبة الحالات اللي بيسبب فيها التحرير الجيني تغييرات غير مقصودة",
   "source": "table",
-  "sourceNote": "من جدول تعريفات في الملاحظات (التعريف البديل ده تعريف مصطلح تاني)."
+  "sourceNote": "من جدول تعريفات في الملاحظات (التعريف البديل ده تعريف مصطلح تاني).",
+  "exam": true,
+  "examKind": "أنماط امتحانات"
  },
  {
   "id": "q1666",
@@ -26776,7 +27346,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: (سمعي – مرئي – بصري – حسي) → **مرئي** (وفي رواية تانية: بصري — الاتنين وردوا، والكتاب بيقول \"فن مرئي وتشكيلي\")",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q1738",
@@ -26789,7 +27361,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: (الخط واللون – الإيقاع – الاتزان والتوافق – التناسب) → **الخط واللون**",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q1739",
@@ -26802,7 +27376,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: (النقطة – المساحة – الإيقاع – الضوء) → **الإيقاع**",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q1740",
@@ -26815,7 +27391,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: (الإيهامي – التعبيري – البنائي – الجمالي) → **الجمالي**",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q1741",
@@ -26828,7 +27406,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: (الرسوم البسيطة – التحضيرية – المتكاملة – المنظوري) → **الرسوم البسيطة**",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q1742",
@@ -26841,7 +27421,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: (البصري – الحركي – الضوئي – السمعي) → **الحركي**",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q1743",
@@ -26854,7 +27436,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: (الواقعي – الكاريكاتيري – السريالي – التجريدي) → **الكاريكاتيري**",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q1744",
@@ -26867,7 +27451,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: (التعبير التجريدي – نقطة الهروب – الخط الرأسي – نقطة الارتكاز) → **نقطة الهروب**",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q1745",
@@ -26880,7 +27466,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: (أسس – عناصر – عوامل – خصائص) → **عناصر**",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q1746",
@@ -26893,7 +27481,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: (طبيعة حية – مشهد طبيعي – طبيعة صامتة – بيئة طبيعية) → **طبيعة صامتة**",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q1747",
@@ -26906,7 +27496,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: (الشكل – الموضوع – المنظور – التكوين) → **التكوين**",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q1748",
@@ -26919,7 +27511,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: (أسطواني – هرمي – مربع – دائري) → **هرمي**",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q1749",
@@ -26932,7 +27526,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: (الثالث – الرابع – الثاني – الأول) → **الثالث**",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q1750",
@@ -26945,7 +27541,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: (BH – HB – A4 – B5) → **HB**",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q1751",
@@ -26958,7 +27556,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: (6B – HB – 2H – B) → **6B**",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q1752",
@@ -26971,7 +27571,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: (التحميل – التدريج – التشهير – الانعكاس) → **التدريج**",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q1753",
@@ -26984,7 +27586,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: (الكرة – الأسطوانة – المخروط – المكعب) → **المكعب**",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q1754",
@@ -26997,7 +27601,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: (النقطة الهندسية – النقطة المحورية – السيادة – النقطة المعمارية) → **السيادة**",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q1755",
@@ -27010,7 +27616,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: (الخط المستقيم – الخط المنكسر – الخط المنحني – جميع ما سبق) → **جميع ما سبق**",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q1756",
@@ -27023,7 +27631,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: (واقعية – هدف – خيال – قيود) → **قيود**",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q1757",
@@ -27036,7 +27646,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: (الرسم الشيئي – الطبيعة المتحركة – الطبيعة الصامتة – الطبيعة الحية) → **الرسم الشيئي**",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q1758",
@@ -27049,7 +27661,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: (عين الطفل – عين الإنسان – عين الحشرة – عين الحيوان) → **عين الإنسان** (ومنها أيضاً عين الطفل وعين الحشرة — الإجابة المعتمدة في النموذج: عين الإنسان)",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q1759",
@@ -27062,7 +27676,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: (البرتقالي – الأحمر – الأسود – البنفسجي) → **الأحمر**",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q1760",
@@ -27075,7 +27691,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: (الأكاديمي – المتحرك – الواقعي – التجريدي) → **التجريدي**",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q1761",
@@ -27088,7 +27706,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: (نوع واحد – أربعة أنواع – ثلاثة أنواع – نوعان) → **نوعان** (حقيقية وإيهامية)",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q1762",
@@ -27101,7 +27721,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: (المنتظم – المتوازن – الغير منتظم – المتوازي) → **الغير منتظم**",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q1763",
@@ -27114,7 +27736,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: (الخط – المكعب – المثلث – المستطيل) → **الخط**",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q1764",
@@ -27127,7 +27751,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: (حسية – طبيعية – إيهامية – صناعية) → **طبيعية**",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q1765",
@@ -27140,7 +27766,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: (أفقي – عشوائي – محوري – رأسي) → **محوري**",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q1766",
@@ -27153,7 +27781,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: (الإهمال بالتصميم – ليس لديه خبرة – له خيال واسع – ليس له مهارة) → **له خيال واسع**",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q1767",
@@ -27166,7 +27796,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: (التكوين الإشعاعي – تكوين حرف L – التكوين الأفقي – التكوين الهرمي) → **التكوين الهرمي**",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q1768",
@@ -27179,7 +27811,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: (كتلة اللون – الكروما – قيمة اللون – خاصية اللون) → **خاصية اللون**",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q1769",
@@ -27192,7 +27826,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: (هندسة معمارية – هندسة ميكانيكية – هندسة وصفية – هندسة علمية) → **هندسة وصفية**",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q1770",
@@ -27205,7 +27841,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: (الأخضر – الأحمر – أسود – الأبيض) → **الأخضر**",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q1771",
@@ -27218,7 +27856,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: (الطبيعة الصامتة – التكوين – النقطة – عناصر التصميم) → **عناصر التصميم**",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q1772",
@@ -27231,7 +27871,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: (النقطة المحورية – النسب – السيادة – النقطة الهندسية) → **النقطة المحورية**",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q1773",
@@ -27244,7 +27886,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: (الأزرق – الأصفر – الأحمر – الرمادي وتدرجاته) → **الرمادي وتدرجاته**",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q1774",
@@ -27257,7 +27901,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: (الخط المنحني – الخط المستقيم – الخط الأفقي) → **الخط الأفقي**",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q1775",
@@ -27270,7 +27916,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: (منتهي مستقل قائم بذاته – رسوم تمهيدية – ملاحظات سجلت لشيء معين) → **منتهي مستقل قائم بذاته**",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q1776",
@@ -27283,7 +27931,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: (تمهيدية لوسيلة أخرى – عمل فني منتهي – ملاحظات سجلت لشيء معين) → **ملاحظات سجلت لشيء معين**",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q1777",
@@ -27296,7 +27946,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: (التصوير – الخزف – الرسم) → **الرسم**",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q1778",
@@ -27309,7 +27961,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: (التوازن والانسجام – التهشير في اتجاه واحد – التنقيط المتجاور) → **التوازن والانسجام**",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q1779",
@@ -27322,7 +27976,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: (الأزرق – البرتقالي – الأخضر) → **الأزرق**",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q1780",
@@ -27335,7 +27991,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: (الضوئية – الهرمية – أشعة المصباح) → **الضوئية**",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q1781",
@@ -27348,7 +28006,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: (منطقة الظل – الإضاءة الوسطى – الضوء المنعكس) → **الإضاءة الوسطى**",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q1782",
@@ -27361,7 +28021,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: (B1 – HB – 2B) → **2B** (وهي من الدرجات اللينة المستخدمة في التظليل)",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q1783",
@@ -27374,7 +28036,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: (الأفقي – الهرمي – الدائري) → **الأفقي**",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q1784",
@@ -27387,7 +28051,9 @@
   "answer": true,
   "explanation": "صح — الحل من الملاحظات: (النقطة – الخط – اللون) → **النقطة**",
   "source": "notes",
-  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات."
+  "sourceNote": "من مسألة تدريبية بإجابتها في الملاحظات.",
+  "exam": true,
+  "examKind": "أسئلة تدريبية"
  },
  {
   "id": "q1785",
