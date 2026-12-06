@@ -540,6 +540,7 @@ document.getElementById("edText").addEventListener("input", function(){
   var span = canvas.querySelector('[data-txt="' + f.block.id + '"]');
   if(span) span.textContent = nodeText(f.block);
   invalidateRun();
+  renderTestPanel();
 });
 document.getElementById("palette").addEventListener("click", function(ev){
   var btn = ev.target.closest("[data-add]"); if(!btn) return;
