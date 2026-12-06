@@ -1,0 +1,1112 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Flowchart الكامل — استوديو بناء الأشكال للامتحان العملي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#f4f7f5; --surface:#ffffff; --surface2:#eaf1ed; --ink:#152420; --ink2:#43554e;
+  --line:#d5e0da; --teal:#0b7563; --teal-d:#095c4f; --teal-soft:#dff2ec;
+  --amber:#d98a16; --amber-soft:#fdf0da; --red:#c2432b; --red-soft:#fbe9e4;
+  --green:#1d7a3a; --green-soft:#e2f3e6;
+  --n-main:#e3d7f7; --n-decl:#fdf3c4; --n-assign:#fdf3c4; --n-input:#d3e6fd; --n-output:#d2f0d8; --n-if:#fadce4; --n-while:#fde3c2;
+  --node-ink:#232323;
+  --code-bg:#12211d; --code-ink:#d9f2e7;
+  --radius:14px;
+  --shadow:0 2px 10px rgba(15,50,42,.07);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0d1513; --surface:#16211e; --surface2:#1c2a26; --ink:#e9f2ee; --ink2:#a9bcb4;
+    --line:#2a3d37; --teal:#35c2a6; --teal-d:#7adcc8; --teal-soft:#173a33;
+    --amber:#f0b04a; --amber-soft:#3a2c12; --red:#f08a76; --red-soft:#3d201a;
+    --green:#6fd68c; --green-soft:#173324;
+    --code-bg:#0a120f; --code-ink:#c9ecdc;
+    --shadow:0 2px 12px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.75;font-size:16.5px}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+h1,h2,h3{line-height:1.35;margin:0}
+a{color:var(--teal)}
+code,.mono{font-family:"JetBrains Mono",monospace}
+.wrap{max-width:1060px;margin:0 auto;padding:0 16px 64px}
+.hero{background:var(--teal-d);color:#eafaf4;padding:34px 0 30px;position:relative;overflow:hidden}
+@media (prefers-color-scheme: dark){.hero{background:#0a2e28}}
+.hero .wrap{padding-bottom:0}
+.hero-flow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:18px;direction:ltr;justify-content:flex-start}
+.hf{font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;color:#17352e;padding:5px 12px;white-space:nowrap}
+.hf-main{background:#e3d7f7;border-radius:99px}
+.hf-decl{background:#fdf3c4}
+.hf-in{background:#d3e6fd;clip-path:polygon(8% 0,100% 0,92% 100%,0 100%)}
+.hf-if{background:#fadce4;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);padding:5px 18px}
+.hf-out{background:#d2f0d8;clip-path:polygon(8% 0,100% 0,92% 100%,0 100%)}
+.hf-arrow{color:#9fd8c8;font-weight:700}
+.hero h1{font-size:clamp(30px,6vw,46px);font-weight:700;letter-spacing:-.5px}
+.hero h1 .en{font-family:"JetBrains Mono",monospace;font-size:.62em;color:#ffd98a;letter-spacing:0}
+.hero p.lead{font-size:clamp(16px,2.6vw,19px);color:#cdeee2;max-width:660px;margin:10px 0 18px}
+.hero-stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.hstat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:8px 14px;font-size:14px}
+.hstat b{font-size:19px;display:block;line-height:1.2;color:#fff}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap;padding-bottom:6px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;font-family:inherit;font-weight:700;font-size:15.5px;border-radius:10px;padding:10px 20px;text-decoration:none;transition:transform .12s, background .12s}
+.btn:active{transform:scale(.97)}
+.btn-amber{background:#f5b942;color:#2b1d00}
+.btn-ghost{background:transparent;color:#eafaf4;border:1.5px solid rgba(255,255,255,.5)}
+.btn-teal{background:var(--teal);color:#fff}
+.btn-line{background:var(--surface);color:var(--ink);border:1.5px solid var(--line)}
+.btn-sm{padding:7px 14px;font-size:14px}
+.btn:disabled{opacity:.45;cursor:default}
+.nav{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 0}
+.nav .wrap{padding-bottom:0;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.nav .wrap::-webkit-scrollbar{display:none}
+.nav a{flex:0 0 auto;text-decoration:none;color:var(--ink2);font-weight:600;font-size:14.5px;padding:7px 13px;border-radius:99px;border:1px solid var(--line);background:var(--surface);min-height:36px;display:inline-flex;align-items:center}
+.nav a:hover{color:var(--teal);border-color:var(--teal)}
+section{padding:38px 0 6px}
+.sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:6px;flex-wrap:wrap}
+.sec-num{font-family:"JetBrains Mono",monospace;font-weight:700;color:var(--amber);font-size:15px}
+.sec-head h2{font-size:clamp(23px,4.5vw,30px);font-weight:700}
+.sec-sub{color:var(--ink2);max-width:720px;margin:0 0 18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:1fr}
+.g3{grid-template-columns:1fr}
+@media(min-width:760px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--teal-soft);color:var(--teal-d)}
+.tag.amber{background:var(--amber-soft);color:var(--amber)}
+.tag.red{background:var(--red-soft);color:var(--red)}
+.note{border-radius:12px;padding:14px 16px;font-size:15px}
+.note.tip{background:var(--amber-soft);border:1px dashed var(--amber)}
+.note.good{background:var(--green-soft);border:1px dashed var(--green)}
+.note.warn{background:var(--red-soft);border:1px dashed var(--red)}
+.note b{font-weight:700}
+ul.tight{margin:6px 0;padding-inline-start:20px}
+ul.tight li{margin:3px 0}
+.code{direction:ltr;text-align:left;background:var(--code-bg);color:var(--code-ink);border-radius:12px;padding:14px 16px;font-family:"JetBrains Mono",monospace;font-size:13.5px;line-height:1.65;overflow-x:auto;white-space:pre;margin:10px 0}
+.code .cm{color:#7fae9c}.code .kw{color:#ffd98a;font-weight:700}.code .st{color:#9fe8c0}
+.code-title{direction:ltr;text-align:left;font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;color:var(--ink2);letter-spacing:.4px;margin-top:12px}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.tbl th{background:var(--surface2);text-align:right;padding:10px 12px;font-weight:700;border-bottom:1px solid var(--line)}
+.tbl td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .ltr{direction:ltr;text-align:left;font-family:"JetBrains Mono",monospace;font-size:13.5px}
+.fc{display:flex;flex-direction:column;align-items:center;padding:16px 8px 8px;direction:ltr}
+.node{font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:600;color:var(--node-ink);text-align:center;padding:8px 16px;max-width:300px;position:relative;line-height:1.45}
+.node small{display:block;font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:500;font-size:11.5px;opacity:.75}
+.n-main,.n-end{background:var(--n-main);border-radius:99px;border:1.5px solid #b39de0;min-width:110px}
+.n-decl{background:var(--n-decl);border:1.5px solid #d9bc45;box-shadow:inset 6px 0 0 -1px var(--n-decl),inset 6px 0 0 0 #d9bc45,inset -6px 0 0 -1px var(--n-decl),inset -6px 0 0 0 #d9bc45}
+.n-assign{background:var(--n-assign);border:1.5px solid #d9bc45;border-radius:3px}
+.n-input{background:var(--n-input);border:0;clip-path:polygon(7% 0,100% 0,93% 100%,0 100%);padding:9px 24px}
+.n-output{background:var(--n-output);border:0;clip-path:polygon(7% 0,100% 0,93% 100%,0 100%);padding:9px 24px}
+.n-if{background:var(--n-if);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);padding:20px 34px;min-width:170px}
+.n-while{background:var(--n-while);clip-path:polygon(12% 0,88% 0,100% 50%,88% 100%,12% 100%,0 50%);padding:10px 26px}
+.arrow{width:2px;height:22px;background:var(--ink2);position:relative;flex:0 0 auto}
+.arrow::after{content:"";position:absolute;bottom:-1px;left:50%;transform:translateX(-50%);border:5px solid transparent;border-top:7px solid var(--ink2);border-bottom:0}
+.branch{display:flex;gap:0;width:100%;max-width:520px;justify-content:center}
+.branch-col{display:flex;flex-direction:column;align-items:center;flex:1;padding:0 6px}
+.branch-label{font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;padding:1px 10px;border-radius:99px}
+.bl-true{background:var(--green-soft);color:var(--green)}
+.bl-false{background:var(--red-soft);color:var(--red)}
+.loopback{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--amber);font-weight:700;border:1.5px dashed var(--amber);border-radius:99px;padding:3px 12px;margin-top:2px}
+.fc-cap{direction:rtl;text-align:center;color:var(--ink2);font-size:13.5px;margin-top:8px}
+.ex-head{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:4px}
+.ex-num{font-family:"JetBrains Mono",monospace;background:var(--teal);color:#fff;font-weight:700;border-radius:10px;padding:4px 12px;font-size:14px;flex:0 0 auto;margin-top:3px}
+.ex-head h3{font-size:19px;font-weight:700;flex:1;min-width:200px}
+.ex-head h3 .en{font-family:"JetBrains Mono",monospace;font-size:.78em;color:var(--ink2);font-weight:600}
+.sym-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:760px){.sym-grid{grid-template-columns:repeat(4,1fr)}}
+.sym{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:16px 10px 12px;text-align:center;cursor:pointer;font-family:inherit;color:var(--ink);transition:border-color .15s, transform .15s}
+.sym:hover{border-color:var(--teal)}
+.sym.sel{border-color:var(--teal);background:var(--teal-soft)}
+.sym .shape{height:52px;display:flex;align-items:center;justify-content:center;direction:ltr}
+.sym .shape .node{font-size:11.5px;padding:6px 12px}
+.sym .shape .n-if{padding:14px 24px;min-width:110px}
+.sym b{display:block;margin-top:8px;font-size:15px}
+.sym span{font-size:12.5px;color:var(--ink2);font-family:"JetBrains Mono",monospace;direction:ltr;display:block}
+.sym-detail{margin-top:14px}
+.stepbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;align-items:center}
+.trace-out{direction:ltr;text-align:left;background:var(--code-bg);color:var(--code-ink);border-radius:12px;padding:14px 16px;font-family:"JetBrains Mono",monospace;font-size:14px;min-height:52px;line-height:1.7;white-space:pre-wrap;word-break:break-word}
+.trace-desc{background:var(--teal-soft);border-radius:10px;padding:10px 14px;font-size:15px;min-height:52px}
+.var-table{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;direction:ltr}
+.var-chip{font-family:"JetBrains Mono",monospace;background:var(--surface2);border:1.5px solid var(--line);border-radius:10px;padding:6px 14px;font-size:15px}
+.var-chip b{color:var(--teal)}
+.var-chip.changed{border-color:var(--amber);background:var(--amber-soft)}
+.progress{height:8px;background:var(--surface2);border-radius:99px;overflow:hidden;margin-top:12px}
+.progress i{display:block;height:100%;background:var(--teal);border-radius:99px;transition:width .25s}
+.check-list{list-style:none;margin:0;padding:0}
+.check-list li{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);align-items:flex-start}
+.check-list li:last-child{border-bottom:0}
+.check-list .box{flex:0 0 auto;width:22px;height:22px;border:2px solid var(--teal);border-radius:6px;margin-top:4px;position:relative}
+.check-list .box::after{content:"✓";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--teal);font-weight:700;font-size:14px}
+footer{border-top:1px solid var(--line);margin-top:44px;padding:22px 0 8px;color:var(--ink2);font-size:14px;text-align:center}
+.hidden{display:none!important}
+.mt{margin-top:14px}.mb{margin-bottom:14px}
+.small{font-size:14px;color:var(--ink2)}
+.kbd{font-family:"JetBrains Mono",monospace;background:var(--surface2);border:1px solid var(--line);border-bottom-width:2.5px;border-radius:6px;padding:0 7px;font-size:.88em;direction:ltr;display:inline-block}
+/* ===== Builder Studio ===== */
+.palette{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.pal{display:inline-flex;align-items:center;gap:9px;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:7px 13px;font-family:inherit;font-weight:700;font-size:14.5px;color:var(--ink);cursor:pointer;box-shadow:var(--shadow)}
+.pal:hover{border-color:var(--teal);transform:translateY(-1px)}
+.pal .mini{font-family:"JetBrains Mono",monospace;font-size:10.5px;font-weight:700;color:var(--node-ink);padding:4px 9px;line-height:1.3;white-space:nowrap}
+.m-main{background:var(--n-main);border-radius:99px}
+.m-decl{background:var(--n-decl)}
+.m-assign{background:var(--n-assign);border-radius:3px}
+.m-input{background:var(--n-input);clip-path:polygon(10% 0,100% 0,90% 100%,0 100%);padding:4px 13px!important}
+.m-output{background:var(--n-output);clip-path:polygon(10% 0,100% 0,90% 100%,0 100%);padding:4px 13px!important}
+.m-if{background:var(--n-if);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);padding:7px 15px!important}
+.m-while{background:var(--n-while);clip-path:polygon(12% 0,88% 0,100% 50%,88% 100%,12% 100%,0 50%);padding:4px 14px!important}
+.active-info{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;background:var(--amber-soft);border:1px dashed var(--amber);border-radius:10px;padding:8px 14px;font-size:14.5px}
+.editor{display:flex;gap:12px;flex-wrap:wrap;align-items:end;background:var(--teal-soft);border:1.5px dashed var(--teal);border-radius:12px;padding:12px 14px;margin-top:12px}
+.editor .field{display:flex;flex-direction:column;gap:4px;flex:1;min-width:220px}
+.editor label{font-size:13.5px;font-weight:700;color:var(--teal-d)}
+.editor input{font-family:"JetBrains Mono",monospace;font-size:15px;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);width:100%;direction:ltr;text-align:left}
+.canvas{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 10px;margin-top:14px;display:flex;flex-direction:column;align-items:center;direction:ltr}
+.zone{border:1.5px dashed var(--line);border-radius:12px;padding:10px 8px 12px;width:100%;max-width:580px;display:flex;flex-direction:column;align-items:center}
+.zone.active{border-color:var(--amber);background:var(--amber-soft)}
+.zone-head{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;margin-bottom:8px;direction:rtl}
+.zone-name{font-size:13px;font-weight:700;color:var(--ink2)}
+.zone-add{font-family:inherit;font-size:12.5px;font-weight:700;border:1.5px solid var(--line);background:var(--surface);border-radius:99px;padding:4px 13px;cursor:pointer;color:var(--ink);min-height:32px}
+.zone.active .zone-add{background:var(--amber);color:#2b1d00;border-color:var(--amber)}
+.zone-empty{font-size:13px;color:var(--ink2);direction:rtl;text-align:center;padding:4px 6px}
+.blk{display:flex;flex-direction:column;align-items:center;width:100%}
+.blk>.node{cursor:pointer;word-break:break-word}
+.blk.sel>.node{outline:3px solid var(--teal);outline-offset:2px}
+.blk.running>.node{outline:3px solid var(--amber);outline-offset:2px}
+.blk-ctrl{display:flex;gap:4px;margin:5px 0 1px}
+.ctl{width:38px;height:36px;min-height:36px;border-radius:9px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;font-size:15px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.ctl:hover{border-color:var(--teal);color:var(--teal)}
+.ctl.del:hover{border-color:var(--red);color:var(--red)}
+.run-input-row{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin:12px 0}
+.run-input-row .field{display:flex;flex-direction:column;gap:4px}
+.run-input-row label{font-size:13.5px;font-weight:700;color:var(--ink2)}
+.run-input-row input{font-family:"JetBrains Mono",monospace;font-size:16px;padding:8px 12px;border:1.5px solid var(--amber);border-radius:10px;background:var(--surface);color:var(--ink);width:170px;direction:ltr;text-align:center}
+.seq-chips{display:flex;gap:5px;flex-wrap:wrap;direction:ltr;margin-top:10px;align-items:center}
+.schip{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;color:var(--node-ink);padding:3px 9px;border-radius:6px;white-space:nowrap}
+.c-main{background:var(--n-main)} .c-decl,.c-assign{background:var(--n-decl)} .c-input{background:var(--n-input)} .c-output{background:var(--n-output)} .c-if{background:var(--n-if)} .c-while{background:var(--n-while)}
+.schip-arrow{color:var(--ink2);font-size:11px}
+.checks{list-style:none;margin:12px 0 0;padding:0}
+.checks li{padding:7px 0;border-bottom:1px dashed var(--line);font-size:14.5px;display:flex;gap:9px;align-items:flex-start}
+.checks li:last-child{border-bottom:0}
+.checks li .ic{flex:0 0 auto;font-weight:700}
+.checks li.ok{color:var(--green)}
+.checks li.no{color:var(--red)}
+.vs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;direction:ltr}
+.vs span{font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:600;padding:5px 11px;border-radius:8px}
+.vs .bad{background:var(--red-soft);color:var(--red);text-decoration:line-through}
+.vs .good2{background:var(--green-soft);color:var(--green)}
+@media (prefers-reduced-motion: no-preference){
+  .blk.running>.node{animation:pulse 1s ease-in-out infinite}
+  @keyframes pulse{0%,100%{outline-offset:2px}50%{outline-offset:5px}}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-flow" aria-hidden="true">
+      <span class="hf hf-main">Main</span><span class="hf-arrow">→</span>
+      <span class="hf hf-decl">Declare x</span><span class="hf-arrow">→</span>
+      <span class="hf hf-in">Input x</span><span class="hf-arrow">→</span>
+      <span class="hf hf-if">x &gt; 0 ?</span><span class="hf-arrow">→</span>
+      <span class="hf hf-out">Output</span><span class="hf-arrow">→</span>
+      <span class="hf hf-main">End</span>
+    </div>
+    <h1>الـ <span class="en">Flowchart</span> الكامل — بالبناء مش بالكود</h1>
+    <p class="lead">امتحانك العملي مفيهوش كتابة كود يا مينا — فيه <b>بناء مربعات وأشكال</b> في Flowgorithm. فالموقع ده اتبنى من الأول حوالين اللي محتاجه فعليًا: استوديو تفاعلي بتسحب فيه الأشكال وترتّبها وتشغّلها بعينك، تحديات بناء بنفس أسلوب الامتحان، وأمثلة من <b>Sheet 3</b> و <b>Sheet 4</b> جاهزة تفتحها وتعدّل عليها.</p>
+    <div class="hero-stats">
+      <div class="hstat"><b>8</b> أشكال بتبني بيها أي برنامج</div>
+      <div class="hstat"><b>استوديو</b> بناء وتشغيل تفاعلي كامل</div>
+      <div class="hstat"><b>6</b> تحديات بناء بتصحيح فوري</div>
+      <div class="hstat"><b>9</b> أمثلة جاهزة تفتحها وتعدّل عليها</div>
+    </div>
+    <div class="hero-cta">
+      <a class="btn btn-amber" href="#studio">ادخل استوديو البناء</a>
+      <a class="btn btn-ghost" href="#challenges">روح لتحديات البناء</a>
+    </div>
+  </div>
+</header>
+
+<nav class="nav"><div class="wrap">
+  <a href="#symbols">الأشكال</a>
+  <a href="#studio">استوديو البناء</a>
+  <a href="#challenges">تحديات البناء</a>
+  <a href="#examples">أمثلة جاهزة</a>
+  <a href="#mistakes">أخطاء البناء</a>
+  <a href="#cheat">ورقة الغش</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="symbols">
+  <div class="sec-head"><span class="sec-num">01</span><h2>الأشكال: دي أدواتك الوحيدة في الامتحان</h2></div>
+  <p class="sec-sub">مفيش كود هتكتبه — فيه 8 أشكال بس، كل شكل ليه لون ومعنى ثابت في Flowgorithm. لو عرفت كل شكل بيتحط إمتى وبيتحط فين، انت كده معاك نص الامتحان. دوس على أي شكل عشان تشوف تفاصيله.</p>
+  <div class="sym-grid" id="symGrid"></div>
+  <div class="card sym-detail" id="symDetail"></div>
+  <div class="note good mt"><b>الترتيب الذهبي لأي بناء:</b> Main ← Declare ← Input ← المنطق (Assign و If و While) ← Output ← End. أي برنامج هتبنيه في الاستوديو تحت هيمشي على الهيكل ده.</div>
+</section>
+
+<section id="studio">
+  <div class="sec-head"><span class="sec-num">02</span><h2>استوديو البناء — ابنِ وشغّل بعينك</h2></div>
+  <p class="sec-sub">نفس تجربة Flowgorithm بس على طول في ايدك: دوس على شكل من اللوحة يضاف للبناء، دوس على أي شكل في الرسم عشان تعدّل كلامه، حرّكه لفوق ولتحت بالأسهم، وحط خطوات جوّه الـ If والـ While من زرار «أضف هنا». وبعدين شغّل البرنامج خطوة بخطوة وشوف المتغيرات والنتايج بتتكوّن قدامك.</p>
+
+  <div class="card">
+    <h3>لوحة الأشكال</h3>
+    <div class="palette" id="palette">
+      <button type="button" class="pal" data-add="declare"><span class="mini m-decl">Integer x</span> إعلان Declare</button>
+      <button type="button" class="pal" data-add="input"><span class="mini m-input">Input x</span> إدخال Input</button>
+      <button type="button" class="pal" data-add="assign"><span class="mini m-assign">x = 0</span> حساب Assign</button>
+      <button type="button" class="pal" data-add="if"><span class="mini m-if">x &gt; 0 ?</span> شرط If</button>
+      <button type="button" class="pal" data-add="while"><span class="mini m-while">While</span> تكرار While</button>
+      <button type="button" class="pal" data-add="output"><span class="mini m-output">Output x</span> إخراج Output</button>
+    </div>
+    <div class="active-info" id="activeInfo"></div>
+    <div class="editor hidden" id="editor">
+      <span class="tag" id="edType">شكل</span>
+      <div class="field"><label for="edText" id="edLabel">النص</label><input id="edText" type="text" autocomplete="off" spellcheck="false" /></div>
+      <span class="small" id="edHint" style="flex:1;min-width:180px"></span>
+    </div>
+    <div class="canvas" id="canvas"></div>
+    <div class="stepbar">
+      <button class="btn btn-line btn-sm" id="clearBtn" type="button">امسح البناء كله وابدأ من الصفر</button>
+      <button class="btn btn-line btn-sm" id="sampleBtn" type="button">ارجع لمثال «مربع العدد»</button>
+      <span class="small" id="blockCount"></span>
+    </div>
+  </div>
+
+  <div class="card mt">
+    <h3>التشغيل — شوف برنامجك بيتنفّذ خطوة خطوة</h3>
+    <p class="small" style="color:var(--ink)">الشكل اللي بيتنفّذ دلوقتي بيتلوّن حوالينه إطار برتقالي. لو البرنامج وصل لشكل Input هيوقف ويستنى تدخّل القيمة بنفسك — زي Flowgorithm بالظبط.</p>
+    <div class="stepbar" style="margin-top:4px">
+      <button class="btn btn-teal btn-sm" id="runAuto" type="button">▶ تشغيل تلقائي</button>
+      <button class="btn btn-line btn-sm" id="runStep" type="button">خطوة واحدة ←</button>
+      <button class="btn btn-line btn-sm" id="runReset" type="button">من الأول</button>
+      <span class="small" id="runCounter"></span>
+    </div>
+    <div class="run-input-row hidden" id="runInputRow">
+      <div class="field"><label for="runInputVal" id="runInputLabel">القيمة</label><input id="runInputVal" type="text" autocomplete="off" /></div>
+      <button class="btn btn-amber btn-sm" id="runInputBtn" type="button">ادخل القيمة وكمّل</button>
+    </div>
+    <div class="trace-desc" id="runDesc">ابنِ برنامجك فوق ودوس «تشغيل تلقائي» أو امشِ خطوة خطوة…</div>
+    <div class="var-table" id="runVars"></div>
+    <div class="code-title">OUTPUT — اللي اتطبع على الشاشة</div>
+    <div class="trace-out" id="runOut">—</div>
+  </div>
+</section>
+
+<section id="challenges">
+  <div class="sec-head"><span class="sec-num">03</span><h2>تحديات البناء — بروفة الامتحان العملي</h2></div>
+  <p class="sec-sub">كل تحدي بيقولك «ابنِ Flowchart يعمل كذا» — نفس صياغة الامتحان. دوس «ابدأ التحدي» هيفتحلك الاستوديو فاضي، ابنِ بالأشكال، وبعدين ارجع هنا ودوس «تحقق من البناء» وهقولك كل حتة صح ولا ناقصة. ولو اتعطّلت، افتح الحل الجاهز في الاستوديو وادرسه وبعدين ابنِه بنفسك من الصفر.</p>
+  <div class="grid g2" id="chGrid"></div>
+</section>
+
+<section id="examples">
+  <div class="sec-head"><span class="sec-num">04</span><h2>أمثلة جاهزة من شيتاتك — افتح وعدّل وشغّل</h2></div>
+  <p class="sec-sub">دول أمثلة Sheet 3 و Sheet 4 مبنية جاهزة بالأشكال. دوس «افتح في الاستوديو» تلاقي البناء كامل قدامك: شغّله، غيّر أرقامه، حرّك أشكاله — دي أسرع طريقة تحفظ بيها أنماط البناء.</p>
+  <div class="grid g3" id="exGrid"></div>
+</section>
+
+<section id="mistakes">
+  <div class="sec-head"><span class="sec-num">05</span><h2>أخطاء بناء بتضيّع درجات</h2></div>
+  <p class="sec-sub">ست غلطات بيتكرروا في كل امتحان عملي. الاستوديو فوق هيوقّعك فيهم وينبّهك — احفظهم من هنا الأول.</p>
+  <div class="grid g2" id="misGrid"></div>
+</section>
+
+<section id="cheat">
+  <div class="sec-head"><span class="sec-num">06</span><h2>ورقة الغش — ليلة الامتحان</h2></div>
+  <div class="grid g2">
+    <div class="card">
+      <h3>دليل الأشكال السريع</h3>
+      <table class="tbl mt">
+        <tr><th>الشكل</th><th>اللون</th><th>بيتحط إمتى؟</th></tr>
+        <tr><td class="ltr">Declare</td><td>أصفر بإطار مزدوج</td><td>أول خطوة بعد Main — تعريف كل متغير ونوعه</td></tr>
+        <tr><td class="ltr">Input</td><td>أزرق — متوازي أضلاع</td><td>أي قيمة جاية من المستخدم</td></tr>
+        <tr><td class="ltr">Assign</td><td>أصفر — مستطيل</td><td>أي حساب أو تهيئة أو تحديث عدّاد</td></tr>
+        <tr><td class="ltr">If</td><td>وردي — معيّن</td><td>أي قرار أو مقارنة أو فلترة — ليه فرعان True و False</td></tr>
+        <tr><td class="ltr">While</td><td>برتقالي — سداسي</td><td>أي تكرار — شرطه بيتفحص قبل كل مرة</td></tr>
+        <tr><td class="ltr">Output</td><td>أخضر — متوازي أضلاع</td><td>أي نتيجة أو رسالة هتتطبع</td></tr>
+      </table>
+      <div class="note tip mt"><b>أنماط البناء الأربعة اللي بتغطي المنهج كله:</b><br>
+      • <b>عدّاد:</b> ‏x = 1 ← While x &lt;= N ← جسم ← x = x + 1<br>
+      • <b>مجمّع:</b> ‏sum = 0 قبل اللوب، و sum = sum + … جواه (الضرب بيبدأ بـ 1)<br>
+      • <b>فكّ خانات:</b> ‏x % 10 آخر خانة، و x / 10 بيشيل آخر خانة<br>
+      • <b>حارس (Sentinel):</b> ‏Input قبل اللوب و Input تانية جوّه اللوب في الآخر</div>
+    </div>
+    <div class="card">
+      <h3>قبل ما تسلّم في الامتحان — راجع دول</h3>
+      <ul class="check-list mt">
+        <li><span class="box"></span><span>كل متغير استخدمته معلن عنه في شكل <b>Declare</b> بنوع صح؟</span></li>
+        <li><span class="box"></span><span>كل قيمة من المستخدم ليها شكل <b>Input</b>، وكل نتيجة ليها شكل <b>Output</b>؟</span></li>
+        <li><span class="box"></span><span>شروط الـ If والـ While مكتوبة بـ <span class="kbd">==</span> للمقارنة مش <span class="kbd">=</span>؟</span></li>
+        <li><span class="box"></span><span>كل لوب فيه <b>تحديث</b> جوّه الجسم بيقرّب الشرط من False؟</span></li>
+        <li><span class="box"></span><span>المجمّع بيبدأ بـ 0 والمضروب والقوة بيبدأوا بـ 1؟</span></li>
+        <li><span class="box"></span><span>النصوص بين " " والمتغيرات برّاها، والربط بينهم بـ <span class="kbd">&amp;</span>؟</span></li>
+        <li><span class="box"></span><span>جرّبت البناء على 3 قيم: عادية، حدّية (زي 0)، وبتختبر فرع الـ False؟</span></li>
+        <li><span class="box"></span><span>الرسم بيبدأ بـ <b>Main</b> وينتهي بـ <b>End</b> ومفيش سهم واقف في الهوا؟</span></li>
+      </ul>
+      <div class="note good mt"><b>آخر نصيحة:</b> لو اتعطّلت في مسألة، فكّر فيها كأشكال مش ككلام: إيه اللي هيتدخّل (Input)؟ إيه اللي هيتحسب (Assign)؟ فيه قرار (If)؟ فيه تكرار (While)؟ إيه اللي هيتطبع (Output)؟ خمس أسئلة وخلصت المسألة. بالتوفيق يا مينا.</div>
+    </div>
+  </div>
+</section>
+
+<footer>اتعمل من شيتاتك: Sheet 3 (قرارات + مدخل للّوبس) و Sheet 4 (Loops — Flowgorithm) • ابنِ، شغّل، وادخل الامتحان العملي وانت مطمّن.</footer>
+</main>
+
+<script>
+/* ============ Symbols explorer ============ */
+var SYMBOLS = [
+ {cls:"n-main", txt:"Main / End", name:"البداية والنهاية", en:"Terminal", desc:"بيضاوي بنفسجي. كل برنامج بيبدأ بـ Main وينتهي بـ End — واحد في الأول وواحد في الآخر، مفيش غيرهم.", ex:"Main ← … ← End", when:"أول وآخر شكل في أي Flowchart."},
+ {cls:"n-decl", txt:"Integer x", name:"الإعلان عن متغير", en:"Declare", desc:"مستطيل أصفر بإطار مزدوج من الجنبين. هنا بتعرّف المتغيرات وأنواعها قبل أي استخدام — أي متغير مش معلن عنه هيعمل Error وقت التشغيل.", ex:"Integer x, sum", when:"أول خطوة بعد Main دايمًا."},
+ {cls:"n-input", txt:"Input x", name:"الإدخال", en:"Input", desc:"متوازي أضلاع أزرق. بيقرأ قيمة من المستخدم ويخزنها في متغير. الاتجاه داخل للبرنامج.", ex:"Input n", when:"أي قيمة جاية من برّه (من المستخدم)."},
+ {cls:"n-output", txt:"Output x", name:"الإخراج", en:"Output", desc:"متوازي أضلاع أخضر — نفس شكل الإدخال بس الاتجاه خارج من البرنامج: بيطبع قيمة أو نص على الشاشة.", ex:'Output "Sum = " & sum', when:"أي نتيجة أو رسالة هتتعرض."},
+ {cls:"n-assign", txt:"sum = sum + x", name:"الإسناد والحساب", en:"Assign / Process", desc:"مستطيل أصفر. أي عملية حسابية أو تحديث قيمة بتحصل هنا: اللي على الشمال بياخد نتيجة اللي على اليمين.", ex:"square = x * x", when:"الحسابات، تهيئة العدّادات والمجمّعات، والتحديث جوه اللوبس."},
+ {cls:"n-if", txt:"x > 0 ?", name:"القرار", en:"If — Decision", desc:"معيّن وردي. جواه شرط نتيجته True أو False بس، ومنه بيخرج طريقان. هو الشكل الوحيد اللي بيفرّع البرنامج — والخطوات بتتحط جوّه فرع True أو فرع False.", ex:"x % 5 == 0", when:"أي اختيار أو مقارنة أو فلترة."},
+ {cls:"n-while", txt:"While x<=100", name:"التكرار المشروط", en:"While Loop", desc:"سداسي برتقالي. بيفحص الشرط قبل كل مرة: True ينفّذ الخطوات اللي جواه ويرجع يفحص تاني، False يخرج ويكمّل لتحت. أهم حاجة: لازم يكون فيه تحديث جوّه يقربّك من الخروج.", ex:"x != 0", when:"أي تكرار — بعدّاد أو لحد قيمة وقوف."},
+ {cls:"n-assign", txt:"For i = 1 to 10", name:"التكرار بعدّاد", en:"For Loop", desc:"في Flowgorithm شكله خماسي برتقالي وبيجمع التهيئة والشرط والتحديث في شكل واحد — مناسب لما عدد المرات معروف من الأول.", ex:"For i = 1 To 100", when:"تكرار بعدد مرات ثابت ومعروف."}
+];
+var symGrid = document.getElementById("symGrid"), symDetail = document.getElementById("symDetail");
+SYMBOLS.forEach(function(s, i){
+  var b = document.createElement("button"); b.type="button"; b.className="sym"+(i===0?" sel":"");
+  b.innerHTML = '<span class="shape"><span class="node '+s.cls+'">'+s.txt+'</span></span><b>'+s.name+'</b><span>'+s.en+'</span>';
+  b.addEventListener("click", function(){
+    document.querySelectorAll(".sym").forEach(function(e){e.classList.remove("sel")});
+    b.classList.add("sel"); showSym(i);
+  });
+  symGrid.appendChild(b);
+});
+function showSym(i){
+  var s = SYMBOLS[i];
+  symDetail.innerHTML = '<span class="tag">'+s.en+'</span><h3 style="margin:8px 0 4px">'+s.name+'</h3><p style="margin:0 0 8px">'+s.desc+'</p><p style="margin:0"><b>بيستخدم إمتى؟</b> '+s.when+'</p><div class="code">'+s.ex.replace(/</g,"&lt;")+'</div>';
+}
+showSym(0);
+
+/* ============ Builder model ============ */
+var uid = 1;
+function B(type, text){
+  var b = {id: uid++, type: type, text: text || ""};
+  if(type === "if"){ b.then = []; b.else = []; }
+  if(type === "while"){ b.body = []; }
+  return b;
+}
+var program = [];
+var selectedId = null;
+var activeList = null;   /* array reference where palette adds */
+var activeLabel = "التدفق الرئيسي";
+
+var TYPE_META = {
+  declare:{node:"n-decl",  label:"Declare — إعلان",    ph:"Integer x, sum",            hint:"اكتب النوع وبعده أسماء المتغيرات بينهم فاصلة. الأنواع: Integer للأعداد الصحيحة، Real للعشرية، String للنصوص.", def:"Integer x"},
+  input:  {node:"n-input", label:"Input — إدخال",      ph:"x",                          hint:"اكتب اسم المتغير اللي هيستقبل القيمة من المستخدم. ممكن أكتر من متغير بينهم فاصلة.", def:"x"},
+  assign: {node:"n-assign",label:"Assign — حساب",      ph:"sum = sum + x",              hint:"المتغير على الشمال، والحساب على اليمين. علامة = واحدة هنا صح لأن ده إسناد مش مقارنة.", def:"x = 0"},
+  output: {node:"n-output",label:"Output — إخراج",     ph:'"Sum = " & sum',             hint:"النص الثابت بين علامات تنصيص، والمتغير برّاها، والربط بينهم بـ & — كده بتتطبع قيمة المتغير مش اسمه.", def:"x"},
+  if:     {node:"n-if",    label:"If — شرط",           ph:"x > 0",                      hint:"اكتب الشرط بس. المقارنة بتتكتب == مش =. الخطوات بتتحط جوّه فرع True أو فرع False من زرار «أضف هنا».", def:"x > 0"},
+  while:  {node:"n-while", label:"While — شرط اللوب", ph:"x <= 100",                   hint:"طالما الشرط True الجسم هيتكرر. متنساش تحط خطوة تحديث (زي x = x + 1) جوّه الجسم وإلا اللوب مش هيقف أبدًا.", def:"x <= 10"}
+};
+function nodeText(b){
+  if(b.type === "input") return "Input " + b.text;
+  if(b.type === "output") return "Output " + b.text;
+  if(b.type === "if") return b.text + " ?";
+  if(b.type === "while") return "While " + b.text;
+  return b.text;
+}
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+function findBlock(id){
+  var found = null;
+  (function walk(list){
+    for(var i = 0; i < list.length && !found; i++){
+      var b = list[i];
+      if(b.id === id){ found = {list:list, index:i, block:b}; return; }
+      if(b.then) walk(b.then);
+      if(b.else) walk(b.else);
+      if(b.body) walk(b.body);
+    }
+  })(program);
+  return found;
+}
+function listReachable(target){
+  if(target === program) return true;
+  var ok = false;
+  (function walk(list){
+    list.forEach(function(b){
+      if(b.then === target || b.else === target || b.body === target) ok = true;
+      if(b.then) walk(b.then);
+      if(b.else) walk(b.else);
+      if(b.body) walk(b.body);
+    });
+  })(program);
+  return ok;
+}
+function countBlocks(list){
+  var n = 0;
+  list.forEach(function(b){
+    n++;
+    if(b.then) n += countBlocks(b.then);
+    if(b.else) n += countBlocks(b.else);
+    if(b.body) n += countBlocks(b.body);
+  });
+  return n;
+}
+
+/* ============ Builder rendering ============ */
+var canvas = document.getElementById("canvas");
+function zoneHTML(list, label, bid, zone){
+  var isActive = (list === activeList);
+  var h = '<div class="zone' + (isActive ? " active" : "") + '">';
+  h += '<div class="zone-head"><span class="zone-name">' + label + '</span>' +
+       '<button type="button" class="zone-add" data-act="zone" data-bid="' + (bid || 0) + '" data-zone="' + (zone || "root") + '">' +
+       (isActive ? "بتضيف هنا ✓ — دوس على شكل من اللوحة" : "أضف هنا") + '</button></div>';
+  if(!list.length) h += '<div class="zone-empty">لسه فاضي — فعّل المنطقة دي من «أضف هنا» ودوس على شكل من اللوحة</div>';
+  list.forEach(function(b, i){
+    h += blockHTML(b);
+    if(i < list.length - 1) h += '<div class="arrow"></div>';
+  });
+  h += '</div>';
+  return h;
+}
+function blockHTML(b){
+  var meta = TYPE_META[b.type];
+  var h = '<div class="blk' + (b.id === selectedId ? " sel" : "") + '" data-blk="' + b.id + '">';
+  h += '<div class="node ' + meta.node + '" data-act="select" data-bid="' + b.id + '"><span class="node-txt" data-txt="' + b.id + '">' + esc(nodeText(b)) + '</span></div>';
+  h += '<div class="blk-ctrl">' +
+    '<button type="button" class="ctl" data-act="up" data-bid="' + b.id + '" title="حرّك لفوق">↑</button>' +
+    '<button type="button" class="ctl" data-act="down" data-bid="' + b.id + '" title="حرّك لتحت">↓</button>' +
+    '<button type="button" class="ctl del" data-act="del" data-bid="' + b.id + '" title="احذف">✕</button></div>';
+  if(b.type === "if"){
+    h += '<div class="arrow"></div>' + zoneHTML(b.then, "فرع True — الشرط اتحقق", b.id, "then");
+    h += '<div style="height:8px"></div>' + zoneHTML(b.else, "فرع False — الشرط متحققش", b.id, "else");
+  }
+  if(b.type === "while"){
+    h += '<div class="arrow"></div>' + zoneHTML(b.body, "جسم اللوب — بيتكرر طالما الشرط True", b.id, "body");
+    h += '<div class="loopback">↺ ارجع افحص الشرط — False؟ كمّل لتحت</div>';
+  }
+  h += '</div>';
+  return h;
+}
+function renderCanvas(){
+  if(!activeList || !listReachable(activeList)){ activeList = program; activeLabel = "التدفق الرئيسي"; }
+  var h = '<div class="node n-main">Main</div><div class="arrow"></div>';
+  h += zoneHTML(program, "التدفق الرئيسي", 0, "root");
+  h += '<div class="arrow"></div><div class="node n-end">End</div>';
+  canvas.innerHTML = h;
+  document.getElementById("activeInfo").innerHTML =
+    '<span>هتضيف الأشكال الجديدة في: <b>' + esc(activeLabel) + '</b></span>' +
+    (activeList !== program ? '<button type="button" class="btn btn-line btn-sm" id="backRoot">ارجع للتدفق الرئيسي</button>' : '<span class="small">عشان تضيف جوّه If أو While، دوس «أضف هنا» على المنطقة بتاعته.</span>');
+  var br = document.getElementById("backRoot");
+  if(br) br.addEventListener("click", function(){ activeList = program; activeLabel = "التدفق الرئيسي"; renderCanvas(); });
+  document.getElementById("blockCount").textContent = "عدد الأشكال في البناء: " + countBlocks(program);
+  renderEditor();
+}
+function renderEditor(){
+  var ed = document.getElementById("editor");
+  var f = selectedId != null ? findBlock(selectedId) : null;
+  if(!f){ ed.classList.add("hidden"); return; }
+  var b = f.block, meta = TYPE_META[b.type];
+  ed.classList.remove("hidden");
+  document.getElementById("edType").textContent = meta.label;
+  document.getElementById("edLabel").textContent = b.type === "if" || b.type === "while" ? "الشرط" : "اكتب جوّه الشكل";
+  var inp = document.getElementById("edText");
+  if(document.activeElement !== inp) inp.value = b.text;
+  inp.placeholder = meta.ph;
+  document.getElementById("edHint").textContent = meta.hint;
+}
+document.getElementById("edText").addEventListener("input", function(){
+  var f = selectedId != null ? findBlock(selectedId) : null;
+  if(!f) return;
+  f.block.text = this.value;
+  var span = canvas.querySelector('[data-txt="' + f.block.id + '"]');
+  if(span) span.textContent = nodeText(f.block);
+  invalidateRun();
+});
+document.getElementById("palette").addEventListener("click", function(ev){
+  var btn = ev.target.closest("[data-add]"); if(!btn) return;
+  var type = btn.dataset.add;
+  var b = B(type, TYPE_META[type].def);
+  activeList.push(b);
+  selectedId = b.id;
+  invalidateRun();
+  renderCanvas();
+  var inp = document.getElementById("edText");
+  inp.focus(); inp.select();
+});
+canvas.addEventListener("click", function(ev){
+  var el = ev.target.closest("[data-act]"); if(!el) return;
+  var act = el.dataset.act, id = +el.dataset.bid;
+  if(act === "zone"){
+    if(el.dataset.zone === "root"){ activeList = program; activeLabel = "التدفق الرئيسي"; }
+    else{
+      var owner = findBlock(id); if(!owner) return;
+      if(el.dataset.zone === "then"){ activeList = owner.block.then; activeLabel = "فرع True"; }
+      if(el.dataset.zone === "else"){ activeList = owner.block.else; activeLabel = "فرع False"; }
+      if(el.dataset.zone === "body"){ activeList = owner.block.body; activeLabel = "جسم اللوب"; }
+    }
+    renderCanvas(); return;
+  }
+  var f = findBlock(id); if(!f) return;
+  if(act === "select"){ selectedId = id; renderCanvas(); }
+  else if(act === "up" || act === "down"){
+    var j = act === "up" ? f.index - 1 : f.index + 1;
+    if(j < 0 || j >= f.list.length) return;
+    var tmp = f.list[f.index]; f.list[f.index] = f.list[j]; f.list[j] = tmp;
+    invalidateRun(); renderCanvas();
+  }
+  else if(act === "del"){
+    f.list.splice(f.index, 1);
+    if(selectedId === id) selectedId = null;
+    invalidateRun(); renderCanvas();
+  }
+});
+document.getElementById("clearBtn").addEventListener("click", function(){
+  program = []; selectedId = null; activeList = program; activeLabel = "التدفق الرئيسي";
+  invalidateRun(); renderCanvas();
+});
+
+/* ============ Expression engine (no eval) ============ */
+function truthy(v){ if(typeof v === "boolean") return v; if(typeof v === "number") return v !== 0; if(typeof v === "string") return v.length > 0; return !!v; }
+function num(v){
+  if(typeof v === "number") return v;
+  if(typeof v === "boolean") return v ? 1 : 0;
+  var n = parseFloat(v);
+  if(isNaN(n)) throw new Error("القيمة «" + v + "» مش عدد — متنفعش في عملية حسابية");
+  return n;
+}
+function stringify(v){
+  if(typeof v === "boolean") return v ? "true" : "false";
+  if(typeof v === "number") return String(parseFloat(v.toFixed(6)));
+  return String(v);
+}
+function compare(op, l, r){
+  var bothNum = (typeof l === "number" || (typeof l === "string" && l !== "" && !isNaN(parseFloat(l)))) &&
+                (typeof r === "number" || (typeof r === "string" && r !== "" && !isNaN(parseFloat(r))));
+  var a = bothNum ? num(l) : stringify(l), b = bothNum ? num(r) : stringify(r);
+  switch(op){
+    case "==": return a === b;
+    case "!=": return a !== b;
+    case "<": return a < b;
+    case ">": return a > b;
+    case "<=": return a <= b;
+    case ">=": return a >= b;
+  }
+  return false;
+}
+function tokenize(s){
+  var t = [], i = 0;
+  while(i < s.length){
+    var c = s[i];
+    if(/\s/.test(c)){ i++; continue; }
+    if(c === '"'){
+      var j = i + 1, str = "";
+      while(j < s.length && s[j] !== '"'){ str += s[j]; j++; }
+      if(j >= s.length) throw new Error("علامة تنصيص مش مقفولة في النص");
+      t.push({k:"str", v:str}); i = j + 1; continue;
+    }
+    if(/[0-9]/.test(c) || (c === "." && /[0-9]/.test(s[i+1] || ""))){
+      var nm = "";
+      while(i < s.length && /[0-9.]/.test(s[i])){ nm += s[i]; i++; }
+      t.push({k:"num", v:parseFloat(nm)}); continue;
+    }
+    if(/[A-Za-z_]/.test(c)){
+      var id = "";
+      while(i < s.length && /[A-Za-z0-9_]/.test(s[i])){ id += s[i]; i++; }
+      t.push({k:"id", v:id}); continue;
+    }
+    var two = s.substr(i, 2);
+    if(["==","!=","<=",">=","&&","||"].indexOf(two) > -1){ t.push({k:"op", v:two}); i += 2; continue; }
+    if("+-*/%<>=!&()".indexOf(c) > -1){ t.push({k:"op", v:c}); i++; continue; }
+    throw new Error("رمز مش مفهوم: «" + c + "»");
+  }
+  return t;
+}
+function evalExpr(src, ctx){
+  var toks = tokenize(src), pos = 0;
+  function peek(){ return toks[pos]; }
+  function next(){ return toks[pos++]; }
+  function isOp(t, v){ return t && t.k === "op" && t.v === v; }
+  function parseOr(){ var l = parseAnd(); while(isOp(peek(), "||")){ next(); var r = parseAnd(); l = truthy(l) || truthy(r); } return l; }
+  function parseAnd(){ var l = parseCmp(); while(isOp(peek(), "&&")){ next(); var r = parseCmp(); l = truthy(l) && truthy(r); } return l; }
+  function parseCmp(){
+    var l = parseAdd(), t = peek();
+    if(t && t.k === "op" && ["==","!=","<",">","<=",">="].indexOf(t.v) > -1){ next(); var r = parseAdd(); return compare(t.v, l, r); }
+    return l;
+  }
+  function parseAdd(){
+    var l = parseMul();
+    while(true){
+      var t = peek();
+      if(isOp(t, "+")){ next(); var r1 = parseMul(); l = (typeof l === "string" || typeof r1 === "string") ? stringify(l) + stringify(r1) : num(l) + num(r1); }
+      else if(isOp(t, "-")){ next(); l = num(l) - num(parseMul()); }
+      else if(isOp(t, "&")){ next(); l = stringify(l) + stringify(parseMul()); }
+      else break;
+    }
+    return l;
+  }
+  function parseMul(){
+    var l = parseUnary();
+    while(true){
+      var t = peek();
+      if(isOp(t, "*")){ next(); l = num(l) * num(parseUnary()); }
+      else if(isOp(t, "/")){
+        next(); var d = num(parseUnary());
+        if(d === 0) throw new Error("قسمة على صفر!");
+        l = (Number.isInteger(l) && Number.isInteger(d)) ? Math.trunc(num(l) / d) : num(l) / d;
+      }
+      else if(isOp(t, "%")){
+        next(); var m = num(parseUnary());
+        if(m === 0) throw new Error("باقي قسمة على صفر!");
+        l = num(l) % m;
+      }
+      else break;
+    }
+    return l;
+  }
+  function parseUnary(){
+    var t = peek();
+    if(isOp(t, "!")){ next(); return !truthy(parseUnary()); }
+    if(isOp(t, "-")){ next(); return -num(parseUnary()); }
+    return parsePrimary();
+  }
+  function parsePrimary(){
+    var t = next();
+    if(!t) throw new Error("التعبير ناقص — فيه حاجة مش مكتوبة");
+    if(t.k === "num") return t.v;
+    if(t.k === "str") return t.v;
+    if(t.k === "id"){
+      if(t.v === "true") return true;
+      if(t.v === "false") return false;
+      if(!(t.v in ctx.vars)) throw new Error("المتغير «" + t.v + "» مش معلن عنه — ضيف شكل Declare الأول");
+      return ctx.vars[t.v];
+    }
+    if(isOp(t, "(")){ var v = parseOr(); var c = next(); if(!isOp(c, ")")) throw new Error("قوس مش مقفول"); return v; }
+    throw new Error("جزء مش مفهوم في التعبير");
+  }
+  if(!toks.length) throw new Error("الشكل فاضي — اكتب جواه الأول");
+  var result = parseOr();
+  if(pos < toks.length) throw new Error("فيه كلام زيادة في آخر التعبير");
+  return result;
+}
+function coerce(ctx, name, val){
+  var ty = ctx.types[name];
+  if(ty === "Integer" && typeof val === "number") return Math.trunc(val);
+  if(ty === "Real" && typeof val !== "number") return num(val);
+  if(ty === "String") return stringify(val);
+  if(ty === "Boolean") return truthy(val);
+  return val;
+}
+function setVar(ctx, name, val){
+  if(!(name in ctx.types)) throw new Error("المتغير «" + name + "» مش معلن عنه — ضيف شكل Declare الأول");
+  ctx.vars[name] = coerce(ctx, name, val);
+}
+function parseDeclare(text, ctx){
+  var parts = text.split(","), curType = "Integer";
+  parts.forEach(function(p){
+    var m = p.trim().match(/^(Integer|Real|String|Boolean)?\s*([A-Za-z_][A-Za-z0-9_]*)$/i);
+    if(!m) throw new Error("صياغة الـ Declare مش مظبوطة حوالين «" + p.trim() + "» — الشكل الصح: Integer x, sum");
+    if(m[1]) curType = m[1].charAt(0).toUpperCase() + m[1].slice(1).toLowerCase();
+    var name = m[2];
+    ctx.types[name] = curType;
+    ctx.vars[name] = curType === "String" ? "" : curType === "Boolean" ? false : 0;
+  });
+}
+function inputCoerce(ctx, name, raw){
+  var ty = ctx.types[name];
+  if(ty === "Integer" || ty === "Real"){
+    var n = parseFloat(raw);
+    if(isNaN(n)) throw new Error("القيمة «" + raw + "» مش عدد — المتغير " + name + " نوعه " + ty);
+    return ty === "Integer" ? Math.trunc(n) : n;
+  }
+  if(ty === "Boolean") return raw.trim().toLowerCase() === "true";
+  return raw;
+}
+
+/* ============ Runner (generator interpreter) ============ */
+function* execList(list, ctx){
+  for(var i = 0; i < list.length; i++) yield* execBlock(list[i], ctx);
+}
+function* execBlock(b, ctx){
+  if(b.type === "declare"){
+    parseDeclare(b.text, ctx);
+    yield {block:b.id, desc:"شكل Declare: أعلنّا عن المتغيرات (" + b.text + ") وكل واحد خد قيمته الابتدائية."};
+  }
+  else if(b.type === "input"){
+    var names = b.text.split(",").map(function(s){ return s.trim(); }).filter(Boolean);
+    if(!names.length) throw new Error("شكل الـ Input فاضي — اكتب اسم المتغير");
+    for(var k = 0; k < names.length; k++){
+      var nm = names[k];
+      if(!(nm in ctx.types)) throw new Error("المتغير «" + nm + "» مش معلن عنه — ضيف شكل Declare الأول");
+      var raw = yield {block:b.id, needInput:nm, desc:"شكل Input: البرنامج واقف ومستني تدخّل قيمة للمتغير " + nm + " (" + ctx.types[nm] + ")…"};
+      ctx.vars[nm] = inputCoerce(ctx, nm, raw);
+    }
+  }
+  else if(b.type === "assign"){
+    var m = b.text.match(/^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=(?!=)\s*(.+)$/);
+    if(!m) throw new Error("صياغة الـ Assign مش مظبوطة — الشكل الصح: المتغير = الحساب");
+    var val = evalExpr(m[2], ctx);
+    setVar(ctx, m[1], val);
+    yield {block:b.id, desc:"شكل Assign: " + m[1] + " بقت = " + stringify(ctx.vars[m[1]]) + "."};
+  }
+  else if(b.type === "output"){
+    var v = evalExpr(b.text, ctx);
+    ctx.out.push(stringify(v));
+    yield {block:b.id, desc:"شكل Output: اتطبع على الشاشة «" + stringify(v) + "»."};
+  }
+  else if(b.type === "if"){
+    var c = truthy(evalExpr(b.text, ctx));
+    yield {block:b.id, desc:"شكل If: الشرط (" + b.text + ") نتيجته " + (c ? "True — هنمشي في فرع True." : "False — هنمشي في فرع False.")};
+    if(c) yield* execList(b.then, ctx); else yield* execList(b.else, ctx);
+  }
+  else if(b.type === "while"){
+    while(true){
+      var w = truthy(evalExpr(b.text, ctx));
+      yield {block:b.id, desc: w ? "شكل While: الشرط (" + b.text + ") = True — هننفّذ جسم اللوب ونرجع نفحص تاني." : "شكل While: الشرط (" + b.text + ") = False — خرجنا من اللوب وهنكمّل لتحت."};
+      if(!w) break;
+      yield* execList(b.body, ctx);
+    }
+  }
+}
+var run = null, autoTimer = null, awaiting = null;
+function freshCtx(){ return {vars:{}, types:{}, out:[]}; }
+function invalidateRun(){
+  stopAuto();
+  run = null; awaiting = null;
+  document.getElementById("runInputRow").classList.add("hidden");
+  document.getElementById("runDesc").textContent = "البناء اتغيّر — دوس «تشغيل تلقائي» أو «خطوة واحدة» عشان تشغّل من الأول.";
+  document.getElementById("runCounter").textContent = "";
+  clearRunning();
+}
+function clearRunning(){
+  canvas.querySelectorAll(".blk.running").forEach(function(e){ e.classList.remove("running"); });
+}
+function renderRun(desc){
+  if(desc != null) document.getElementById("runDesc").textContent = desc;
+  var vh = "";
+  if(run){
+    Object.keys(run.ctx.vars).forEach(function(k){
+      vh += '<span class="var-chip">' + esc(k) + ' = <b>' + esc(stringify(run.ctx.vars[k])) + '</b></span>';
+    });
+    document.getElementById("runOut").textContent = run.ctx.out.length ? run.ctx.out.join("\n") : "— (لسه مفيش حاجة اتطبعت)";
+    document.getElementById("runCounter").textContent = "خطوات اتنفذت: " + run.steps;
+  }
+  document.getElementById("runVars").innerHTML = vh || '<span class="small">المتغيرات هتظهر هنا وقت التشغيل</span>';
+}
+function highlight(id){
+  clearRunning();
+  if(id == null) return;
+  var el = canvas.querySelector('[data-blk="' + id + '"]');
+  if(el) el.classList.add("running");
+}
+function stopAuto(){
+  if(autoTimer){ clearInterval(autoTimer); autoTimer = null; }
+  document.getElementById("runAuto").textContent = "▶ تشغيل تلقائي";
+}
+function finishRun(msg){
+  stopAuto(); awaiting = null;
+  document.getElementById("runInputRow").classList.add("hidden");
+  highlight(null);
+  renderRun(msg);
+  if(run) run.done = true;
+}
+function doStep(sendVal){
+  if(!run || run.done){
+    run = {ctx: freshCtx(), steps: 0, done: false};
+    run.gen = execList(program, run.ctx);
+  }
+  var r;
+  try{ r = run.gen.next(sendVal); }
+  catch(e){ renderRun(null); finishRun("وقف التشغيل بخطأ: " + e.message + " — راجع الشكل اللي عليه الإطار وصلّحه."); return; }
+  run.steps++;
+  if(run.steps > 3000){ finishRun("وقفنا بعد 3000 خطوة — غالبًا فيه لوب لا نهائي: نسيت خطوة التحديث جوّه جسم اللوب؟"); return; }
+  if(r.done){ finishRun("خلص البرنامج ووصل لـ End. اللي اتطبع تحت هو الناتج النهائي."); return; }
+  var ev = r.value;
+  highlight(ev.block);
+  if(ev.needInput){
+    awaiting = ev.needInput;
+    document.getElementById("runInputLabel").textContent = "ادخل قيمة " + ev.needInput + " (" + run.ctx.types[ev.needInput] + ")";
+    document.getElementById("runInputRow").classList.remove("hidden");
+    stopAuto();
+    renderRun(ev.desc);
+    var inp = document.getElementById("runInputVal"); inp.value = ""; inp.focus();
+    return;
+  }
+  renderRun(ev.desc);
+}
+document.getElementById("runStep").addEventListener("click", function(){ stopAuto(); if(!awaiting) doStep(); });
+document.getElementById("runReset").addEventListener("click", function(){ invalidateRun(); document.getElementById("runDesc").textContent = "جاهز — دوس «تشغيل تلقائي» أو امشِ خطوة خطوة."; document.getElementById("runOut").textContent = "—"; renderRun(null); });
+document.getElementById("runAuto").addEventListener("click", function(){
+  if(autoTimer){ stopAuto(); return; }
+  if(awaiting) return;
+  this.textContent = "⏸ إيقاف مؤقت";
+  autoTimer = setInterval(function(){
+    if(!run || run.done || awaiting){ stopAuto(); return; }
+    doStep();
+  }, 550);
+});
+function submitRunInput(){
+  if(!awaiting) return;
+  var raw = document.getElementById("runInputVal").value;
+  awaiting = null;
+  document.getElementById("runInputRow").classList.add("hidden");
+  doStep(raw);
+}
+document.getElementById("runInputBtn").addEventListener("click", submitRunInput);
+document.getElementById("runInputVal").addEventListener("keydown", function(e){ if(e.key === "Enter") submitRunInput(); });
+
+/* ============ Presets (ready-made builds) ============ */
+function P_square(){ return [B("declare","Integer x, square"), B("input","x"), B("assign","square = x * x"), B("output","square")]; }
+function P_largest(){
+  var i1 = B("if","a > c"); i1.then = [B("output","a")]; i1.else = [B("output","c")];
+  var i2 = B("if","b > c"); i2.then = [B("output","b")]; i2.else = [B("output","c")];
+  var o = B("if","a > b"); o.then = [i1]; o.else = [i2];
+  return [B("declare","Integer a, b, c"), B("input","a, b, c"), o];
+}
+function P_vowel(){
+  var f = B("if",'letter == "a" || letter == "e" || letter == "i" || letter == "o" || letter == "u"');
+  f.then = [B("output",'"VOWEL"')]; f.else = [B("output",'"CONSTANT"')];
+  return [B("declare","String letter"), B("input","letter"), f];
+}
+function P_multiples(){
+  var f = B("if","x % 5 == 0"); f.then = [B("output","x")];
+  var w = B("while","x <= 100"); w.body = [f, B("assign","x = x + 1")];
+  return [B("declare","Integer x"), B("assign","x = 1"), w];
+}
+function P_sumZero(){
+  var w = B("while","x != 0"); w.body = [B("assign","sum = sum + x"), B("input","x")];
+  return [B("declare","Integer x, sum"), B("assign","sum = 0"), B("input","x"), w, B("output","sum")];
+}
+function P_fact(){
+  var w = B("while","n >= 1"); w.body = [B("assign","fact = fact * n"), B("assign","n = n - 1")];
+  return [B("declare","Integer fact, n"), B("assign","fact = 1"), B("input","n"), w, B("output",'"the factorial is " & fact')];
+}
+function P_sumDigits(){
+  var w = B("while","x != 0"); w.body = [B("assign","sum = sum + (x % 10)"), B("assign","x = x / 10")];
+  return [B("declare","Integer x, sum"), B("input","x"), B("assign","sum = 0"), w, B("output","sum")];
+}
+function P_reverse(){
+  var w = B("while","x > 0"); w.body = [B("output","x % 10"), B("assign","x = x / 10")];
+  return [B("declare","Integer x"), B("input","x"), w];
+}
+function P_power(){
+  var w = B("while","y > 0"); w.body = [B("assign","z = z * x"), B("assign","y = y - 1")];
+  return [B("declare","Integer x, y, z"), B("input","x, y"), B("assign","z = 1"), w, B("output","z")];
+}
+function loadIntoStudio(tree, msg){
+  program = tree; selectedId = null; activeList = program; activeLabel = "التدفق الرئيسي";
+  invalidateRun(); renderCanvas();
+  document.getElementById("runDesc").textContent = msg || "اتفتح البناء في الاستوديو — شغّله من لوحة التشغيل تحت وعدّل عليه براحتك.";
+  document.getElementById("studio").scrollIntoView({behavior:"smooth"});
+}
+document.getElementById("sampleBtn").addEventListener("click", function(){ loadIntoStudio(P_square(), "رجعنا لمثال «مربع العدد» — أبسط بناء: Declare ← Input ← Assign ← Output."); });
+
+/* ============ Examples grid ============ */
+var EXAMPLES = [
+ {key:"square", fn:P_square, title:"مربع العدد", en:"Square — Sheet 3", tag:"تسلسل", req:"اقرأ عددًا واطبع مربعه (العدد × نفسه). أبسط هيكل: إدخال ← حساب ← إخراج.", chips:[["c-decl","Declare"],["c-input","Input"],["c-assign","Assign"],["c-output","Output"]]},
+ {key:"largest", fn:P_largest, title:"أكبر ثلاثة أرقام", en:"Largest of Three — Sheet 3", tag:"If متداخلة", req:"اقرأ a و b و c واطبع أكبرهم: قارن a بـ b، والكسبان قارنه بـ c.", chips:[["c-decl","Declare"],["c-input","Input"],["c-if","If"],["c-if","If"],["c-output","Output"]]},
+ {key:"vowel", fn:P_vowel, title:"حرف متحرك ولا ساكن؟", en:"Vowel / Consonant — Sheet 3", tag:"If / Else", req:"خد حرف وقول هو VOWEL ولا CONSTANT — الشرط مربوط بـ || لأن الحرف قيمة واحدة بس.", chips:[["c-decl","Declare"],["c-input","Input"],["c-if","If"],["c-output","Output"]]},
+ {key:"multiples", fn:P_multiples, title:"مضاعفات 5 من 1 لـ 100", en:"Multiples of 5 — Sheet 4 #9", tag:"While + If", req:"لوب بيعدّي على كل الأرقام، و If جواه بتفلتر وتطبع بس اللي باقي قسمته على 5 بصفر.", chips:[["c-decl","Declare"],["c-assign","x = 1"],["c-while","While"],["c-if","If"],["c-output","Output"]]},
+ {key:"sumzero", fn:P_sumZero, title:"اجمع لحد ما يدخل 0", en:"Sum Until Zero — Sheet 4 #3", tag:"Sentinel Loop", req:"المستخدم يفضل يدخل أرقامًا وتتجمع، وأول ما يدخل 0 نقف ونطبع المجموع — والـ 0 نفسه مش بيتحسب.", chips:[["c-decl","Declare"],["c-assign","sum = 0"],["c-input","Input"],["c-while","While"],["c-output","Output"]]},
+ {key:"fact", fn:P_fact, title:"المضروب", en:"Factorial — Sheet 4 #4", tag:"مجمّع ضرب", req:"‏n! = n × (n−1) × … × 1 — والمجمّع هنا بيبدأ بـ 1 لأن الضرب في صفر بيصفّر كل حاجة.", chips:[["c-decl","Declare"],["c-assign","fact = 1"],["c-input","Input"],["c-while","While"],["c-output","Output"]]},
+ {key:"sumdigits", fn:P_sumDigits, title:"مجموع الخانات", en:"Sum of Digits — Sheet 3+4", tag:"فكّ خانات", req:"فكّك العدد خانة خانة بـ % 10 واجمعهم: 507 بتبقى 5 + 0 + 7 = 12.", chips:[["c-decl","Declare"],["c-input","Input"],["c-assign","sum = 0"],["c-while","While"],["c-output","Output"]]},
+ {key:"reverse", fn:P_reverse, title:"عكس العدد", en:"Reverse — Sheet 3+4", tag:"فكّ خانات", req:"نفس لوب الخانات بس اطبع كل خانة على طول بدل ما تجمعها: 420 بتتطبع 0 2 4.", chips:[["c-decl","Declare"],["c-input","Input"],["c-while","While"],["c-output","Output"]]},
+ {key:"power", fn:P_power, title:"القوة x^y", en:"Power — Sheet 3", tag:"ضرب متكرر", req:"احسب x^y من غير دالة جاهزة: اضرب x في نفسه y مرة، والنتيجة بتبدأ بـ 1.", chips:[["c-decl","Declare"],["c-input","Input"],["c-assign","z = 1"],["c-while","While"],["c-output","Output"]]}
+];
+var exGrid = document.getElementById("exGrid");
+EXAMPLES.forEach(function(ex){
+  var d = document.createElement("div"); d.className = "card";
+  var chips = ex.chips.map(function(c, i){ return (i ? '<span class="schip-arrow">→</span>' : "") + '<span class="schip ' + c[0] + '">' + c[1] + '</span>'; }).join("");
+  d.innerHTML = '<div class="ex-head"><h3 style="font-size:17px">' + ex.title + '</h3><span class="tag">' + ex.tag + '</span></div>' +
+    '<p class="small" style="color:var(--ink2)">' + ex.en + '</p>' +
+    '<p style="margin:6px 0 0">' + ex.req + '</p>' +
+    '<div class="seq-chips">' + chips + '</div>' +
+    '<div class="stepbar"><button type="button" class="btn btn-teal btn-sm">افتح في الاستوديو وعدّل عليه</button></div>';
+  d.querySelector("button").addEventListener("click", function(){
+    loadIntoStudio(ex.fn(), "اتفتح مثال «" + ex.title + "» في الاستوديو — شغّله وعدّل عليه براحتك.");
+  });
+  exGrid.appendChild(d);
+});
+
+/* ============ Common build mistakes ============ */
+var MISTAKES = [
+ {t:"نسيان شكل الـ Declare", d:"استخدمت متغير من غير ما تعلن عنه — Flowgorithm هيوقف بـ Error. أي متغير يظهر في أي شكل لازم يكون معلن عنه الأول بنوعه.", bad:"Input x ← (x مش معلن)", good:"Integer x ← Input x"},
+ {t:"نسيان تحديث العدّاد", d:"اللوب بيفضل شغال للأبد لأن الشرط عمره ما بيبقى False. كل While لازم يكون جوّه جسمها خطوة بتقرّب الشرط من الانتهاء.", bad:"While x <= 100 (من غير تحديث)", good:"… ← x = x + 1 جوّه اللوب"},
+ {t:"كتابة = بدل == في الشرط", d:"علامة = واحدة للإسناد جوّه Assign، لكن المقارنة جوّه شروط الـ If والـ While بتتكتب ==. من أشهر غلطات العملي.", bad:"If x = 10", good:"If x == 10"},
+ {t:"طباعة اسم المتغير بدل قيمته", d:"لو حطيت اسم المتغير بين علامات تنصيص هيتطبع كنص حرفي. المتغير بيتحط برّه التنصيص والربط بـ &.", bad:'Output "sum"', good:'Output "Sum = " & sum'},
+ {t:"نسيان الـ Input التانية في لوب الحارس", d:"في مسائل «اجمع لحد ما يدخل 0» الـ Input بتتحط مرتين: مرة قبل اللوب ومرة جوّه في الآخر — من غير التانية هتجمع نفس الرقم للأبد.", bad:"Input x ← While (من غير Input جوّه)", good:"Input x ← While { … ← Input x }"},
+ {t:"بداية الضرب بصفر", d:"المجمّع بتاع الجمع بيبدأ بـ 0، لكن بتاع الضرب (المضروب والقوة) بيبدأ بـ 1 — لأن أي عدد × 0 = صفر وهتخسر كل حاجة.", bad:"fact = 0", good:"fact = 1"}
+];
+var misGrid = document.getElementById("misGrid");
+MISTAKES.forEach(function(m, i){
+  var d = document.createElement("div"); d.className = "card";
+  d.innerHTML = '<div class="ex-head"><span class="ex-num">' + (i + 1) + '</span><h3 style="font-size:17px">' + m.t + '</h3></div>' +
+    '<p style="margin:4px 0 0">' + m.d + '</p>' +
+    '<div class="vs"><span class="bad">✗ ' + esc(m.bad) + '</span><span class="good2">✓ ' + esc(m.good) + '</span></div>';
+  misGrid.appendChild(d);
+});
+
+/* ============ Build challenges ============ */
+function norm(s){ return (s || "").toLowerCase().replace(/\s+/g, ""); }
+function flatSeq(list, acc){
+  acc = acc || [];
+  list.forEach(function(b){
+    acc.push(b);
+    if(b.then) flatSeq(b.then, acc);
+    if(b.else) flatSeq(b.else, acc);
+    if(b.body) flatSeq(b.body, acc);
+  });
+  return acc;
+}
+function allOf(type){ return flatSeq(program).filter(function(b){ return b.type === type; }); }
+function declaresVar(b, name){
+  return b.text.split(",").some(function(p){
+    var m = p.trim().match(/^(Integer|Real|String|Boolean)?\s*([A-Za-z_][A-Za-z0-9_]*)$/i);
+    return m && m[2] === name;
+  });
+}
+function hasDeclare(name){ return allOf("declare").some(function(b){ return declaresVar(b, name); }); }
+function hasInput(name){ return allOf("input").some(function(b){ return b.text.split(",").map(function(s){ return s.trim(); }).indexOf(name) > -1; }); }
+function assignMatch(re){ return allOf("assign").some(function(b){ return re.test(norm(b.text)); }); }
+function hasOutputWith(name){ return allOf("output").some(function(b){ return new RegExp("(^|[^a-z0-9_])" + name + "([^a-z0-9_]|$)").test(b.text); }); }
+function item(ok, msg){ return {ok: ok, msg: msg}; }
+
+var CHALLENGES = [
+ {id:"ch1", title:"مربع العدد", en:"Square of a Number",
+  req:"ابنِ Flowchart يقرأ عددًا صحيحًا x من المستخدم ويطبع مربعه (x × x).",
+  hint:"تسلسل بسيط: Declare ← Input ← Assign ← Output. النتيجة خزّنها في متغير جديد زي square.",
+  sol:P_square,
+  check:function(){
+    var seq = flatSeq(program);
+    var asg = seq.filter(function(b){ return b.type === "assign" && /^\s*([A-Za-z_]\w*)\s*=\s*x\s*\*\s*x\s*$/.test(b.text); })[0];
+    return [
+      item(hasDeclare("x"), "شكل Declare بيعلن عن المتغير x"),
+      item(hasInput("x"), "شكل Input بيقرأ x من المستخدم"),
+      item(!!asg, "شكل Assign بيحسب التربيع: متغير = x * x"),
+      item(!!asg && hasOutputWith(asg.text.match(/^\s*([A-Za-z_]\w*)\s*=/)[1]), "شكل Output بيطبع متغير النتيجة اللي حسبته")
+    ];
+  }},
+ {id:"ch2", title:"موجب ولا سالب؟", en:"Positive or Negative",
+  req:"ابنِ Flowchart يقرأ عددًا x ويطبع \"Positive\" لو أكبر من صفر، و \"Negative\" لو أصغر من صفر.",
+  hint:"معيّن If واحد بفرعين: True يطبع كلمة و False يطبع التانية. الخطوات بتتحط جوّه الفروع من «أضف هنا».",
+  sol:function(){
+    var f = B("if","x > 0"); f.then = [B("output",'"Positive"')]; f.else = [B("output",'"Negative"')];
+    return [B("declare","Integer x"), B("input","x"), f];
+  },
+  check:function(){
+    var f = allOf("if")[0];
+    return [
+      item(hasDeclare("x") && hasInput("x"), "Declare و Input للمتغير x"),
+      item(!!f && ["x>0","0<x","x>=0","0<=x"].indexOf(norm(f.text)) > -1, "شكل If شرطه بيقارن x بالصفر (x > 0)"),
+      item(!!f && f.then.some(function(b){ return b.type === "output"; }), "فرع True فيه شكل Output"),
+      item(!!f && f.else.some(function(b){ return b.type === "output"; }), "فرع False فيه شكل Output")
+    ];
+  }},
+ {id:"ch3", title:"مضاعفات 5 من 1 لـ 100", en:"Multiples of 5",
+  req:"ابنِ Flowchart يطبع كل مضاعفات العدد 5 من 1 إلى 100 (5، 10، 15، …).",
+  hint:"While بيعدّي على الأرقام و If جواه بتفلتر بـ x % 5 == 0 — ومتوسط التحديث x = x + 1 جوّه اللوب.",
+  sol:P_multiples,
+  check:function(){
+    var w = allOf("while")[0];
+    var innerIf = w ? w.body.filter(function(b){ return b.type === "if"; })[0] : null;
+    return [
+      item(!!w && ["x<=100","x<101"].indexOf(norm(w.text)) > -1, "شكل While شرطه x <= 100"),
+      item(!!innerIf && norm(innerIf.text) === "x%5==0", "جوّه اللوب شكل If شرطه x % 5 == 0"),
+      item(!!innerIf && innerIf.then.some(function(b){ return b.type === "output"; }), "فرع True بتاع الـ If فيه شكل Output بيطبع x"),
+      item(!!w && w.body.some(function(b){ return b.type === "assign" && norm(b.text) === "x=x+1"; }), "جوّه اللوب خطوة التحديث x = x + 1")
+    ];
+  }},
+ {id:"ch4", title:"اجمع لحد ما يدخل 0", en:"Sum Until Zero",
+  req:"ابنِ Flowchart يفضل يقرأ أرقامًا من المستخدم ويجمعها، وأول ما يدخل 0 يقف ويطبع المجموع.",
+  hint:"لوب حارس: sum = 0، و Input قبل اللوب و Input تانية جوّه اللوب في الآخر — دي أهم حركة في التحدي ده.",
+  sol:P_sumZero,
+  check:function(){
+    var w = allOf("while")[0];
+    return [
+      item(assignMatch(/^sum=0$/), "شكل Assign بيهيّئ المجمّع: sum = 0"),
+      item(hasInput("x"), "شكل Input بيقرأ الأرقام في x"),
+      item(!!w && norm(w.text) === "x!=0", "شكل While شرطه x != 0"),
+      item(!!w && w.body.some(function(b){ return b.type === "assign" && norm(b.text) === "sum=sum+x"; }), "جوّه اللوب: sum = sum + x"),
+      item(!!w && w.body.some(function(b){ return b.type === "input"; }), "جوّه اللوب في الآخر شكل Input تاني بيقرأ الرقم اللي بعده"),
+      item(hasOutputWith("sum"), "شكل Output بيطبع sum بعد اللوب")
+    ];
+  }},
+ {id:"ch5", title:"المضروب Factorial", en:"Factorial",
+  req:"ابنِ Flowchart يقرأ عددًا n ويحسب ويطبع مضروبه n! ‏(5! = 120).",
+  hint:"مجمّع ضرب بيبدأ بـ 1، ولوب بينقص n كل مرة لحد ما توصل لصفر. تحديثين جوّه اللوب: واحد للنتيجة وواحد للعدّاد.",
+  sol:P_fact,
+  check:function(){
+    var w = allOf("while")[0];
+    return [
+      item(assignMatch(/^fact=1$/), "شكل Assign بيهيّئ النتيجة: fact = 1 (مش صفر!)"),
+      item(hasInput("n"), "شكل Input بيقرأ n"),
+      item(!!w && ["n>=1","n>0"].indexOf(norm(w.text)) > -1, "شكل While شرطه n >= 1"),
+      item(!!w && w.body.some(function(b){ return b.type === "assign" && norm(b.text) === "fact=fact*n"; }), "جوّه اللوب: fact = fact * n"),
+      item(!!w && w.body.some(function(b){ return b.type === "assign" && norm(b.text) === "n=n-1"; }), "جوّه اللوب التحديث: n = n - 1"),
+      item(hasOutputWith("fact"), "شكل Output بيطبع fact")
+    ];
+  }},
+ {id:"ch6", title:"مجموع خانات العدد", en:"Sum of Digits",
+  req:"ابنِ Flowchart يقرأ عددًا صحيحًا ويطبع مجموع خاناته (123 ← 6).",
+  hint:"لوب الخانات: كل مرة طلّع آخر خانة بـ x % 10 واجمعها، وبعدين شيلها بـ x = x / 10.",
+  sol:P_sumDigits,
+  check:function(){
+    var w = allOf("while")[0];
+    return [
+      item(hasInput("x") && assignMatch(/^sum=0$/), "Input للعدد x وتهيئة sum = 0"),
+      item(!!w && ["x!=0","x>0"].indexOf(norm(w.text)) > -1, "شكل While شرطه x != 0"),
+      item(!!w && w.body.some(function(b){ return b.type === "assign" && norm(b.text).indexOf("sum=sum+") === 0 && norm(b.text).indexOf("x%10") > -1; }), "جوّه اللوب: sum = sum + (x % 10)"),
+      item(!!w && w.body.some(function(b){ return b.type === "assign" && norm(b.text) === "x=x/10"; }), "جوّه اللوب: x = x / 10 عشان نشيل آخر خانة"),
+      item(hasOutputWith("sum"), "شكل Output بيطبع sum")
+    ];
+  }}
+];
+var chGrid = document.getElementById("chGrid");
+CHALLENGES.forEach(function(ch){
+  var d = document.createElement("div"); d.className = "card";
+  d.innerHTML = '<div class="ex-head"><span class="ex-num">بناء</span><h3 style="font-size:17px">' + ch.title + ' <span class="en">' + ch.en + '</span></h3></div>' +
+    '<p style="margin:4px 0 0"><b>المطلوب:</b> ' + ch.req + '</p>' +
+    '<p class="small" style="color:var(--ink)"><b>تلميح:</b> ' + ch.hint + '</p>' +
+    '<div class="stepbar">' +
+      '<button type="button" class="btn btn-teal btn-sm" data-a="start">ابدأ التحدي في الاستوديو</button>' +
+      '<button type="button" class="btn btn-line btn-sm" data-a="check">تحقق من البناء</button>' +
+      '<button type="button" class="btn btn-line btn-sm" data-a="sol">افتح الحل الجاهز</button>' +
+    '</div><div class="ch-result"></div>';
+  var res = d.querySelector(".ch-result");
+  d.querySelector('[data-a="start"]').addEventListener("click", function(){
+    program = []; selectedId = null; activeList = program; activeLabel = "التدفق الرئيسي";
+    invalidateRun(); renderCanvas();
+    document.getElementById("runDesc").textContent = "بدأ تحدي «" + ch.title + "» — الاستوديو فاضي، ابنِ من الصفر وبعدين ارجع للتحدي ودوس «تحقق من البناء».";
+    document.getElementById("studio").scrollIntoView({behavior:"smooth"});
+    res.innerHTML = "";
+  });
+  d.querySelector('[data-a="sol"]').addEventListener("click", function(){
+    loadIntoStudio(ch.sol(), "اتفتح الحل الجاهز لتحدي «" + ch.title + "» — ادرسه وشغّله، وبعدين امسحه وابنِه بنفسك من الصفر.");
+    res.innerHTML = "";
+  });
+  d.querySelector('[data-a="check"]').addEventListener("click", function(){
+    if(!countBlocks(program)){ res.innerHTML = '<div class="note warn mt">الاستوديو فاضي — ابنِ حاجة الأول وبعدين اتحقق.</div>'; return; }
+    var items = ch.check();
+    var passed = items.filter(function(i){ return i.ok; }).length;
+    var html = '<ul class="checks">' + items.map(function(i){
+      return '<li class="' + (i.ok ? "ok" : "no") + '"><span class="ic">' + (i.ok ? "✓" : "✗") + '</span><span>' + i.msg + '</span></li>';
+    }).join("") + '</ul>';
+    html += passed === items.length
+      ? '<div class="note good mt"><b>برافو!</b> البناء كامل وصح — كده تحدي «' + ch.title + '» خلص. جرّب تشغّله في الاستوديو وتتأكد من الناتج بنفسك.</div>'
+      : '<div class="note tip mt">عدّيت ' + passed + ' من ' + items.length + ' — كمّل الحتت اللي عليها ✗ في الاستوديو واتحقق تاني.</div>';
+    res.innerHTML = html;
+    res.scrollIntoView({behavior:"smooth", block:"nearest"});
+  });
+  chGrid.appendChild(d);
+});
+
+/* ============ Init ============ */
+program = P_square();
+activeList = program;
+renderCanvas();
+renderRun(null);
+</script>
+</body>
+</html>
