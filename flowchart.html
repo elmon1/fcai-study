@@ -188,6 +188,12 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:22px 0 8px;color
 .run-input-row .field{display:flex;flex-direction:column;gap:4px}
 .run-input-row label{font-size:13.5px;font-weight:700;color:var(--ink2)}
 .run-input-row input{font-family:"JetBrains Mono",monospace;font-size:16px;padding:8px 12px;border:1.5px solid var(--amber);border-radius:10px;background:var(--surface);color:var(--ink);width:170px;direction:ltr;text-align:center}
+.test-panel{margin-top:14px;background:var(--amber-soft);border:1.5px dashed var(--amber);border-radius:12px;padding:14px 16px}
+.test-panel h4{margin:0 0 4px;font-size:16px}
+.test-fields{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}
+.test-fields .field{display:flex;flex-direction:column;gap:4px}
+.test-fields label{font-size:13.5px;font-weight:700}
+.test-fields input{font-family:"JetBrains Mono",monospace;font-size:16px;padding:8px 12px;border:1.5px solid var(--amber);border-radius:10px;background:var(--surface);color:var(--ink);width:200px;direction:ltr;text-align:center}
 .seq-chips{display:flex;gap:5px;flex-wrap:wrap;direction:ltr;margin-top:10px;align-items:center}
 .schip{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;color:var(--node-ink);padding:3px 9px;border-radius:6px;white-space:nowrap}
 .c-main{background:var(--n-main)} .c-decl,.c-assign{background:var(--n-decl)} .c-input{background:var(--n-input)} .c-output{background:var(--n-output)} .c-if{background:var(--n-if)} .c-while{background:var(--n-while)}
@@ -275,6 +281,15 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:22px 0 8px;color
       <span class="small" id="edHint" style="flex:1;min-width:180px"></span>
     </div>
     <div class="canvas" id="canvas"></div>
+    <div class="test-panel" id="testPanel">
+      <h4>قيم الاختبار — قيم الـ Input بتتحط هنا، تحت المخطط على طول</h4>
+      <p class="small" style="margin:0">اكتب قيمة كل متغير هيتقرأ بشكل Input، وبعدين دوس «ادخل القيم وشغّل» — البرنامج هياخد القيم دي لوحده وقت التشغيل من غير ما يوقفك. لو متغير بيتقرأ أكتر من مرة (جوّه لوب مثلًا)، اكتب قيمه بينهم فاصلة بالترتيب: <span class="kbd">5, 3, 0</span></p>
+      <div class="test-fields" id="testFields"></div>
+      <div class="stepbar" style="margin-bottom:0">
+        <button class="btn btn-amber btn-sm" id="enterValuesBtn" type="button">ادخل القيم وشغّل ▶</button>
+        <span class="small" id="testMsg"></span>
+      </div>
+    </div>
     <div class="stepbar">
       <button class="btn btn-line btn-sm" id="clearBtn" type="button">امسح البناء كله وابدأ من الصفر</button>
       <button class="btn btn-line btn-sm" id="sampleBtn" type="button">ارجع لمثال «مربع العدد»</button>
@@ -282,9 +297,9 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:22px 0 8px;color
     </div>
   </div>
 
-  <div class="card mt">
+  <div class="card mt" id="runCard">
     <h3>التشغيل — شوف برنامجك بيتنفّذ خطوة خطوة</h3>
-    <p class="small" style="color:var(--ink)">الشكل اللي بيتنفّذ دلوقتي بيتلوّن حوالينه إطار برتقالي. لو البرنامج وصل لشكل Input هيوقف ويستنى تدخّل القيمة بنفسك — زي Flowgorithm بالظبط.</p>
+    <p class="small" style="color:var(--ink)">الشكل اللي بيتنفّذ دلوقتي بيتلوّن حوالينه إطار برتقالي. قيم الـ Input بتتاخد من خانات «قيم الاختبار» اللي تحت المخطط فوق — ولو قيمة ناقصة، البرنامج هيوقف ويطلبها منك هنا زي Flowgorithm بالظبط.</p>
     <div class="stepbar" style="margin-top:4px">
       <button class="btn btn-teal btn-sm" id="runAuto" type="button">▶ تشغيل تلقائي</button>
       <button class="btn btn-line btn-sm" id="runStep" type="button">خطوة واحدة ←</button>
@@ -503,6 +518,7 @@ function renderCanvas(){
   if(br) br.addEventListener("click", function(){ activeList = program; activeLabel = "التدفق الرئيسي"; renderCanvas(); });
   document.getElementById("blockCount").textContent = "عدد الأشكال في البناء: " + countBlocks(program);
   renderEditor();
+  renderTestPanel();
 }
 function renderEditor(){
   var ed = document.getElementById("editor");
@@ -816,6 +832,7 @@ function doStep(sendVal){
   if(!run || run.done){
     run = {ctx: freshCtx(), steps: 0, done: false};
     run.gen = execList(program, run.ctx);
+    snapshotQueues();
   }
   var r;
   try{ r = run.gen.next(sendVal); }
@@ -826,6 +843,13 @@ function doStep(sendVal){
   var ev = r.value;
   highlight(ev.block);
   if(ev.needInput){
+    var q = testQueues[ev.needInput];
+    if(q && q.length){
+      var qv = q.shift();
+      renderRun("شكل Input: المتغير " + ev.needInput + " خد القيمة «" + qv + "» من قيم الاختبار اللي دخلتها تحت المخطط — بيكمّل لوحده.");
+      doStep(qv);
+      return;
+    }
     awaiting = ev.needInput;
     document.getElementById("runInputLabel").textContent = "ادخل قيمة " + ev.needInput + " (" + run.ctx.types[ev.needInput] + ")";
     document.getElementById("runInputRow").classList.remove("hidden");
@@ -838,14 +862,17 @@ function doStep(sendVal){
 }
 document.getElementById("runStep").addEventListener("click", function(){ stopAuto(); if(!awaiting) doStep(); });
 document.getElementById("runReset").addEventListener("click", function(){ invalidateRun(); document.getElementById("runDesc").textContent = "جاهز — دوس «تشغيل تلقائي» أو امشِ خطوة خطوة."; document.getElementById("runOut").textContent = "—"; renderRun(null); });
-document.getElementById("runAuto").addEventListener("click", function(){
-  if(autoTimer){ stopAuto(); return; }
-  if(awaiting) return;
-  this.textContent = "⏸ إيقاف مؤقت";
+function startAutoRun(){
+  if(autoTimer || awaiting) return;
+  document.getElementById("runAuto").textContent = "⏸ إيقاف مؤقت";
   autoTimer = setInterval(function(){
-    if(!run || run.done || awaiting){ stopAuto(); return; }
+    if(awaiting){ stopAuto(); return; }
     doStep();
   }, 550);
+}
+document.getElementById("runAuto").addEventListener("click", function(){
+  if(autoTimer){ stopAuto(); return; }
+  startAutoRun();
 });
 function submitRunInput(){
   if(!awaiting) return;
@@ -856,6 +883,78 @@ function submitRunInput(){
 }
 document.getElementById("runInputBtn").addEventListener("click", submitRunInput);
 document.getElementById("runInputVal").addEventListener("keydown", function(e){ if(e.key === "Enter") submitRunInput(); });
+
+/* ============ Test values — entered under the chart ============ */
+var testRaw = {};     /* name -> [values] as last confirmed with «ادخل القيم» */
+var testQueues = {};  /* working copy, consumed during a run */
+function collectInputVars(){
+  var order = [], counts = {};
+  flatSeq(program).forEach(function(b){
+    if(b.type !== "input") return;
+    b.text.split(",").map(function(s){ return s.trim(); }).filter(Boolean).forEach(function(nm){
+      if(!(nm in counts)){ counts[nm] = 0; order.push(nm); }
+      counts[nm]++;
+    });
+  });
+  return order.map(function(nm){ return {name: nm, count: counts[nm]}; });
+}
+function renderTestPanel(){
+  var box = document.getElementById("testFields");
+  if(!box) return;
+  var draft = {};
+  box.querySelectorAll("input[data-tv]").forEach(function(inp){ draft[inp.dataset.tv] = inp.value; });
+  var vars = collectInputVars();
+  if(!vars.length){
+    box.innerHTML = '<span class="small">البناء ده مفيهوش شكل Input — مفيش قيم تدخلها. ضيف شكل Input من اللوحة وهتظهر خانته هنا على طول.</span>';
+    return;
+  }
+  box.innerHTML = "";
+  vars.forEach(function(v){
+    var wrap = document.createElement("div"); wrap.className = "field";
+    var lab = document.createElement("label");
+    lab.setAttribute("for", "tv-" + v.name);
+    lab.textContent = "قيمة " + v.name + (v.count > 1 ? " — بيتقرأ " + v.count + " مرات، اكتب القيم بينهم فاصلة بالترتيب" : "");
+    var inp = document.createElement("input");
+    inp.type = "text"; inp.id = "tv-" + v.name; inp.dataset.tv = v.name;
+    inp.setAttribute("autocomplete", "off"); inp.setAttribute("spellcheck", "false");
+    inp.placeholder = v.count > 1 ? "5, 3, 0" : "5";
+    if(draft[v.name] != null) inp.value = draft[v.name];
+    else if(testRaw[v.name]) inp.value = testRaw[v.name].join(", ");
+    wrap.appendChild(lab); wrap.appendChild(inp);
+    box.appendChild(wrap);
+  });
+}
+function readTestFields(){
+  var raw = {};
+  document.querySelectorAll("#testFields input[data-tv]").forEach(function(inp){
+    var vals = inp.value.split(/[,،]/).map(function(s){ return s.trim(); }).filter(function(s){ return s !== ""; });
+    if(vals.length) raw[inp.dataset.tv] = vals;
+  });
+  return raw;
+}
+function snapshotQueues(){
+  testQueues = {};
+  Object.keys(testRaw).forEach(function(k){ testQueues[k] = testRaw[k].slice(); });
+}
+document.getElementById("testFields").addEventListener("keydown", function(e){
+  if(e.key === "Enter"){ e.preventDefault(); document.getElementById("enterValuesBtn").click(); }
+});
+document.getElementById("enterValuesBtn").addEventListener("click", function(){
+  var msg = document.getElementById("testMsg");
+  if(!collectInputVars().length){
+    msg.textContent = "مفيش شكل Input في البناء — ضيف واحد من اللوحة الأول.";
+    return;
+  }
+  testRaw = readTestFields();
+  var names = Object.keys(testRaw);
+  msg.textContent = names.length
+    ? "اتسجلت القيم: " + names.map(function(k){ return k + " = " + testRaw[k].join(" ، "); }).join(" • ") + " — بيشتغل دلوقتي…"
+    : "مفيش قيم مكتوبة في الخانات — هيشتغل وهيطلب القيم منك تحت وقت ما يوصل لشكل Input.";
+  invalidateRun();
+  document.getElementById("runDesc").textContent = "بدأ التشغيل بقيم الاختبار اللي دخلتها تحت المخطط…";
+  startAutoRun();
+  document.getElementById("runCard").scrollIntoView({behavior:"smooth", block:"nearest"});
+});
 
 /* ============ Presets (ready-made builds) ============ */
 function P_square(){ return [B("declare","Integer x, square"), B("input","x"), B("assign","square = x * x"), B("output","square")]; }
