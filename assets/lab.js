@@ -7,7 +7,7 @@ const LS_KEY = 'fcai2-lab-v1';            // مفتاح المعمل داخل م
 const LS_KEY_OLD = 'physlab-v2-progress-v1'; // مفتاح موقع المعمل المنفصل (نفس الأصل) — قراءة للترحيل فقط، لا يُمسح
 
 /* ---------- state ---------- */
-let store = {done:{}, stars:{}, quiz:{}, order:{}, seenWelcome:false, theme:'light', sound:true};
+let store = {done:{}, stars:{}, quiz:{}, order:{}, practical:{}, seenWelcome:false, theme:'light', sound:true};
 try{ const s = JSON.parse(localStorage.getItem(LS_KEY) || localStorage.getItem(LS_KEY_OLD) || 'null'); if(s) store = Object.assign(store, s); }catch(e){}
 function save(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(store)); }catch(e){} }
 let cur = null;        // current experiment
@@ -16,7 +16,7 @@ let viewedSteps = new Set();
 let labRows = [];      // free-lab readings
 let labParams = {};    // free-lab param values
 let labStepN = 0;      // joule/expansion incremental counter
-let quizIdx = 0, quizScore = 0;
+let quizIdx = 0, quizScore = 0, quizAnswers = [], quizTimer = null, quizSeconds = 900, quizSubmitted = false;
 let orderState = null;
 
 /* ---------- helpers ---------- */
@@ -63,28 +63,72 @@ $('btn-sound').setAttribute('aria-pressed', store.sound?'true':'false');
 if(!store.sound) $('btn-sound').style.opacity = '.45';
 
 /* ---------- home ---------- */
+function expCardHtml(e){
+  const st = expStars(e.id);
+  return `<article class="exp-card" data-id="${e.id}" tabindex="0" role="button" aria-label="${e.title}">
+    <span class="num">${e.num}</span>
+    <p class="sec">${e.section}</p>
+    <h3>${e.title}</h3>
+    <p class="en">${e.en}</p>
+    <p class="res">الناتج: <strong>${e.result}</strong></p>
+    <div class="foot"><span class="stars" title="نجوم التجربة">${starsHtml(st)}</span>
+    ${store.done[e.id] ? '<span class="done-tag">مكتملة</span>' : '<span class="muted">لم تكتمل بعد</span>'}</div>
+  </article>`;
+}
+function bindExpCards(scope){
+  (scope || document).querySelectorAll('.exp-card').forEach(c=>{
+    c.addEventListener('click', ()=>openExp(c.dataset.id));
+    c.addEventListener('keydown', ev=>{ if(ev.key==='Enter'||ev.key===' '){ ev.preventDefault(); openExp(c.dataset.id); } });
+  });
+}
+function renderExamMap(){
+  const box = $('exam-map-grid'); if(!box) return;
+  box.innerHTML = EXPS.map(e=>`<article class="exam-card">
+    <p class="sec">${e.section} · تجربة ${e.num}</p>
+    <h4>${e.title}</h4>
+    <p><strong>النظري:</strong> القانون <span dir="ltr">${e.law}</span>، الأهداف، وترتيب الخطوات.</p>
+    <p><strong>العملي:</strong> القياس، جدول القراءات، الرسم، الميل والثابت، وحساب ${e.result} ونسبة الخطأ إن وجدت قيمة قياسية.</p>
+    <p class="exam-stars">نجومك: <span class="stars">${starsHtml(expStars(e.id))}</span></p>
+    <div class="exam-actions">
+      <button class="mini-btn" type="button" data-map-exp="${e.id}">افتح التجربة</button>
+      <button class="mini-btn" type="button" data-map-theory="${e.id}">النظري</button>
+      <button class="mini-btn" type="button" data-map-practical="${e.id}">العملي</button>
+    </div>
+  </article>`).join('');
+  box.querySelectorAll('[data-map-exp]').forEach(b=>b.addEventListener('click',()=>openExp(b.dataset.mapExp)));
+  box.querySelectorAll('[data-map-theory]').forEach(b=>b.addEventListener('click',()=>{ openExp(b.dataset.mapTheory); startTheory(); }));
+  box.querySelectorAll('[data-map-practical]').forEach(b=>b.addEventListener('click',()=>{ openExp(b.dataset.mapPractical); openPractical(); }));
+}
 function renderHome(){
   const totalSteps = EXPS.reduce((a,e)=>a+e.steps.length,0);
   $('stat-steps').textContent = totalSteps;
   const doneCount = EXPS.filter(e=>store.done[e.id]).length;
   $('stat-done').textContent = doneCount + ' / 9';
-  $('exp-grid').innerHTML = EXPS.map(e=>{
-    const st = expStars(e.id);
-    return `<article class="exp-card" data-id="${e.id}" tabindex="0" role="button" aria-label="${e.title}">
-      <span class="num">${e.num}</span>
-      <p class="sec">${e.section}</p>
-      <h3>${e.title}</h3>
-      <p class="en">${e.en}</p>
-      <p class="res">الناتج: <strong>${e.result}</strong></p>
-      <div class="foot"><span class="stars" title="نجوم التجربة">${starsHtml(st)}</span>
-      ${store.done[e.id] ? '<span class="done-tag">مكتملة</span>' : '<span class="muted">لم تكتمل بعد</span>'}</div>
-    </article>`;
-  }).join('');
-  document.querySelectorAll('.exp-card').forEach(c=>{
-    c.addEventListener('click', ()=>openExp(c.dataset.id));
-    c.addEventListener('keydown', ev=>{ if(ev.key==='Enter'||ev.key===' '){ ev.preventDefault(); openExp(c.dataset.id); } });
-  });
+  $('exp-grid-mech').innerHTML = EXPS.filter(e=>e.section==='ميكانيكا').map(expCardHtml).join('');
+  $('exp-grid-heat').innerHTML = EXPS.filter(e=>e.section!=='ميكانيكا').map(expCardHtml).join('');
+  bindExpCards(document);
+  renderExamMap();
 }
+function firstTargetExp(){
+  return EXPS.find(e=>!store.done[e.id] || expStars(e.id)<3) || EXPS[0];
+}
+function goEntry(kind){
+  closeWelcome();
+  if(kind==='experiments'){
+    $('view-exp').classList.add('hidden'); $('view-home').classList.remove('hidden'); renderHome();
+    const el=$('experiments'); if(el && el.scrollIntoView) el.scrollIntoView({behavior:'smooth'});
+  } else if(kind==='exam-map'){
+    $('view-exp').classList.add('hidden'); $('view-home').classList.remove('hidden'); renderHome();
+    const el=$('exam-map'); if(el && el.scrollIntoView) el.scrollIntoView({behavior:'smooth'});
+  } else if(kind==='theory'){
+    openExp(firstTargetExp().id); startTheory();
+  } else if(kind==='practical'){
+    openExp(firstTargetExp().id); openPractical();
+  }
+}
+document.querySelectorAll('[data-entry]').forEach(b=>b.addEventListener('click',()=>goEntry(b.dataset.entry)));
+$('btn-exam-map').addEventListener('click',()=>goEntry('exam-map'));
+$('btn-help').addEventListener('click',()=>showWelcome(true));
 
 /* ---------- experiment view ---------- */
 function openExp(id){
@@ -101,8 +145,14 @@ function openExp(id){
   $('exp-en').textContent = cur.en;
   $('exp-result').textContent = cur.result;
   $('exp-stars').textContent = starsHtml(expStars(cur.id));
-  $('btn-sim').href = cur.sim;
-  $('sim-label').textContent = cur.simLabel;
+  $('exp-diagram').src = cur.diagram || '';
+  $('exp-diagram').alt = 'شكل تجربة ' + cur.title;
+  $('exp-law').textContent = cur.law || '';
+  $('exp-explain').textContent = (cur.orderTips && cur.orderTips.what) || '';
+  $('exp-objectives').textContent = (cur.objectives || []).join(' ');
+  $('exp-tools').textContent = (cur.tools || []).join('، ');
+  renderResources();
+  clearInterval(quizTimer); quizTimer = null;
   renderVideo();
   try{ history.replaceState(null, '', '#exp='+cur.id); }catch(e){}
   renderPills(); renderStep();
@@ -115,12 +165,35 @@ $('btn-back').addEventListener('click', ()=>{
   renderHome(); stopAnim();
 });
 
+/* ---------- resources & practical entry ---------- */
+function driveView(id){ return 'https://drive.google.com/file/d/' + id + '/view'; }
+function renderResources(){
+  const files = window.LAB_PDF_FILES || {};
+  const electronic = files.electronic || {};
+  const hand = files.handwritten || {};
+  const setBtn = (id, file, fallbackLabel)=>{
+    const el = $(id); if(!el) return;
+    if(file && file.id){ el.href = driveView(file.id); el.textContent = fallbackLabel + ' — ' + file.name; el.classList.remove('hidden'); }
+    else { el.href = 'subjects/physics1.html#books'; el.textContent = fallbackLabel + ' — افتح ملفات المعمل'; }
+  };
+  setBtn('btn-pdf-electronic', electronic, 'PDF إلكتروني');
+  setBtn('btn-pdf-hand', hand, 'PDF بخط اليد');
+}
+function openPractical(){
+  if(!cur) openExp(firstTargetExp().id);
+  $('quiz').classList.add('hidden'); $('order-quiz').classList.add('hidden');
+  $('freelab').classList.remove('hidden');
+  renderFreelab(); drawLabGraph();
+  if($('freelab').scrollIntoView) $('freelab').scrollIntoView({behavior:'smooth'});
+}
+$('btn-practical').addEventListener('click', openPractical);
+
 /* ---------- video ---------- */
 function ytWatch(id){ return 'https://www.youtube.com/watch?v='+id; }
 function renderVideo(){
   const box = $('video-box');
   if(!cur.video){
-    box.innerHTML = '<strong>فيديو الشرح:</strong> لا يوجد فيديو شرح في صفحات مينا لهذه التجربة بعد. جرّب المحاكاة التفاعلية من زر «جرّبها أونلاين» فوق.';
+    box.innerHTML = '<strong>فيديو الشرح:</strong> لا يوجد فيديو شرح في صفحات مينا لهذه التجربة بعد. استخدم المحاكاة الداخلية والمعمل الحر في الصفحة دي.';
     return;
   }
   let h = '<strong>فيديو الشرح:</strong>';
@@ -544,6 +617,104 @@ function slopeOrigin(xs, ys){
   return sxx===0 ? NaN : sxy/sxx;
 }
 function errPct(val, std){ return Math.abs(val-std)/std*100; }
+const GRAPH_AXES = {
+  pendulum:[0,3], hooke:[2,1], viscosity:[2,4], airtrack:[0,3], joule:[3,2],
+  specific:[3,5], boyle:[2,3], expansion:[0,1], latent:[2,4]
+};
+function linearRegression(xs, ys){
+  const n = xs.length; if(n<2) return null;
+  const mx = xs.reduce((a,b)=>a+b,0)/n, my = ys.reduce((a,b)=>a+b,0)/n;
+  let num=0, den=0;
+  for(let i=0;i<n;i++){ num += (xs[i]-mx)*(ys[i]-my); den += (xs[i]-mx)*(xs[i]-mx); }
+  if(!den) return null;
+  const slope = num/den;
+  return {slope:slope, intercept:my - slope*mx};
+}
+function graphData(){
+  if(!cur || labRows.length<2) return null;
+  const axes = GRAPH_AXES[cur.id] || [0,1];
+  const xs = labRows.map(r=>Number(r[axes[0]])), ys = labRows.map(r=>Number(r[axes[1]]));
+  if(xs.some(v=>!isFinite(v)) || ys.some(v=>!isFinite(v))) return null;
+  return {axes:axes, xs:xs, ys:ys, reg:linearRegression(xs,ys)};
+}
+function drawLabGraph(){
+  const cv = $('lab-graph'); if(!cv || !cur) return;
+  const ctx = cv.getContext('2d'), W=cv.width, H=cv.height;
+  const dark = store.theme==='dark';
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle = dark ? '#122219' : '#fffdf7'; ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle = dark ? '#7fb89e' : '#0c3b2e'; ctx.fillStyle = dark ? '#f0ead9' : '#1f2a24';
+  ctx.font = '15px Tajawal, sans-serif'; ctx.textAlign='center';
+  const data = graphData();
+  if(!data){
+    ctx.fillText('خد قراءتين أو أكتر عشان يظهر الرسم البياني', W/2, H/2);
+    $('lab-graph-note').textContent = 'خد قراءتين أو أكتر عشان يظهر الرسم وخط أفضل مطابقة والميل والثابت.';
+    return;
+  }
+  const pad={l:72,r:24,t:28,b:58};
+  let xmin=Math.min.apply(null,data.xs.concat([0])), xmax=Math.max.apply(null,data.xs);
+  let ymin=Math.min.apply(null,data.ys.concat([0])), ymax=Math.max.apply(null,data.ys);
+  if(xmax===xmin) xmax=xmin+1; if(ymax===ymin) ymax=ymin+1;
+  const xpad=(xmax-xmin)*0.08, ypad=(ymax-ymin)*0.12; xmin-=xpad; xmax+=xpad; ymin-=ypad; ymax+=ypad;
+  const X=v=>pad.l+(v-xmin)/(xmax-xmin)*(W-pad.l-pad.r);
+  const Y=v=>H-pad.b-(v-ymin)/(ymax-ymin)*(H-pad.t-pad.b);
+  ctx.lineWidth=1; ctx.strokeStyle=dark?'#3a4a3f':'#d9c9a8';
+  for(let i=0;i<=4;i++){
+    const gx=pad.l+i*(W-pad.l-pad.r)/4, gy=pad.t+i*(H-pad.t-pad.b)/4;
+    ctx.beginPath(); ctx.moveTo(gx,pad.t); ctx.lineTo(gx,H-pad.b); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(pad.l,gy); ctx.lineTo(W-pad.r,gy); ctx.stroke();
+  }
+  ctx.strokeStyle=dark?'#f0ead9':'#1f2a24'; ctx.lineWidth=1.6;
+  ctx.beginPath(); ctx.moveTo(pad.l,pad.t); ctx.lineTo(pad.l,H-pad.b); ctx.lineTo(W-pad.r,H-pad.b); ctx.stroke();
+  if(data.reg){
+    ctx.strokeStyle='#b08d57'; ctx.lineWidth=2.4;
+    ctx.beginPath(); ctx.moveTo(X(xmin),Y(data.reg.slope*xmin+data.reg.intercept));
+    ctx.lineTo(X(xmax),Y(data.reg.slope*xmax+data.reg.intercept)); ctx.stroke();
+  }
+  ctx.fillStyle=dark?'#7fcfa0':'#14503d';
+  data.xs.forEach((x,i)=>{ ctx.beginPath(); ctx.arc(X(x),Y(data.ys[i]),5,0,Math.PI*2); ctx.fill(); });
+  ctx.fillStyle=dark?'#f0ead9':'#1f2a24';
+  ctx.fillText(cur.freelab.fields[data.axes[0]], W/2, H-18);
+  ctx.save(); ctx.translate(20,H/2); ctx.rotate(-Math.PI/2); ctx.fillText(cur.freelab.fields[data.axes[1]],0,0); ctx.restore();
+  ctx.textAlign='left'; ctx.fillText(sci(ymax),8,pad.t+4); ctx.fillText(sci(ymin),8,H-pad.b);
+  ctx.textAlign='right'; ctx.fillText(sci(xmax),W-pad.r,H-pad.b+22);
+  $('lab-graph-note').textContent = data.reg
+    ? 'خط أفضل مطابقة: الميل = '+sci(data.reg.slope)+' ، الثابت = '+sci(data.reg.intercept)+' (الثابت التدريبي من الانحدار الخطي؛ حساب النتيجة الأساسي فوق يستخدم علاقة التجربة).'
+    : 'القراءات متطابقة في المحور الأفقي؛ غيّر قيمة وقيس تاني عشان يطلع ميل.';
+}
+function csvCell(v){
+  const t = String(v==null?'':v).replace(/"/g,'""');
+  return /[",\n]/.test(t) ? '"'+t+'"' : t;
+}
+function exportReadingsCsv(){
+  if(!cur){ toast('افتح تجربة الأول', true); return; }
+  if(!labRows.length){ toast('لسه مفيش قراءات للتصدير — قيس الأول', true); return; }
+  const lines = [];
+  lines.push(['تجربة',cur.title].map(csvCell).join(','));
+  lines.push(['الناتج المطلوب',cur.result].map(csvCell).join(','));
+  lines.push('');
+  lines.push(cur.freelab.fields.map(csvCell).join(','));
+  labRows.forEach(r=>lines.push(r.map(csvCell).join(',')));
+  const data = graphData();
+  if(data && data.reg){
+    lines.push('');
+    lines.push(['محور X',cur.freelab.fields[data.axes[0]]].map(csvCell).join(','));
+    lines.push(['محور Y',cur.freelab.fields[data.axes[1]]].map(csvCell).join(','));
+    lines.push(['ميل خط أفضل مطابقة',data.reg.slope].map(csvCell).join(','));
+    lines.push(['الثابت',data.reg.intercept].map(csvCell).join(','));
+  }
+  const result = $('lab-result').textContent.trim();
+  if(result){ lines.push(''); lines.push(['نتيجة الحساب',result].map(csvCell).join(',')); }
+  const blob = new Blob(['\ufeff'+lines.join('\r\n')], {type:'text/csv;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'physics-lab-' + cur.id + '-readings.csv';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 1000);
+  toast('اتنزّل جدول القراءات CSV — يفتح في Excel');
+}
+$('lab-export').addEventListener('click', exportReadingsCsv);
+$('btn-export-csv').addEventListener('click', exportReadingsCsv);
 
 /* ---------- free lab ---------- */
 function renderFreelab(){
@@ -580,7 +751,7 @@ function renderFreelab(){
   $('answer-fields').innerHTML = f.fields.map((fl,i)=>
     `<label>${fl}<input type="number" step="any" data-i="${i}" placeholder="اكتب القيمة"></label>`).join('');
   $('lab-check-msg').textContent = ''; $('lab-result').innerHTML = '';
-  renderReadingsTable();
+  renderReadingsTable(); drawLabGraph();
 }
 function renderReadingsTable(){
   const f = cur.freelab;
@@ -593,9 +764,9 @@ $('lab-measure').addEventListener('click', ()=>{
   const res = MODELS[cur.id](labParams);
   labRows.push(res.reading);
   $('lab-reading').innerHTML = '<strong>القراءة:</strong> '+res.display;
-  renderReadingsTable(); beep(true);
+  renderReadingsTable(); drawLabGraph(); beep(true);
 });
-$('lab-clear').addEventListener('click', ()=>{ labRows=[]; labStepN=0; renderReadingsTable(); $('lab-result').innerHTML=''; $('lab-reading').textContent=''; });
+$('lab-clear').addEventListener('click', ()=>{ labRows=[]; labStepN=0; renderReadingsTable(); drawLabGraph(); $('lab-result').innerHTML=''; $('lab-reading').textContent=''; });
 $('lab-check').addEventListener('click', ()=>{
   if(!labRows.length){ $('lab-check-msg').textContent='قيس الأول عشان يبقى عندك قراءة تتحقق منها.'; $('lab-check-msg').className='check-msg bad'; return; }
   const last = labRows[labRows.length-1];
@@ -668,47 +839,83 @@ $('lab-calc').addEventListener('click', ()=>{
     const Lf = ((mw*4.18 + mc*0.836)*(Ti-Tf) - mice*4.18*(Tf-0))/mice; /* J/g = kJ/kg */
     html = `<strong>Lf = ${fmt(Lf,1)} kJ/kg</strong> (= ${fmt(Lf/4.18,1)} cal/g)${showErr(Lf)}`;
   }
+  const gd = graphData();
+  if(gd && gd.reg) html += `<br><strong>خط أفضل مطابقة:</strong> الميل = ${sci(gd.reg.slope)} ، الثابت = ${sci(gd.reg.intercept)}`;
   el.innerHTML = html;
+  store.practical = store.practical || {}; store.practical[cur.id] = true; save();
+  drawLabGraph();
   beep(true);
 });
 
-/* ---------- theory quiz ---------- */
-$('btn-quiz').addEventListener('click', ()=>{
-  $('quiz').classList.remove('hidden'); $('order-quiz').classList.add('hidden');
-  quizIdx = 0; quizScore = 0; renderQuizQ();
-  if($('quiz').scrollIntoView) $('quiz').scrollIntoView({behavior:'smooth'});
-});
-function renderQuizQ(){
-  const q = cur.quiz[quizIdx];
-  $('quiz-count').textContent = 'سؤال '+(quizIdx+1)+' / '+cur.quiz.length;
-  $('quiz-body').innerHTML = `<div class="q-card"><h4>${q.q}</h4>
-    ${q.opts.map((o,i)=>`<button class="q-opt" data-i="${i}" type="button">${o}</button>`).join('')}
-    <div class="q-why hidden"></div>
-    <button class="nav-btn primary q-next hidden" type="button">${quizIdx===cur.quiz.length-1?'عرض النتيجة':'السؤال التالي'}</button></div>`;
-  document.querySelectorAll('.q-opt').forEach(b=>b.addEventListener('click', ()=>{
-    document.querySelectorAll('.q-opt').forEach(x=>x.disabled=true);
-    const ok = +b.dataset.i === q.a;
-    if(ok){ quizScore++; b.classList.add('correct'); beep(true); }
-    else { b.classList.add('wrong'); document.querySelectorAll('.q-opt')[q.a].classList.add('correct'); beep(false); }
-    const why = document.querySelector('.q-why');
-    why.innerHTML = '<strong>الشرح:</strong> '+q.why; why.classList.remove('hidden');
-    document.querySelector('.q-next').classList.remove('hidden');
-  }));
-  document.querySelector('.q-next').addEventListener('click', ()=>{
-    if(quizIdx === cur.quiz.length-1){ finishQuiz(); }
-    else { quizIdx++; renderQuizQ(); }
-  });
+/* ---------- theory quiz: 10 training questions, 15-minute timer ---------- */
+function fmtClock(sec){
+  sec = Math.max(0, sec);
+  return String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');
 }
-function finishQuiz(){
+function startTheory(){
+  if(!cur) openExp(firstTargetExp().id);
+  $('quiz').classList.remove('hidden'); $('order-quiz').classList.add('hidden');
+  quizIdx = 0; quizScore = 0; quizAnswers = Array(cur.quiz.length).fill(null);
+  quizSeconds = 15*60; quizSubmitted = false;
+  renderTheoryQuiz();
+  clearInterval(quizTimer);
+  $('quiz-timer').textContent = fmtClock(quizSeconds);
+  quizTimer = setInterval(()=>{
+    quizSeconds--;
+    $('quiz-timer').textContent = fmtClock(quizSeconds);
+    $('quiz-timer').classList.toggle('urgent', quizSeconds<=60);
+    if(quizSeconds<=0){ clearInterval(quizTimer); quizTimer=null; submitTheory(true); }
+  },1000);
+  if($('quiz').scrollIntoView) $('quiz').scrollIntoView({behavior:'smooth'});
+}
+$('btn-quiz').addEventListener('click', startTheory);
+function renderTheoryQuiz(){
+  $('quiz-count').textContent = cur.quiz.length + ' أسئلة تدريبية · اختر إجابة لكل سؤال ثم سلّم';
+  $('quiz-timer').textContent = fmtClock(quizSeconds);
+  $('quiz-body').innerHTML = cur.quiz.map((q,qi)=>`<div class="q-card theory-q" data-q="${qi}">
+      <h4>${qi+1}. ${q.q}</h4>
+      ${q.opts.map((o,i)=>`<label class="q-choice"><input type="radio" name="theory-q-${qi}" value="${i}"> <span>${o}</span></label>`).join('')}
+      <div class="q-why hidden"></div>
+    </div>`).join('') +
+    `<div class="quiz-submit-row"><button class="nav-btn primary" id="quiz-submit" type="button">تسليم الاختبار النظري</button>
+     <button class="mini-btn hidden" id="quiz-retry" type="button">إعادة الاختبار</button></div>
+     <p id="quiz-result" class="quiz-result" role="status"></p>`;
+  document.querySelectorAll('.theory-q input[type=radio]').forEach(inp=>inp.addEventListener('change',()=>{
+    const qi = +inp.closest('.theory-q').dataset.q;
+    quizAnswers[qi] = +inp.value;
+  }));
+  $('quiz-submit').addEventListener('click',()=>submitTheory(false));
+  $('quiz-retry').addEventListener('click', startTheory);
+}
+function submitTheory(auto){
+  if(quizSubmitted || !cur) return;
+  quizSubmitted = true;
+  clearInterval(quizTimer); quizTimer = null;
+  quizScore = 0;
+  cur.quiz.forEach((q,qi)=>{
+    const card = document.querySelector('.theory-q[data-q="'+qi+'"]');
+    const chosen = quizAnswers[qi];
+    const ok = chosen === q.a;
+    if(ok) quizScore++;
+    card.querySelectorAll('.q-choice').forEach((label,i)=>{
+      const input = label.querySelector('input'); input.disabled = true;
+      if(i===q.a) label.classList.add('correct');
+      if(i===chosen && !ok) label.classList.add('wrong');
+    });
+    const why = card.querySelector('.q-why');
+    why.innerHTML = '<strong>'+(ok?'إجابة صحيحة. ':'الإجابة الصحيحة مظللة بالأخضر. ')+'الشرح:</strong> '+q.why;
+    why.classList.remove('hidden');
+  });
   store.quiz[cur.id] = Math.max(store.quiz[cur.id]||0, quizScore); save();
-  $('quiz-body').innerHTML = `<div class="q-card"><h4>نتيجتك: ${quizScore} / ${cur.quiz.length}</h4>
-    <p>${quizScore>=8?'ممتاز — فهمت التجربة كويس.':quizScore>=5?'كويس — راجع الخطوات اللي غلطت فيها وحاول تاني.':'محتاج مراجعة — ارجع لخطوات التجربة وحاول تاني.'}</p>
-    <p class="muted">${quizScore>=7?'أخدت نجمة الاختبار النظري لهذه التجربة.':'جيب 7 من 10 أو أكتر عشان تاخد نجمة الاختبار.'}</p>
-    <button class="nav-btn primary" id="quiz-retry" type="button">إعادة الاختبار</button></div>`;
-  $('quiz-count').textContent = 'انتهى الاختبار';
+  $('quiz-count').textContent = 'انتهى الاختبار النظري';
+  $('quiz-result').textContent = (auto?'انتهى الوقت وتم التسليم تلقائياً. ':'') +
+    'نتيجتك: '+quizScore+' / '+cur.quiz.length+' — ' +
+    (quizScore>=7?'أخدت نجمة الاختبار النظري لهذه التجربة.':'جيب 7 من 10 أو أكتر عشان تاخد نجمة الاختبار.');
+  $('quiz-submit').classList.add('hidden');
+  $('quiz-retry').classList.remove('hidden');
   $('exp-stars').textContent = starsHtml(expStars(cur.id));
-  $('quiz-retry').addEventListener('click', ()=>{ quizIdx=0; quizScore=0; renderQuizQ(); });
   renderHome();
+  beep(quizScore>=7);
 }
 
 /* ---------- ordering quiz ---------- */
@@ -766,7 +973,7 @@ $('btn-progress').addEventListener('click', ()=>{
   $('modal-progress').classList.remove('hidden');
 });
 $('progress-reset').addEventListener('click', ()=>{
-  store.done={}; store.stars={}; store.quiz={}; store.order={}; save();
+  store.done={}; store.stars={}; store.quiz={}; store.order={}; store.practical={}; save();
   renderHome(); $('exp-stars').textContent = cur ? starsHtml(expStars(cur.id)) : '';
   $('modal-progress').classList.add('hidden'); toast('تم تصفير التقدم');
 });
@@ -817,18 +1024,20 @@ $('unit-convert').addEventListener('click', ()=>{
 
 /* ---------- welcome modal ---------- */
 let welcomeTimer = null;
-function showWelcome(){
-  if(store.seenWelcome) return;
+function showWelcome(force){
+  if(store.seenWelcome && !force) return;
   $('modal-welcome').classList.remove('hidden');
-  let n = 8; $('welcome-count').textContent = n;
+  clearInterval(welcomeTimer);
+  let n = 10; $('welcome-count').textContent = n;
   welcomeTimer = setInterval(()=>{ n--; $('welcome-count').textContent = n; if(n<=0) closeWelcome(); }, 1000);
 }
 function closeWelcome(){
-  clearInterval(welcomeTimer);
-  $('modal-welcome').classList.add('hidden');
+  clearInterval(welcomeTimer); welcomeTimer = null;
+  const m = $('modal-welcome'); if(m) m.classList.add('hidden');
   store.seenWelcome = true; save();
 }
 $('welcome-start').addEventListener('click', closeWelcome);
+$('welcome-close').addEventListener('click', closeWelcome);
 
 /* ---------- init ---------- */
 applyTheme();
