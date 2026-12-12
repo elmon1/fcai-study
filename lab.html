@@ -15,10 +15,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css">
-<link rel="stylesheet" href="assets/style.css?v=11">
-<link rel="stylesheet" href="assets/v2.css?v=11">
+<link rel="stylesheet" href="assets/style.css?v=12">
+<link rel="stylesheet" href="assets/v2.css?v=12">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/lab.css?v=11">
+<link rel="stylesheet" href="assets/lab.css?v=12">
 </head>
 <body data-subject="">
 <header class="topbar">
@@ -51,9 +51,12 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <span>تريكات</span>
     </button>
-    <button id="btn-units" class="tool-btn" type="button" title="محوّل الوحدات">
+    <button id="btn-exam-map" class="tool-btn" type="button" title="خريطة الامتحان"><span>خريطة الامتحان</span></button>
+    <button id="btn-help" class="tool-btn" type="button" title="إعادة إظهار الترحيب والمساعدة"><span>مساعدة</span></button>
+    <a class="tool-btn" href="https://t.me/Fanq5" target="_blank" rel="noopener" title="تيليجرام مينا"><span>تيليجرام مينا</span></a>
+    <button id="btn-units" class="tool-btn" type="button" title="مفتاح التحويلات ومحوّل الوحدات">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h13M13 3l4 4-4 4M20 17H7M11 13l-4 4 4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span>الوحدات</span>
+      <span>مفتاح التحويلات</span>
     </button>
     <button id="btn-sound" class="tool-btn" type="button" title="الصوت" aria-pressed="true">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
@@ -76,9 +79,22 @@
         <div class="stat"><strong id="stat-done">0 / 9</strong><span>مكتملة</span></div>
       </div>
     </div>
-    <div class="section-head"><h3>فهرس التجارب</h3><span class="hairline"></span></div>
-    <div id="exp-grid" class="exp-grid"></div>
-    <p class="source-note">المحتوى العلمي من صفحات تجارب معمل فيزياء 1 (ملفات الدرايف: تجارب معمل الفيزياء.<span dir="ltr" class="ltr">pdf</span> و <span dir="ltr" class="ltr">Experiemnts1.pdf)</span>.</p>
+    <div class="entry-grid" aria-label="مداخل المعمل">
+      <button class="entry-card" type="button" data-entry="experiments"><strong>التجارب</strong><span>تسع تجارب ميكانيكا وحرارة بخطوات ومحاكاة.</span></button>
+      <button class="entry-card" type="button" data-entry="theory"><strong>النظري</strong><span>ترتيب خطوات + اختبار 10 أسئلة بمؤقّت 15 دقيقة.</span></button>
+      <button class="entry-card" type="button" data-entry="practical"><strong>العملي</strong><span>قياس وقراءات ورسم وميل ونسبة خطأ وتصدير <span dir="ltr" class="ltr">CSV</span>.</span></button>
+      <button class="entry-card" type="button" data-entry="exam-map"><strong>خريطة الامتحان</strong><span>إيه يتذاكر نظري وعملي في كل تجربة.</span></button>
+    </div>
+    <div class="section-head" id="experiments"><h3>تجارب الميكانيكا</h3><span class="hairline"></span></div>
+    <div id="exp-grid-mech" class="exp-grid"></div>
+    <div class="section-head"><h3>تجارب الحرارة</h3><span class="hairline"></span></div>
+    <div id="exp-grid-heat" class="exp-grid"></div>
+    <section id="exam-map" class="exam-map" aria-labelledby="exam-map-title">
+      <div class="section-head"><h3 id="exam-map-title">خريطة الامتحان</h3><span class="hairline"></span></div>
+      <p class="muted">خطة مراجعة من منهج مينا: لكل تجربة ركّز على القانون والخطوات للنظري، وعلى القياس والرسم والحساب للعملي. دي خريطة مذاكرة تدريبية، مش ادعاء بأسئلة امتحان حقيقية.</p>
+      <div id="exam-map-grid" class="exam-map-grid"></div>
+    </section>
+    <p class="source-note">المحتوى العلمي والملفات من درايف مينا وبيانات تجارب معمل فيزياء 1 داخل موقع المذاكرة.</p>
   </section>
 
   <!-- Experiment view -->
@@ -93,6 +109,17 @@
       </div>
       <div class="exp-stars" id="exp-stars" title="نجوم التجربة"></div>
     </header>
+
+    <section class="exp-banner" aria-label="بانر التجربة وبطاقة الشرح">
+      <img id="exp-diagram" class="exp-banner-img" alt="">
+      <div class="exp-banner-copy">
+        <p class="exp-banner-kicker">بطاقة الشرح</p>
+        <div id="exp-law" class="law-box" dir="ltr"></div>
+        <p id="exp-explain"></p>
+        <p><strong>الأهداف:</strong> <span id="exp-objectives"></span></p>
+        <p><strong>الأدوات:</strong> <span id="exp-tools"></span></p>
+      </div>
+    </section>
 
     <div class="progress-wrap">
       <div class="progress-bar"><div id="progress-fill" class="progress-fill"></div></div>
@@ -129,10 +156,12 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M18 14l2 2-2 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         اختبار ترتيب الخطوات
       </button>
-      <a id="btn-sim" class="action-btn" href="#" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H4zM9 20h6M12 16v4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        جرّبها أونلاين <span class="muted" id="sim-label"></span>
-      </a>
+      <button id="btn-practical" class="action-btn" type="button">العملي: قيس بنفسك</button>
+      <a id="btn-pdf-electronic" class="action-btn" href="#" target="_blank" rel="noopener"><span dir="ltr" class="ltr">PDF</span> إلكتروني من ملفات مينا</a>
+      <a id="btn-pdf-hand" class="action-btn" href="#" target="_blank" rel="noopener"><span dir="ltr" class="ltr">PDF</span> بخط اليد من ملفات مينا</a>
+      <a class="action-btn" href="subjects/physics1.html#books">كل ملفات المعمل</a>
+      <button id="btn-export-csv" class="action-btn" type="button">تصدير القراءات <span dir="ltr" class="ltr">Excel/CSV</span></button>
+      <a class="action-btn" href="https://t.me/Fanq5" target="_blank" rel="noopener">تيليجرام مينا @<span dir="ltr" class="ltr">Fanq5</span></a>
       <button id="btn-copy-link" class="action-btn" type="button">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         انسخ لينك التجربة
@@ -161,14 +190,18 @@
           <h4>جدول القراءات</h4>
           <table class="data-table" id="readings-table"></table>
           <button id="lab-calc" class="nav-btn primary" type="button">احسب النتيجة</button>
+          <button id="lab-export" class="mini-btn" type="button">تنزيل جدول القراءات <span dir="ltr" class="ltr">CSV</span></button>
           <div id="lab-result" class="lab-result"></div>
+          <h4>الرسم البياني وخط أفضل مطابقة</h4>
+          <canvas id="lab-graph" class="lab-graph" width="640" height="380" aria-label="رسم بياني لقراءات العملي"></canvas>
+          <p id="lab-graph-note" class="muted">خد قراءتين أو أكتر عشان يظهر الرسم وخط أفضل مطابقة والميل والثابت.</p>
         </div>
       </div>
     </section>
 
     <!-- Theory quiz -->
     <section id="quiz" class="quiz hidden">
-      <div class="section-head"><h3>الاختبار النظري</h3><span class="hairline"></span><span id="quiz-count" class="quiz-count">سؤال 1 / 10</span></div>
+      <div class="section-head"><h3>الاختبار النظري</h3><span class="hairline"></span><span id="quiz-count" class="quiz-count">10 أسئلة تدريبية</span><span id="quiz-timer" class="quiz-timer" role="timer">15:00</span></div>
       <div id="quiz-body"></div>
     </section>
 
@@ -199,12 +232,20 @@
 
 <!-- Welcome modal -->
 <div id="modal-welcome" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
-  <div class="modal-card">
+  <div class="modal-card wide welcome-card">
+    <button id="welcome-close" class="modal-x" type="button" aria-label="إغلاق النافذة الترحيبية"><span dir="ltr" class="ltr">×</span></button>
     <p class="modal-kicker">المختبر التفاعلي</p>
     <h2 id="welcome-title">أهلاً بيك في معمل فيزياء 1</h2>
-    <p>تسع تجارب بخطوات متتابعة ومحاكاة متحركة ومعمل حر تقيس فيه بنفسك — واختبارين بعد كل تجربة. خلّص خطوات التجربة عشان تتفتح نجومها.</p>
+    <p>تسع تجارب من منهج مينا، كل واحدة بخطوات ومحاكاة وفيديو وملفات <span dir="ltr" class="ltr">PDF</span> ونظري وعملي. اختار مدخلك:</p>
+    <div class="entry-grid welcome-entries">
+      <button class="entry-card" type="button" data-entry="experiments"><strong>التجارب</strong><span>ميكانيكا وحرارة خطوة بخطوة.</span></button>
+      <button class="entry-card" type="button" data-entry="theory"><strong>النظري</strong><span>ترتيب خطوات واختبار موقّت.</span></button>
+      <button class="entry-card" type="button" data-entry="practical"><strong>العملي</strong><span>قراءات ورسم وحساب وتصدير.</span></button>
+      <button class="entry-card" type="button" data-entry="exam-map"><strong>خريطة الامتحان</strong><span>راجع كل تجربة بتركيز.</span></button>
+    </div>
+    <p class="welcome-tip"><strong>تلميح:</strong> خلّص خطوات التجربة، وبعدين النظري والترتيب عشان تجمع 3 نجوم. النافذة دي بتظهر أول مرة بس، وتقدر ترجع لها من زر «مساعدة».</p>
     <button id="welcome-start" class="nav-btn primary big" type="button">ابدأ الآن</button>
-    <p class="modal-count">هيتقفل لوحده خلال <span id="welcome-count">8</span> ثوانٍ</p>
+    <p class="modal-count">هيتقفل لوحده خلال <span id="welcome-count">10</span> ثوانٍ</p>
   </div>
 </div>
 
@@ -235,7 +276,8 @@
 <!-- Units modal -->
 <div id="modal-units" class="modal hidden" role="dialog" aria-modal="true">
   <div class="modal-card wide">
-    <h2>محوّل الوحدات</h2>
+    <h2>مفتاح التحويلات ومحوّل الوحدات</h2>
+    <p class="muted">حوّل للوحدات الدولية قبل التعويض، وراجع الجدول السريع تحت.</p>
     <div class="unit-converter">
       <label>القيمة <input id="unit-value" type="number" value="100" step="any"></label>
       <label>من <select id="unit-from"></select></label>
@@ -254,8 +296,9 @@
 
   </div>
 </main>
-<script src="assets/lab-data.js?v=11"></script>
-<script src="assets/lab.js?v=11"></script>
+<script>window.LAB_PDF_FILES = {"electronic":{"id":"1oxykdmWDoy91QxP-C--ZTwoVV3-i2PDs","name":"تجارب معمل الفيزياء.pdf"},"handwritten":{"id":"1CxRFGAgkFZcTkwmeZS1tihQ1SwzDwWDE","name":"تلخيص تجارب عملي نسخه بخط اليد .pdf"}};</script>
+<script src="assets/lab-data.js?v=12"></script>
+<script src="assets/lab.js?v=12"></script>
 <footer class="site-footer">
   <nav class="footer-links" aria-label="روابط ثانوية">
     <a href="tools.html">كل الأدوات</a>
@@ -288,7 +331,7 @@
 <div id="toast" role="status" aria-live="polite"></div>
 <a class="wa-float" href="https://wa.me/201021844185?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%85%D9%8A%D9%86%D8%A7%D8%8C%20%D8%A3%D9%86%D8%A7%20%D8%B7%D8%A7%D9%84%D8%A8%20%D9%81%D9%8A%20FCAI%20%D9%88%D8%B9%D9%86%D8%AF%D9%8A%20%D8%B3%D8%A4%D8%A7%D9%84%20%D8%B9%D9%86%20%D9%85%D9%88%D9%82%D8%B9%20%D8%A7%D9%84%D9%85%D8%B0%D8%A7%D9%83%D8%B1%D8%A9" target="_blank" rel="noopener" aria-label="كلّم مينا على واتساب" title="كلّم مينا على واتساب"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></a>
 <nav class="tabbar" aria-label="التنقل الرئيسي"><a href="subjects.html" data-tab="subjects" aria-current="page" class="active"><span class="tab-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span class="tab-badge" data-badge="subjects" hidden></span></span><span class="tab-lb">مواد</span></a><a href="index.html" data-tab="dashboard"><span class="tab-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></svg></span><span class="tab-lb">داشبورد</span></a><a href="dev.html" data-tab="dev"><span class="tab-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span><span class="tab-lb">تطوير</span></a><a href="skills.html" data-tab="skills"><span class="tab-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg></span><span class="tab-lb">مهارات</span></a><a href="questions.html" data-tab="questions"><span class="tab-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span><span class="tab-lb">اسئلة</span></a><a href="chat.html" data-tab="chat"><span class="tab-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span><span class="tab-lb">شات</span></a></nav>
-<script>window.SITE_BASE = ""; window.ASSET_V = "11"; window.SITE_TOTALS = {"electronics":13,"physics1":15,"math1":12,"math0":12,"it-basics":7,"english1":18,"communication":11,"scientific-thinking":5,"societal-issues":30,"islamic-culture":14}; window.SITE_NAMES = {"electronics":"إلكترونيات","physics1":"فيزياء 1","math1":"ماث 1","math0":"ماث زيرو","it-basics":"أساسيات تكنولوجيا المعلومات","english1":"لغة إنجليزية 1","communication":"التواصل الشخصي","scientific-thinking":"التفكير العلمي","societal-issues":"قضايا مجتمعية","islamic-culture":"ثقافة إسلامية وعامة"};</script>
-<script src="assets/app.js?v=11"></script>
+<script>window.SITE_BASE = ""; window.ASSET_V = "12"; window.SITE_TOTALS = {"electronics":13,"physics1":15,"math1":12,"math0":12,"it-basics":7,"english1":18,"communication":11,"scientific-thinking":5,"societal-issues":30,"islamic-culture":14}; window.SITE_NAMES = {"electronics":"إلكترونيات","physics1":"فيزياء 1","math1":"ماث 1","math0":"ماث زيرو","it-basics":"أساسيات تكنولوجيا المعلومات","english1":"لغة إنجليزية 1","communication":"التواصل الشخصي","scientific-thinking":"التفكير العلمي","societal-issues":"قضايا مجتمعية","islamic-culture":"ثقافة إسلامية وعامة"};</script>
+<script src="assets/app.js?v=12"></script>
 </body>
 </html>
