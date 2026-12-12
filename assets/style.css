@@ -37,6 +37,7 @@
   --shadow-lg:0 2px 6px rgba(0,0,0,.5),0 18px 44px rgba(0,0,0,.5);
 }
 [data-theme="sepia"]{
+  color-scheme:light;
   --bg:#f4ecd8; --surface:#fdf6e3; --surface2:#efe3c2; --surface3:#e6d5ae;
   --text:#2c2350; --muted:#6d5f7a; --faint:#978a6d;
   --border:#ddcdaa; --border-strong:#c9b48a;

@@ -80,6 +80,51 @@
   }
   function loadJSON(k, d) { try { return JSON.parse(localStorage.getItem(k) || JSON.stringify(d)); } catch (e) { return d; } }
   function saveJSON(k, v) { localStorage.setItem(k, JSON.stringify(v)); }
+  // ---- تطبيع عربي للبحث والفلاتر: همزات/تاء مربوطة/ألف مقصورة/تشكيل/تطويل ----
+  function normAr(s) {
+    return String(s == null ? '' : s).toLowerCase()
+      .replace(/[ً-ْٰـ]/g, '')
+      .replace(/[إأآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي')
+      .replace(/ؤ/g, 'و').replace(/ئ/g, 'ي');
+  }
+  function normAttr(el, attr) {
+    if (!el._normCache) el._normCache = {};
+    if (el._normCache[attr] === undefined) el._normCache[attr] = normAr(el.getAttribute(attr) || '');
+    return el._normCache[attr];
+  }
+  // ---- سجل محاولات الكويز: مفتاح مُصدَّر + سقف 200 + تحقق عند القراءة ----
+  // كل محاولة: {t, mode, scope, total, scored, correct, pct, durSec,
+  //              subjects:{slug:{scored,correct}}} — الأساس لأي تحليل ضعف لاحقاً.
+  var ATTEMPTS_KEY = 'fcai2-attempts-v1';
+  function loadAttempts() {
+    try {
+      var raw = JSON.parse(localStorage.getItem(ATTEMPTS_KEY) || 'null');
+      var list = (raw && raw.v === 1 && Array.isArray(raw.items)) ? raw.items
+        : (Array.isArray(raw) ? raw : []);
+      return list.filter(function (a) {
+        return a && typeof a === 'object' && isFinite(a.t) && isFinite(a.total) && a.total > 0;
+      });
+    } catch (e) { return []; }
+  }
+  function recordAttempt(a) {
+    try {
+      var list = loadAttempts();
+      list.push(a);
+      if (list.length > 200) list = list.slice(list.length - 200);
+      localStorage.setItem(ATTEMPTS_KEY, JSON.stringify({ v: 1, items: list }));
+    } catch (e) {}
+  }
+  function bestFromAttempts(slug) {
+    var best = null;
+    loadAttempts().forEach(function (a) {
+      var s = a.subjects && a.subjects[slug];
+      if (s && s.scored > 0) {
+        var p = Math.round(s.correct / s.scored * 100);
+        if (best === null || p > best) best = p;
+      }
+    });
+    return best;
+  }
   function renderMath(el) {
     if (window.renderMathInElement) {
       try {
@@ -457,8 +502,14 @@
         wl.innerHTML = '<p>مفيش نقاط ضعف واضحة — كل المواد 100%! راجع وحل امتحانات قديمة.</p>';
       } else {
         wl.innerHTML = weak.map(function (r) {
-          var b = best[r.slug];
-          var note = (b === undefined) ? 'لسه مختبرتش نفسك فيها' : ('أفضل نتيجة اختبار: ' + b + '%' + (b < 60 ? ' — محتاجة مراجعة' : ''));
+          // أفضل نتيجة بالمادة نفسها؛ وإن لم توجد، اشتقها من سجل المحاولات،
+          // وإن لم توجد إلا نتيجة نطاق قديمة (weakest) اعرضها موسومة بصراحة.
+          var b = best[r.slug], legacyNote = '';
+          if (b === undefined) { var ba = bestFromAttempts(r.slug); if (ba !== null) b = ba; }
+          if (b === undefined && (r.slug === 'electronics' || r.slug === 'physics1') && best.weakest !== undefined) {
+            b = best.weakest; legacyNote = ' (في اختبار الأضعف)';
+          }
+          var note = (b === undefined) ? 'لسه مختبرتش نفسك فيها' : ('أفضل نتيجة اختبار: ' + b + '%' + legacyNote + (b < 60 ? ' — محتاجة مراجعة' : ''));
           return '<div class="weak-card"><div class="weak-head"><strong>' + esc(r.name) + '</strong><span>' + r.n + '/' + r.total + ' (' + r.pct + '%)</span></div>' +
             '<div class="weak-bar"><div class="weak-fill" style="width:' + r.pct + '%"></div></div>' +
             '<p class="muted">' + esc(note) + ' — <a href="subjects/' + r.slug + '.html">ابدأ من هنا ←</a></p></div>';
@@ -502,15 +553,19 @@
     if (q.length < 2) { res.classList.remove('open'); res.innerHTML = ''; return; }
     if (!index) {
       fetch(BASE + 'data/search-index.json' + AV).then(function (r) { return r.json(); }).then(function (j) {
-        index = j; doSearch(q);
+        index = (Array.isArray(j) ? j : []).map(function (e) {
+          e._n = normAr((e.text || '') + ' ' + (e.subject || ''));
+          return e;
+        });
+        doSearch(q);
       }).catch(function () { index = []; });
       return;
     }
-    var ql = q.toLowerCase();
+    var qn = normAr(q);
     var hits = index.filter(function (e) {
-      return (e.text || '').toLowerCase().indexOf(ql) !== -1 || (e.subject || '').indexOf(q) !== -1;
+      return e._n && e._n.indexOf(qn) !== -1;
     }).slice(0, 12);
-    var labels = { lesson: 'درس', quiz: 'سؤال', card: 'بطاقة' };
+    var labels = { lesson: 'درس', quiz: 'سؤال', card: 'بطاقة', glossary: 'مصطلح', book: 'كتاب/ملف', pattern: 'فكرة حل', tool: 'أداة' };
     if (!hits.length) { res.innerHTML = '<a>مفيش نتيجة مطابقة — جرّب كلمة تانية</a>'; }
     else {
       res.innerHTML = hits.map(function (h) {
@@ -579,12 +634,53 @@
     // الداشبورد بيستخدم نفس ترتيب الدروس (الأضعف أولاً) في «ذاكر إيه دلوقتي»
     window.getPlanLessons = allLessons;
 
+    // جدول الفاينل المبدئي لكل مادة (window.EXAM_SCHEDULE من البناء) —
+    // الافتراضي: أقرب امتحان جاي؛ والتاريخ اليدوي يفضل اختياراً إضافياً.
+    function examSchedule() {
+      var list = (window.EXAM_SCHEDULE || []).slice();
+      var today0 = new Date(); today0.setHours(0, 0, 0, 0);
+      list.forEach(function (e) {
+        var d = new Date(e.date + 'T00:00:00');
+        e._days = Math.round((d - today0) / 86400000);
+      });
+      list.sort(function (a, b) { return a._days - b._days; });
+      return list;
+    }
+    function renderExamSchedule() {
+      var sched = examSchedule();
+      var next = sched.filter(function (e) { return e._days >= 0; })[0] || null;
+      var cd = document.getElementById('examCountdown');
+      if (cd) {
+        cd.textContent = next
+          ? ('أقرب امتحان: ' + next.name + ' — ' + (next._days === 0 ? 'النهاردة!' : next._days === 1 ? 'بكره!' : 'بعد ' + next._days + ' يوم') + ' (' + next.dateLabel + (next.time ? ' • ' + next.time : '') + ')')
+          : 'جدول الفاينل المبدئي خلص — بالتوفيق في النتيجة!';
+      }
+      var dashCd = document.getElementById('dashExamCountdown');
+      if (dashCd) {
+        dashCd.textContent = next
+          ? ('أقرب امتحان: ' + next.name + ' ' + (next._days === 0 ? 'النهاردة' : next._days === 1 ? 'بكره' : 'بعد ' + next._days + ' يوم'))
+          : '';
+      }
+      var box = document.getElementById('examSchedule');
+      if (box && sched.length) {
+        box.innerHTML = sched.map(function (e) {
+          var when = e._days < 0 ? 'خلص ✓' : e._days === 0 ? 'النهاردة' : e._days === 1 ? 'بكره' : 'بعد ' + e._days + ' يوم';
+          var cls = e._days < 0 ? 'exam-row done' : (next && e.slug === next.slug ? 'exam-row next' : 'exam-row');
+          return '<div class="' + cls + '"><strong>' + esc(e.name) + '</strong>' +
+            '<span>' + esc(e.dateLabel) + (e.time ? ' • ' + esc(e.time) : '') + '</span>' +
+            '<span class="exam-when">' + when + '</span></div>';
+        }).join('');
+      }
+      return next;
+    }
+
     function renderPlan() {
       var d = loadDone();
       var lessons = allLessons();
       var remaining = lessons.filter(function (l) { return !d[l.subject + ':' + l.id]; });
       var dailyH = parseInt((hoursSel && hoursSel.value) || '3', 10);
       var today = new Date(); today.setHours(0, 0, 0, 0);
+      var nextExam = renderExamSchedule();
       var daysLeft, estimated = false, dateLabel = '';
       var dv = (dateInput && dateInput.value) || savedDate;
       if (dv) {
@@ -592,8 +688,11 @@
         fd.setHours(0, 0, 0, 0);
         daysLeft = Math.round((fd - today) / 86400000);
         dateLabel = fd.toLocaleDateString('ar-EG');
+      } else if (nextExam) {
+        daysLeft = nextExam._days;
+        dateLabel = nextExam.name + ' — ' + nextExam.dateLabel;
       } else {
-        daysLeft = 21; estimated = true; // تقدير غير مؤكد: ~3 أسابيع — يتعدل لما مينا يدخل التاريخ الرسمي
+        daysLeft = 0; estimated = true;
       }
       if (daysLeft < 0) daysLeft = 0;
       var reviewDays = daysLeft >= 15 ? 5 : daysLeft >= 10 ? 4 : daysLeft; // آخر 4-5 أيام مراجعة؛ ولو فاضل أقل من 10 أيام يبقى كل اللي فاضل مراجعة
@@ -610,7 +709,11 @@
       if (el('planHours')) el('planHours').textContent = '≈ ' + totalHours + ' ساعة';
       if (el('planLeft')) el('planLeft').textContent = remaining.length + ' درس';
       if (el('planPerDay')) el('planPerDay').textContent = learnDays > 0 ? perDay + ' درس/يوم' : 'مراجعة';
-      if (el('planDateLabel')) el('planDateLabel').textContent = estimated ? 'التاريخ لسه مش رسمي — الخطة مبنية على تقدير ~21 يوم (حوالي 23 ديسمبر)، وعدّل التاريخ لما يتأكد رسمياً.' : ('تاريخ الفاينل: ' + dateLabel);
+      if (el('planDateLabel')) el('planDateLabel').textContent = dv
+        ? ('الخطة محسوبة على التاريخ اللي اخترته: ' + dateLabel + ' — امسحه عشان ترجع لجدول الامتحانات.')
+        : (nextExam
+          ? ('الجدول مبدئي وقابل للتعديل — الخطة محسوبة على أقرب امتحان: ' + dateLabel + '.')
+          : 'جدول الفاينل المبدئي خلص — الخطة في وضع المراجعة.');
       var warn = el('planWarn');
       var budgetMin = dailyH * 60;
       var fitCount = 0, acc = 0;
@@ -629,12 +732,18 @@
             '<li><span><a href="flashcards.html?scope=weakest">مراجعة بطاقات الإلكترونيات والفيزياء (15 دقيقة)</a></span><span class="mins">15 دقيقة</span></li>' +
             '<li><span><a href="quiz.html?scope=weakest">اختبار سريع على الأضعف</a></span><span class="mins">20 دقيقة</span></li>';
         } else {
+          // لو أقرب امتحان خلال 3 أيام: مهام النهاردة من مادته أولاً.
+          var focus = (nextExam && nextExam._days <= 3)
+            ? remaining.filter(function (l) { return l.subject === nextExam.slug; })
+            : [];
+          var ordered = focus.length ? focus.concat(remaining.filter(function (l) { return l.subject !== nextExam.slug; })) : remaining;
           var items = [], mins = 0;
-          remaining.forEach(function (l) {
+          ordered.forEach(function (l) {
             if (mins + l.minutes <= budgetMin) { mins += l.minutes; items.push(l); }
           });
           if (!items.length && remaining.length) items = [remaining[0]];
-          list.innerHTML = items.map(function (l) {
+          list.innerHTML = (focus.length ? '<li><span><strong>امتحان ' + esc(nextExam.name) + ' قرب — ركّز عليها النهاردة</strong> • <a href="quiz.html?subject=' + nextExam.slug + '&exam=1">اختبر نفسك في أسئلة امتحاناتها</a></span><span class="mins">أولوية</span></li>' : '') +
+            items.map(function (l) {
             var marks = (l.exam ? ' ★' : '') + (l.hasDeletions ? ' (حذف)' : '');
             return '<li><a href="subjects/' + l.subject + '.html#' + l.id + '">' + bidi(esc(l.title)) + marks + '</a><span class="mins">' + esc(l.subjectName) + ' • ~' + l.minutes + ' دقيقة</span></li>';
           }).join('') || '<li>خلصت كل الدروس — راجع وحل امتحانات قديمة.</li>';
@@ -896,16 +1005,34 @@
   var quizRoot = document.getElementById('quizApp');
   if (quizRoot) {
     var allQ = null, session = [], qi = 0, score = 0, scored = 0;
+    var subjStats = {}, quizStartAt = 0, examMode = false, examAnswers = [], timerInt = null, timeLeftSec = 0;
     var qEl = document.getElementById('quizCard');
     var scoreEl = document.getElementById('quizScore');
+    var timerEl = document.getElementById('quizTimer');
     var listWrap = document.getElementById('quizListWrap');
     var params = new URLSearchParams(location.search);
     var scopeSel = document.getElementById('quizScope');
     var typeSel = document.getElementById('quizType');
     var countSel = document.getElementById('quizCount');
     var sourceSel = document.getElementById('quizSource');
+    var modeSel = document.getElementById('quizMode');
+    var durSel = document.getElementById('quizDuration');
     if (params.get('scope')) scopeSel.value = params.get('scope');
     if (params.get('subject')) scopeSel.value = params.get('subject');
+    if (params.get('mode') === 'exam' && modeSel) modeSel.value = 'exam';
+    function renderAttemptsSummary() {
+      var el = document.getElementById('quizAttemptsSummary');
+      if (!el) return;
+      var list = loadAttempts();
+      if (!list.length) { el.textContent = 'لسه مفيش محاولات مسجلة — أول اختبار هتسجّل نتيجته هنا.'; return; }
+      var last = list[list.length - 1];
+      var names = window.SITE_NAMES || {};
+      var scopeName = last.scope === 'weakest' ? 'الأضعف' : last.scope === 'all' ? 'كل المواد' : (names[last.scope] || last.scope || '');
+      var when = new Date(last.t).toLocaleDateString('ar-EG');
+      el.textContent = 'محاولاتك المسجلة: ' + list.length + ' • آخر محاولة (' + (last.mode === 'exam' ? 'امتحان موقّت' : 'تدريب') + ' — ' + scopeName + '، ' + when + '): ' +
+        (last.pct === null || last.pct === undefined ? 'أسئلة مقالية' : last.correct + '/' + last.scored + ' (' + last.pct + '%)');
+    }
+    renderAttemptsSummary();
     if (params.get('exam') && sourceSel) sourceSel.value = 'exam';
     var paper = params.get('paper'); // mid | final — ورقة مجمعة من بنك الميد/الفاينل
     if (paper && sourceSel) sourceSel.value = 'exam';
@@ -980,15 +1107,184 @@
       if (!paper) pool = pool.slice().sort(function () { return Math.random() - 0.5; });
       var n = countSel.value === 'all' ? pool.length : parseInt(countSel.value, 10);
       session = pool.slice(0, n); qi = 0; score = 0; scored = 0;
+      subjStats = {}; quizStartAt = Date.now();
+      examMode = !!(modeSel && modeSel.value === 'exam');
+      examAnswers = session.map(function () { return null; });
+      stopTimer();
       if (!session.length) { qEl.innerHTML = '<p>مفيش أسئلة في النطاق ده.</p>'; return; }
-      showQ();
+      if (examMode) {
+        var durVal = durSel ? durSel.value : 'auto';
+        timeLeftSec = durVal === 'auto' ? Math.max(60, session.length * 60) : parseInt(durVal, 10) * 60;
+        startTimer();
+        showExamQ();
+      } else {
+        if (timerEl) timerEl.textContent = '';
+        showQ();
+      }
+    }
+    function statFor(slug) {
+      if (!subjStats[slug]) subjStats[slug] = { scored: 0, correct: 0 };
+      return subjStats[slug];
+    }
+    // حفظ أفضل نتيجة بالمادة (إصلاح مفتاح النطاق) + سجل المحاولة.
+    // مفتاح النطاق القديم يفضل يُكتب للتوافق مع أي قراءة قديمة.
+    function saveQuizOutcome(mode) {
+      var pct = scored ? Math.round(score / scored * 100) : null;
+      if (scored) {
+        var best = loadJSON('fcai2-quiz-best', {});
+        Object.keys(subjStats).forEach(function (slug) {
+          var s = subjStats[slug];
+          if (s.scored > 0) {
+            var p = Math.round(s.correct / s.scored * 100);
+            if (!best[slug] || p > best[slug]) best[slug] = p;
+          }
+        });
+        var key = scopeSel.value;
+        if (!best[key] || pct > best[key]) best[key] = pct;
+        saveJSON('fcai2-quiz-best', best);
+      }
+      recordAttempt({
+        t: Date.now(), mode: mode, scope: scopeSel.value,
+        total: session.length, scored: scored, correct: score, pct: pct,
+        durSec: quizStartAt ? Math.round((Date.now() - quizStartAt) / 1000) : null,
+        subjects: subjStats
+      });
+      renderAttemptsSummary();
+      return pct;
+    }
+    function fmtClock(sec) {
+      sec = Math.max(0, sec);
+      var m = Math.floor(sec / 60), s = sec % 60;
+      return m + ':' + (s < 10 ? '0' : '') + s;
+    }
+    function stopTimer() { if (timerInt) { clearInterval(timerInt); timerInt = null; } }
+    function startTimer() {
+      stopTimer();
+      function tick() {
+        if (timerEl) {
+          timerEl.textContent = 'الوقت المتبقي: ' + fmtClock(timeLeftSec);
+          timerEl.classList.toggle('timer-low', timeLeftSec <= 60);
+        }
+        if (timeLeftSec <= 0) { stopTimer(); finishExam(true); return; }
+        timeLeftSec--;
+      }
+      tick();
+      timerInt = setInterval(tick, 1000);
+    }
+    // وضع الامتحان: اختيار بلا تغذية فورية — الإجابة والشرح بعد التسليم بس.
+    function showExamQ() {
+      var q = session[qi];
+      var answeredCount = examAnswers.filter(function (a) { return a !== null && a !== ''; }).length;
+      scoreEl.textContent = 'السؤال ' + (qi + 1) + ' من ' + session.length + ' • وضع امتحان موقّت — جاوبت على ' + answeredCount + ' • الإجابة الصحيحة هتظهر بعد التسليم';
+      qEl.innerHTML = '';
+      var boxEl = document.createElement('div');
+      boxEl.className = 'mini-quiz';
+      var t = document.createElement('div'); t.className = 'q-text'; t.innerHTML = bidi(esc(q.q)); boxEl.appendChild(t);
+      if (q.diagram) {
+        var dg = document.createElement('div'); dg.className = 'q-diagram';
+        dg.innerHTML = circuitSVG({ type: q.diagram.type, labels: q.diagram.labels || {}, name: q.diagram.type }) +
+          '<div class="diagram-note">' + (q.diagram.generic
+            ? 'رسمة توضيحية عامة لنوع المسألة — مش رسمة المسألة الأصلية من ملفات المنهج.'
+            : '✓ الرسمة مرسومة من قيم المسألة في الملاحظات.') + '</div>';
+        boxEl.appendChild(dg);
+      }
+      if (q.type === 'open') {
+        var ta = document.createElement('textarea');
+        ta.className = 'exam-open-answer'; ta.rows = 4;
+        ta.placeholder = 'اكتب إجابتك هنا (اختياري) — وقارنها بالإجابة النموذجية بعد التسليم';
+        ta.value = typeof examAnswers[qi] === 'string' ? examAnswers[qi] : '';
+        ta.addEventListener('input', function () { examAnswers[qi] = ta.value; });
+        boxEl.appendChild(ta);
+      } else {
+        var opts = document.createElement('div'); opts.className = 'opts';
+        var choices = q.type === 'mcq' ? q.options : ['صح', 'خطأ'];
+        choices.forEach(function (c, i) {
+          var b = document.createElement('button'); b.type = 'button';
+          b.innerHTML = bidi(esc(c));
+          if (examAnswers[qi] === i) b.classList.add('selected');
+          b.setAttribute('aria-pressed', examAnswers[qi] === i ? 'true' : 'false');
+          b.addEventListener('click', function () {
+            examAnswers[qi] = i; beepTick();
+            Array.prototype.forEach.call(opts.children, function (x, xi) {
+              x.classList.toggle('selected', xi === i);
+              x.setAttribute('aria-pressed', xi === i ? 'true' : 'false');
+            });
+            scoreEl.textContent = 'السؤال ' + (qi + 1) + ' من ' + session.length + ' • وضع امتحان موقّت — جاوبت على ' +
+              examAnswers.filter(function (a) { return a !== null && a !== ''; }).length + ' • الإجابة الصحيحة هتظهر بعد التسليم';
+          });
+          opts.appendChild(b);
+        });
+        boxEl.appendChild(opts);
+      }
+      var nav = document.createElement('div'); nav.className = 'exam-nav';
+      var prevB = document.createElement('button'); prevB.type = 'button'; prevB.className = 'ask-abd'; prevB.textContent = '▶ السابق';
+      prevB.disabled = qi === 0;
+      prevB.addEventListener('click', function () { if (qi > 0) { qi--; showExamQ(); } });
+      var nextB = document.createElement('button'); nextB.type = 'button'; nextB.className = 'ask-abd';
+      nextB.textContent = qi + 1 < session.length ? 'التالي ◀' : 'آخر سؤال';
+      nextB.disabled = qi + 1 >= session.length;
+      nextB.addEventListener('click', function () { if (qi + 1 < session.length) { qi++; showExamQ(); } });
+      var submitB = document.createElement('button'); submitB.type = 'button'; submitB.className = 'ask-abd exam-submit'; submitB.textContent = 'تسليم الامتحان';
+      submitB.addEventListener('click', function () {
+        var un = examAnswers.filter(function (a) { return a === null || a === ''; }).length;
+        if (un > 0 && !confirm('لسه فيه ' + un + ' سؤال من غير إجابة — تسلّم برضه؟')) return;
+        finishExam(false);
+      });
+      nav.appendChild(prevB); nav.appendChild(nextB); nav.appendChild(submitB);
+      boxEl.appendChild(nav);
+      qEl.appendChild(boxEl);
+      renderMath(boxEl);
+    }
+    function finishExam(auto) {
+      stopTimer();
+      score = 0; scored = 0; subjStats = {};
+      session.forEach(function (q, i) {
+        if (q.type === 'open') return;
+        scored++;
+        var st = statFor(q.subject); st.scored++;
+        var ok = q.type === 'mcq' ? (examAnswers[i] === q.answer) : (examAnswers[i] !== null && ((examAnswers[i] === 0) === q.answer));
+        if (ok) { score++; st.correct++; }
+      });
+      var pct = saveQuizOutcome('exam');
+      if (timerEl) timerEl.textContent = auto ? 'الوقت خلص — اتسلّم الامتحان تلقائياً.' : '';
+      scoreEl.textContent = 'خلص الامتحان' + (auto ? ' (تسليم تلقائي لانتهاء الوقت)' : '');
+      var head = scored ? ('نتيجة الامتحان: ' + score + ' / ' + scored + ' (' + pct + '%)') : 'راجعت أسئلة مقالية — قارن إجاباتك بالنموذجية تحت.';
+      var review = session.map(function (q, i) {
+        var your = '', correct = '', ok = null;
+        if (q.type === 'open') {
+          your = (typeof examAnswers[i] === 'string' && examAnswers[i].trim()) ? examAnswers[i] : '— من غير إجابة —';
+          correct = q.answer || '';
+        } else if (q.type === 'mcq') {
+          your = examAnswers[i] === null ? '— من غير إجابة —' : q.options[examAnswers[i]];
+          correct = q.options[q.answer] || '';
+          ok = examAnswers[i] === q.answer;
+        } else {
+          your = examAnswers[i] === null ? '— من غير إجابة —' : (examAnswers[i] === 0 ? 'صح' : 'خطأ');
+          correct = q.answer ? 'صح' : 'خطأ';
+          ok = examAnswers[i] !== null && ((examAnswers[i] === 0) === q.answer);
+        }
+        return '<li class="exam-review-item"><div><strong>' + (i + 1) + '.</strong> ' + bidi(esc(q.q)) +
+          (ok === null ? '' : (ok ? ' <span class="exam-ok">✓ صح</span>' : ' <span class="exam-bad">✗ غلط</span>')) + '</div>' +
+          '<p>إجابتك: ' + bidi(esc(your)) + '</p><p>الإجابة الصحيحة: ' + bidi(esc(correct)) + '</p>' +
+          (q.explanation ? '<p class="muted">' + bidi(esc(q.explanation)) + '</p>' : '') +
+          '<p><a href="subjects/' + q.subject + '.html#solve-' + q.lessonId + '">طريقة حل أسئلة الدرس ←</a></p></li>';
+      }).join('');
+      qEl.innerHTML = '<h3>' + head + '</h3>' +
+        '<p><a href="quiz.html">اختبار جديد</a> • <a href="index.html">ارجع للخطة</a></p>' +
+        '<h3>مراجعة الإجابات</h3><ol class="exam-review">' + review + '</ol>';
+      renderMath(qEl);
+      if (pct !== null && pct >= 85) beepWin();
     }
     function showQ() {
       var q = session[qi];
       scoreEl.textContent = 'السؤال ' + (qi + 1) + ' من ' + session.length + ' • النتيجة: ' + score + ' صح';
       renderQuestion(q, qEl, function (ok) {
         if (ok) score++;
-        if (q.type !== 'open') scored++;
+        if (q.type !== 'open') {
+          scored++;
+          var st = statFor(q.subject); st.scored++;
+          if (ok) st.correct++;
+        }
         var nav = document.createElement('div'); nav.style.marginTop = '12px';
         var solve = document.createElement('a');
         solve.href = 'subjects/' + q.subject + '.html#solve-' + q.lessonId;
@@ -1011,10 +1307,7 @@
       var msg = !scored ? 'كمّل باقي الأسئلة المقالية بنفس الطريقة — اكتب إجابتك الأول وبعدين قارن بالنموذجية.' : pct >= 85 ? 'ممتاز — الدرس ده متثبّت. كمّل اللي بعده.' : pct >= 60 ? 'كويس — راجع الأخطاء من الشرح وارجع اختبر نفسك تاني.' : 'لسه محتاج مذاكرة — ارجع للدرس واقرأ «الفكرة ببساطة» والمثال، وبعدين عيد الاختبار.';
       qEl.innerHTML = '<h3>' + head + '</h3><p>' + msg + '</p>' +
         '<p><a href="quiz.html">اختبار جديد</a> • <a href="index.html">ارجع للخطة</a></p>';
-      if (!scored) return;
-      var best = loadJSON('fcai2-quiz-best', {});
-      var key = scopeSel.value;
-      if (!best[key] || pct > best[key]) { best[key] = pct; saveJSON('fcai2-quiz-best', best); }
+      saveQuizOutcome('practice');
     }
   }
 
@@ -1089,7 +1382,7 @@
     var gParams = new URLSearchParams(location.search);
     if (gParams.get('subject') && gSubject) gSubject.value = gParams.get('subject');
     function filterGlossary() {
-      var q = (gSearch ? gSearch.value : '').trim().toLowerCase();
+      var q = normAr(gSearch ? gSearch.value : '');
       var sub = gSubject ? gSubject.value : 'all';
       var shown = 0, total = 0;
       document.querySelectorAll('.gloss-subject').forEach(function (sec) {
@@ -1097,7 +1390,7 @@
         sec.querySelectorAll('.gloss-row').forEach(function (row) {
           total++;
           var ok = (sub === 'all' || sec.getAttribute('data-subject') === sub) &&
-            (!q || (row.getAttribute('data-text') || '').indexOf(q) !== -1);
+            (!q || normAttr(row, 'data-text').indexOf(q) !== -1);
           row.style.display = ok ? '' : 'none';
           if (ok) { shown++; secShown++; }
         });
@@ -1124,12 +1417,12 @@
     var booksEmpty = document.getElementById('booksEmpty');
     var bookGroups = document.querySelectorAll('.book-group');
     booksSearch.addEventListener('input', function () {
-      var q = booksSearch.value.trim().toLowerCase();
+      var q = normAr(booksSearch.value);
       var anyShown = false;
       bookGroups.forEach(function (grp) {
         var shown = 0;
         grp.querySelectorAll('.book-file').forEach(function (row) {
-          var ok = !q || (row.getAttribute('data-name') || '').indexOf(q) !== -1;
+          var ok = !q || normAttr(row, 'data-name').indexOf(q) !== -1;
           row.style.display = ok ? '' : 'none';
           if (ok) shown++;
         });
@@ -1184,9 +1477,13 @@
       { t: 'نتيجة 85%+ في اختبار', ok: bestPct >= 85 },
       { t: 'راجعت 5 بطاقات', ok: cardsDone >= 5 },
     ];
+    var attempts = loadAttempts();
+    var lastAttempt = attempts.length ? attempts[attempts.length - 1] : null;
     levelBody.innerHTML =
       '<p class="level-summary"><strong>' + level + '</strong> • خلصت <strong>' + totalDone + ' / ' + totalAll + '</strong> درس • <strong>' + totalStars + ' نجمة</strong> • ستريك <strong>' + streak + ' يوم</strong>' + '</p>' +
       '<p class="muted">' + (streak ? 'بتذاكر كل يوم — الاستمرارية هي اللي بتفرق، مش عدد الساعات.' : 'ابدأ النهاردة: درس واحد بس يفتح الستريك.') + '</p>' +
+      '<p class="muted">محاولات الكويز المسجلة: <strong>' + attempts.length + '</strong>' +
+      (lastAttempt ? ' • آخر محاولة: ' + (lastAttempt.pct === null || lastAttempt.pct === undefined ? 'أسئلة مقالية' : lastAttempt.correct + '/' + lastAttempt.scored + ' (' + lastAttempt.pct + '%)') : '') + '</p>' +
       rows.map(function (r) {
         return '<div class="level-row"><span>' + esc(r.name) + '</span><span class="stars">' + starsFor(r.pct, r.total) + '</span><span>' + r.n + '/' + r.total + ' (' + r.pct + '%)</span></div>';
       }).join('') +
@@ -1194,11 +1491,60 @@
       badges.map(function (b) { return '<span class="badge' + (b.ok ? ' earned' : ' locked') + '">' + (b.ok ? '✓ ' : '') + esc(b.t) + '</span>'; }).join('') +
       '</div>' +
       '<p class="muted">التقدم ده مبني على علامات الانتهاء اللي علمتها في الدروس — مفيش حاجة اتغيرت في تقدّمك الحالي.</p>' +
+      '<h3>نسخة احتياطية من تقدمك</h3>' +
+      '<p class="muted">نزّل ملف JSON فيه كل تقدمك (دروس، بطاقات، نتائج ومحاولات كويز، تفضيلات) — واستورده على أي جهاز تاني أو بعد مسح المتصفح.</p>' +
+      '<div class="level-actions">' +
+      '<button type="button" class="ask-abd" id="progressExport">تصدير التقدم (JSON)</button>' +
+      '<button type="button" class="ask-abd" id="progressImportBtn">استيراد التقدم</button>' +
+      '<input type="file" id="progressImport" accept="application/json,.json" hidden>' +
+      '</div>' +
       '<button type="button" class="ask-abd" id="levelReset">تصفير التقدم (من الأول)</button>';
+    var expBtn = document.getElementById('progressExport');
+    if (expBtn) expBtn.addEventListener('click', function () {
+      var data = {};
+      Object.keys(localStorage).forEach(function (k) {
+        if (k.indexOf('fcai') === 0) data[k] = localStorage.getItem(k);
+      });
+      var payload = { app: 'fcai-study', version: 1, exportedAt: new Date().toISOString(), data: data };
+      var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'fcai-progress-' + new Date().toISOString().slice(0, 10) + '.json';
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+      showToast('اتنزّل ملف تقدمك — احتفظ بيه في مكان آمن');
+    });
+    var impBtn = document.getElementById('progressImportBtn');
+    var impInput = document.getElementById('progressImport');
+    if (impBtn && impInput) impBtn.addEventListener('click', function () { impInput.click(); });
+    if (impInput) impInput.addEventListener('change', function () {
+      var file = impInput.files && impInput.files[0];
+      impInput.value = '';
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function () {
+        var payload = null;
+        try { payload = JSON.parse(String(reader.result || '')); } catch (e) {}
+        if (!payload || payload.app !== 'fcai-study' || !payload.data || typeof payload.data !== 'object' || Array.isArray(payload.data)) {
+          alert('الملف ده مش ملف تقدم صحيح من موقع FCAI — مفيش حاجة اتغيرت.');
+          return;
+        }
+        var keys = Object.keys(payload.data).filter(function (k) {
+          return k.indexOf('fcai') === 0 && typeof payload.data[k] === 'string';
+        });
+        if (!keys.length) { alert('الملف فاضي — مفيش تقدم ييستورد.'); return; }
+        if (!confirm('هيستبدل تقدمك الحالي على الجهاز ده بالتقدم اللي في الملف (' + keys.length + ' مفتاح). أكيد؟')) return;
+        keys.forEach(function (k) { try { localStorage.setItem(k, payload.data[k]); } catch (e) {} });
+        alert('تم استيراد تقدمك — الصفحة هتتحدث دلوقتي.');
+        location.reload();
+      };
+      reader.onerror = function () { alert('الملف متقريش — جرّب تاني.'); };
+      reader.readAsText(file);
+    });
     var rs = document.getElementById('levelReset');
     if (rs) rs.addEventListener('click', function () {
-      if (!confirm('هتمسح كل التقدم المحفوظ (الدروس والبطاقات ونتائج الاختبارات والستريك) وتبدأ من الأول؟')) return;
-      ['fcai2-done-v1', 'fcai2-cards', 'fcai2-quiz-best', 'fcai2-visit-days', 'fcai2-seen-new-q'].forEach(function (k) { localStorage.removeItem(k); });
+      if (!confirm('هتمسح كل التقدم المحفوظ (الدروس والبطاقات ونتائج ومحاولات الاختبارات والستريك) وتبدأ من الأول؟')) return;
+      ['fcai2-done-v1', 'fcai2-cards', 'fcai2-quiz-best', 'fcai2-visit-days', 'fcai2-seen-new-q', ATTEMPTS_KEY].forEach(function (k) { localStorage.removeItem(k); });
       location.reload();
     });
   }

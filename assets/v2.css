@@ -499,3 +499,39 @@ pre{overflow-x:auto;max-width:100%}
   .chat-msg{max-width:92%}
   .chat-form button{padding:10px 20px}
 }
+
+/* ---------- دفعة 1: امتحان موقّت + محاولات + جدول فاينل + مصادر + نسخ احتياطي ---------- */
+.quiz-timer{font-family:var(--font-head);font-weight:800;font-size:1.05rem;margin:6px 0;min-height:1.6em}
+.quiz-timer.timer-low{color:var(--danger)}
+.attempts-summary{margin:4px 0 10px}
+.mini-quiz .opts button.selected{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
+.exam-open-answer{width:100%;box-sizing:border-box;font-family:inherit;font-size:1rem;padding:10px 12px;border:2px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text);resize:vertical}
+.exam-open-answer:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px var(--accent-glow)}
+.exam-nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.exam-nav .exam-submit{margin-inline-start:auto;background:var(--action-soft);border-color:var(--action)}
+.exam-review{padding-inline-start:22px}
+.exam-review-item{margin-bottom:18px;overflow-wrap:anywhere}
+.exam-review-item p{margin:4px 0}
+.exam-ok{color:var(--ok-ink);font-weight:800}
+.exam-bad{color:var(--danger-ink);font-weight:800}
+.exam-countdown{font-family:var(--font-head);font-weight:800;font-size:1.05rem;background:var(--accent-soft);border:1px solid var(--accent);border-radius:var(--radius-sm);padding:10px 14px;margin:12px 0}
+.exam-schedule{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.exam-row{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 14px}
+.exam-row strong{font-family:var(--font-head)}
+.exam-row .exam-when{margin-inline-start:auto;font-weight:800;color:var(--accent-ink);white-space:nowrap}
+.exam-row.next{border-color:var(--action);background:var(--action-soft)}
+.exam-row.done{opacity:.55}
+.exam-row.done .exam-when{color:var(--muted)}
+.sources{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px 16px;margin:18px 0}
+.sources h2{margin-top:0}
+.sources-list{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.sources-list li{overflow-wrap:anywhere}
+.sources-list .src-kind{display:inline-block;font-size:.8rem;font-weight:800;background:var(--accent-soft);color:var(--accent-ink);border-radius:999px;padding:1px 10px;margin-inline-end:6px}
+.sources-list .src-note{display:block;color:var(--muted);font-size:.92rem}
+.level-actions{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 16px}
+.flowchart-card{background:var(--accent-soft);border:1px solid var(--accent);border-radius:var(--radius-sm);padding:14px 16px;margin:18px 0}
+.flowchart-card h2{margin-top:0}
+@media (max-width:520px){
+  .exam-row .exam-when{margin-inline-start:0}
+  .exam-nav .exam-submit{margin-inline-start:0}
+}
