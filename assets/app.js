@@ -323,10 +323,11 @@
       var afterTotal = Object.keys(done).filter(function (x) { return done[x]; }).length;
       var afterSubj = Object.keys(done).filter(function (x) { return done[x] && x.indexOf(slug + ':') === 0; }).length;
       var total = totals[slug] || 0;
+      var totalAll = Object.keys(totals).reduce(function (a, k) { return a + (totals[k] || 0); }, 0);
       if (total && afterSubj >= total && beforeSubj < total) {
         celebrate('خلصت مادة ' + ((window.SITE_NAMES && window.SITE_NAMES[slug]) || slug) + ' كاملة!');
-      } else if (afterTotal === 167) {
-        celebrate('خلصت المنهج كله — 167 درس! بالتوفيق في الفاينل!');
+      } else if (totalAll && afterTotal === totalAll) {
+        celebrate('خلصت المنهج كله — ' + totalAll + ' درس! بالتوفيق في الفاينل!');
       } else if ([10, 50, 100].indexOf(afterTotal) >= 0 && beforeTotal < afterTotal) {
         celebrate(afterTotal + ' درس خلصوا — كمّل، إنت ماشي صح!');
       } else {
@@ -343,9 +344,8 @@
   // تطلع 100% دايماً. وبيتحدث مع كل تعليم درس .
   // ---- شارات التبويبات السفلية (على طراز واتساب) ----
   // «مواد»: عدد الدروس المتبقية — بتتحدث حياً مع كل .
-  // «اسئلة»: الأسئلة الجديدة (+414 من الاستخراج الأخير) — بتختفي بعد أول
-  // زيارة لصفحة الأسئلة.
-  var NEW_Q_COUNT = 414;
+  // «اسئلة»: كانت شارة «414 سؤال جديد» من استخراج 2026-12-04 — اتشالت
+  // في إصلاح موبايل 2026-12-05 لأن الرقم بقى مضللاً بعد شيل مادتين.
   function refreshTabBadges() {
     var d = loadDone();
     var totals = window.SITE_TOTALS || {};
@@ -358,15 +358,6 @@
     var rem = totalAll - doneAll;
     var sb = document.querySelector('.tab-badge[data-badge="subjects"]');
     if (sb) { if (rem > 0) { sb.textContent = rem; sb.hidden = false; } else sb.hidden = true; }
-    var qb = document.querySelector('.tab-badge[data-badge="questions"]');
-    if (qb) {
-      var onQ = !!document.querySelector('.tabbar a[data-tab="questions"].active');
-      var seen = false;
-      try { seen = localStorage.getItem('fcai2-seen-new-q') === '1'; } catch (e) {}
-      if (onQ && !seen) { try { localStorage.setItem('fcai2-seen-new-q', '1'); } catch (e) {} seen = true; }
-      if (seen) qb.hidden = true;
-      else { qb.textContent = NEW_Q_COUNT; qb.hidden = false; }
-    }
   }
 
   function refreshCards() {
@@ -807,6 +798,22 @@
     });
     activateStep(container, 0);
   });
+  // قفزة سريعة لخطوة الأسئلة من عنوان الدرس (إصلاح موبايل 2026-12-05):
+  // رابط «أسئلة الدرس (N)» تحت كل عنوان بيفتح خطوة «اختبر نفسك» فوراً
+  // بدل ما مينا يعدّي 5 خطوات عشان يلاقي الأسئلة.
+  document.querySelectorAll('[data-goto-quiz]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var lesson = a.closest('.lesson');
+      if (!lesson) return;
+      var cont = lesson.querySelector('.lesson-steps');
+      if (!cont) return;
+      var n = cont.querySelectorAll('.lesson-step').length;
+      beepTick();
+      activateStep(cont, n - 1);
+      if (cont.scrollIntoView) cont.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
   // روابط عميقة: #solve-<lessonId> أو #ex-<lessonId> بتفتح خطوتها الأول
   (function revealHashTarget() {
     var hashId = '';
@@ -1111,6 +1118,28 @@
     if (gSubject) gSubject.addEventListener('change', filterGlossary);
     filterGlossary();
   }
+  // ================= BOOKS FILTER (الكتب والملفات) =================
+  var booksSearch = document.getElementById('booksSearch');
+  if (booksSearch) {
+    var booksEmpty = document.getElementById('booksEmpty');
+    var bookGroups = document.querySelectorAll('.book-group');
+    booksSearch.addEventListener('input', function () {
+      var q = booksSearch.value.trim().toLowerCase();
+      var anyShown = false;
+      bookGroups.forEach(function (grp) {
+        var shown = 0;
+        grp.querySelectorAll('.book-file').forEach(function (row) {
+          var ok = !q || (row.getAttribute('data-name') || '').indexOf(q) !== -1;
+          row.style.display = ok ? '' : 'none';
+          if (ok) shown++;
+        });
+        grp.style.display = shown ? '' : 'none';
+        if (q && shown) grp.open = true; // افتح المجموعات اللي فيها نتائج
+        if (shown) anyShown = true;
+      });
+      if (booksEmpty) booksEmpty.hidden = anyShown;
+    });
+  }
     // ================= LEVEL MODAL: متابعة مستواك =================
   // نجوم لكل مادة + ستريك أيام + مستوى + شارات — كلها محسوبة من التقدم
   // المحفوظ أصلاً (checkboxes في fcai2-done-v1 + نتائج الاختبارات +
@@ -1139,7 +1168,7 @@
       rows.push({ slug: slug, name: names[slug] || slug, n: n, total: total, pct: pct });
     });
     rows.sort(function (a, b) { return b.pct - a.pct; });
-    var level = totalDone >= 167 ? 'أسطورة الفاينل' : totalDone >= 100 ? 'قريب من القمة' : totalDone >= 50 ? 'متفوق' : totalDone >= 20 ? 'مثابر' : totalDone >= 5 ? 'مجتهد' : 'مبتدئ';
+    var level = totalDone >= totalAll && totalAll > 0 ? 'أسطورة الفاينل' : totalDone >= 100 ? 'قريب من القمة' : totalDone >= 50 ? 'متفوق' : totalDone >= 20 ? 'مثابر' : totalDone >= 5 ? 'مجتهد' : 'مبتدئ';
     var best = loadJSON('fcai2-quiz-best', {});
     var bestPct = 0;
     Object.keys(best).forEach(function (k) { if (best[k] > bestPct) bestPct = best[k]; });
