@@ -535,3 +535,35 @@ pre{overflow-x:auto;max-width:100%}
   .exam-row .exam-when{margin-inline-start:0}
   .exam-nav .exam-submit{margin-inline-start:0}
 }
+
+/* معمل فيزياء 1 — قسم التجارب في صفحة المادة */
+.lab-section{background:var(--violet-soft);border:1px solid var(--violet);border-radius:var(--radius-sm);padding:14px 16px;margin:18px 0}
+.lab-section h2{margin-top:0}
+.lab-exp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(210px,100%),1fr));gap:10px;margin:12px 0}
+.lab-exp-card{display:flex;flex-direction:column;gap:2px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 12px;color:var(--text)}
+.lab-exp-card:hover{border-color:var(--violet);text-decoration:none}
+.lab-exp-sec{font-size:.82rem;font-weight:800;color:var(--violet)}
+.lab-exp-res{color:var(--muted);font-size:.92rem}
+
+/* حاسبة GPA */
+.gpa-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin:16px 0;box-shadow:var(--shadow)}
+.gpa-card h2{margin-top:0}
+.gpa-head,.gpa-row{display:grid;grid-template-columns:minmax(0,1fr) 84px minmax(0,190px) 86px 58px;gap:8px;align-items:center}
+.gpa-head{font-weight:800;color:var(--muted);font-size:.9rem;padding:0 2px 8px}
+.gpa-row{padding:7px 0;border-top:1px solid var(--border)}
+.gpa-row input,.gpa-row select,.gpa-fields input{width:100%;min-width:0;padding:9px 10px;border:1px solid var(--border-strong);border-radius:var(--radius-sm);background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:1rem}
+.gpa-points{font-weight:800;color:var(--accent-ink);white-space:nowrap}
+.gpa-del{padding:9px 4px;border:1px solid var(--border-strong);border-radius:var(--radius-sm);background:transparent;color:var(--danger);font-family:var(--font-body);font-weight:700;cursor:pointer}
+.gpa-actions{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 4px}
+.gpa-btn{padding:10px 18px;border:none;border-radius:var(--radius-pill);background:var(--accent);color:#fff;font-family:var(--font-body);font-weight:800;font-size:1rem;cursor:pointer}
+.gpa-btn.ghost{background:transparent;color:var(--muted);border:1px solid var(--border-strong)}
+.gpa-result{font-size:1.15rem;margin:12px 0 0}
+.gpa-result strong{color:var(--accent-ink);font-family:var(--font-head)}
+.gpa-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px;margin:10px 0}
+.gpa-fields label{display:flex;flex-direction:column;gap:6px;font-weight:700}
+@media (max-width:640px){
+  .gpa-head{display:none}
+  .gpa-row{grid-template-columns:minmax(0,1fr) 72px 58px;grid-template-areas:"name credits del" "grade grade points"}
+  .gpa-name{grid-area:name}.gpa-credits{grid-area:credits}.gpa-grade{grid-area:grade}
+  .gpa-points{grid-area:points;text-align:end}.gpa-del{grid-area:del}
+}

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="360" viewBox="0 0 520 360">
+  <rect width="520" height="360" fill="#fffdf5"/>
+  <text x="260" y="28" text-anchor="middle" font-size="18" font-weight="bold" fill="#333">Viscosity — Stokes' Law (glycerin)</text>
+  <!-- cylinder -->
+  <rect x="180" y="60" width="140" height="250" fill="#e8f4f8" stroke="#337ab7" stroke-width="3"/>
+  <rect x="180" y="60" width="140" height="250" fill="#d9ecf5" opacity="0.6"/>
+  <!-- liquid level -->
+  <line x1="180" y1="80" x2="320" y2="80" stroke="#337ab7" stroke-width="2"/>
+  <text x="330" y="85" font-size="13" fill="#337ab7">glycerin</text>
+  <!-- marks A and B -->
+  <line x1="170" y1="130" x2="330" y2="130" stroke="#d9534f" stroke-width="2.5"/>
+  <text x="150" y="135" font-size="16" fill="#d9534f">A</text>
+  <line x1="170" y1="250" x2="330" y2="250" stroke="#d9534f" stroke-width="2.5"/>
+  <text x="150" y="255" font-size="16" fill="#d9534f">B</text>
+  <line x1="345" y1="130" x2="345" y2="250" stroke="#d9534f" stroke-width="1.5"/>
+  <polygon points="345,130 340,142 350,142" fill="#d9534f"/>
+  <polygon points="345,250 340,238 350,238" fill="#d9534f"/>
+  <text x="360" y="195" font-size="15" fill="#d9534f">L = 50 cm</text>
+  <!-- falling ball -->
+  <circle cx="250" cy="195" r="14" fill="#555" stroke="#222" stroke-width="2"/>
+  <text x="250" y="199" text-anchor="middle" font-size="11" fill="#fff">Fe</text>
+  <!-- forces -->
+  <line x1="250" y1="175" x2="250" y2="145" stroke="#5cb85c" stroke-width="2"/>
+  <polygon points="250,145 245,157 255,157" fill="#5cb85c"/>
+  <text x="262" y="158" font-size="13" fill="#5cb85c">Fb + Fd</text>
+  <line x1="250" y1="215" x2="250" y2="245" stroke="#d9534f" stroke-width="2"/>
+  <polygon points="250,245 245,233 255,233" fill="#d9534f"/>
+  <text x="262" y="240" font-size="13" fill="#d9534f">W = mg</text>
+  <!-- stopwatch -->
+  <circle cx="80" cy="300" r="24" fill="#fff" stroke="#333" stroke-width="2"/>
+  <line x1="80" y1="300" x2="80" y2="284" stroke="#333" stroke-width="2"/>
+  <line x1="80" y1="300" x2="91" y2="305" stroke="#333" stroke-width="2"/>
+  <text x="80" y="340" text-anchor="middle" font-size="13" fill="#333">time A → B</text>
+  <text x="300" y="340" text-anchor="middle" font-size="13" fill="#666">v₀ = L/t — plot v₀ vs r², slope gives η</text>
+</svg>
