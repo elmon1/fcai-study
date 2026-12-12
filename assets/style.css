@@ -7,7 +7,7 @@
 :root{
   color-scheme:light;
   --bg:#f3f4fa; --surface:#ffffff; --surface2:#eceef7; --surface3:#e2e5f3;
-  --text:#191936; --muted:#5b5b78; --faint:#8a8aa8;
+  --text:#191936; --muted:#5b5b78; --faint:#66668c;
   --border:#dfe2f1; --border-strong:#c9cde6;
   --accent:#4141d8; --accent-ink:#2f2fae; --accent-soft:#e7e8fc; --accent-glow:rgba(65,65,216,.14);
   --action:#ff5a36; --action-ink:#d63f1e; --action-soft:#ffe9e3;
@@ -17,7 +17,9 @@
   --violet:#7c3aed; --violet-soft:#f1eafe;
   --shadow:0 1px 2px rgba(25,25,54,.06),0 8px 28px rgba(25,25,54,.07);
   --shadow-lg:0 2px 6px rgba(25,25,54,.08),0 18px 44px rgba(25,25,54,.14);
-  --radius:18px; --radius-sm:12px; --radius-pill:999px;
+  --radius:18px; --radius-sm:12px; --radius-lg:24px; --radius-pill:999px;
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:24px; --space-6:32px;
+  --tap:44px; --card-pad:16px;
   --font-size:18px; --content-w:860px;
   --font-head:"Cairo","Tajawal",system-ui,sans-serif;
   --font-body:"Tajawal","Cairo",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -25,7 +27,7 @@
 [data-theme="dark"]{
   color-scheme:dark;
   --bg:#14142a; --surface:#1f1f3d; --surface2:#2a2a4d; --surface3:#34345c;
-  --text:#f1f1ff; --muted:#a9a9cc; --faint:#7c7ca3;
+  --text:#f1f1ff; --muted:#a9a9cc; --faint:#9a9ac4;
   --border:#35355c; --border-strong:#45457a;
   --accent:#8b8bf5; --accent-ink:#b3b3ff; --accent-soft:#2c2c5e; --accent-glow:rgba(139,139,245,.2);
   --action:#ff7a5c; --action-ink:#ff9a82; --action-soft:#4a241c;
@@ -39,7 +41,7 @@
 [data-theme="sepia"]{
   color-scheme:light;
   --bg:#f4ecd8; --surface:#fdf6e3; --surface2:#efe3c2; --surface3:#e6d5ae;
-  --text:#2c2350; --muted:#6d5f7a; --faint:#978a6d;
+  --text:#2c2350; --muted:#6d5f7a; --faint:#77684a;
   --border:#ddcdaa; --border-strong:#c9b48a;
   --accent:#3f3fb0; --accent-ink:#2f2f8a; --accent-soft:#e4e4f6;
   --action:#e04a24; --action-ink:#b23414; --action-soft:#fbe4d8;

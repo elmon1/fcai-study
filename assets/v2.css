@@ -567,3 +567,45 @@ pre{overflow-x:auto;max-width:100%}
   .gpa-name{grid-area:name}.gpa-credits{grid-area:credits}.gpa-grade{grid-area:grade}
   .gpa-points{grid-area:points;text-align:end}.gpa-del{grid-area:del}
 }
+
+/* ==========================================================================
+   Phase 2 (2026-12-12): مكونات موحدة + أدوات + إعلانات + بحث + واتساب
+   نفس الهوية «أكاديمية نيليّة» — توحيد آمن بلا إعادة تصميم جذرية.
+   ========================================================================== */
+.btn{display:inline-flex;align-items:center;gap:var(--space-2);min-height:var(--tap);padding:9px 18px;border-radius:var(--radius-pill);border:1px solid var(--border-strong);background:var(--surface2);color:var(--text);font-family:var(--font-head);font-weight:800;font-size:.95rem;cursor:pointer;transition:transform .15s ease,border-color .2s ease,background .2s ease}
+.btn:hover{border-color:var(--accent);background:var(--accent-soft);text-decoration:none;transform:translateY(-1px)}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-ink);color:#fff}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:var(--card-pad)}
+.section-head{margin:0 0 var(--space-3)}
+.section-head h2{margin-top:0}
+.empty-state{background:var(--surface);border:1px dashed var(--border-strong);border-radius:var(--radius);padding:var(--space-5);text-align:center;color:var(--muted)}
+.error-state{background:var(--danger-soft);border:1px solid var(--danger);color:var(--danger-ink);border-radius:var(--radius-sm);padding:var(--space-3) var(--space-4)}
+/* صفحة كل الأدوات */
+.tools-page{max-width:1080px;margin:0 auto;padding:0 18px 60px}
+.tools-group{margin:28px 0}
+.tools-group>p{color:var(--muted);margin:4px 0 0}
+.tools-grid .tool-card strong{display:flex;align-items:center;gap:8px}
+.tools-grid .tool-card svg{width:20px;height:20px;flex:none;color:var(--accent)}
+/* إعلانات الدفعة (Hub) — تظهر فقط عند وجود بيانات فعلية */
+.ann-section{margin:26px 0}
+.ann-list{display:grid;gap:10px;margin-top:12px}
+.ann-card{background:var(--surface);border:1px solid var(--border);border-inline-start:5px solid var(--accent);border-radius:var(--radius-sm);box-shadow:var(--shadow);padding:12px 16px}
+.ann-card.pinned{border-inline-start-color:var(--action)}
+.ann-card h3{font-size:1.02rem;margin:0 0 2px}
+.ann-card p{margin:0;color:var(--muted);font-size:.95rem;overflow-wrap:anywhere}
+.ann-meta{font-size:.82rem;color:var(--faint);font-weight:700}
+.ann-card a{font-weight:800}
+/* فلاتر البحث واقتراحاته */
+.search-filters{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--surface);z-index:1}
+.search-chip{min-height:36px;padding:5px 13px;border-radius:var(--radius-pill);border:1px solid var(--border-strong);background:var(--surface2);color:var(--text);font-family:var(--font-head);font-weight:700;font-size:.86rem;cursor:pointer}
+.search-chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.search-suggest{padding:12px 16px;color:var(--muted)}
+.search-suggest .search-chip{margin:4px 2px 0}
+/* زر واتساب عائم — فوق التبويبات السفلية، لا يغطيها */
+.wa-float{position:fixed;left:14px;bottom:calc(100px + env(safe-area-inset-bottom));z-index:80;width:52px;height:52px;border-radius:50%;background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-lg);transition:transform .15s ease}
+.wa-float:hover{text-decoration:none;transform:translateY(-2px) scale(1.04)}
+.wa-float:active{transform:scale(.95)}
+.wa-float svg{width:28px;height:28px;fill:currentColor}
+@media (prefers-reduced-motion:reduce){.wa-float,.btn{transition:none}}

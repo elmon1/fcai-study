@@ -1,0 +1,40 @@
+{
+  "name": "FCAI — موقع المذاكرة",
+  "short_name": "مذاكرة FCAI",
+  "description": "مذاكرة مركزة لسنة أولى FCAI: دروس، أسئلة، بطاقات مراجعة، كتب وتنزيلات، معمل فيزياء، وشات طلاب.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f4fa",
+  "theme_color": "#4141d8",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "داشبورد المذاكرة",
+      "url": "./index.html"
+    },
+    {
+      "name": "شات الطلاب",
+      "url": "./chat.html"
+    },
+    {
+      "name": "كل الأدوات",
+      "url": "./tools.html"
+    }
+  ]
+}
