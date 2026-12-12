@@ -659,3 +659,48 @@ pre{overflow-x:auto;max-width:100%}
   .quick-btn{flex:1 1 calc(50% - 8px);justify-content:center;text-align:center}
   .lesson-prevnext{flex-direction:column}
 }
+
+/* ---------- Phase 4: توصية + مخطط ذكي + تحليلات ---------- */
+.rec-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);box-shadow:var(--shadow);padding:14px 16px;margin:10px 0}
+.rec-card.rec-main{border:2px solid var(--accent);background:var(--accent-soft)}
+.rec-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.rec-head strong{overflow-wrap:anywhere}
+.rec-head .mins{white-space:nowrap;color:var(--muted);font-size:.88rem}
+.rec-card p{margin:6px 0 10px}
+.planner-sep{border:none;border-top:2px dashed var(--border);margin:22px 0}
+.planner-day{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 14px;margin:8px 0}
+.planner-day.today{border:2px solid var(--accent)}
+.planner-day.exam-day{border-color:var(--amber);background:var(--amber-soft)}
+.planner-day summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;list-style-position:inside}
+.planner-day summary .mins{margin-inline-start:auto;white-space:nowrap;color:var(--muted);font-size:.88rem}
+.plan-task-list{list-style:none;margin:10px 0 2px;padding:0}
+.plan-task{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:8px 4px;border-bottom:1px solid var(--border)}
+.plan-task:last-child{border-bottom:none}
+.plan-task-body{flex:1 1 200px;overflow-wrap:anywhere}
+.plan-task-body a{color:var(--text);font-weight:700}
+.plan-task .mins{white-space:nowrap;color:var(--muted);font-size:.88rem}
+.plan-task.done .plan-task-body{text-decoration:line-through;opacity:.6}
+.plan-task.cancelled{opacity:.5}
+.plan-task.cancelled .plan-task-body{text-decoration:line-through}
+.plan-task-check input{width:20px;height:20px;accent-color:var(--accent)}
+.plan-task-actions{display:inline-flex;gap:6px;flex-wrap:wrap}
+.plan-task-actions button{font-family:inherit;font-size:.82rem;font-weight:700;padding:5px 10px;border-radius:999px;border:1px solid var(--border-strong);background:var(--surface);color:var(--text);cursor:pointer;min-height:32px}
+.plan-task-actions button:hover{border-color:var(--accent);background:var(--accent-soft)}
+.an-chart{width:100%;max-width:640px;height:auto;display:block;margin:8px auto;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm)}
+.an-axis{stroke:var(--border-strong);stroke-width:1.5}
+.an-grid{stroke:var(--border);stroke-width:1;stroke-dasharray:4 4}
+.an-line{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.an-dot{fill:var(--action);stroke:var(--surface);stroke-width:1.5}
+.an-label{font-size:11px;fill:var(--muted);font-family:inherit}
+.an-days{display:flex;gap:6px;align-items:flex-end;overflow-x:auto;padding:6px 2px}
+.an-day{flex:1 0 34px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.an-day-bar-wrap{width:100%;max-width:30px;height:90px;display:flex;align-items:flex-end;background:var(--surface2);border-radius:6px;overflow:hidden}
+.an-day-bar{width:100%;min-height:0;background:linear-gradient(to top,var(--accent),var(--action));border-radius:6px 6px 0 0}
+.an-day-label{font-size:.72rem;color:var(--muted);white-space:nowrap}
+.an-day-count{font-size:.78rem;font-weight:800;min-height:1em}
+@media (max-width:480px){
+  .rec-start{width:100%;justify-content:center}
+  .plan-task-actions{flex-basis:100%}
+  .planner-day summary .mins{margin-inline-start:0}
+}
+#plannerRestDays,.dash-section .search-filters{position:static;border-bottom:none;padding:6px 0;background:transparent}

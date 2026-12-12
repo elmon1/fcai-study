@@ -251,6 +251,496 @@
     return { rows: list, weakest: weakest, totalScored: totalScored, totalCorrect: totalCorrect };
   }
 
+  // ================= Phase 4: مخطط ذكي + توصية + تحليلات =================
+  // دوال نقية (بلا DOM ولا localStorage) قابلة للمحاكاة في Node — كل رقم
+  // فيها من بيانات الطالب الفعلية الممررة لها، وغياب البيانات = فراغ صريح.
+  function dayKeyOf(d) {
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' +
+      String(d.getDate()).padStart(2, '0');
+  }
+  function parseDayKey(k) {
+    var p = String(k || '').split('-');
+    return new Date(parseInt(p[0], 10) || 2000, (parseInt(p[1], 10) || 1) - 1, parseInt(p[2], 10) || 1);
+  }
+  function addDaysKey(k, n) {
+    var d = parseDayKey(k); d.setDate(d.getDate() + n); return dayKeyOf(d);
+  }
+  function daysBetweenKeys(a, b) {
+    return Math.round((parseDayKey(b) - parseDayKey(a)) / 86400000);
+  }
+  var WEEKDAY_AR = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+  function isDayKey(k) { return /^\d{4}-\d{2}-\d{2}$/.test(String(k || '')); }
+
+  // ---- مخزن المخطط: إعدادات + خطة مولّدة بحالة مهامها ----
+  // {v:1, settings:{minutesPerDay, restDays:[0..6]}, generatedAt, plan:{days,coverage}}
+  var PLANNER_KEY = 'fcai2-planner-v1';
+  var PLAN_TASK_KINDS = { lesson: 1, mock: 1, review: 1, exam: 1 };
+  function sanitizePlanTask(t) {
+    if (!t || typeof t !== 'object' || !PLAN_TASK_KINDS[t.kind]) return null;
+    if (typeof t.id !== 'string' || !t.id || t.id.length > 220) return null;
+    return {
+      id: t.id, kind: t.kind,
+      subject: typeof t.subject === 'string' ? t.subject.slice(0, 60) : '',
+      subjectName: typeof t.subjectName === 'string' ? t.subjectName.slice(0, 80) : '',
+      lessonId: typeof t.lessonId === 'string' ? t.lessonId.slice(0, 200) : '',
+      title: typeof t.title === 'string' ? t.title.slice(0, 220) : '',
+      minutes: Math.min(600, Math.max(0, parseInt(t.minutes, 10) || 0)),
+      status: (t.status === 'done' || t.status === 'cancelled') ? t.status : 'pending',
+      postponed: !!t.postponed
+    };
+  }
+  function sanitizePlanner(raw) {
+    var out = { v: 1, settings: { minutesPerDay: 180, restDays: [] }, generatedAt: 0, plan: null };
+    if (!raw || typeof raw !== 'object') return out;
+    var s = raw.settings || {};
+    if (isFinite(s.minutesPerDay)) {
+      out.settings.minutesPerDay = Math.min(720, Math.max(30, Math.round(s.minutesPerDay)));
+    }
+    if (Array.isArray(s.restDays)) {
+      out.settings.restDays = s.restDays.filter(function (d, i, a) {
+        return d >= 0 && d <= 6 && a.indexOf(d) === i;
+      }).map(function (d) { return parseInt(d, 10); });
+    }
+    out.generatedAt = isFinite(raw.generatedAt) ? raw.generatedAt : 0;
+    var p = raw.plan;
+    if (p && Array.isArray(p.days)) {
+      var days = [];
+      p.days.slice(0, 120).forEach(function (d) {
+        if (!d || !isDayKey(d.date)) return;
+        var tasks = (Array.isArray(d.tasks) ? d.tasks : []).map(sanitizePlanTask).filter(Boolean);
+        days.push({
+          date: d.date, weekday: parseDayKey(d.date).getDay(),
+          rest: !!d.rest, exam: typeof d.exam === 'string' ? d.exam.slice(0, 60) : null,
+          examName: typeof d.examName === 'string' ? d.examName.slice(0, 80) : '',
+          capacity: Math.min(720, Math.max(0, parseInt(d.capacity, 10) || 0)),
+          used: tasks.reduce(function (a, t) { return a + (t.status === 'cancelled' ? 0 : t.minutes); }, 0),
+          tasks: tasks
+        });
+      });
+      out.plan = { days: days, coverage: (p.coverage && typeof p.coverage === 'object') ? p.coverage : null };
+    }
+    return out;
+  }
+  function loadPlanner() {
+    try { return sanitizePlanner(JSON.parse(localStorage.getItem(PLANNER_KEY) || 'null')); }
+    catch (e) { return sanitizePlanner(null); }
+  }
+  function savePlanner(st) { try { localStorage.setItem(PLANNER_KEY, JSON.stringify(st)); } catch (e) {} }
+
+  // ---- توليد خطة يوم بيوم حتى آخر فاينل (نقية) ----
+  // input: {today, minutesPerDay, restDays, mistakes, dueCards,
+  //   subjects:[{slug,name,weight,examDate,lessons:[{id,title,minutes,done,exam}]}],
+  //   accuracy:{slug:pct|null}}
+  // قواعد صارمة: الحمل اليومي لا يتجاوز المتاح أبداً؛ درس المادة قبل امتحانها
+  // فقط؛ يوم الامتحان مراجعة خفيفة بلا دروس جديدة؛ أيام الراحة فارغة؛
+  // امتحان تجريبي موقّت قبل كل مادة بيوم أو يومين إن أمكن؛ ما لا يتسع
+  // يُصرَّح به في coverage.uncovered بدل إخفائه.
+  function generatePlan(input) {
+    var today = isDayKey(input.today) ? input.today : dayKeyOf(new Date());
+    var cap = Math.min(720, Math.max(30, Math.round(input.minutesPerDay || 180)));
+    var rest = {};
+    (input.restDays || []).forEach(function (d) { rest[d] = 1; });
+    var accuracy = input.accuracy || {};
+    var subjects = (input.subjects || []).map(function (s) {
+      var remaining = (s.lessons || []).filter(function (l) { return !l.done; });
+      var examDate = isDayKey(s.examDate) ? s.examDate : null;
+      var daysToExam = examDate ? daysBetweenKeys(today, examDate) : null;
+      var acc = (accuracy[s.slug] === null || accuracy[s.slug] === undefined) ? null : accuracy[s.slug];
+      var score = (s.weight || 1) * 2 + (acc === null ? 1 : (100 - acc) / 25);
+      if (daysToExam !== null && daysToExam >= 0) {
+        score += daysToExam <= 3 ? 8 : daysToExam <= 7 ? 5 : daysToExam <= 14 ? 2.5 : 0;
+      }
+      return {
+        slug: s.slug, name: s.name, weight: s.weight || 1, examDate: examDate,
+        daysToExam: daysToExam, queue: remaining.slice(), remainingTotal: remaining.length,
+        remainingMinutes: remaining.reduce(function (a, l) { return a + (l.minutes || 25); }, 0),
+        score: score, scheduled: 0
+      };
+    });
+    var futureExams = subjects.filter(function (s) { return s.examDate && s.daysToExam >= 0; })
+      .sort(function (a, b) { return a.daysToExam - b.daysToExam; });
+    var horizon = futureExams.length ? futureExams[futureExams.length - 1].examDate : addDaysKey(today, 13);
+    var examByDate = {};
+    futureExams.forEach(function (s) { examByDate[s.examDate] = s; });
+    // ضغط الموعد: مادة دروسها المتبقية تحتاج أكثر من 80% من طاقة أيامها
+    // قبل الامتحان تأخذ دفعة أولوية كبيرة حتى لا تُرحَّل لآخر لحظة.
+    subjects.forEach(function (s) {
+      if (!s.examDate || s.daysToExam < 0 || !s.remainingMinutes) return;
+      var studyDays = 0;
+      for (var d = today; daysBetweenKeys(d, s.examDate) > 0; d = addDaysKey(d, 1)) {
+        if (!rest[parseDayKey(d).getDay()] && !examByDate[d]) studyDays++;
+      }
+      s.studyDaysBefore = studyDays;
+      if (studyDays > 0 && s.remainingMinutes / studyDays > cap * 0.8) s.score += 10;
+      if (studyDays === 0 && s.remainingTotal) s.score += 10;
+    });
+    var ordered = subjects.slice().sort(function (a, b) {
+      return (b.score - a.score) ||
+        ((a.daysToExam === null ? 999 : a.daysToExam) - (b.daysToExam === null ? 999 : b.daysToExam));
+    });
+    // بناء الأيام
+    var days = [], dayByDate = {};
+    for (var dk = today; daysBetweenKeys(dk, horizon) >= 0; dk = addDaysKey(dk, 1)) {
+      var wd = parseDayKey(dk).getDay();
+      var examSubj = examByDate[dk] || null;
+      var isRest = !!rest[wd] && !examSubj;
+      var capacity = isRest ? 0 : (examSubj ? Math.min(cap, 60) : cap);
+      var day = {
+        date: dk, weekday: wd, rest: isRest,
+        exam: examSubj ? examSubj.slug : null, examName: examSubj ? examSubj.name : '',
+        capacity: capacity, used: 0, tasks: []
+      };
+      days.push(day); dayByDate[dk] = day;
+    }
+    function fits(day, minutes) { return day.used + minutes <= day.capacity; }
+    function addTask(day, task) { day.tasks.push(task); day.used += task.minutes; }
+    // 1) امتحان تجريبي موقّت قبل كل مادة بيومين (ثم يوم، ثم 3 أيام)
+    var mocksPlaced = 0, mocksSkipped = 0;
+    futureExams.forEach(function (s) {
+      if (s.daysToExam === 0) { mocksSkipped++; return; }
+      var mockMin = Math.min(45, cap);
+      var placed = false;
+      [2, 1, 3].forEach(function (back) {
+        if (placed) return;
+        var cand = dayByDate[addDaysKey(s.examDate, -back)];
+        if (!cand || cand.rest || cand.exam) return;
+        if (!fits(cand, mockMin)) return;
+        addTask(cand, {
+          id: 'mock:' + s.slug, kind: 'mock', subject: s.slug, subjectName: s.name,
+          lessonId: '', title: 'امتحان تجريبي موقّت — ' + s.name, minutes: mockMin, status: 'pending'
+        });
+        placed = true; mocksPlaced++;
+      });
+      if (!placed) mocksSkipped++;
+    });
+    // 2) جلسة مراجعة يومية (بطاقات مستحقة/أخطاء) في أيام المذاكرة
+    var reviewMin = cap >= 90 ? 15 : cap >= 60 ? 10 : 0;
+    if (reviewMin) {
+      days.forEach(function (day) {
+        if (day.rest) return;
+        var mins = day.exam ? Math.min(30, day.capacity) : reviewMin;
+        if (mins > 0 && fits(day, mins)) {
+          addTask(day, {
+            id: 'review:' + day.date, kind: 'review', subject: '', subjectName: '',
+            lessonId: '', title: day.exam
+              ? 'مراجعة خفيفة قبل الامتحان — بطاقات وأخطاء سابقة'
+              : 'جلسة مراجعة — بطاقات مستحقة وأخطاء سابقة إن وجدت',
+            minutes: mins, status: 'pending'
+          });
+        }
+      });
+    }
+    // 3) الدروس: جولات بالأولوية كل يوم (تشابك مواد) مع احترام موعد كل مادة
+    days.forEach(function (day) {
+      if (day.rest || day.exam) return;
+      var progressed = true;
+      while (progressed) {
+        progressed = false;
+        ordered.forEach(function (s) {
+          if (!s.queue.length) return;
+          if (s.examDate && daysBetweenKeys(day.date, s.examDate) <= 0) return; // قبل الامتحان فقط
+          var lesson = s.queue[0];
+          var mins = Math.max(5, lesson.minutes || 25);
+          if (!fits(day, mins)) return;
+          s.queue.shift(); s.scheduled++;
+          addTask(day, {
+            id: 'lesson:' + s.slug + ':' + lesson.id, kind: 'lesson', subject: s.slug,
+            subjectName: s.name, lessonId: lesson.id, title: lesson.title,
+            minutes: mins, status: 'pending'
+          });
+          progressed = true;
+        });
+      }
+    });
+    // علامة يوم الامتحان نفسه كمهمة صفرية الدقائق للعرض
+    days.forEach(function (day) {
+      if (day.exam) {
+        day.tasks.unshift({
+          id: 'exam:' + day.exam, kind: 'exam', subject: day.exam, subjectName: day.examName,
+          lessonId: '', title: 'امتحان ' + day.examName + ' — بالتوفيق!', minutes: 0, status: 'pending'
+        });
+      }
+    });
+    var uncovered = [], perSubject = {}, totalRemaining = 0, totalScheduled = 0;
+    subjects.forEach(function (s) {
+      totalRemaining += s.remainingTotal; totalScheduled += s.scheduled;
+      perSubject[s.slug] = {
+        name: s.name, remaining: s.remainingTotal, scheduled: s.scheduled,
+        uncovered: s.queue.length, examDate: s.examDate
+      };
+      s.queue.forEach(function (l) {
+        uncovered.push({ subject: s.slug, subjectName: s.name, lessonId: l.id, title: l.title, minutes: l.minutes || 25 });
+      });
+    });
+    return {
+      days: days,
+      coverage: {
+        today: today, horizon: horizon, minutesPerDay: cap,
+        totalRemaining: totalRemaining, scheduled: totalScheduled,
+        uncoveredCount: uncovered.length, uncovered: uncovered.slice(0, 60),
+        perSubject: perSubject, mocksPlaced: mocksPlaced, mocksSkipped: mocksSkipped,
+        studyDays: days.filter(function (d) { return !d.rest && !d.exam; }).length,
+        restDaysCount: days.filter(function (d) { return d.rest; }).length,
+        totalCapacityMin: days.reduce(function (a, d) { return a + d.capacity; }, 0),
+        totalPlannedMin: days.reduce(function (a, d) { return a + d.used; }, 0),
+        mistakesAtGeneration: input.mistakes || 0, dueCardsAtGeneration: input.dueCards || 0
+      }
+    };
+  }
+  // دمج حالة خطة قديمة في خطة جديدة: المنجز/الملغي يبقى، والمؤجل يبقى في
+  // تاريخه المؤجل (وقد يتجاوز طاقة اليوم — يُعلَّم over بصراحة بدل إخفائه).
+  function mergePlanState(newPlan, oldPlan, today) {
+    if (!oldPlan || !Array.isArray(oldPlan.days)) return newPlan;
+    var oldById = {};
+    oldPlan.days.forEach(function (d) {
+      (d.tasks || []).forEach(function (t) { oldById[t.id] = { task: t, date: d.date }; });
+    });
+    var dayByDate = {};
+    newPlan.days.forEach(function (d) { dayByDate[d.date] = d; });
+    var moved = [];
+    newPlan.days.forEach(function (day) {
+      day.tasks = day.tasks.filter(function (t) {
+        var old = oldById[t.id];
+        if (!old) return true;
+        if (old.task.status === 'done' || old.task.status === 'cancelled') {
+          t.status = old.task.status; return true;
+        }
+        if (old.task.postponed && old.date !== day.date && old.date >= today && dayByDate[old.date]) {
+          t.postponed = true; moved.push({ task: t, to: old.date }); return false;
+        }
+        return true;
+      });
+    });
+    moved.forEach(function (m) { dayByDate[m.to].tasks.push(m.task); });
+    newPlan.days.forEach(function (day) {
+      day.used = day.tasks.reduce(function (a, t) { return a + (t.status === 'cancelled' ? 0 : t.minutes); }, 0);
+      day.over = day.used > day.capacity;
+    });
+    return newPlan;
+  }
+
+  // ---- آخر نشاط (استئناف) ----
+  var LAST_KEY = 'fcai2-last-v1';
+  function recordLast(entry) {
+    try {
+      if (!entry || !entry.href || !entry.title) return;
+      localStorage.setItem(LAST_KEY, JSON.stringify({
+        kind: String(entry.kind || '').slice(0, 20),
+        title: String(entry.title).slice(0, 160),
+        href: String(entry.href).slice(0, 300),
+        t: Date.now()
+      }));
+    } catch (e) {}
+  }
+  function loadLast() {
+    try {
+      var raw = JSON.parse(localStorage.getItem(LAST_KEY) || 'null');
+      if (raw && typeof raw.href === 'string' && raw.href && typeof raw.title === 'string' && raw.title) return raw;
+    } catch (e) {}
+    return null;
+  }
+
+  // ---- توصية «ذاكر ايه دلوقتي؟» (نقية) ----
+  // input: {minutes, mistakes, flagged, dueCards, attemptsCount,
+  //   subjects:[{slug,name,weight,examDays,pctDone,best,accuracy,nextLesson:{id,title,minutes}|null}]}
+  // كل مرشح بدرجة وسبب معلن؛ الوقت المتاح يغيّر الترتيب فعلاً.
+  function recommendNow(input) {
+    var minutes = [15, 30, 60].indexOf(input.minutes) !== -1 ? input.minutes : 30;
+    var cands = [];
+    if (input.dueCards > 0) {
+      cands.push({
+        kind: 'cards', title: 'راجع بطاقاتك المستحقة (' + input.dueCards + ')',
+        reason: 'عندك ' + input.dueCards + ' بطاقة مستحقة النهاردة — المراجعة في معادها هي اللي بتثبّت المعلومة في الذاكرة الطويلة.',
+        href: 'flashcards.html?scope=all', estMin: Math.min(minutes, Math.max(5, Math.ceil(input.dueCards * 0.5))),
+        score: 52 + Math.min(28, input.dueCards) + (minutes <= 15 ? 12 : 0)
+      });
+    }
+    if (input.mistakes > 0) {
+      cands.push({
+        kind: 'mistakes', title: 'صحّح أخطاءك السابقة (' + input.mistakes + ' سؤال)',
+        reason: 'دي أسئلة غلطت فيها آخر مرة — إصلاحها قبل الفاينل أعلى قيمة من أسئلة جديدة.',
+        href: 'quiz.html?focus=mistakes', estMin: minutes,
+        score: 48 + Math.min(24, input.mistakes) + (minutes <= 15 ? 6 : 0)
+      });
+    }
+    (input.subjects || []).forEach(function (s) {
+      var prio = subjectPriority(s.examDays, s.pctDone, s.best);
+      if (s.nextLesson) {
+        var fit = s.nextLesson.minutes <= minutes;
+        var score = prio.score * 8 + (s.weight || 1) * 3 +
+          (s.accuracy !== null && s.accuracy !== undefined && s.accuracy < 60 ? 10 : 0) +
+          (fit ? 10 : -Math.min(20, (s.nextLesson.minutes - minutes) / 3));
+        var why = prio.reasons.length ? prio.reasons.join('، ') : 'لسه فيها دروس متبقية';
+        if (s.examDays !== null && s.examDays !== undefined && s.examDays >= 0) {
+          why += ' — فاينلها بعد ' + s.examDays + ' يوم';
+        }
+        cands.push({
+          kind: 'lesson', subject: s.slug,
+          title: 'درس ' + s.name + ': ' + s.nextLesson.title,
+          reason: why + (fit ? '، والدرس يخلص في وقتك المتاح.' : '، بس الدرس أطول من وقتك — ابدأ فيه وكمّله بعدين.'),
+          href: 'subjects/' + s.slug + '.html#' + s.nextLesson.id,
+          estMin: s.nextLesson.minutes, score: score
+        });
+      }
+      if (s.examDays !== null && s.examDays !== undefined && s.examDays >= 0 && s.examDays <= 7 && s.pctDone >= 40) {
+        cands.push({
+          kind: 'mock', subject: s.slug,
+          title: 'امتحان تجريبي موقّت — ' + s.name,
+          reason: 'فاينل ' + s.name + ' بعد ' + s.examDays + ' يوم وخلصت ' + s.pctDone + '% من دروسها — جرّب نفسك بظروف الامتحان.',
+          href: 'quiz.html?subject=' + s.slug + '&mode=exam&exam=1',
+          estMin: Math.max(20, minutes), score: 58 + (7 - s.examDays) * 4 + (minutes >= 60 ? 10 : minutes <= 15 ? -18 : 0)
+        });
+      }
+    });
+    if (input.attemptsCount > 0) {
+      cands.push({
+        kind: 'weak', title: 'اختبار تركيز على الضعف',
+        reason: 'من نتائج محاولاتك السابقة — أسئلة من أضعف نقاطك الفعلية.',
+        href: 'quiz.html?focus=weak', estMin: minutes, score: 38 + (minutes >= 30 ? 4 : 0)
+      });
+    }
+    if (input.flagged > 0) {
+      cands.push({
+        kind: 'flagged', title: 'الأسئلة المعلّمة 🚩 (' + input.flagged + ')',
+        reason: 'علّمتها بنفسك عشان ترجعلها — دي أولوياتك الشخصية.',
+        href: 'quiz.html?focus=flagged', estMin: minutes, score: 34
+      });
+    }
+    cands.sort(function (a, b) { return b.score - a.score; });
+    var seen = {}, out = [];
+    cands.forEach(function (c) {
+      var key = c.kind + ':' + (c.subject || '');
+      if (seen[key] || out.length >= 3) return;
+      seen[key] = 1; out.push(c);
+    });
+    if (!out.length) {
+      out.push({
+        kind: 'quiz', title: 'اختبار سريع على الأضعف (إلكترونيات + فيزياء 1)',
+        reason: 'لسه مفيش بيانات كفاية لتوصية شخصية — ابدأ باختبار قصير ونتائجه هتغذّي التوصيات بعد كده.',
+        href: 'quiz.html?scope=weakest', estMin: minutes, score: 1
+      });
+    }
+    return out;
+  }
+
+  // ---- تحليلات الأداء (نقية) — من بيانات الطالب الفعلية فقط ----
+  // input: {attempts, qstatsItems, questionsById, fsrs, cardsTotal, done,
+  //         totals, names, today}
+  function computeAnalytics(input) {
+    var attempts = (input.attempts || []).slice().sort(function (a, b) { return a.t - b.t; });
+    var qstats = input.qstatsItems || {};
+    var byId = input.questionsById || {};
+    var subjAgg = {}, lessonAgg = {}, repeated = [];
+    var seenQuestions = 0;
+    Object.keys(qstats).forEach(function (id) {
+      var e = qstats[id], q = byId[id];
+      if (!q) return;
+      seenQuestions++;
+      var scored = (e.c || 0) + (e.w || 0);
+      if (!subjAgg[q.subject]) {
+        subjAgg[q.subject] = { slug: q.subject, name: q.subjectName || q.subject, scored: 0, correct: 0, seen: 0 };
+      }
+      subjAgg[q.subject].seen++;
+      subjAgg[q.subject].scored += scored;
+      subjAgg[q.subject].correct += e.c || 0;
+      var lk = q.subject + ':' + q.lessonId;
+      if (!lessonAgg[lk]) {
+        lessonAgg[lk] = {
+          subject: q.subject, subjectName: q.subjectName || q.subject,
+          lessonId: q.lessonId, lessonTitle: q.lessonTitle || q.lessonId, scored: 0, correct: 0
+        };
+      }
+      lessonAgg[lk].scored += scored;
+      lessonAgg[lk].correct += e.c || 0;
+      if ((e.w || 0) >= 2) {
+        repeated.push({
+          id: id, q: q.q, subject: q.subject, subjectName: q.subjectName || q.subject,
+          lessonId: q.lessonId, lessonTitle: q.lessonTitle || q.lessonId,
+          wrong: e.w, correct: e.c || 0, last: e.last
+        });
+      }
+    });
+    var subjectAccuracy = Object.keys(subjAgg).map(function (k) {
+      var r = subjAgg[k];
+      r.pct = r.scored ? Math.round(r.correct / r.scored * 100) : null;
+      return r;
+    }).filter(function (r) { return r.scored > 0; })
+      .sort(function (a, b) { return a.pct - b.pct; });
+    var lessonAccuracy = Object.keys(lessonAgg).map(function (k) {
+      var r = lessonAgg[k];
+      r.pct = r.scored ? Math.round(r.correct / r.scored * 100) : null;
+      return r;
+    }).filter(function (r) { return r.scored >= 3; })
+      .sort(function (a, b) { return (a.pct - b.pct) || (b.scored - a.scored); });
+    repeated.sort(function (a, b) { return b.wrong - a.wrong; });
+    var trend = attempts.filter(function (a) {
+      return a.pct !== null && a.pct !== undefined && isFinite(a.pct);
+    }).map(function (a) {
+      return { t: a.t, pct: a.pct, mode: a.mode || 'practice', scope: a.scope || '' };
+    });
+    var totalScored = attempts.reduce(function (a, x) { return a + (x.scored || 0); }, 0);
+    var totalCorrect = attempts.reduce(function (a, x) { return a + (x.correct || 0); }, 0);
+    // نشاط آخر 14 يوماً: محاولات كويز + مراجعات بطاقات في كل يوم
+    var today = isDayKey(input.today) ? input.today : dayKeyOf(new Date());
+    var actByDay = {};
+    attempts.forEach(function (a) {
+      var k = dayKeyOf(new Date(a.t));
+      actByDay[k] = actByDay[k] || { attempts: 0, reviews: 0 };
+      actByDay[k].attempts++;
+    });
+    var fsrs = input.fsrs || { cards: {}, goal: 20, stats: { reviews: 0, mature: 0, recalled: 0, days: {} } };
+    Object.keys(fsrs.stats.days || {}).forEach(function (k) {
+      actByDay[k] = actByDay[k] || { attempts: 0, reviews: 0 };
+      actByDay[k].reviews += fsrs.stats.days[k];
+    });
+    var last14 = [];
+    for (var i = 13; i >= 0; i--) {
+      var dk = addDaysKey(today, -i);
+      var act = actByDay[dk] || { attempts: 0, reviews: 0 };
+      last14.push({ date: dk, weekday: parseDayKey(dk).getDay(), attempts: act.attempts, reviews: act.reviews });
+    }
+    var now = Date.now(), due = 0, seenCards = 0;
+    Object.keys(fsrs.cards || {}).forEach(function (id) {
+      seenCards++;
+      if (fsrs.cards[id].due <= now) due++;
+    });
+    var done = input.done || {}, totals = input.totals || {}, names = input.names || {};
+    var progress = Object.keys(totals).map(function (slug) {
+      var n = 0;
+      Object.keys(done).forEach(function (k) { if (k.indexOf(slug + ':') === 0 && done[k]) n++; });
+      return {
+        slug: slug, name: names[slug] || slug, n: n, total: totals[slug],
+        pct: totals[slug] ? Math.round(n / totals[slug] * 100) : 0
+      };
+    }).sort(function (a, b) { return a.pct - b.pct; });
+    return {
+      subjectAccuracy: subjectAccuracy,
+      lessonAccuracy: lessonAccuracy.slice(0, 8),
+      lessonsWithData: lessonAccuracy.length,
+      seenQuestions: seenQuestions,
+      trend: trend,
+      attemptsSummary: {
+        count: attempts.length, totalScored: totalScored, totalCorrect: totalCorrect,
+        accuracy: totalScored ? Math.round(totalCorrect / totalScored * 100) : null,
+        lastPct: trend.length ? trend[trend.length - 1].pct : null,
+        avgPct: trend.length ? Math.round(trend.reduce(function (a, x) { return a + x.pct; }, 0) / trend.length) : null
+      },
+      last14: last14,
+      activeDays14: last14.filter(function (d) { return d.attempts + d.reviews > 0; }).length,
+      repeatedMistakes: repeated.slice(0, 10),
+      repeatedCount: repeated.length,
+      cards: {
+        total: input.cardsTotal || 0, seen: seenCards, due: due,
+        fresh: Math.max(0, (input.cardsTotal || 0) - seenCards),
+        reviews: fsrs.stats.reviews || 0, goal: fsrs.goal || 20,
+        doneToday: (fsrs.stats.days || {})[today] || 0,
+        retentionPct: fsrs.stats.mature > 0 ? Math.round(fsrs.stats.recalled / fsrs.stats.mature * 100) : null,
+        matureReviews: fsrs.stats.mature || 0
+      },
+      progress: progress
+    };
+  }
+
   // ---- FSRS-5: تكرار متباعد حقيقي (معاملات افتراضية موثقة، احتفاظ 90%) ----
   // S=الاستقرار (أيام حتى يهبط الاحتفاظ لـ90%)، D=الصعوبة 1..10.
   // Again=1 Hard=2 Good=3 Easy=4. المراجعة في نفس اليوم لها صيغة قصيرة المدى.
@@ -1220,6 +1710,8 @@
       var doneToday = st.stats.days[todayKey()] || 0;
       var newToday = Math.max(0, Math.min(fresh, st.goal - doneToday));
       dueEl.textContent = (due + newToday) + ' بطاقة لمراجعة النهاردة (' + due + ' مستحقة + ' + newToday + ' جديدة من هدف ' + st.goal + ')';
+      window.__dueInfo = { due: due, fresh: fresh, newToday: newToday };
+      if (typeof renderRecommendation === 'function') renderRecommendation();
     }).catch(function () { dueEl.textContent = ''; });
   }
   // روابط الأوضاع الذكية في الداشبورد — تظهر بس لو فيه بيانات حقيقية
@@ -1237,6 +1729,133 @@
     if (mistakes || loadAttempts().length) links.push('<a href="quiz.html?focus=weak">تركيز على الضعف</a>');
     if (links.length) smartEl.innerHTML = ' • ' + links.join(' • ');
   }
+
+  // ---- Phase 4 UI: توصية «ذاكر ايه دلوقتي؟» + استئناف آخر نشاط ----
+  function accuracyBySubject() {
+    var agg = {};
+    loadAttempts().forEach(function (a) {
+      Object.keys(a.subjects || {}).forEach(function (slug) {
+        var s = a.subjects[slug];
+        if (!s || !s.scored) return;
+        agg[slug] = agg[slug] || { scored: 0, correct: 0 };
+        agg[slug].scored += s.scored; agg[slug].correct += s.correct || 0;
+      });
+    });
+    var out = {};
+    Object.keys(agg).forEach(function (slug) {
+      out[slug] = agg[slug].scored ? Math.round(agg[slug].correct / agg[slug].scored * 100) : null;
+    });
+    return out;
+  }
+  function examDaysBySubject() {
+    var out = {}, today0 = new Date(); today0.setHours(0, 0, 0, 0);
+    (window.EXAM_SCHEDULE || []).forEach(function (e) {
+      out[e.slug] = Math.round((new Date(e.date + 'T00:00:00') - today0) / 86400000);
+    });
+    return out;
+  }
+  var recMinutes = 30;
+  function renderRecommendation() {
+    var box = document.getElementById('recList');
+    if (!box || !window.PLAN_META) return;
+    var d = loadDone();
+    var best = loadJSON('fcai2-quiz-best', {});
+    var acc = accuracyBySubject();
+    var examDays = examDaysBySubject();
+    var qs = loadQStats().items, mistakes = 0, flagged = 0;
+    Object.keys(qs).forEach(function (id) {
+      if (qs[id].last === 0) mistakes++;
+      if (qs[id].f) flagged++;
+    });
+    var subjects = window.PLAN_META.subjects.map(function (s) {
+      var total = (window.SITE_TOTALS || {})[s.slug] || s.lessons.length;
+      var n = 0;
+      Object.keys(d).forEach(function (k) { if (k.indexOf(s.slug + ':') === 0 && d[k]) n++; });
+      var next = s.lessons.filter(function (l) { return !d[s.slug + ':' + l.id]; })[0] || null;
+      var b = best[s.slug];
+      if (b === undefined) { var ba = bestFromAttempts(s.slug); b = ba === null ? null : ba; }
+      return {
+        slug: s.slug, name: s.name, weight: s.weight,
+        examDays: (examDays[s.slug] === undefined ? null : examDays[s.slug]),
+        pctDone: total ? Math.round(n / total * 100) : 0,
+        best: b, accuracy: (acc[s.slug] === undefined ? null : acc[s.slug]),
+        nextLesson: next ? { id: next.id, title: next.title, minutes: next.minutes } : null
+      };
+    });
+    var recs = recommendNow({
+      minutes: recMinutes, mistakes: mistakes, flagged: flagged,
+      dueCards: (window.__dueInfo && window.__dueInfo.due) || 0,
+      attemptsCount: loadAttempts().length, subjects: subjects
+    });
+    box.innerHTML = recs.map(function (r, i) {
+      return '<div class="rec-card' + (i === 0 ? ' rec-main' : '') + '">' +
+        '<div class="rec-head"><strong>' + (i === 0 ? 'ابدأ بده: ' : 'بديل: ') + bidi(esc(r.title)) + '</strong>' +
+        '<span class="mins">~' + r.estMin + ' دقيقة</span></div>' +
+        '<p class="muted">' + esc(r.reason) + '</p>' +
+        '<a class="btn btn-primary rec-start" href="' + esc(r.href) + '">ابدأ دلوقتي ←</a></div>';
+    }).join('');
+  }
+  (function wireRecommendation() {
+    var chips = document.querySelectorAll('[data-rec-minutes]');
+    if (!chips.length) return;
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        recMinutes = parseInt(chip.getAttribute('data-rec-minutes'), 10) || 30;
+        chips.forEach(function (c) {
+          c.setAttribute('aria-pressed', c === chip ? 'true' : 'false');
+          c.classList.toggle('on', c === chip);
+        });
+        renderRecommendation();
+      });
+    });
+    renderRecommendation();
+  })();
+  // استئناف آخر نشاط في الداشبورد
+  (function renderResume() {
+    var strip = document.getElementById('resumeStrip');
+    if (!strip) return;
+    var last = loadLast();
+    if (!last) { strip.hidden = true; return; }
+    var when = '';
+    if (last.t) {
+      var days = Math.floor((Date.now() - last.t) / 86400000);
+      when = days <= 0 ? 'النهاردة' : days === 1 ? 'امبارح' : 'من ' + days + ' أيام';
+    }
+    strip.hidden = false;
+    strip.innerHTML = '<strong>كمّل من حيث وقفت:</strong> ' + bidi(esc(last.title)) +
+      (when ? ' <span class="muted">(' + when + ')</span>' : '') +
+      ' — <a href="' + esc(last.href) + '">ارجعله ←</a>';
+  })();
+  // تتبع آخر نشاط: درس/كويز/بطاقات (يُحفظ محلياً فقط)
+  (function trackLastActivity() {
+    var subject = document.body && document.body.getAttribute('data-subject');
+    if (subject) {
+      var recordLesson = function () {
+        var hash = decodeURIComponent((location.hash || '').slice(1));
+        var title = (window.SITE_NAMES || {})[subject] || subject;
+        var href = 'subjects/' + subject + '.html';
+        if (hash) {
+          var el = document.getElementById(hash);
+          var sec = el ? el.closest('.lesson') : null;
+          var h2 = sec ? sec.querySelector('h2') : (el && el.tagName === 'H2' ? el : null);
+          if (h2) {
+            var clone = h2.cloneNode(true);
+            clone.querySelectorAll('.exam-badge,.deleted-badge,.confirm-badge,.lesson-meta').forEach(function (x) { x.remove(); });
+            var t = clone.textContent.replace(/\s+/g, ' ').trim();
+            if (t) title = title + ' — ' + t;
+            href += '#' + hash;
+          }
+        }
+        recordLast({ kind: 'lesson', title: title, href: href });
+      };
+      recordLesson();
+      window.addEventListener('hashchange', recordLesson);
+    } else if (document.getElementById('quizApp')) {
+      recordLast({ kind: 'quiz', title: 'بنك الأسئلة', href: 'quiz.html' + location.search });
+    } else if (document.getElementById('fcApp')) {
+      recordLast({ kind: 'cards', title: 'بطاقات المراجعة', href: 'flashcards.html' + location.search });
+    }
+  })();
 
   // ================= TEACHER PANEL + MINI QUIZ (subject pages) =================
   function firstSentences(text, n) {
@@ -2350,6 +2969,318 @@
     render();
   })();
 
+  // ================= Phase 4 UI: المخطط الذكي (plan.html) =================
+  (function plannerUI() {
+    var root = document.getElementById('plannerApp');
+    if (!root || !window.PLAN_META) return;
+    var minutesSel = document.getElementById('plannerMinutes');
+    var restBox = document.getElementById('plannerRestDays');
+    var genBtn = document.getElementById('plannerGenerate');
+    var summaryEl = document.getElementById('plannerSummary');
+    var daysEl = document.getElementById('plannerDays');
+    var state = loadPlanner();
+    if (minutesSel) minutesSel.value = String(state.settings.minutesPerDay);
+    function paintRestDays() {
+      if (!restBox) return;
+      restBox.innerHTML = WEEKDAY_AR.map(function (name, i) {
+        var on = state.settings.restDays.indexOf(i) !== -1;
+        return '<button type="button" class="search-chip' + (on ? ' on' : '') + '" data-rest-day="' + i +
+          '" aria-pressed="' + (on ? 'true' : 'false') + '">' + name + '</button>';
+      }).join('');
+    }
+    paintRestDays();
+    if (restBox) restBox.addEventListener('click', function (e) {
+      var chip = e.target.closest('[data-rest-day]');
+      if (!chip) return;
+      var d = parseInt(chip.getAttribute('data-rest-day'), 10);
+      var idx = state.settings.restDays.indexOf(d);
+      if (idx === -1) state.settings.restDays.push(d); else state.settings.restDays.splice(idx, 1);
+      savePlanner(state); paintRestDays();
+    });
+    function planInput(dueCards) {
+      var d = loadDone();
+      var examBySlug = {};
+      (window.EXAM_SCHEDULE || []).forEach(function (e) { examBySlug[e.slug] = e.date; });
+      var qs = loadQStats().items, mistakes = 0;
+      Object.keys(qs).forEach(function (id) { if (qs[id].last === 0) mistakes++; });
+      return {
+        today: todayKey(),
+        minutesPerDay: state.settings.minutesPerDay,
+        restDays: state.settings.restDays,
+        mistakes: mistakes, dueCards: dueCards || 0,
+        accuracy: accuracyBySubject(),
+        subjects: window.PLAN_META.subjects.map(function (s) {
+          return {
+            slug: s.slug, name: s.name, weight: s.weight,
+            examDate: examBySlug[s.slug] || null,
+            lessons: s.lessons.map(function (l) {
+              return { id: l.id, title: l.title, minutes: l.minutes, exam: !!l.exam, done: !!d[s.slug + ':' + l.id] };
+            })
+          };
+        })
+      };
+    }
+    function taskHref(t) {
+      if (t.kind === 'lesson') return 'subjects/' + t.subject + '.html#' + t.lessonId;
+      if (t.kind === 'mock') return 'quiz.html?subject=' + t.subject + '&mode=exam&exam=1';
+      if (t.kind === 'review') return 'flashcards.html?scope=all';
+      return 'plan.html';
+    }
+    function renderPlanner() {
+      if (!state.plan || !state.plan.days.length) {
+        summaryEl.innerHTML = '<p class="muted">لسه مفيش خطة مولّدة — اختار دقائقك اليومية وأيام راحتك ودوس «ولّد خطتي». الخطة هتتوزع يوم بيوم لحد آخر فاينل حسب مواعيد كل مادة وأولويتها وضعف نتائجك، وحمل كل يوم مش هيتجاوز وقتك أبداً.</p>';
+        daysEl.innerHTML = '';
+        return;
+      }
+      var cov = state.plan.coverage || {};
+      var today = todayKey();
+      var html = '<div class="plan-stats">' +
+        '<div class="plan-stat"><strong>' + (cov.scheduled || 0) + ' / ' + (cov.totalRemaining || 0) + '</strong><span>درس متبقٍ متجدول</span></div>' +
+        '<div class="plan-stat"><strong>' + (cov.studyDays || 0) + '</strong><span>يوم مذاكرة</span></div>' +
+        '<div class="plan-stat"><strong>' + (cov.mocksPlaced || 0) + '</strong><span>امتحان تجريبي موقّت</span></div>' +
+        '<div class="plan-stat"><strong>' + (cov.minutesPerDay || state.settings.minutesPerDay) + ' دقيقة</strong><span>حملك اليومي الأقصى</span></div>' +
+        '</div>';
+      if (cov.uncoveredCount > 0) {
+        var bySubj = {};
+        (cov.uncovered || []).forEach(function (u) { bySubj[u.subjectName] = (bySubj[u.subjectName] || 0) + 1; });
+        html += '<p class="plan-estimate"><strong>بصراحة: وقتك الحالي مش هيكفي كل الدروس قبل امتحاناتها.</strong> ' +
+          cov.uncoveredCount + ' درس مش هيتلحقوا بالحمل ده (' +
+          Object.keys(bySubj).map(function (k) { return esc(k) + ': ' + bySubj[k]; }).join('، ') +
+          '). الخطة غطّت الأهم أولاً حسب قرب الامتحان والضعف — زوّد دقائقك اليومية أو قلّل أيام الراحة وولّد تاني لو عايز تغطية أكبر.</p>';
+      } else if (cov.totalRemaining > 0) {
+        html += '<p class="plan-estimate">الخطة مغطية كل دروسك المتبقية قبل امتحاناتها بالحمل ده — امشِ عليها يوم بيوم وعلّم على اللي تخلصه.</p>';
+      }
+      if (cov.mocksSkipped > 0) {
+        html += '<p class="muted">فيه ' + cov.mocksSkipped + ' مادة معرفناش نحط لها امتحان تجريبي قبل امتحانها (الوقت ضيق أو أيام راحة) — جرّب امتحان موقّت من بنك الأسئلة بنفسك قبلها.</p>';
+      }
+      summaryEl.innerHTML = html;
+      daysEl.innerHTML = state.plan.days.map(function (day, di) {
+        var isToday = day.date === today;
+        var past = day.date < today;
+        var label = WEEKDAY_AR[day.weekday] + ' ' + day.date.slice(5).replace('-', '/') +
+          (isToday ? ' — النهاردة' : past ? ' — فات' : '');
+        var head = '<strong>' + label + '</strong>' +
+          (day.exam ? ' <span class="exam-badge">امتحان ' + esc(day.examName) + '</span>' : '') +
+          (day.rest ? ' <span class="review-badge">يوم راحة</span>' : '') +
+          '<span class="mins">' + day.used + ' / ' + day.capacity + ' دقيقة' + (day.over ? ' ⚠️ فوق الحمل (مؤجل)' : '') + '</span>';
+        var tasks = day.tasks.map(function (t, ti) {
+          var cls = 'plan-task' + (t.status === 'done' ? ' done' : t.status === 'cancelled' ? ' cancelled' : '');
+          var icon = t.kind === 'exam' ? '🎓' : t.kind === 'mock' ? '⏱' : t.kind === 'review' ? '🃏' : '📖';
+          var actions = t.kind === 'exam' ? '' :
+            '<span class="plan-task-actions">' +
+            (t.status === 'cancelled'
+              ? '<button type="button" data-plan-act="restore" data-day="' + di + '" data-task="' + ti + '">↩ استرجاع</button>'
+              : '<button type="button" data-plan-act="postpone" data-day="' + di + '" data-task="' + ti + '" title="أجّل لليوم اللي بعده">⏭ تأجيل</button>' +
+                '<button type="button" data-plan-act="cancel" data-day="' + di + '" data-task="' + ti + '" title="إلغاء المهمة">✕ إلغاء</button>') +
+            '</span>';
+          return '<li class="' + cls + '">' +
+            (t.kind === 'exam' ? '<span class="plan-task-check"></span>'
+              : '<label class="plan-task-check"><input type="checkbox" data-plan-done data-day="' + di + '" data-task="' + ti + '"' +
+                (t.status === 'done' ? ' checked' : '') + (t.status === 'cancelled' ? ' disabled' : '') +
+                ' aria-label="علّم المهمة كمنجزة"></label>') +
+            '<span class="plan-task-body">' + icon + ' <a href="' + esc(taskHref(t)) + '">' + bidi(esc(t.title)) + '</a>' +
+            (t.subjectName && t.kind === 'lesson' ? ' <span class="muted">(' + esc(t.subjectName) + ')</span>' : '') +
+            (t.postponed ? ' <span class="review-badge">مؤجلة</span>' : '') +
+            '</span><span class="mins">~' + t.minutes + ' دقيقة</span>' + actions + '</li>';
+        }).join('');
+        var open = isToday || di < 2 ? ' open' : '';
+        return '<details class="planner-day' + (isToday ? ' today' : '') + (day.exam ? ' exam-day' : '') + '"' + open + '>' +
+          '<summary>' + head + '</summary>' +
+          (day.tasks.length ? '<ul class="plan-task-list">' + tasks + '</ul>'
+            : '<p class="muted">' + (day.rest ? 'راحة — مفيش مهام.' : 'مفيش مهام متجدولة في اليوم ده.') + '</p>') +
+          '</details>';
+      }).join('');
+    }
+    function generate() {
+      state.settings.minutesPerDay = minutesSel
+        ? Math.min(720, Math.max(30, parseInt(minutesSel.value, 10) || 180)) : state.settings.minutesPerDay;
+      var finish = function (dueCards) {
+        var plan = generatePlan(planInput(dueCards));
+        plan = mergePlanState(plan, state.plan, todayKey());
+        state.plan = plan;
+        state.generatedAt = Date.now();
+        savePlanner(state);
+        renderPlanner();
+        showToast('اتولدت خطتك — ' + plan.coverage.scheduled + ' درس متجدول لحد آخر فاينل');
+      };
+      fetch('data/flashcards.json' + AV).then(function (r) { return r.json(); }).then(function (cards) {
+        var st = migrateLegacyCards(loadFsrs(), cards);
+        var now = Date.now(), due = 0;
+        cards.forEach(function (c) { if (st.cards[c.id] && st.cards[c.id].due <= now) due++; });
+        finish(due);
+      }).catch(function () { finish(0); });
+    }
+    if (genBtn) genBtn.addEventListener('click', generate);
+    if (minutesSel) minutesSel.addEventListener('change', function () {
+      state.settings.minutesPerDay = parseInt(minutesSel.value, 10) || 180;
+      savePlanner(state);
+    });
+    daysEl.addEventListener('change', function (e) {
+      var cb = e.target.closest('[data-plan-done]');
+      if (!cb || !state.plan) return;
+      var day = state.plan.days[parseInt(cb.getAttribute('data-day'), 10)];
+      var task = day && day.tasks[parseInt(cb.getAttribute('data-task'), 10)];
+      if (!task) return;
+      task.status = cb.checked ? 'done' : 'pending';
+      if (task.kind === 'lesson') {
+        var d = loadDone();
+        if (cb.checked) d[task.subject + ':' + task.lessonId] = true;
+        else delete d[task.subject + ':' + task.lessonId];
+        saveDone(d); done = d;
+        if (typeof refreshCards === 'function') refreshCards();
+      }
+      savePlanner(state); renderPlanner();
+    });
+    daysEl.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-plan-act]');
+      if (!btn || !state.plan) return;
+      var di = parseInt(btn.getAttribute('data-day'), 10);
+      var ti = parseInt(btn.getAttribute('data-task'), 10);
+      var day = state.plan.days[di];
+      var task = day && day.tasks[ti];
+      if (!task) return;
+      var act = btn.getAttribute('data-plan-act');
+      if (act === 'cancel') task.status = 'cancelled';
+      else if (act === 'restore') task.status = 'pending';
+      else if (act === 'postpone') {
+        var next = state.plan.days[di + 1];
+        if (!next) { showToast('ده آخر يوم في الخطة — مفيش يوم بعده للتأجيل'); return; }
+        day.tasks.splice(ti, 1);
+        task.postponed = true;
+        next.tasks.push(task);
+      }
+      state.plan.days.forEach(function (dd) {
+        dd.used = dd.tasks.reduce(function (a, t) { return a + (t.status === 'cancelled' ? 0 : t.minutes); }, 0);
+        dd.over = dd.used > dd.capacity;
+      });
+      savePlanner(state); renderPlanner();
+    });
+    renderPlanner();
+    window.addEventListener('storage', function () { state = loadPlanner(); paintRestDays(); renderPlanner(); });
+  })();
+
+  // ================= Phase 4 UI: تحليلات الأداء (analytics.html) =================
+  (function analyticsUI() {
+    var root = document.getElementById('analyticsApp');
+    if (!root) return;
+    function barRow(name, pct, meta) {
+      return '<div class="subj-pct-row"><div class="subj-pct-head"><strong>' + esc(name) + '</strong><span>' +
+        (pct === null ? '—' : pct + '%') + '</span></div>' +
+        '<div class="subj-pct-bar"><div class="subj-pct-fill" style="width:' + (pct || 0) + '%"></div></div>' +
+        '<div class="subj-pct-meta">' + esc(meta) + '</div></div>';
+    }
+    function emptyMsg(text) { return '<p class="muted">' + esc(text) + '</p>'; }
+    Promise.all([
+      fetch('data/quizzes.json' + AV).then(function (r) { return r.json(); }).catch(function () { return []; }),
+      fetch('data/flashcards.json' + AV).then(function (r) { return r.json(); }).catch(function () { return []; })
+    ]).then(function (res) {
+      var quizzes = res[0], cards = res[1];
+      var byId = {};
+      quizzes.forEach(function (q) { byId[q.id] = q; });
+      var fsrs = migrateLegacyCards(loadFsrs(), cards);
+      var a = computeAnalytics({
+        attempts: loadAttempts(), qstatsItems: loadQStats().items, questionsById: byId,
+        fsrs: fsrs, cardsTotal: cards.length, done: loadDone(),
+        totals: window.SITE_TOTALS || {}, names: window.SITE_NAMES || {}, today: todayKey()
+      });
+      var set = function (id, html) { var el = document.getElementById(id); if (el) el.innerHTML = html; };
+      // ملخص عام
+      var s = a.attemptsSummary;
+      set('anSummary',
+        '<div class="plan-stats">' +
+        '<div class="plan-stat"><strong>' + s.count + '</strong><span>محاولة كويز مسجلة</span></div>' +
+        '<div class="plan-stat"><strong>' + (s.accuracy === null ? '—' : s.accuracy + '%') + '</strong><span>دقة إجمالية (' + s.totalCorrect + '/' + s.totalScored + ' سؤال مصحح)</span></div>' +
+        '<div class="plan-stat"><strong>' + a.seenQuestions + '</strong><span>سؤال شفته على الأقل مرة</span></div>' +
+        '<div class="plan-stat"><strong>' + streak + ' يوم</strong><span>ستريك زيارات</span></div>' +
+        '<div class="plan-stat"><strong>' + a.activeDays14 + ' / 14</strong><span>أيام نشاط آخر أسبوعين</span></div>' +
+        '</div>' +
+        (s.count === 0 ? emptyMsg('لسه مفيش محاولات مسجلة — حل أول اختبار من بنك الأسئلة وهتبدأ التحليلات تتجمع هنا من نتائجك الفعلية.') : ''));
+      // دقة حسب المادة
+      set('anSubjectAccuracy', a.subjectAccuracy.length
+        ? '<div class="subj-pct-grid">' + a.subjectAccuracy.map(function (r) {
+            return barRow(r.name, r.pct, r.correct + '/' + r.scored + ' إجابة صحيحة • ' + r.seen + ' سؤال شفته');
+          }).join('') + '</div>'
+        : emptyMsg('لسه مفيش إجابات مصححة مسجلة — الدقة حسب المادة هتظهر بعد أول اختبارات تحلها.'));
+      // أضعف الدروس
+      set('anLessonAccuracy', a.lessonAccuracy.length
+        ? '<div class="subj-pct-grid">' + a.lessonAccuracy.map(function (r) {
+            return '<div class="subj-pct-row"><div class="subj-pct-head"><strong>' + bidi(esc(r.lessonTitle)) + '</strong><span>' + r.pct + '%</span></div>' +
+              '<div class="subj-pct-bar"><div class="subj-pct-fill" style="width:' + r.pct + '%"></div></div>' +
+              '<div class="subj-pct-meta">' + esc(r.subjectName) + ' • ' + r.correct + '/' + r.scored + ' — ' +
+              '<a href="subjects/' + r.subject + '.html#' + r.lessonId + '">افتح الدرس</a> • ' +
+              '<a href="quiz.html?subject=' + r.subject + '&lesson=' + r.lessonId + '">اختبر نفسك فيه</a></div></div>';
+          }).join('') + '</div><p class="muted">دروس عندها 3 إجابات مصححة على الأقل (' + a.lessonsWithData + ' درس عنده بيانات) — مرتبة من الأضعف.</p>'
+        : emptyMsg('لسه مفيش درس عنده 3 إجابات مصححة على الأقل — كمّل حل وهتظهر أضعف دروسك هنا.'));
+      // تطور النتائج
+      if (a.trend.length >= 2) {
+        var W = 640, H = 180, pad = 28;
+        var pts = a.trend.map(function (p, i) {
+          var x = pad + (W - pad * 2) * (a.trend.length === 1 ? 0.5 : i / (a.trend.length - 1));
+          var y = H - pad - (H - pad * 2) * (p.pct / 100);
+          return { x: Math.round(x), y: Math.round(y), pct: p.pct, t: p.t, mode: p.mode };
+        });
+        var line = pts.map(function (p) { return p.x + ',' + p.y; }).join(' ');
+        set('anTrend',
+          '<svg class="an-chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="تطور نتائج اختباراتك عبر الزمن">' +
+          '<line x1="' + pad + '" y1="' + (H - pad) + '" x2="' + (W - pad) + '" y2="' + (H - pad) + '" class="an-axis"/>' +
+          '<line x1="' + pad + '" y1="' + (H - pad - (H - pad * 2) * 0.5) + '" x2="' + (W - pad) + '" y2="' + (H - pad - (H - pad * 2) * 0.5) + '" class="an-grid"/>' +
+          '<text x="' + (W - pad) + '" y="' + (H - pad - (H - pad * 2) * 0.5 - 4) + '" class="an-label">50%</text>' +
+          '<polyline points="' + line + '" class="an-line"/>' +
+          pts.map(function (p) {
+            return '<circle cx="' + p.x + '" cy="' + p.y + '" r="4" class="an-dot"><title>' +
+              new Date(p.t).toLocaleDateString('ar-EG') + ' — ' + p.pct + '% (' +
+              (p.mode === 'exam' ? 'امتحان موقّت' : 'تدريب') + ')</title></circle>';
+          }).join('') + '</svg>' +
+          '<p class="muted">آخر نتيجة: <strong>' + s.lastPct + '%</strong> • متوسط نتائجك: <strong>' + s.avgPct + '%</strong> • ' +
+          a.trend.length + ' محاولة مصححة. مرّر على أي نقطة لتاريخها.</p>');
+      } else {
+        set('anTrend', emptyMsg(a.trend.length === 1
+          ? 'عندك محاولة مصححة واحدة (' + a.trend[0].pct + '%) — محتاج محاولتين على الأقل عشان يظهر منحنى التطور.'
+          : 'لسه مفيش محاولات مصححة — منحنى تطور نتائجك هيظهر هنا بعد اختباراتك.'));
+      }
+      // نشاط آخر 14 يوماً
+      var maxAct = Math.max(1, Math.max.apply(null, a.last14.map(function (d) { return d.attempts + d.reviews; })));
+      set('anActivity',
+        '<div class="an-days">' + a.last14.map(function (d) {
+          var total = d.attempts + d.reviews;
+          var h = Math.round(total / maxAct * 100);
+          return '<div class="an-day" title="' + d.date + ': ' + d.attempts + ' محاولة كويز + ' + d.reviews + ' مراجعة بطاقة">' +
+            '<div class="an-day-bar-wrap"><div class="an-day-bar" style="height:' + h + '%"></div></div>' +
+            '<span class="an-day-label">' + WEEKDAY_AR[d.weekday].slice(0, 3) + '</span>' +
+            '<span class="an-day-count">' + (total || '') + '</span></div>';
+        }).join('') + '</div>' +
+        '<p class="muted">محاولات كويز + مراجعات بطاقات كل يوم (آخر 14 يوماً) — أيام نشطة: ' + a.activeDays14 + ' من 14.</p>');
+      // أخطاء متكررة
+      set('anRepeated', a.repeatedMistakes.length
+        ? '<ul class="next-list">' + a.repeatedMistakes.map(function (r) {
+            return '<li><span>' + bidi(esc(r.q)) + '<br><span class="muted">' + esc(r.subjectName) + ' — ' +
+              bidi(esc(r.lessonTitle)) + ' • غلطت فيه ' + r.wrong + ' مرة' +
+              (r.last === 1 ? ' • آخر مرة جاوبته صح ✓' : ' • آخر مرة غلط') + '</span></span>' +
+              '<span class="mins"><a href="subjects/' + r.subject + '.html#' + r.lessonId + '">الدرس ←</a></span></li>';
+          }).join('') + '</ul><p><a href="quiz.html?focus=mistakes"><strong>راجع أخطاءك السابقة كلها ←</strong></a></p>'
+        : emptyMsg('مفيش سؤال غلطت فيه مرتين أو أكتر لحد دلوقتي — يا إما لسه بتبدأ، يا إما ماشي صح.'));
+      // بطاقات
+      var c = a.cards;
+      set('anCards',
+        '<div class="plan-stats">' +
+        '<div class="plan-stat"><strong>' + c.due + '</strong><span>بطاقة مستحقة دلوقتي</span></div>' +
+        '<div class="plan-stat"><strong>' + c.seen + ' / ' + c.total + '</strong><span>بطاقة بدأت فيها</span></div>' +
+        '<div class="plan-stat"><strong>' + c.doneToday + ' / ' + c.goal + '</strong><span>هدف مراجعة النهاردة</span></div>' +
+        '<div class="plan-stat"><strong>' + c.reviews + '</strong><span>مراجعة إجمالاً</span></div>' +
+        '<div class="plan-stat"><strong>' + (c.retentionPct === null ? '—' : c.retentionPct + '%') + '</strong><span>احتفاظ تقريبي' +
+        (c.matureReviews ? ' (' + c.matureReviews + ' مراجعة ناضجة)' : ' (لسه مفيش مراجعات ناضجة)') + '</span></div>' +
+        '</div><p><a href="flashcards.html?scope=all"><strong>راجع بطاقاتك ←</strong></a></p>');
+      // تقدم الدروس
+      set('anProgress', '<div class="subj-pct-grid">' + a.progress.map(function (r) {
+        return barRow(r.name, r.pct, 'خلصت ' + r.n + ' من ' + r.total + ' درس');
+      }).join('') + '</div>');
+    }).catch(function () {
+      root.querySelectorAll('[data-an-loading]').forEach(function (el) {
+        el.innerHTML = '<p class="muted">البيانات متحملتش — حدّث الصفحة وحاول تاني.</p>';
+      });
+    });
+  })();
+
     // ================= LEVEL MODAL: متابعة مستواك =================
   // نجوم لكل مادة + ستريك أيام + مستوى + شارات — كلها محسوبة من التقدم
   // المحفوظ أصلاً (checkboxes في fcai2-done-v1 + نتائج الاختبارات +
@@ -2409,6 +3340,7 @@
       badges.map(function (b) { return '<span class="badge' + (b.ok ? ' earned' : ' locked') + '">' + (b.ok ? '✓ ' : '') + esc(b.t) + '</span>'; }).join('') +
       '</div>' +
       '<p class="muted">التقدم ده مبني على علامات الانتهاء اللي علمتها في الدروس — مفيش حاجة اتغيرت في تقدّمك الحالي.</p>' +
+      '<p><a href="' + (window.SITE_BASE || '') + 'analytics.html"><strong>تحليلات أدائك الكاملة ←</strong></a> • <a href="' + (window.SITE_BASE || '') + 'plan.html"><strong>مخطط مذاكرتك ←</strong></a></p>' +
       '<h3>نسخة احتياطية من تقدمك</h3>' +
       '<p class="muted">نزّل ملف JSON فيه كل تقدمك (دروس، بطاقات، نتائج ومحاولات كويز، تفضيلات) — واستورده على أي جهاز تاني أو بعد مسح المتصفح.</p>' +
       '<div class="level-actions">' +
@@ -2461,8 +3393,8 @@
     });
     var rs = document.getElementById('levelReset');
     if (rs) rs.addEventListener('click', function () {
-      if (!confirm('هتمسح كل التقدم المحفوظ (الدروس والبطاقات ونتائج ومحاولات الاختبارات والستريك والمحفوظات والملاحظات) وتبدأ من الأول؟')) return;
-      ['fcai2-done-v1', 'fcai2-cards', 'fcai2-quiz-best', 'fcai2-visit-days', 'fcai2-seen-new-q', ATTEMPTS_KEY, QSTATS_KEY, FSRS_KEY, SAVED_KEY].forEach(function (k) { localStorage.removeItem(k); });
+      if (!confirm('هتمسح كل التقدم المحفوظ (الدروس والبطاقات ونتائج ومحاولات الاختبارات والستريك والمحفوظات والملاحظات وخطة المذاكرة) وتبدأ من الأول؟')) return;
+      ['fcai2-done-v1', 'fcai2-cards', 'fcai2-quiz-best', 'fcai2-visit-days', 'fcai2-seen-new-q', ATTEMPTS_KEY, QSTATS_KEY, FSRS_KEY, SAVED_KEY, PLANNER_KEY, LAST_KEY].forEach(function (k) { localStorage.removeItem(k); });
       location.reload();
     });
   }
