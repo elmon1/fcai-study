@@ -183,6 +183,74 @@
     saveQStats(st);
     return !!e.f;
   }
+  // ---- محفوظاتي (Phase 3ب): بوك مارك + ملاحظة شخصية لكل درس ----
+  // مفتاح مُصدَّر: {v:1, items:{"slug:lessonId":{b:1, note:"…", t:ts}}}
+  // يشمله تصدير/استيراد التقدم تلقائياً (بادئة fcai) ويُصفَّر مع التصفير.
+  // التحقق عند القراءة يصفّي أي بيانات تالفة؛ الملاحظة سقفها 2000 حرف.
+  var SAVED_KEY = 'fcai2-saved-v1';
+  function sanitizeSaved(raw) {
+    var out = { v: 1, items: {} };
+    var items = (raw && raw.v === 1 && raw.items && typeof raw.items === 'object' && !Array.isArray(raw.items))
+      ? raw.items : {};
+    Object.keys(items).slice(0, 500).forEach(function (k) {
+      if (!/^[^:\s]{1,60}:[^:\s]{1,200}$/.test(k)) return;
+      var e = items[k];
+      if (!e || typeof e !== 'object') return;
+      var note = typeof e.note === 'string' ? e.note.slice(0, 2000) : '';
+      var b = e.b ? 1 : 0;
+      if (!b && !note.trim()) return;
+      out.items[k] = { b: b, note: note, t: isFinite(e.t) ? e.t : 0 };
+    });
+    return out;
+  }
+  function loadSaved() {
+    try { return sanitizeSaved(JSON.parse(localStorage.getItem(SAVED_KEY) || 'null')); }
+    catch (e) { return { v: 1, items: {} }; }
+  }
+  function saveSaved(st) { try { localStorage.setItem(SAVED_KEY, JSON.stringify(st)); } catch (e) {} }
+  function savedCounts(st) {
+    var bm = 0, notes = 0;
+    Object.keys(st.items).forEach(function (k) {
+      if (st.items[k].b) bm++;
+      if (st.items[k].note && st.items[k].note.trim()) notes++;
+    });
+    return { bookmarks: bm, notes: notes, total: Object.keys(st.items).length };
+  }
+  // ---- أولوية مادة (اقتراح صادق): قرب الامتحان + ضعف الإنجاز/النتيجة ----
+  // days: أيام حتى الامتحان (null لو غير معروف/خلص)، pct: نسبة إنجاز الدروس،
+  // best: أفضل نتيجة كويز % أو null لو لسه مختبرش. الإرجاع: مستوى + سبب معلن.
+  function subjectPriority(days, pct, best) {
+    var score = 0, reasons = [];
+    if (days !== null && days !== undefined && days >= 0) {
+      if (days <= 3) { score += 3; reasons.push('امتحانها قرب جداً'); }
+      else if (days <= 7) { score += 2; reasons.push('امتحانها خلال أسبوع'); }
+      else if (days <= 14) { score += 1; reasons.push('امتحانها خلال أسبوعين'); }
+    }
+    if (pct < 50) { score += 2; reasons.push('لسه مخلصتش نص دروسها'); }
+    else if (pct < 85) { score += 1; reasons.push('فيه دروس متبقية'); }
+    if (best !== null && best !== undefined && best < 60) { score += 2; reasons.push('أفضل نتيجة اختبار فيها ضعيفة'); }
+    else if (best === null || best === undefined) { score += 1; reasons.push('لسه مختبرتش نفسك فيها'); }
+    var level = score >= 4 ? 'عالية' : score >= 2 ? 'متوسطة' : 'عادية';
+    return { score: score, level: level, reasons: reasons };
+  }
+  // ---- تحليل ما بعد الكويز: أداء الجلسة حسب الدرس (بيانات حقيقية فقط) ----
+  // rows: [{subject, subjectName, lessonId, lessonTitle, scored, correct}]
+  function analyzeRows(rows) {
+    var list = (rows || []).filter(function (r) { return r && r.scored > 0; }).map(function (r) {
+      return {
+        subject: r.subject, subjectName: r.subjectName || r.subject,
+        lessonId: r.lessonId, lessonTitle: r.lessonTitle || r.lessonId,
+        scored: r.scored, correct: Math.min(r.correct, r.scored),
+        pct: Math.round(Math.min(r.correct, r.scored) / r.scored * 100)
+      };
+    });
+    list.sort(function (a, b) { return (a.pct - b.pct) || (b.scored - a.scored); });
+    var weakest = list.filter(function (r) { return r.pct < 100; }).slice(0, 3);
+    var totalScored = list.reduce(function (a, r) { return a + r.scored; }, 0);
+    var totalCorrect = list.reduce(function (a, r) { return a + r.correct; }, 0);
+    return { rows: list, weakest: weakest, totalScored: totalScored, totalCorrect: totalCorrect };
+  }
+
   // ---- FSRS-5: تكرار متباعد حقيقي (معاملات افتراضية موثقة، احتفاظ 90%) ----
   // S=الاستقرار (أيام حتى يهبط الاحتفاظ لـ90%)، D=الصعوبة 1..10.
   // Again=1 Hard=2 Good=3 Easy=4. المراجعة في نفس اليوم لها صيغة قصيرة المدى.
@@ -544,7 +612,7 @@
       var beforeTotal = Object.keys(done).filter(function (x) { return done[x]; }).length;
       var beforeSubj = Object.keys(done).filter(function (x) { return done[x] && x.indexOf(slug + ':') === 0; }).length;
       if (b.checked) done[k] = true; else delete done[k];
-      saveDone(done); refreshProgress(); refreshCards();
+      saveDone(done); refreshProgress(); refreshCards(); paintDoneBtns();
       if (!b.checked) return;
       var afterTotal = Object.keys(done).filter(function (x) { return done[x]; }).length;
       var afterSubj = Object.keys(done).filter(function (x) { return done[x] && x.indexOf(slug + ':') === 0; }).length;
@@ -563,6 +631,109 @@
     });
   });
   refreshProgress();
+
+  // ---- شريط الدرس السريع (Phase 3ب): بوك مارك + ملاحظتي + زر إنجاز ----
+  // زر الإنجاز بيبدّل نفس checkbox الدرس فبيعدي على نفس منطق الاحتفال.
+  function paintSavedUI() {
+    var st = loadSaved();
+    document.querySelectorAll('[data-bookmark]').forEach(function (btn) {
+      var on = !!(st.items[btn.getAttribute('data-bookmark')] || {}).b;
+      btn.textContent = on ? '★ محفوظ في محفوظاتي' : '☆ احفظ الدرس';
+      btn.classList.toggle('on', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    document.querySelectorAll('[data-note-btn]').forEach(function (btn) {
+      var e = st.items[btn.getAttribute('data-note-btn')] || {};
+      btn.textContent = (e.note && e.note.trim()) ? '📝 ملاحظتي (مكتوبة)' : '📝 اكتب ملاحظة';
+      btn.classList.toggle('on', !!(e.note && e.note.trim()));
+    });
+    // نجمة في فهرس المادة جنب الدروس المحفوظة
+    document.querySelectorAll('.toc a[href^="#"]').forEach(function (a) {
+      var id = a.getAttribute('href').slice(1);
+      var on = subject && !!((st.items[subject + ':' + id] || {}).b);
+      var star = a.querySelector('.toc-star');
+      if (on && !star) {
+        star = document.createElement('span');
+        star.className = 'toc-star'; star.textContent = ' ★';
+        star.title = 'محفوظ في محفوظاتي';
+        a.appendChild(star);
+      } else if (!on && star) star.remove();
+    });
+    var sc = document.getElementById('savedCount');
+    if (sc) {
+      var c = savedCounts(st);
+      sc.textContent = c.total
+        ? ('عندك ' + c.bookmarks + ' درس محفوظ و' + c.notes + ' ملاحظة شخصية')
+        : 'لسه محفظتش دروس — دوس ☆ «احفظ الدرس» فوق أي درس واكتب ملاحظاتك، وهتلاقيهم هنا';
+    }
+  }
+  document.querySelectorAll('[data-bookmark]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var k = btn.getAttribute('data-bookmark');
+      var st = loadSaved();
+      var e = st.items[k] || { b: 0, note: '', t: 0 };
+      e.b = e.b ? 0 : 1; e.t = Date.now();
+      if (!e.b && !(e.note && e.note.trim())) delete st.items[k]; else st.items[k] = e;
+      saveSaved(st); paintSavedUI(); beepTick();
+      showToast(e.b ? 'اتحفظ في محفوظاتي ★' : 'اتشال من محفوظاتي');
+    });
+  });
+  document.querySelectorAll('[data-note-btn]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var wrap = btn.closest('.lesson').querySelector('[data-note-wrap]');
+      if (!wrap) return;
+      wrap.hidden = !wrap.hidden;
+      if (!wrap.hidden) {
+        var ta = wrap.querySelector('textarea');
+        var e = loadSaved().items[btn.getAttribute('data-note-btn')] || {};
+        if (ta && ta.value !== (e.note || '')) ta.value = e.note || '';
+        if (ta) ta.focus();
+      }
+    });
+  });
+  document.querySelectorAll('[data-note-wrap]').forEach(function (wrap) {
+    var k = wrap.getAttribute('data-note-wrap');
+    var ta = wrap.querySelector('textarea');
+    var state = wrap.querySelector('.note-state');
+    var timer = null;
+    function persist() {
+      var st = loadSaved();
+      var e = st.items[k] || { b: 0, note: '', t: 0 };
+      e.note = (ta.value || '').slice(0, 2000); e.t = Date.now();
+      if (!e.b && !e.note.trim()) delete st.items[k]; else st.items[k] = e;
+      saveSaved(st); paintSavedUI();
+      if (state) state.textContent = e.note.trim() ? '✓ ملاحظتك اتحفظت على جهازك' : '';
+    }
+    if (ta) ta.addEventListener('input', function () {
+      if (state) state.textContent = 'بيتحفظ…';
+      clearTimeout(timer); timer = setTimeout(persist, 600);
+    });
+    var del = wrap.querySelector('[data-note-del]');
+    if (del) del.addEventListener('click', function () {
+      if (ta) ta.value = '';
+      persist();
+      if (state) state.textContent = 'الملاحظة اتمسحت';
+    });
+  });
+  function paintDoneBtns() {
+    document.querySelectorAll('[data-done-btn]').forEach(function (btn) {
+      var on = !!done[btn.getAttribute('data-done-btn')];
+      btn.textContent = on ? '✓ الدرس منجز — دوس للإلغاء' : 'علّم الدرس كمنجز';
+      btn.classList.toggle('on', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  document.querySelectorAll('[data-done-btn]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var k = btn.getAttribute('data-done-btn');
+      var box = document.querySelector('.done-check input[data-section="' + k + '"]');
+      if (box) { box.checked = !box.checked; box.dispatchEvent(new Event('change')); }
+      paintDoneBtns();
+    });
+  });
+  paintSavedUI();
+  paintDoneBtns();
+  window.addEventListener('storage', function () { paintSavedUI(); paintDoneBtns(); });
 
   // ---- home cards progress (dashboard) ----
   // ملحوظة: العدد الكلي من window.SITE_TOTALS (كل دروس المادة) — مش من
@@ -602,6 +773,64 @@
     document.querySelectorAll('[data-subject-label]').forEach(function (el) {
       var c = countsFor(el.getAttribute('data-subject-label'));
       el.textContent = c.total ? (c.pct + '% • خلصت ' + c.n + ' من ' + c.total + ' درس') : 'لسه مبدأتش';
+    });
+    // بطاقة مادة أغنى (Phase 3ب): فاينل وعدّاد + أفضل نتيجة + أولوية مقترحة
+    // + وقت متبقٍ تقديري + «كمّل من حيث وقفت» — كلها من بيانات حقيقية.
+    document.querySelectorAll('[data-subject-extra]').forEach(function (el) {
+      var slug = el.getAttribute('data-subject-extra');
+      var c = countsFor(slug);
+      var exam = (window.EXAM_SCHEDULE || []).filter(function (e) { return e.slug === slug; })[0] || null;
+      var days = null;
+      if (exam) {
+        var t0 = new Date(); t0.setHours(0, 0, 0, 0);
+        days = Math.round((new Date(exam.date + 'T00:00:00') - t0) / 86400000);
+      }
+      var bestMap = loadJSON('fcai2-quiz-best', {});
+      var best = bestMap[slug];
+      if (best === undefined) { var ba = bestFromAttempts(slug); best = ba === null ? null : ba; }
+      var pri = subjectPriority(days, c.pct, best);
+      var planSubj = window.PLAN_META
+        ? window.PLAN_META.subjects.filter(function (s) { return s.slug === slug; })[0] : null;
+      var nextLesson = null, leftMin = 0, leftCount = 0;
+      if (planSubj) {
+        planSubj.lessons.forEach(function (l) {
+          if (!d[slug + ':' + l.id]) {
+            leftCount++; leftMin += l.minutes || 0;
+            if (!nextLesson) nextLesson = l;
+          }
+        });
+      }
+      el.textContent = '';
+      function line(txt, cls) {
+        var s = document.createElement('span');
+        s.className = 'card-extra-line' + (cls ? ' ' + cls : '');
+        s.textContent = txt;
+        el.appendChild(s);
+        return s;
+      }
+      if (exam) {
+        line('📅 الفاينل: ' + exam.dateLabel + (days === null ? '' : days < 0 ? ' (خلص ✓)' : days === 0 ? ' — النهاردة!' : days === 1 ? ' — بكره!' : ' — بعد ' + days + ' يوم'));
+      }
+      line(best === null || best === undefined
+        ? '🏆 أفضل نتيجة اختبار: لسه مختبرتش نفسك فيها'
+        : '🏆 أفضل نتيجة اختبار: ' + best + '%');
+      if (days === null || days >= 0) {
+        line('🎯 أولوية مقترحة: ' + pri.level + (pri.reasons.length ? ' — ' + pri.reasons.join('، ') : ' — ماشي كويس فيها'),
+          'card-pri pri-' + (pri.level === 'عالية' ? 'high' : pri.level === 'متوسطة' ? 'mid' : 'low'));
+      }
+      if (planSubj && leftCount > 0) {
+        line('⏱ متبقي ≈ ' + (leftMin >= 60 ? (Math.round(leftMin / 60 * 10) / 10) + ' ساعة' : leftMin + ' دقيقة') +
+          ' (' + leftCount + ' درس — تقدير من مدد الدروس)');
+      } else if (planSubj && c.total > 0 && c.n >= c.total) {
+        line('✅ خلصت كل دروس المادة — وقت المراجعة وحل الامتحانات');
+      }
+      if (nextLesson) {
+        var a = document.createElement('a');
+        a.className = 'card-continue';
+        a.href = (window.SITE_BASE || '') + 'subjects/' + slug + '.html#' + nextLesson.id;
+        a.textContent = '▶ كمّل من حيث وقفت: ' + nextLesson.title;
+        el.appendChild(a);
+      }
     });
     refreshDashboard();
     refreshTabBadges();
@@ -1253,7 +1482,7 @@
   var quizRoot = document.getElementById('quizApp');
   if (quizRoot) {
     var allQ = null, session = [], qi = 0, score = 0, scored = 0;
-    var subjStats = {}, quizStartAt = 0, examMode = false, examAnswers = [], timerInt = null, timeLeftSec = 0;
+    var subjStats = {}, lessonStats = {}, quizStartAt = 0, examMode = false, examAnswers = [], timerInt = null, timeLeftSec = 0;
     var qEl = document.getElementById('quizCard');
     var scoreEl = document.getElementById('quizScore');
     var timerEl = document.getElementById('quizTimer');
@@ -1466,7 +1695,7 @@
       }
       var n = countSel.value === 'all' ? pool.length : parseInt(countSel.value, 10);
       session = pool.slice(0, n); qi = 0; score = 0; scored = 0;
-      subjStats = {}; quizStartAt = Date.now();
+      subjStats = {}; lessonStats = {}; quizStartAt = Date.now();
       examMode = !!(modeSel && modeSel.value === 'exam');
       examAnswers = session.map(function () { return null; });
       stopTimer();
@@ -1484,6 +1713,47 @@
     function statFor(slug) {
       if (!subjStats[slug]) subjStats[slug] = { scored: 0, correct: 0 };
       return subjStats[slug];
+    }
+    // أداء الجلسة حسب الدرس — أساس تحليل ما بعد الكويز (Phase 3ب)
+    function lessonStatFor(q) {
+      var k = q.subject + '|' + q.lessonId;
+      if (!lessonStats[k]) {
+        lessonStats[k] = {
+          subject: q.subject, subjectName: q.subjectName || q.subject,
+          lessonId: q.lessonId, lessonTitle: q.lessonTitle || q.lessonId,
+          scored: 0, correct: 0
+        };
+      }
+      return lessonStats[k];
+    }
+    function analysisHtml() {
+      var rows = Object.keys(lessonStats).map(function (k) { return lessonStats[k]; });
+      var a = analyzeRows(rows);
+      if (!a.totalScored) {
+        return '<div class="quiz-analysis"><h3>تحليل جلستك</h3>' +
+          '<p class="muted">الأسئلة المقالية ملهاش تصحيح آلي — قارن إجاباتك بالإجابات النموذجية، وعلّم 🚩 أي سؤال وقفت فيه عشان ترجعله من وضع «الأسئلة المعلّمة».</p></div>';
+      }
+      var rowsHtml = a.rows.map(function (r) {
+        return '<div class="analysis-row"><div class="analysis-head"><strong>' + bidi(esc(r.lessonTitle)) + '</strong>' +
+          '<span>' + r.correct + '/' + r.scored + ' (' + r.pct + '%)</span></div>' +
+          '<div class="weak-bar"><div class="weak-fill" style="width:' + r.pct + '%"></div></div>' +
+          '<p class="muted">' + esc(r.subjectName) + '</p></div>';
+      }).join('');
+      var rec = '';
+      if (!a.weakest.length) {
+        rec = '<p>🎉 كل دروس الجلسة دي 100% — جرّب وضع الامتحان الموقّت أو أسئلة الامتحانات والبنوك عشان ترفع المستوى.</p>' +
+          '<p><a href="quiz.html?mode=exam">امتحان موقّت ←</a> • <a href="quiz.html?exam=1">أسئلة امتحانات وبنوك ←</a></p>';
+      } else {
+        rec = '<h4>ركّز على دول الأول</h4>' + a.weakest.map(function (r) {
+          return '<p><strong>' + bidi(esc(r.lessonTitle)) + '</strong> (' + r.pct + '%) — ' +
+            '<a href="subjects/' + r.subject + '.html#' + r.lessonId + '">أعد قراءة الدرس</a> • ' +
+            '<a href="subjects/' + r.subject + '.html#solve-' + r.lessonId + '">طريقة حل أسئلته</a> • ' +
+            '<a href="flashcards.html?scope=' + r.subject + '">بطاقات ' + esc(r.subjectName) + ' المستحقة</a></p>';
+        }).join('') +
+        '<p><a href="quiz.html?focus=mistakes">راجع أخطاءك السابقة كلها ←</a> • ' +
+        '<a href="quiz.html?focus=weak">اختبار تركيز على الضعف ←</a></p>';
+      }
+      return '<div class="quiz-analysis"><h3>تحليل جلستك حسب الدرس</h3>' + rowsHtml + rec + '</div>';
     }
     // حفظ أفضل نتيجة بالمادة (إصلاح مفتاح النطاق) + سجل المحاولة.
     // مفتاح النطاق القديم يفضل يُكتب للتوافق مع أي قراءة قديمة.
@@ -1631,8 +1901,9 @@
         if (q.type === 'open') { qPairs.push([q, null]); return; }
         scored++;
         var st = statFor(q.subject); st.scored++;
+        var ls = lessonStatFor(q); ls.scored++;
         var ok = q.type === 'mcq' ? (examAnswers[i] === q.answer) : (examAnswers[i] !== null && ((examAnswers[i] === 0) === q.answer));
-        if (ok) { score++; st.correct++; }
+        if (ok) { score++; st.correct++; ls.correct++; }
         qPairs.push([q, ok]);
       });
       recordQResults(qPairs);
@@ -1662,6 +1933,7 @@
       }).join('');
       qEl.innerHTML = '<h3>' + head + '</h3>' +
         '<p><a href="quiz.html">اختبار جديد</a> • <a href="index.html">ارجع للخطة</a></p>' +
+        analysisHtml() +
         '<h3>مراجعة الإجابات</h3><ol class="exam-review">' + review + '</ol>';
       renderMath(qEl);
       if (pct !== null && pct >= 85) beepWin();
@@ -1674,7 +1946,8 @@
         if (q.type !== 'open') {
           scored++;
           var st = statFor(q.subject); st.scored++;
-          if (ok) st.correct++;
+          var ls = lessonStatFor(q); ls.scored++;
+          if (ok) { st.correct++; ls.correct++; }
         }
         var nav = document.createElement('div'); nav.style.marginTop = '12px';
         var solve = document.createElement('a');
@@ -1697,7 +1970,8 @@
       var head = scored ? ('النتيجة: ' + score + ' / ' + scored + ' (' + pct + '%)') : ('راجعت ' + session.length + ' سؤال مقالي — قارن إجاباتك بالإجابات النموذجية.');
       var msg = !scored ? 'كمّل باقي الأسئلة المقالية بنفس الطريقة — اكتب إجابتك الأول وبعدين قارن بالنموذجية.' : pct >= 85 ? 'ممتاز — الدرس ده متثبّت. كمّل اللي بعده.' : pct >= 60 ? 'كويس — راجع الأخطاء من الشرح وارجع اختبر نفسك تاني.' : 'لسه محتاج مذاكرة — ارجع للدرس واقرأ «الفكرة ببساطة» والمثال، وبعدين عيد الاختبار.';
       qEl.innerHTML = '<h3>' + head + '</h3><p>' + msg + '</p>' +
-        '<p><a href="quiz.html">اختبار جديد</a> • <a href="index.html">ارجع للخطة</a></p>';
+        '<p><a href="quiz.html">اختبار جديد</a> • <a href="index.html">ارجع للخطة</a></p>' +
+        analysisHtml();
       saveQuizOutcome('practice');
     }
   }
@@ -1914,6 +2188,168 @@
       if (booksEmpty) booksEmpty.hidden = anyShown;
     });
   }
+  // ================= محفوظاتي (Phase 3ب): دروس محفوظة + ملاحظات شخصية =================
+  // البيانات من localStorage فقط؛ نصوص الطالب تُعرض بـ textContent حصراً.
+  (function savedPage() {
+    var root = document.getElementById('savedApp');
+    if (!root) return;
+    var listEl = document.getElementById('savedList');
+    var searchEl = document.getElementById('savedSearch');
+    var summaryEl = document.getElementById('savedSummary');
+    var index = {};
+    (window.LESSON_INDEX || []).forEach(function (sub) {
+      (sub.lessons || []).forEach(function (l) {
+        index[sub.slug + ':' + l.id] = {
+          slug: sub.slug, subjectName: sub.name, id: l.id, title: l.title, minutes: l.minutes
+        };
+      });
+    });
+    function render() {
+      var st = loadSaved();
+      var c = savedCounts(st);
+      var doneMap = loadDone();
+      if (summaryEl) {
+        summaryEl.textContent = c.total
+          ? ('عندك ' + c.bookmarks + ' درس محفوظ ★ و' + c.notes + ' ملاحظة شخصية — كلها محفوظة على جهازك وبتدخل في تصدير التقدم.')
+          : '';
+      }
+      var q = normAr(searchEl ? searchEl.value : '');
+      var keys = Object.keys(st.items).sort(function (a, b) {
+        return (st.items[b].t || 0) - (st.items[a].t || 0);
+      });
+      listEl.textContent = '';
+      var shown = 0;
+      keys.forEach(function (k) {
+        var e = st.items[k];
+        var meta = index[k] || null;
+        var title = meta ? meta.title : k;
+        var subj = meta ? meta.subjectName : 'درس غير موجود في المنهج الحالي';
+        if (q && normAr(title + ' ' + subj + ' ' + (e.note || '')).indexOf(q) === -1) return;
+        shown++;
+        var card = document.createElement('article');
+        card.className = 'saved-card';
+        var head = document.createElement('div');
+        head.className = 'saved-head';
+        var h = document.createElement('h3');
+        if (meta) {
+          var a = document.createElement('a');
+          a.href = 'subjects/' + meta.slug + '.html#' + meta.id;
+          a.textContent = (e.b ? '★ ' : '') + title;
+          h.appendChild(a);
+        } else h.textContent = (e.b ? '★ ' : '') + title;
+        head.appendChild(h);
+        var metaLine = document.createElement('span');
+        metaLine.className = 'muted';
+        metaLine.textContent = subj +
+          (meta && meta.minutes ? ' • ~' + meta.minutes + ' دقيقة' : '') +
+          (doneMap[k] ? ' • ✓ منجز' : '') +
+          (e.t ? ' • آخر تعديل ' + new Date(e.t).toLocaleDateString('ar-EG') : '');
+        head.appendChild(metaLine);
+        card.appendChild(head);
+        if (e.note && e.note.trim()) {
+          var noteP = document.createElement('p');
+          noteP.className = 'saved-note';
+          noteP.textContent = e.note;
+          card.appendChild(noteP);
+        }
+        var actions = document.createElement('div');
+        actions.className = 'saved-actions';
+        if (meta) {
+          var quizA = document.createElement('a');
+          quizA.href = 'quiz.html?subject=' + meta.slug + '&lesson=' + meta.id;
+          quizA.textContent = 'اختبر نفسك في الدرس';
+          actions.appendChild(quizA);
+          var cardsA = document.createElement('a');
+          cardsA.href = 'flashcards.html?scope=' + meta.slug;
+          cardsA.textContent = 'بطاقات المادة';
+          actions.appendChild(cardsA);
+        }
+        var editBtn = document.createElement('button');
+        editBtn.type = 'button'; editBtn.className = 'ask-abd';
+        editBtn.textContent = (e.note && e.note.trim()) ? 'عدّل ملاحظتي' : 'اكتب ملاحظة';
+        actions.appendChild(editBtn);
+        if (e.b) {
+          var unBtn = document.createElement('button');
+          unBtn.type = 'button'; unBtn.className = 'ask-abd';
+          unBtn.textContent = 'شيل من المحفوظة';
+          unBtn.addEventListener('click', function () {
+            var s2 = loadSaved();
+            var e2 = s2.items[k];
+            if (!e2) return;
+            e2.b = 0; e2.t = Date.now();
+            if (!(e2.note && e2.note.trim())) delete s2.items[k]; else s2.items[k] = e2;
+            saveSaved(s2); render(); paintSavedUI();
+          });
+          actions.appendChild(unBtn);
+        }
+        card.appendChild(actions);
+        var editor = document.createElement('div');
+        editor.className = 'note-editor';
+        editor.hidden = true;
+        var ta = document.createElement('textarea');
+        ta.rows = 4; ta.maxLength = 2000;
+        ta.placeholder = 'ملاحظتك الشخصية عن الدرس ده…';
+        ta.value = e.note || '';
+        editor.appendChild(ta);
+        var saveBtn = document.createElement('button');
+        saveBtn.type = 'button'; saveBtn.className = 'ask-abd';
+        saveBtn.textContent = 'احفظ الملاحظة';
+        saveBtn.addEventListener('click', function () {
+          var s2 = loadSaved();
+          var e2 = s2.items[k] || { b: 0, note: '', t: 0 };
+          e2.note = (ta.value || '').slice(0, 2000); e2.t = Date.now();
+          if (!e2.b && !e2.note.trim()) delete s2.items[k]; else s2.items[k] = e2;
+          saveSaved(s2); render(); paintSavedUI();
+          showToast('ملاحظتك اتحفظت');
+        });
+        editor.appendChild(saveBtn);
+        if (e.note && e.note.trim()) {
+          var delBtn = document.createElement('button');
+          delBtn.type = 'button'; delBtn.className = 'ask-abd';
+          delBtn.textContent = 'امسح الملاحظة';
+          delBtn.addEventListener('click', function () {
+            var s2 = loadSaved();
+            var e2 = s2.items[k];
+            if (!e2) return;
+            e2.note = ''; e2.t = Date.now();
+            if (!e2.b) delete s2.items[k]; else s2.items[k] = e2;
+            saveSaved(s2); render(); paintSavedUI();
+          });
+          editor.appendChild(delBtn);
+        }
+        card.appendChild(editor);
+        editBtn.addEventListener('click', function () {
+          editor.hidden = !editor.hidden;
+          if (!editor.hidden) ta.focus();
+        });
+        listEl.appendChild(card);
+      });
+      if (!keys.length) {
+        var empty = document.createElement('div');
+        empty.className = 'empty-state';
+        var p1 = document.createElement('p');
+        p1.textContent = 'لسه محفظتش أي درس ولا كتبت ملاحظات.';
+        var p2 = document.createElement('p');
+        p2.className = 'muted';
+        p2.textContent = 'افتح أي مادة، ودوس ☆ «احفظ الدرس» فوق الدرس اللي عايز ترجعله، أو 📝 «اكتب ملاحظة» واكتب ملاحظتك الشخصية — وهتلاقيهم متجمعين هنا.';
+        var p3 = document.createElement('p');
+        var go = document.createElement('a');
+        go.href = 'subjects.html'; go.textContent = 'روح للمواد ←';
+        p3.appendChild(go);
+        empty.appendChild(p1); empty.appendChild(p2); empty.appendChild(p3);
+        listEl.appendChild(empty);
+      } else if (!shown) {
+        var none = document.createElement('p');
+        none.className = 'muted';
+        none.textContent = 'مفيش محفوظات مطابقة لبحثك — جرّب كلمة تانية.';
+        listEl.appendChild(none);
+      }
+    }
+    if (searchEl) searchEl.addEventListener('input', render);
+    window.addEventListener('storage', render);
+    render();
+  })();
+
     // ================= LEVEL MODAL: متابعة مستواك =================
   // نجوم لكل مادة + ستريك أيام + مستوى + شارات — كلها محسوبة من التقدم
   // المحفوظ أصلاً (checkboxes في fcai2-done-v1 + نتائج الاختبارات +
@@ -2025,8 +2461,8 @@
     });
     var rs = document.getElementById('levelReset');
     if (rs) rs.addEventListener('click', function () {
-      if (!confirm('هتمسح كل التقدم المحفوظ (الدروس والبطاقات ونتائج ومحاولات الاختبارات والستريك) وتبدأ من الأول؟')) return;
-      ['fcai2-done-v1', 'fcai2-cards', 'fcai2-quiz-best', 'fcai2-visit-days', 'fcai2-seen-new-q', ATTEMPTS_KEY, QSTATS_KEY, FSRS_KEY].forEach(function (k) { localStorage.removeItem(k); });
+      if (!confirm('هتمسح كل التقدم المحفوظ (الدروس والبطاقات ونتائج ومحاولات الاختبارات والستريك والمحفوظات والملاحظات) وتبدأ من الأول؟')) return;
+      ['fcai2-done-v1', 'fcai2-cards', 'fcai2-quiz-best', 'fcai2-visit-days', 'fcai2-seen-new-q', ATTEMPTS_KEY, QSTATS_KEY, FSRS_KEY, SAVED_KEY].forEach(function (k) { localStorage.removeItem(k); });
       location.reload();
     });
   }

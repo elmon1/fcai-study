@@ -621,3 +621,41 @@ pre{overflow-x:auto;max-width:100%}
 .fc-grades button.easy{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink)}
 .fc-ivl{font-size:.78rem;font-weight:600;opacity:.85}
 @media (max-width:480px){.fc-grades button{min-width:calc(50% - 6px);flex:1 1 calc(50% - 6px)}}
+
+/* Phase 3ب: محفوظات/ملاحظات + بطاقات مواد أغنى + تحليل كويز */
+.lesson-quick{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.quick-btn{font-family:inherit;font-size:.88rem;font-weight:700;padding:7px 13px;border-radius:999px;border:1px solid var(--border);background:var(--surface2);color:var(--text);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;min-height:38px}
+.quick-btn:hover{border-color:var(--accent);background:var(--accent-soft);text-decoration:none}
+.quick-btn.on{background:var(--amber-soft);border-color:var(--amber);color:var(--amber-ink)}
+.lesson-prevnext{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:8px 0 4px;font-weight:700;font-size:.92rem}
+.lesson-prevnext a{overflow-wrap:anywhere}
+.note-editor{margin:10px 0;padding:12px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface)}
+.note-editor textarea{width:100%;box-sizing:border-box;font-family:inherit;font-size:1rem;padding:10px;border:1px solid var(--border-strong);border-radius:var(--radius-sm);background:var(--surface2);color:var(--text);margin-top:6px;resize:vertical}
+.note-editor .ask-abd{margin-top:8px}
+.note-state{display:block;margin-top:6px;font-size:.85rem}
+.toc-star{color:var(--amber-ink);font-weight:800}
+.card-main{display:block;color:inherit;text-decoration:none}
+.card-main:hover{text-decoration:none}
+.card .card-meta{display:block;margin-top:4px}
+.card-extra{display:block;margin-top:10px;border-top:1px dashed var(--border);padding-top:10px}
+.card-extra:empty{display:none}
+.card-extra-line{display:block;font-size:.86rem;color:var(--muted);margin:3px 0;overflow-wrap:anywhere}
+.card-pri{font-weight:800}
+.card-pri.pri-high{color:var(--action,#c0392b)}
+.card-pri.pri-mid{color:var(--amber-ink)}
+.card-continue{display:inline-block;margin-top:8px;font-weight:800;overflow-wrap:anywhere}
+.saved-search input{width:100%;box-sizing:border-box;font-family:inherit;font-size:1rem;padding:11px 14px;border:1px solid var(--border-strong);border-radius:999px;background:var(--surface);color:var(--text);margin:10px 0 16px}
+.saved-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:var(--card-pad);margin:0 0 14px}
+.saved-head h3{margin:0 0 4px;font-size:1.08rem;overflow-wrap:anywhere}
+.saved-note{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--surface2);border-radius:var(--radius-sm);padding:10px 12px;margin:10px 0}
+.saved-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.saved-actions a{font-weight:800}
+.quiz-analysis{margin:18px 0;padding:14px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface)}
+.quiz-analysis h3{margin-top:0}
+.analysis-row{margin:0 0 12px}
+.analysis-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.analysis-row p{margin:2px 0}
+@media (max-width:480px){
+  .quick-btn{flex:1 1 calc(50% - 8px);justify-content:center;text-align:center}
+  .lesson-prevnext{flex-direction:column}
+}

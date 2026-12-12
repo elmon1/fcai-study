@@ -1,12 +1,12 @@
-/* FCAI study site — service worker (ASSET_V 13)
+/* FCAI study site — service worker (ASSET_V 14)
    تنقل HTML: network-first ثم كاش ثم offline.html.
    أصول بنفس الأصل: cache-first. بيانات JSON: network-first ثم كاش.
    أي طلب خارج الأصل (Firestore/Drive/يوتيوب/CDN/خطوط) لا يُعترض. */
-var CACHE = 'fcai-study-v13';
+var CACHE = 'fcai-study-v14';
 var CORE = [
-  './', 'index.html', 'offline.html', 'tools.html', 'manifest.webmanifest',
-  'assets/style.css?v=13', 'assets/v2.css?v=13',
-  'assets/app.js?v=13', 'assets/icon.svg'
+  './', 'index.html', 'offline.html', 'tools.html', 'saved.html', 'manifest.webmanifest',
+  'assets/style.css?v=14', 'assets/v2.css?v=14',
+  'assets/app.js?v=14', 'assets/icon.svg'
 ];
 self.addEventListener('install', function (e) {
   e.waitUntil(
