@@ -547,6 +547,18 @@
   var BASE = window.SITE_BASE || '';
   var box = document.getElementById('searchBox'), res = document.getElementById('searchResults');
   var index = null;
+  var searchFilter = 'all';
+  var SEARCH_FILTERS = [
+    ['all', 'الكل'], ['lesson', 'دروس'], ['quiz', 'أسئلة'], ['card', 'بطاقات'],
+    ['glossary', 'مصطلحات'], ['book', 'كتب وملفات'], ['tool', 'أدوات']
+  ];
+  function searchChipsHtml() {
+    return '<div class="search-filters" role="group" aria-label="فلتر نوع النتيجة">' +
+      SEARCH_FILTERS.map(function (f) {
+        return '<button type="button" class="search-chip" data-sfilter="' + f[0] + '" aria-pressed="' +
+          (searchFilter === f[0] ? 'true' : 'false') + '">' + f[1] + '</button>';
+      }).join('') + '</div>';
+  }
   function doSearch(q) {
     q = (q || '').trim();
     if (!res) return;
@@ -562,17 +574,36 @@
       return;
     }
     var qn = normAr(q);
-    var hits = index.filter(function (e) {
-      return e._n && e._n.indexOf(qn) !== -1;
+    var all = index.filter(function (e) { return e._n && e._n.indexOf(qn) !== -1; });
+    var hits = all.filter(function (e) {
+      if (searchFilter === 'all') return true;
+      if (searchFilter === 'tool') return e.type === 'tool' || e.type === 'lab' || e.type === 'pattern';
+      return e.type === searchFilter;
     }).slice(0, 12);
-    var labels = { lesson: 'درس', quiz: 'سؤال', card: 'بطاقة', glossary: 'مصطلح', book: 'كتاب/ملف', pattern: 'فكرة حل', tool: 'أداة' };
-    if (!hits.length) { res.innerHTML = '<a>مفيش نتيجة مطابقة — جرّب كلمة تانية</a>'; }
-    else {
-      res.innerHTML = hits.map(function (h) {
+    var labels = { lesson: 'درس', quiz: 'سؤال', card: 'بطاقة', glossary: 'مصطلح', book: 'كتاب/ملف', pattern: 'فكرة حل', tool: 'أداة', lab: 'تجربة معمل' };
+    var body;
+    if (!hits.length) {
+      body = '<div class="search-suggest">مفيش نتيجة' +
+        (searchFilter !== 'all' && all.length ? ' في الفلتر ده (' + all.length + ' نتيجة في الكل)' : ' مطابقة') +
+        ' — جرّب كلمة تانية أو:' +
+        ['ثيفينين', 'تكامل', 'معمل فيزياء', 'GPA', 'خرائط التدفق'].map(function (w) {
+          return '<button type="button" class="search-chip" data-suggest="' + w + '">' + w + '</button>';
+        }).join('') + '</div>';
+    } else {
+      body = hits.map(function (h) {
         return '<a href="' + BASE + h.link + '">' + bidi(esc(h.text)) + '<small>' + (labels[h.type] || '') + ' • ' + esc(h.subject || '') + '</small></a>';
       }).join('');
     }
+    res.innerHTML = searchChipsHtml() + body;
     res.classList.add('open');
+  }
+  if (res) {
+    res.addEventListener('click', function (e) {
+      var chip = e.target.closest('[data-sfilter]');
+      if (chip) { searchFilter = chip.getAttribute('data-sfilter'); doSearch(box ? box.value : ''); return; }
+      var sug = e.target.closest('[data-suggest]');
+      if (sug && box) { box.value = sug.getAttribute('data-suggest'); searchFilter = 'all'; doSearch(box.value); box.focus(); }
+    });
   }
   if (box) {
     box.addEventListener('input', function () { doSearch(box.value); });
@@ -1548,6 +1579,80 @@
       location.reload();
     });
   }
+  // ---- إعلانات الدفعة (FCAI Hub Apps Script — قراءة فقط) ----
+  // القسم مخفي افتراضياً ولا يظهر إلا بإعلانات فعلية؛ أي خطأ/فراغ = يفضل مخفي.
+  // العرض بـ textContent فقط (مصدر خارجي) والروابط https فقط.
+  (function loadAnnouncements() {
+    var sec = document.getElementById('annSection');
+    var list = document.getElementById('annList');
+    if (!sec || !list) return;
+    var API = 'https://script.google.com/macros/s/AKfycbykBXJyaxHApA7zQxZvzGQXZ_nz0D1kUoMlkTu8OHa5tqps5fbMtHHIMIpOntajWx1Low/exec?action=sheet';
+    function render(anns) {
+      if (!anns || !anns.length) return;
+      anns = anns.slice().sort(function (a, b) {
+        return (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) ||
+          String(b.date || '').localeCompare(String(a.date || ''));
+      }).slice(0, 4);
+      list.textContent = '';
+      anns.forEach(function (a) {
+        var card = document.createElement('article');
+        card.className = 'ann-card' + (a.pinned ? ' pinned' : '');
+        if (a.date) {
+          var meta = document.createElement('span');
+          meta.className = 'ann-meta';
+          meta.textContent = (a.pinned ? 'مثبّت • ' : '') + a.date;
+          card.appendChild(meta);
+        }
+        var h = document.createElement('h3');
+        h.textContent = a.title || 'إعلان';
+        card.appendChild(h);
+        if (a.body) {
+          var p = document.createElement('p');
+          p.textContent = a.body;
+          card.appendChild(p);
+        }
+        if (a.link && /^https:\/\//i.test(a.link)) {
+          var link = document.createElement('a');
+          link.href = a.link;
+          link.target = '_blank';
+          link.rel = 'noopener';
+          link.textContent = 'افتح الرابط ←';
+          card.appendChild(link);
+        }
+        list.appendChild(card);
+      });
+      sec.hidden = false;
+    }
+    var cached = null;
+    try { cached = JSON.parse(localStorage.getItem('fcai2-ann-cache') || 'null'); } catch (e) {}
+    if (cached && cached.anns) render(cached.anns);
+    if (cached && Date.now() - cached.t < 10 * 60 * 1000) return;
+    var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 8000);
+    fetch(API, { method: 'GET', redirect: 'follow', signal: ctrl ? ctrl.signal : undefined })
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)); })
+      .then(function (data) {
+        clearTimeout(timer);
+        var anns = ((data && data.sheet && data.sheet.announcements) || []).map(function (a) {
+          return {
+            date: String(a.date || ''), title: String(a.title || ''),
+            body: String(a.body || ''), link: String(a.link || ''),
+            pinned: a.pinned === true || String(a.pinned || '').toLowerCase() === 'true'
+          };
+        }).filter(function (a) { return a.title || a.body; });
+        try { localStorage.setItem('fcai2-ann-cache', JSON.stringify({ t: Date.now(), anns: anns })); } catch (e) {}
+        render(anns);
+      })
+      .catch(function () { clearTimeout(timer); /* صامت: القسم يفضل مخفي */ });
+  })();
+
+  // ---- PWA: تسجيل service worker (فشل صامت) ----
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register((window.SITE_BASE || '') + 'sw.js').catch(function () {});
+    });
+  }
+
   if (levelBtn && levelModal) {
     levelBtn.addEventListener('click', function () { renderLevel(); levelModal.hidden = false; });
     var lc = document.getElementById('levelClose');
