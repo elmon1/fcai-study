@@ -125,6 +125,187 @@
     });
     return best;
   }
+  // ---- إحصاءات لكل سؤال (Phase 3a): ظهور/صح/غلط/آخر نتيجة/تعليم 🚩 ----
+  // المفتاح مُصدَّر، والتحقق عند القراءة يصفّي أي بيانات تالفة. المعرفات
+  // ثابتة بالهاش من البناء، فالإحصاءات لا تنكسر مع إعادة البناء.
+  var QSTATS_KEY = 'fcai2-qstats-v1';
+  function loadQStats() {
+    var out = { v: 1, items: {} };
+    try {
+      var raw = JSON.parse(localStorage.getItem(QSTATS_KEY) || 'null');
+      var items = (raw && raw.v === 1 && raw.items && typeof raw.items === 'object') ? raw.items : {};
+      Object.keys(items).forEach(function (id) {
+        var e = items[id];
+        if (!e || typeof e !== 'object') return;
+        var s = Math.max(0, parseInt(e.s, 10) || 0);
+        var c = Math.max(0, parseInt(e.c, 10) || 0);
+        var w = Math.max(0, parseInt(e.w, 10) || 0);
+        if (!s && !e.f) return;
+        out.items[id] = {
+          s: s, c: Math.min(c, s), w: Math.min(w, s),
+          last: (e.last === 1 || e.last === 0) ? e.last : null,
+          t: isFinite(e.t) ? e.t : 0, f: e.f ? 1 : 0
+        };
+      });
+    } catch (err) {}
+    return out;
+  }
+  function saveQStats(st) { try { localStorage.setItem(QSTATS_KEY, JSON.stringify(st)); } catch (e) {} }
+  // ok: true صح، false غلط، null ظهور فقط (مقالي)
+  function recordQResults(pairs) {
+    if (!pairs || !pairs.length) return;
+    var st = loadQStats();
+    var now = Date.now();
+    pairs.forEach(function (p) {
+      var q = p[0], ok = p[1];
+      if (!q || !q.id) return;
+      var e = st.items[q.id] || { s: 0, c: 0, w: 0, last: null, t: 0, f: 0 };
+      e.s++;
+      if (ok === true) { e.c++; e.last = 1; }
+      else if (ok === false) { e.w++; e.last = 0; }
+      e.t = now;
+      st.items[q.id] = e;
+    });
+    saveQStats(st);
+  }
+  function recordQResult(q, ok) { recordQResults([[q, ok]]); }
+  function qFlagState(q) {
+    if (!q || !q.id) return false;
+    var e = loadQStats().items[q.id];
+    return !!(e && e.f);
+  }
+  function toggleQFlag(q) {
+    if (!q || !q.id) return false;
+    var st = loadQStats();
+    var e = st.items[q.id] || { s: 0, c: 0, w: 0, last: null, t: 0, f: 0 };
+    e.f = e.f ? 0 : 1;
+    st.items[q.id] = e;
+    saveQStats(st);
+    return !!e.f;
+  }
+  // ---- FSRS-5: تكرار متباعد حقيقي (معاملات افتراضية موثقة، احتفاظ 90%) ----
+  // S=الاستقرار (أيام حتى يهبط الاحتفاظ لـ90%)، D=الصعوبة 1..10.
+  // Again=1 Hard=2 Good=3 Easy=4. المراجعة في نفس اليوم لها صيغة قصيرة المدى.
+  var FSRS_W = [0.40255, 1.18385, 3.173, 15.69105, 7.1949, 0.5345, 1.4604, 0.0046,
+    1.54575, 0.1192, 1.01925, 1.9395, 0.11, 0.29605, 2.2698, 0.2315, 2.9898, 0.51655, 0.6621];
+  var FSRS_DECAY = -0.5, FSRS_FACTOR = 19 / 81, FSRS_RETENTION = 0.9;
+  var FSRS_KEY = 'fcai2-cards-fsrs-v1';
+  function fsrsClampD(d) { return Math.min(10, Math.max(1, d)); }
+  function fsrsInitS(g) { return FSRS_W[g - 1]; }
+  function fsrsInitD(g) { return fsrsClampD(FSRS_W[4] - Math.exp(FSRS_W[5] * (g - 1)) + 1); }
+  function fsrsRetrievability(elapsedDays, s) {
+    return Math.pow(1 + FSRS_FACTOR * Math.max(0, elapsedDays) / s, FSRS_DECAY);
+  }
+  function fsrsIntervalDays(s) {
+    return Math.max(1, Math.round(s / FSRS_FACTOR * (Math.pow(FSRS_RETENTION, 1 / FSRS_DECAY) - 1)));
+  }
+  function fsrsNextD(d, g) {
+    var delta = -FSRS_W[6] * (g - 3);
+    var nd = d + delta * (10 - d) / 9;
+    return fsrsClampD(FSRS_W[7] * fsrsInitD(4) + (1 - FSRS_W[7]) * nd);
+  }
+  function fsrsNextS(d, s, r, g) {
+    if (g === 1) {
+      var sf = FSRS_W[11] * Math.pow(d, -FSRS_W[12]) * (Math.pow(s + 1, FSRS_W[13]) - 1) * Math.exp(FSRS_W[14] * (1 - r));
+      return Math.max(0.1, Math.min(sf, s));
+    }
+    var hardPenalty = g === 2 ? FSRS_W[15] : 1;
+    var easyBonus = g === 4 ? FSRS_W[16] : 1;
+    return s * (Math.exp(FSRS_W[8]) * (11 - d) * Math.pow(s, -FSRS_W[9]) *
+      (Math.exp(FSRS_W[10] * (1 - r)) - 1) * hardPenalty * easyBonus + 1);
+  }
+  // card: حالة سابقة أو null لبطاقة جديدة. يرجع حالة جديدة كاملة.
+  function fsrsReview(card, grade, now) {
+    now = now || Date.now();
+    if (!card || !card.s) {
+      var s0 = fsrsInitS(grade);
+      return {
+        s: s0, d: fsrsInitD(grade),
+        due: grade === 1 ? now + 10 * 60000 : now + fsrsIntervalDays(s0) * 86400000,
+        last: now, reps: 1, lapses: grade === 1 ? 1 : 0,
+        state: grade === 1 ? 'relearning' : 'review'
+      };
+    }
+    var elapsed = Math.max(0, (now - (card.last || now)) / 86400000);
+    var d = fsrsNextD(card.d || 5, grade);
+    var s;
+    if (elapsed < 1) {
+      s = card.s * Math.exp(FSRS_W[17] * (grade - 3 + FSRS_W[18]));
+      if (grade === 1) s = Math.min(s, card.s);
+    } else {
+      s = fsrsNextS(card.d || 5, card.s, fsrsRetrievability(elapsed, card.s), grade);
+    }
+    s = Math.max(0.1, s);
+    return {
+      s: s, d: d,
+      due: grade === 1 ? now + 10 * 60000 : now + fsrsIntervalDays(s) * 86400000,
+      last: now, reps: (card.reps || 0) + 1,
+      lapses: (card.lapses || 0) + (grade === 1 ? 1 : 0),
+      state: grade === 1 ? 'relearning' : 'review'
+    };
+  }
+  function fsrsPreviewDays(card, now) {
+    now = now || Date.now();
+    var out = {};
+    for (var g = 1; g <= 4; g++) out[g] = Math.max(0, Math.round((fsrsReview(card, g, now).due - now) / 86400000));
+    return out;
+  }
+  function loadFsrs() {
+    var out = { v: 1, cards: {}, goal: 20, stats: { reviews: 0, mature: 0, recalled: 0, again: 0, hard: 0, good: 0, easy: 0, days: {} } };
+    try {
+      var raw = JSON.parse(localStorage.getItem(FSRS_KEY) || 'null');
+      if (raw && raw.v === 1 && raw.cards && typeof raw.cards === 'object') {
+        Object.keys(raw.cards).forEach(function (id) {
+          var c = raw.cards[id];
+          if (!c || typeof c !== 'object' || !isFinite(c.s) || !isFinite(c.due)) return;
+          out.cards[id] = {
+            s: Math.max(0.1, c.s), d: fsrsClampD(isFinite(c.d) ? c.d : 5),
+            due: c.due, last: isFinite(c.last) ? c.last : c.due,
+            reps: Math.max(0, parseInt(c.reps, 10) || 0),
+            lapses: Math.max(0, parseInt(c.lapses, 10) || 0),
+            state: c.state === 'relearning' ? 'relearning' : 'review'
+          };
+        });
+        if (isFinite(raw.goal) && raw.goal >= 5 && raw.goal <= 200) out.goal = Math.round(raw.goal);
+        if (raw.stats && typeof raw.stats === 'object') {
+          ['reviews', 'mature', 'recalled', 'again', 'hard', 'good', 'easy'].forEach(function (k) {
+            out.stats[k] = Math.max(0, parseInt(raw.stats[k], 10) || 0);
+          });
+          if (raw.stats.days && typeof raw.stats.days === 'object') {
+            Object.keys(raw.stats.days).forEach(function (k) {
+              var n = parseInt(raw.stats.days[k], 10);
+              if (/^\d{4}-\d{2}-\d{2}$/.test(k) && n > 0) out.stats.days[k] = n;
+            });
+          }
+        }
+      }
+    } catch (e) {}
+    return out;
+  }
+  function saveFsrs(st) { try { localStorage.setItem(FSRS_KEY, JSON.stringify(st)); } catch (e) {} }
+  // ترحيل تقدم البطاقات القديم (fcai2-cards: موعد فقط، عارف=+3 أيام/لسه=+يوم):
+  // موعد مستقبلي ⇒ غالباً «عارف» قريباً ⇒ S=3 وD=5؛ موعد فات ⇒ S=1.5 وD=6
+  // ويفضل مستحقاً. المفتاح القديم لا يُمسح (رجوع آمن + تصدير يشمله).
+  function migrateLegacyCards(st, cards) {
+    var legacy = loadJSON('fcai2-cards', {});
+    var now = Date.now(), changed = false;
+    (cards || []).forEach(function (c) {
+      if (st.cards[c.id]) return;
+      var dueStr = legacy[c.id] || (c.legacyId ? legacy[c.legacyId] : null);
+      if (!dueStr) return;
+      var due = new Date(dueStr + 'T00:00:00').getTime();
+      if (!isFinite(due)) return;
+      var future = due > now;
+      st.cards[c.id] = {
+        s: future ? 3 : 1.5, d: future ? 5 : 6, due: due,
+        last: due - (future ? 3 : 1) * 86400000,
+        reps: 1, lapses: 0, state: 'review'
+      };
+      changed = true;
+    });
+    if (changed) saveFsrs(st);
+    return st;
+  }
   function renderMath(el) {
     if (window.renderMathInElement) {
       try {
@@ -799,14 +980,33 @@
   var dueEl = document.getElementById('dueCount');
   if (dueEl) {
     fetch('data/flashcards.json' + AV).then(function (r) { return r.json(); }).then(function (cards) {
-      var st = loadCardState();
-      var today = new Date(); today.setHours(0, 0, 0, 0);
-      var due = cards.filter(function (c) {
-        var nx = st[c.id];
-        return !nx || new Date(nx) <= today;
-      }).length;
-      dueEl.textContent = due + ' بطاقة مستحقة النهاردة';
+      var st = migrateLegacyCards(loadFsrs(), cards);
+      var now = Date.now();
+      var due = 0, fresh = 0;
+      cards.forEach(function (c) {
+        var e = st.cards[c.id];
+        if (!e) fresh++;
+        else if (e.due <= now) due++;
+      });
+      var doneToday = st.stats.days[todayKey()] || 0;
+      var newToday = Math.max(0, Math.min(fresh, st.goal - doneToday));
+      dueEl.textContent = (due + newToday) + ' بطاقة لمراجعة النهاردة (' + due + ' مستحقة + ' + newToday + ' جديدة من هدف ' + st.goal + ')';
     }).catch(function () { dueEl.textContent = ''; });
+  }
+  // روابط الأوضاع الذكية في الداشبورد — تظهر بس لو فيه بيانات حقيقية
+  var smartEl = document.getElementById('smartQuizLinks');
+  if (smartEl) {
+    var qsItems = loadQStats().items;
+    var mistakes = 0, flagged = 0;
+    Object.keys(qsItems).forEach(function (id) {
+      if (qsItems[id].last === 0) mistakes++;
+      if (qsItems[id].f) flagged++;
+    });
+    var links = [];
+    if (mistakes) links.push('<a href="quiz.html?focus=mistakes">أخطائي السابقة (' + mistakes + ')</a>');
+    if (flagged) links.push('<a href="quiz.html?focus=flagged">المعلّمة 🚩 (' + flagged + ')</a>');
+    if (mistakes || loadAttempts().length) links.push('<a href="quiz.html?focus=weak">تركيز على الضعف</a>');
+    if (links.length) smartEl.innerHTML = ' • ' + links.join(' • ');
   }
 
   // ================= TEACHER PANEL + MINI QUIZ (subject pages) =================
@@ -814,11 +1014,26 @@
     var parts = String(text || '').split(/(?<=[.!؟])\s+/).filter(function (s) { return s.trim().length > 15; });
     return parts.slice(0, n);
   }
+  // زر تعليم السؤال 🚩 — يظهر في التدريب والامتحان، ويتخزن في إحصاءات السؤال
+  function flagButton(q) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'q-flag';
+    function paint(on) {
+      b.textContent = on ? '🚩 معلّم — دوس للإلغاء' : '🚩 علّم السؤال';
+      b.classList.toggle('on', !!on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    paint(qFlagState(q));
+    b.addEventListener('click', function () { paint(toggleQFlag(q)); beepTick(); });
+    return b;
+  }
   function renderQuestion(q, mount, onDone) {
     mount.innerHTML = '';
     var boxEl = document.createElement('div');
     boxEl.className = 'mini-quiz';
     var t = document.createElement('div'); t.className = 'q-text'; t.innerHTML = bidi(esc(q.q)); boxEl.appendChild(t);
+    boxEl.appendChild(flagButton(q));
     if (q.diagram) {
       var dg = document.createElement('div'); dg.className = 'q-diagram';
       dg.innerHTML = circuitSVG({ type: q.diagram.type, labels: q.diagram.labels || {}, name: q.diagram.type }) +
@@ -834,6 +1049,7 @@
       var showBtn = document.createElement('button');
       showBtn.type = 'button'; showBtn.className = 'ask-abd'; showBtn.textContent = 'أظهر الإجابة النموذجية';
       showBtn.addEventListener('click', function () {
+        recordQResult(q, null);
         if (showBtn.parentNode) showBtn.parentNode.removeChild(showBtn);
         var ex = document.createElement('div'); ex.className = 'q-explain';
         ex.innerHTML = '<strong>الإجابة النموذجية:</strong> ' + bidi(esc(q.answer || '')) + (q.explanation ? '<br><span class="muted">' + bidi(esc(q.explanation)) + '</span>' : '');
@@ -854,6 +1070,7 @@
       b.addEventListener('click', function () {
         if (answered) return; answered = true;
         var ok = q.type === 'mcq' ? (i === q.answer) : ((i === 0) === q.answer);
+        recordQResult(q, ok);
         if (ok) beepOk(); else beepBad();
         b.classList.add(ok ? 'correct' : 'wrong');
         if (!ok) {
@@ -1043,14 +1260,17 @@
     var listWrap = document.getElementById('quizListWrap');
     var params = new URLSearchParams(location.search);
     var scopeSel = document.getElementById('quizScope');
+    var lessonSel = document.getElementById('quizLesson');
     var typeSel = document.getElementById('quizType');
     var countSel = document.getElementById('quizCount');
     var sourceSel = document.getElementById('quizSource');
+    var focusSel = document.getElementById('quizFocus');
     var modeSel = document.getElementById('quizMode');
     var durSel = document.getElementById('quizDuration');
     if (params.get('scope')) scopeSel.value = params.get('scope');
     if (params.get('subject')) scopeSel.value = params.get('subject');
     if (params.get('mode') === 'exam' && modeSel) modeSel.value = 'exam';
+    if (params.get('focus') && focusSel) focusSel.value = params.get('focus');
     function renderAttemptsSummary() {
       var el = document.getElementById('quizAttemptsSummary');
       if (!el) return;
@@ -1064,6 +1284,41 @@
         (last.pct === null || last.pct === undefined ? 'أسئلة مقالية' : last.correct + '/' + last.scored + ' (' + last.pct + '%)');
     }
     renderAttemptsSummary();
+    // فلاتر الدرس: تتعبى من بيانات الأسئلة حسب النطاق المختار
+    function populateLessons() {
+      if (!lessonSel || !allQ) return;
+      var scope = scopeSel.value;
+      var seenL = {}, opts = ['<option value="all">كل الدروس</option>'];
+      allQ.forEach(function (q) {
+        if (scope === 'weakest' && q.subject !== 'electronics' && q.subject !== 'physics1') return;
+        if (scope !== 'all' && scope !== 'weakest' && q.subject !== scope) return;
+        var key = q.subject + '|' + q.lessonId;
+        if (seenL[key]) return;
+        seenL[key] = 1;
+        var label = (scope === 'all' || scope === 'weakest') ? (q.subjectName + ' — ' + q.lessonTitle) : q.lessonTitle;
+        opts.push('<option value="' + esc(key) + '">' + esc(label) + '</option>');
+      });
+      lessonSel.innerHTML = opts.join('');
+      if (params.get('lesson')) {
+        var want = scopeSel.value + '|' + params.get('lesson');
+        if (seenL[want]) lessonSel.value = want;
+      }
+    }
+    // عدّادات الأوضاع الذكية على الخيارات نفسها (من إحصاءات حقيقية فقط)
+    function paintFocusCounts() {
+      if (!focusSel) return;
+      var items = loadQStats().items;
+      var mistakes = 0, flagged = 0;
+      Object.keys(items).forEach(function (id) {
+        if (items[id].last === 0) mistakes++;
+        if (items[id].f) flagged++;
+      });
+      Array.prototype.forEach.call(focusSel.options, function (o) {
+        if (o.value === 'mistakes') o.textContent = 'أخطائي السابقة (' + mistakes + ')';
+        if (o.value === 'flagged') o.textContent = 'الأسئلة المعلّمة 🚩 (' + flagged + ')';
+      });
+    }
+    paintFocusCounts();
     if (params.get('exam') && sourceSel) sourceSel.value = 'exam';
     var paper = params.get('paper'); // mid | final — ورقة مجمعة من بنك الميد/الفاينل
     if (paper && sourceSel) sourceSel.value = 'exam';
@@ -1072,6 +1327,8 @@
     fetch('data/quizzes.json' + AV).then(function (r) { return r.json(); }).then(function (j) {
       allQ = j;
       qEl.classList.remove('is-loading');
+      populateLessons();
+      scopeSel.addEventListener('change', populateLessons);
       document.getElementById('quizStart').addEventListener('click', startQuiz);
       if (paper) {
         var pk = paperPool();
@@ -1122,20 +1379,91 @@
       }
       draw();
     }
+    // احتمال خطأ كل سؤال من إحصاءاته (تنعيم لابلاس) + ضعف المادة من
+    // سجل المحاولات — أساس وضع «تركيز على الضعف» من بيانات فعلية فقط.
+    function subjectErrorRates() {
+      var agg = {};
+      loadAttempts().forEach(function (a) {
+        if (!a.subjects) return;
+        Object.keys(a.subjects).forEach(function (slug) {
+          var s = a.subjects[slug];
+          if (!agg[slug]) agg[slug] = { scored: 0, correct: 0 };
+          agg[slug].scored += s.scored || 0;
+          agg[slug].correct += s.correct || 0;
+        });
+      });
+      var rates = {};
+      Object.keys(agg).forEach(function (slug) {
+        if (agg[slug].scored > 0) rates[slug] = 1 - agg[slug].correct / agg[slug].scored;
+      });
+      return rates;
+    }
+    function weakScore(q, items, rates) {
+      var subjErr = rates[q.subject] !== undefined ? rates[q.subject] : 0.5;
+      var e = items[q.id];
+      if (!e || !e.s) return subjErr;
+      var errProb = (e.w + 1) / (e.s + 2);
+      return 0.7 * errProb + 0.3 * subjErr + (e.last === 0 ? 0.15 : 0);
+    }
     function startQuiz() {
       var scope = scopeSel.value, type = typeSel.value;
+      var focus = focusSel ? focusSel.value : 'normal';
       var pool = allQ.filter(function (q) {
         if (scope === 'weakest') return q.subject === 'electronics' || q.subject === 'physics1';
         if (scope !== 'all') return q.subject === scope;
         return true;
       });
       if (paper) pool = paperPool();
-      if (params.get('lesson')) pool = pool.filter(function (q) { return q.lessonId === params.get('lesson'); });
+      if (lessonSel && lessonSel.value !== 'all') {
+        var lk2 = lessonSel.value.split('|');
+        pool = pool.filter(function (q) { return q.subject === lk2[0] && q.lessonId === lk2.slice(1).join('|'); });
+      } else if (params.get('lesson')) {
+        pool = pool.filter(function (q) { return q.lessonId === params.get('lesson'); });
+      }
       if (type !== 'all') pool = pool.filter(function (q) { return q.type === type; });
       var src = sourceSel ? sourceSel.value : 'all';
       if (src === 'exam') pool = pool.filter(function (q) { return q.exam; });
       else if (src === 'review') pool = pool.filter(function (q) { return q.source === 'review'; });
-      if (!paper) pool = pool.slice().sort(function () { return Math.random() - 0.5; });
+      else if (src === 'notes') pool = pool.filter(function (q) { return q.source !== 'review' && !q.exam; });
+      else if (src.indexOf('kind:') === 0) pool = pool.filter(function (q) { return q.examKind === src.slice(5); });
+      // الأوضاع الذكية: من إحصاءات لكل سؤال — بلا بيانات كافية لا اختبار وهمي
+      if (focus === 'mistakes' || focus === 'flagged' || focus === 'weak') {
+        var items = loadQStats().items;
+        var rates = subjectErrorRates();
+        var hasStats = Object.keys(items).length > 0;
+        if (focus === 'mistakes') {
+          pool = pool.filter(function (q) { var e = items[q.id]; return e && e.last === 0; });
+          pool.sort(function (a, b) {
+            var ea = items[a.id], eb = items[b.id];
+            return (eb.w - ea.w) || (eb.t - ea.t);
+          });
+          if (!pool.length) {
+            qEl.innerHTML = '<p><strong>مفيش أخطاء سابقة مسجلة لسه 🎉</strong></p><p class="muted">الوضع ده بيجمع الأسئلة اللي آخر إجابة ليك فيها كانت غلط. حل اختبار تدريب أو امتحان الأول، وأخطاؤك هتظهر هنا تلقائياً عشان تراجعها.</p>';
+            scoreEl.textContent = '';
+            return;
+          }
+        } else if (focus === 'flagged') {
+          pool = pool.filter(function (q) { var e = items[q.id]; return e && e.f; });
+          if (!pool.length) {
+            qEl.innerHTML = '<p><strong>لسه معلّمتش أي سؤال 🚩</strong></p><p class="muted">أثناء أي اختبار دوس «علّم السؤال» على السؤال اللي عايز ترجعله، وهيتجمع هنا.</p>';
+            scoreEl.textContent = '';
+            return;
+          }
+        } else { // weak
+          if (!hasStats && !Object.keys(rates).length) {
+            qEl.innerHTML = '<p><strong>لسه مفيش بيانات كافية لتحديد ضعفك</strong></p><p class="muted">وضع «تركيز على الضعف» بيتبني على أخطائك ونتائج محاولاتك الفعلية. حل اختبار أو اتنين الأول وبعدين ارجع هنا.</p>';
+            scoreEl.textContent = '';
+            return;
+          }
+          pool = pool.slice().sort(function (a, b) { return weakScore(b, items, rates) - weakScore(a, items, rates); });
+          // خد شريحة الأعلى ضعفاً (3 أضعاف العدد المطلوب) واخلط جواها
+          var wantN = countSel.value === 'all' ? pool.length : parseInt(countSel.value, 10);
+          pool = pool.slice(0, Math.max(wantN, Math.min(pool.length, wantN * 3)))
+            .sort(function () { return Math.random() - 0.5; });
+        }
+      } else if (!paper) {
+        pool = pool.slice().sort(function () { return Math.random() - 0.5; });
+      }
       var n = countSel.value === 'all' ? pool.length : parseInt(countSel.value, 10);
       session = pool.slice(0, n); qi = 0; score = 0; scored = 0;
       subjStats = {}; quizStartAt = Date.now();
@@ -1181,6 +1509,7 @@
         subjects: subjStats
       });
       renderAttemptsSummary();
+      paintFocusCounts();
       return pct;
     }
     function fmtClock(sec) {
@@ -1211,6 +1540,7 @@
       var boxEl = document.createElement('div');
       boxEl.className = 'mini-quiz';
       var t = document.createElement('div'); t.className = 'q-text'; t.innerHTML = bidi(esc(q.q)); boxEl.appendChild(t);
+      boxEl.appendChild(flagButton(q));
       if (q.diagram) {
         var dg = document.createElement('div'); dg.className = 'q-diagram';
         dg.innerHTML = circuitSVG({ type: q.diagram.type, labels: q.diagram.labels || {}, name: q.diagram.type }) +
@@ -1261,7 +1591,34 @@
         if (un > 0 && !confirm('لسه فيه ' + un + ' سؤال من غير إجابة — تسلّم برضه؟')) return;
         finishExam(false);
       });
-      nav.appendChild(prevB); nav.appendChild(nextB); nav.appendChild(submitB);
+      nav.appendChild(prevB); nav.appendChild(nextB);
+      // مراجعة قبل التسليم: قفز لغير المجاب والمعلّم
+      var unIdx = [];
+      examAnswers.forEach(function (a, i) { if (a === null || a === '') unIdx.push(i); });
+      if (unIdx.length) {
+        var unB = document.createElement('button'); unB.type = 'button'; unB.className = 'ask-abd';
+        unB.textContent = 'غير المجاب (' + unIdx.length + ')';
+        unB.addEventListener('click', function () {
+          var next = unIdx.filter(function (i) { return i > qi; })[0];
+          qi = next === undefined ? unIdx[0] : next;
+          showExamQ();
+        });
+        nav.appendChild(unB);
+      }
+      var flagIdx = [];
+      var qItems = loadQStats().items;
+      session.forEach(function (qq, i) { if (qItems[qq.id] && qItems[qq.id].f) flagIdx.push(i); });
+      if (flagIdx.length) {
+        var flB = document.createElement('button'); flB.type = 'button'; flB.className = 'ask-abd';
+        flB.textContent = 'المعلّمة 🚩 (' + flagIdx.length + ')';
+        flB.addEventListener('click', function () {
+          var next = flagIdx.filter(function (i) { return i > qi; })[0];
+          qi = next === undefined ? flagIdx[0] : next;
+          showExamQ();
+        });
+        nav.appendChild(flB);
+      }
+      nav.appendChild(submitB);
       boxEl.appendChild(nav);
       qEl.appendChild(boxEl);
       renderMath(boxEl);
@@ -1269,13 +1626,16 @@
     function finishExam(auto) {
       stopTimer();
       score = 0; scored = 0; subjStats = {};
+      var qPairs = [];
       session.forEach(function (q, i) {
-        if (q.type === 'open') return;
+        if (q.type === 'open') { qPairs.push([q, null]); return; }
         scored++;
         var st = statFor(q.subject); st.scored++;
         var ok = q.type === 'mcq' ? (examAnswers[i] === q.answer) : (examAnswers[i] !== null && ((examAnswers[i] === 0) === q.answer));
         if (ok) { score++; st.correct++; }
+        qPairs.push([q, ok]);
       });
+      recordQResults(qPairs);
       var pct = saveQuizOutcome('exam');
       if (timerEl) timerEl.textContent = auto ? 'الوقت خلص — اتسلّم الامتحان تلقائياً.' : '';
       scoreEl.textContent = 'خلص الامتحان' + (auto ? ' (تسليم تلقائي لانتهاء الوقت)' : '');
@@ -1342,40 +1702,101 @@
     }
   }
 
-  // ================= FLASHCARDS PAGE =================
+  // ================= FLASHCARDS PAGE (FSRS) =================
   var fcRoot = document.getElementById('fcApp');
   if (fcRoot) {
-    var cards = null, deck = [], ci = 0, flipped = false;
+    var cards = null, deck = [], ci = 0, flipped = false, sessionDone = 0, requeued = {};
     var params2 = new URLSearchParams(location.search);
     var fcScope = document.getElementById('fcScope');
+    var fcGoal = document.getElementById('fcGoal');
     if (params2.get('scope')) fcScope.value = params2.get('scope');
     fetch('data/flashcards.json' + AV).then(function (r) { return r.json(); }).then(function (j) {
       cards = j;
+      var st = migrateLegacyCards(loadFsrs(), cards);
+      if (fcGoal) fcGoal.value = String(st.goal);
       document.getElementById('fcStart').addEventListener('click', startDeck);
-      document.getElementById('fcCard').innerHTML = '<p class="muted">عدد البطاقات: <strong>' + cards.length + '</strong> — دوس «ابدأ مراجعة 15 دقيقة».</p>';
+      if (fcGoal) fcGoal.addEventListener('change', function () {
+        var s2 = loadFsrs(); s2.goal = parseInt(fcGoal.value, 10) || 20; saveFsrs(s2); renderFcStats();
+      });
+      fcScope.addEventListener('change', renderFcStats);
+      document.getElementById('fcCard').innerHTML = '<p class="muted">عدد البطاقات: <strong>' + cards.length + '</strong> — دوس «ابدأ مراجعة النهاردة».</p>';
+      renderFcStats();
+    }).catch(function () {
+      document.getElementById('fcCard').innerHTML = '<p>البطاقات متحملتش — حدّث الصفحة وحاول تاني.</p>';
     });
-    function startDeck() {
+    function scopePool() {
       var scope = fcScope.value;
-      var st = loadCardState();
-      var today = new Date(); today.setHours(0, 0, 0, 0);
-      var pool = cards.filter(function (c) {
+      return cards.filter(function (c) {
         if (scope === 'weakest') return c.subject === 'electronics' || c.subject === 'physics1';
         if (scope !== 'all') return c.subject === scope;
         return true;
       });
-      var due = pool.filter(function (c) { var nx = st[c.id]; return !nx || new Date(nx) <= today; });
-      var rest = pool.filter(function (c) { var nx = st[c.id]; return nx && new Date(nx) > today; });
-      deck = due.concat(rest).slice(0, 12); // ~15 دقيقة
-      ci = 0;
-      if (!deck.length) { document.getElementById('fcCard').innerHTML = '<p>مفيش بطاقات في النطاق ده.</p>'; return; }
+    }
+    // إحصاءات حقيقية فقط: مستحق/جديد في النطاق، تقدم هدف اليوم، احتفاظ
+    // تقريبي = نسبة التذكر في مراجعات بطاقات سبق رؤيتها (من سجل FSRS).
+    function renderFcStats() {
+      var el = document.getElementById('fcStats');
+      if (!el || !cards) return;
+      var st = migrateLegacyCards(loadFsrs(), cards);
+      var now = Date.now(), due = 0, fresh = 0;
+      scopePool().forEach(function (c) {
+        var e = st.cards[c.id];
+        if (!e) fresh++;
+        else if (e.due <= now) due++;
+      });
+      var doneToday = st.stats.days[todayKey()] || 0;
+      var retention = st.stats.mature > 0
+        ? ' • احتفاظك التقريبي: <strong>' + Math.round(st.stats.recalled / st.stats.mature * 100) + '%</strong> (' + st.stats.mature + ' مراجعة)'
+        : '';
+      el.innerHTML = 'مستحق دلوقتي: <strong>' + due + '</strong> • جديد لسه مشفتوش: <strong>' + fresh +
+        '</strong> • هدف النهاردة: <strong>' + doneToday + '/' + st.goal + '</strong>' + retention;
+    }
+    function startDeck() {
+      var st = migrateLegacyCards(loadFsrs(), cards);
+      var now = Date.now();
+      var pool = scopePool();
+      var due = [], fresh = [];
+      pool.forEach(function (c) {
+        var e = st.cards[c.id];
+        if (!e) fresh.push(c);
+        else if (e.due <= now) due.push(c);
+      });
+      // المستحق أولاً: الأقدم موعداً ثم الأكثر تعثراً (بطاقات ضعيفة تتقدم)
+      due.sort(function (a, b) {
+        var ea = st.cards[a.id], eb = st.cards[b.id];
+        return (ea.due - eb.due) || ((eb.lapses || 0) - (ea.lapses || 0)) || ((eb.d || 5) - (ea.d || 5));
+      });
+      fresh.sort(function () { return Math.random() - 0.5; });
+      var doneToday = st.stats.days[todayKey()] || 0;
+      var room = Math.max(0, st.goal - doneToday);
+      // جلسة = مستحق لحد الهدف، والباقي بطاقات جديدة؛ لو خلصت هدفك واللسه
+      // مستحق موجود، الجلسة تكمل بالمستحق بس (مراجعة إضافية اختيارية).
+      deck = due.slice(0, Math.max(room, Math.min(due.length, st.goal)));
+      if (deck.length < room) deck = deck.concat(fresh.slice(0, room - deck.length));
+      ci = 0; sessionDone = 0; requeued = {};
+      if (!deck.length) {
+        document.getElementById('fcCard').innerHTML = '<h3>مفيش بطاقات مستحقة دلوقتي 🎉</h3><p class="muted">خلصت هدف النهاردة في النطاق ده — ارجع بكره أو وسّع النطاق/الهدف.</p>';
+        document.getElementById('fcBtns').style.display = 'none';
+        document.getElementById('fcProgress').textContent = '';
+        renderFcStats();
+        return;
+      }
       showCard();
+    }
+    function fmtIvl(days) {
+      if (days <= 0) return 'بعد 10 دقائق';
+      if (days === 1) return 'بكره';
+      if (days === 2) return 'بعد يومين';
+      if (days < 30) return 'بعد ' + days + ' أيام';
+      if (days < 365) return 'بعد ' + Math.round(days / 30) + ' شهر';
+      return 'بعد ' + (Math.round(days / 36.5) / 10) + ' سنة';
     }
     function showCard() {
       flipped = false;
       var c = deck[ci];
       var el = document.getElementById('fcCard');
       el.innerHTML = '<div class="fc-front">' + bidi(esc(c.front)) + '</div><div class="fc-hint">دوس على البطاقة عشان تشوف الإجابة</div><div class="fc-back" style="display:none">' + bidi(esc(c.back)) + '</div><div class="fc-hint">' + esc(c.subjectName) + '</div>';
-      document.getElementById('fcProgress').textContent = 'بطاقة ' + (ci + 1) + ' من ' + deck.length;
+      document.getElementById('fcProgress').textContent = 'بطاقة ' + (ci + 1) + ' من ' + deck.length + ' في الجلسة';
       document.getElementById('fcBtns').style.display = 'none';
       renderMath(el);
       el.onclick = function () {
@@ -1383,26 +1804,55 @@
         beepTick();
         el.querySelector('.fc-front').style.display = 'none';
         el.querySelector('.fc-back').style.display = 'block';
+        // معاينة موعد كل تقييم قبل ما تختار (FSRS)
+        var st = loadFsrs();
+        var prev = fsrsPreviewDays(st.cards[c.id] || null, Date.now());
+        document.querySelectorAll('#fcBtns [data-ivl]').forEach(function (sp) {
+          sp.textContent = fmtIvl(prev[sp.getAttribute('data-ivl')]);
+        });
         document.getElementById('fcBtns').style.display = 'flex';
       };
     }
-    function mark(known) {
+    function grade(gradeVal) {
+      if (!flipped) return;
       var c = deck[ci];
-      var st = loadCardState();
-      var nx = new Date(); nx.setHours(0, 0, 0, 0);
-      nx.setDate(nx.getDate() + (known ? 3 : 1)); // عارف: بعد 3 أيام — لسه: بكره (مراجعة متباعدة)
-      st[c.id] = nx.toISOString().slice(0, 10);
-      saveJSON('fcai2-cards', st);
+      var st = migrateLegacyCards(loadFsrs(), cards);
+      var prev = st.cards[c.id] || null;
+      var now = Date.now();
+      st.cards[c.id] = fsrsReview(prev, gradeVal, now);
+      st.stats.reviews++;
+      if (prev) { st.stats.mature++; if (gradeVal > 1) st.stats.recalled++; }
+      st.stats[['again', 'hard', 'good', 'easy'][gradeVal - 1]]++;
+      var tk = todayKey();
+      st.stats.days[tk] = (st.stats.days[tk] || 0) + 1;
+      // تقليم سجل الأيام لآخر 90 يوماً
+      var dayKeys = Object.keys(st.stats.days).sort();
+      while (dayKeys.length > 90) { delete st.stats.days[dayKeys.shift()]; }
+      saveFsrs(st);
+      sessionDone++;
+      if (gradeVal === 1) beepBad(); else beepOk();
+      // «تاني» ترجع في نفس الجلسة بعد شوية بطاقات (مرتين بالكتير)
+      if (gradeVal === 1 && (requeued[c.id] || 0) < 2) {
+        requeued[c.id] = (requeued[c.id] || 0) + 1;
+        deck.splice(Math.min(deck.length, ci + 6), 0, c);
+      }
       ci++;
+      renderFcStats();
       if (ci < deck.length) showCard();
       else {
-        document.getElementById('fcCard').innerHTML = '<h3>خلصت مراجعة اليوم!</h3><p>راجعت ' + deck.length + ' بطاقة. البطاقات اللي عرفتها هترجع بعد 3 أيام، واللي لسه هترجع بكره.</p>';
+        var st2 = loadFsrs();
+        var doneToday = st2.stats.days[todayKey()] || 0;
+        document.getElementById('fcCard').innerHTML = '<h3>خلصت الجلسة! 🎉</h3><p>راجعت ' + sessionDone +
+          ' بطاقة في الجلسة دي، وإجمالي النهاردة ' + doneToday + ' من هدف ' + st2.goal +
+          '. كل بطاقة هترجع في موعدها المحسوب بـ FSRS حسب تقييمك.</p>';
         document.getElementById('fcBtns').style.display = 'none';
         document.getElementById('fcProgress').textContent = '';
+        if (doneToday >= st2.goal) celebrate('حققت هدف مراجعة النهاردة 🎉');
       }
     }
-    document.getElementById('fcKnown').addEventListener('click', function () { mark(true); });
-    document.getElementById('fcUnknown').addEventListener('click', function () { mark(false); });
+    document.querySelectorAll('#fcBtns [data-grade]').forEach(function (b) {
+      b.addEventListener('click', function () { grade(parseInt(b.getAttribute('data-grade'), 10)); });
+    });
   }
   // ================= GLOSSARY PAGE =================
   var glossRoot = document.getElementById('glossaryApp');
@@ -1496,7 +1946,8 @@
     var best = loadJSON('fcai2-quiz-best', {});
     var bestPct = 0;
     Object.keys(best).forEach(function (k) { if (best[k] > bestPct) bestPct = best[k]; });
-    var cardsDone = Object.keys(loadJSON('fcai2-cards', {})).length;
+    var cardsDone = Object.keys(loadFsrs().cards).length ||
+      Object.keys(loadJSON('fcai2-cards', {})).length;
     var badges = [
       { t: 'أول خطوة', ok: totalDone >= 1 },
       { t: '10 دروس', ok: totalDone >= 10 },
@@ -1575,7 +2026,7 @@
     var rs = document.getElementById('levelReset');
     if (rs) rs.addEventListener('click', function () {
       if (!confirm('هتمسح كل التقدم المحفوظ (الدروس والبطاقات ونتائج ومحاولات الاختبارات والستريك) وتبدأ من الأول؟')) return;
-      ['fcai2-done-v1', 'fcai2-cards', 'fcai2-quiz-best', 'fcai2-visit-days', 'fcai2-seen-new-q', ATTEMPTS_KEY].forEach(function (k) { localStorage.removeItem(k); });
+      ['fcai2-done-v1', 'fcai2-cards', 'fcai2-quiz-best', 'fcai2-visit-days', 'fcai2-seen-new-q', ATTEMPTS_KEY, QSTATS_KEY, FSRS_KEY].forEach(function (k) { localStorage.removeItem(k); });
       location.reload();
     });
   }

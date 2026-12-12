@@ -609,3 +609,15 @@ pre{overflow-x:auto;max-width:100%}
 .wa-float:active{transform:scale(.95)}
 .wa-float svg{width:28px;height:28px;fill:currentColor}
 @media (prefers-reduced-motion:reduce){.wa-float,.btn{transition:none}}
+
+/* Phase 3a: تعليم الأسئلة + تقييمات FSRS الأربعة */
+.q-flag{font-family:inherit;font-size:.85rem;font-weight:700;padding:5px 12px;margin:8px 0 2px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--muted);cursor:pointer}
+.q-flag:hover{border-color:var(--amber);color:var(--amber-ink)}
+.q-flag.on{background:var(--amber-soft);border-color:var(--amber);color:var(--amber-ink)}
+.fc-stats{text-align:center;margin:6px 0 0}
+.fc-grades{flex-wrap:wrap}
+.fc-grades button{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:76px;padding:10px 14px;font-weight:800}
+.fc-grades button.hard{background:var(--amber-soft);border-color:var(--amber);color:var(--amber-ink)}
+.fc-grades button.easy{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink)}
+.fc-ivl{font-size:.78rem;font-weight:600;opacity:.85}
+@media (max-width:480px){.fc-grades button{min-width:calc(50% - 6px);flex:1 1 calc(50% - 6px)}}
