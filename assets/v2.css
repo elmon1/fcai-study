@@ -704,3 +704,58 @@ pre{overflow-x:auto;max-width:100%}
   .planner-day summary .mins{margin-inline-start:0}
 }
 #plannerRestDays,.dash-section .search-filters{position:static;border-bottom:none;padding:6px 0;background:transparent}
+
+/* Phase 5: اسأل المعلم + بيئة C++ */
+.ask-form{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.ask-form input[type="text"]{flex:1 1 220px;min-width:0;padding:10px 12px;border:1px solid var(--border-strong);border-radius:var(--radius-sm);background:var(--surface);color:var(--text);font-family:inherit;font-size:1rem;box-sizing:border-box}
+.ask-form select{padding:10px;border:1px solid var(--border-strong);border-radius:var(--radius-sm);background:var(--surface);color:var(--text);font-family:inherit;max-width:100%}
+.ask-source-note{font-weight:700}
+.ask-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 14px;margin:10px 0}
+.ask-card h3{margin:0 0 6px;font-size:1.05rem;overflow-wrap:anywhere}
+.ask-subject{color:var(--muted);font-weight:400;font-size:.9rem}
+.ask-snippet{overflow-wrap:anywhere;line-height:1.8}
+.ask-links a{font-weight:700}
+.ask-term{overflow-wrap:anywhere}
+.ask-empty{background:var(--surface2);border:1px dashed var(--border-strong);border-radius:var(--radius-sm);padding:12px 14px;line-height:1.8}
+.ask-ai{border-color:var(--action)}
+.ask-ai-label{font-weight:800;color:var(--action);line-height:1.7}
+.cpp-layout{display:grid;grid-template-columns:250px 1fr;gap:14px;align-items:start}
+.cpp-exercises{display:grid;gap:8px}
+.cpp-ex{text-align:start;font-family:inherit;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 12px;cursor:pointer;display:grid;gap:2px;min-height:44px}
+.cpp-ex span{color:var(--muted);font-size:.88rem}
+.cpp-ex:hover{border-color:var(--accent)}
+.cpp-ex.active{border-color:var(--accent);background:var(--accent-soft)}
+.cpp-editor-wrap{position:relative;border:1px solid var(--border-strong);border-radius:var(--radius-sm);overflow:hidden;background:#16161f}
+.cpp-editor-wrap textarea,.cpp-editor-wrap pre{margin:0;padding:12px;font-family:ui-monospace,Consolas,Menlo,monospace;font-size:13.5px;line-height:1.6;tab-size:4;white-space:pre;overflow:auto;box-sizing:border-box}
+.cpp-editor-wrap textarea{position:relative;z-index:1;width:100%;min-height:300px;background:transparent;color:transparent;caret-color:#fff;border:0;resize:vertical;direction:ltr;text-align:left}
+.cpp-editor-wrap textarea::selection{background:rgba(120,140,255,.45)}
+.cpp-editor-wrap pre{position:absolute;inset:0;color:#e8e8f0;pointer-events:none;direction:ltr;text-align:left}
+.cpp-editor-wrap .tok-kw{color:#c792ea;font-weight:700}
+.cpp-editor-wrap .tok-str{color:#c3e88d}
+.cpp-editor-wrap .tok-com{color:#7f8c98;font-style:italic}
+.cpp-editor-wrap .tok-pre{color:#89ddff}
+.cpp-editor-wrap .tok-num{color:#f78c6c}
+.cpp-editor-wrap .tok-fn{color:#82aaff}
+.cpp-controls{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.cpp-controls button{font-family:inherit;font-weight:800;padding:10px 16px;border-radius:999px;border:1px solid var(--border-strong);background:var(--surface);color:var(--text);cursor:pointer;min-height:44px}
+.cpp-controls button:hover:not(:disabled){border-color:var(--accent);background:var(--accent-soft)}
+.cpp-controls button:disabled{opacity:.55;cursor:wait}
+.cpp-controls .cpp-run{background:var(--accent);border-color:var(--accent);color:#fff}
+.cpp-stdin{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--border-strong);border-radius:var(--radius-sm);background:var(--surface);color:var(--text);font-family:ui-monospace,Consolas,monospace;direction:ltr;text-align:left}
+.cpp-output{background:#16161f;color:#e8e8f0;border-radius:var(--radius-sm);padding:12px;min-height:70px;white-space:pre-wrap;overflow-wrap:anywhere;font-family:ui-monospace,Consolas,monospace;font-size:.92rem;line-height:1.7;direction:ltr;text-align:left}
+.cpp-output:empty{display:none}
+.cpp-status{font-weight:700;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}
+.cpp-status.ok{color:var(--ok-ink)}
+.cpp-status.bad{color:var(--danger-ink)}
+.cpp-status.warn{color:var(--action)}
+.cpp-limits li{line-height:1.9}
+@media (max-width:760px){
+  .cpp-layout{grid-template-columns:1fr}
+  .cpp-exercises{grid-template-columns:1fr 1fr}
+  .cpp-editor-wrap textarea{min-height:240px}
+}
+@media (max-width:480px){
+  .cpp-exercises{grid-template-columns:1fr}
+  .cpp-controls button{flex:1 1 42%}
+  .ask-form select,.ask-form button{flex:1 1 100%}
+}

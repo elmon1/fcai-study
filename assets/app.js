@@ -3394,7 +3394,7 @@
     var rs = document.getElementById('levelReset');
     if (rs) rs.addEventListener('click', function () {
       if (!confirm('هتمسح كل التقدم المحفوظ (الدروس والبطاقات ونتائج ومحاولات الاختبارات والستريك والمحفوظات والملاحظات وخطة المذاكرة) وتبدأ من الأول؟')) return;
-      ['fcai2-done-v1', 'fcai2-cards', 'fcai2-quiz-best', 'fcai2-visit-days', 'fcai2-seen-new-q', ATTEMPTS_KEY, QSTATS_KEY, FSRS_KEY, SAVED_KEY, PLANNER_KEY, LAST_KEY].forEach(function (k) { localStorage.removeItem(k); });
+      ['fcai2-done-v1', 'fcai2-cards', 'fcai2-quiz-best', 'fcai2-visit-days', 'fcai2-seen-new-q', ATTEMPTS_KEY, QSTATS_KEY, FSRS_KEY, SAVED_KEY, PLANNER_KEY, LAST_KEY, 'fcai2-cpp-v1'].forEach(function (k) { localStorage.removeItem(k); });
       location.reload();
     });
   }
