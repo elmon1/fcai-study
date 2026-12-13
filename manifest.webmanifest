@@ -1,40 +1,22 @@
 {
-  "name": "FCAI — موقع المذاكرة",
-  "short_name": "مذاكرة FCAI",
-  "description": "مذاكرة مركزة لسنة أولى FCAI: دروس، أسئلة، بطاقات مراجعة، كتب وتنزيلات، معمل فيزياء، وشات طلاب.",
+  "name": "FCAI Study Hub — منصة مذاكرة FCAI",
+  "short_name": "FCAI Hub",
+  "description": "مواد ودروس وبطاقات FSRS وكويزات ومخطط ومعمل فيزياء وكتب — عربي RTL",
   "lang": "ar",
   "dir": "rtl",
-  "start_url": "./index.html",
+  "start_url": "./#/home",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f3f4fa",
-  "theme_color": "#4141d8",
+  "background_color": "#f6f7fb",
+  "theme_color": "#4f46e5",
   "icons": [
-    {
-      "src": "assets/icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    },
-    {
-      "src": "assets/icon-maskable.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "maskable"
-    }
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon-maskable.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
   ],
   "shortcuts": [
-    {
-      "name": "داشبورد المذاكرة",
-      "url": "./index.html"
-    },
-    {
-      "name": "شات الطلاب",
-      "url": "./chat.html"
-    },
-    {
-      "name": "كل الأدوات",
-      "url": "./tools.html"
-    }
+    { "name": "المراجعة", "url": "./#/revision" },
+    { "name": "التدريب والامتحانات", "url": "./#/practice" },
+    { "name": "الكتب والملفات", "url": "./#/books" },
+    { "name": "معمل فيزياء 1", "url": "./#/lab" }
   ]
 }

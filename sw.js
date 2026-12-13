@@ -1,62 +1,38 @@
-/* FCAI study site — service worker (ASSET_V 19)
-   تنقل HTML: network-first ثم كاش ثم offline.html.
-   أصول بنفس الأصل: cache-first. بيانات JSON: network-first ثم كاش.
-   أي طلب خارج الأصل (Firestore/Drive/يوتيوب/CDN/خطوط) لا يُعترض. */
-var CACHE = 'fcai-study-v19';
-var CORE = [
-  './', 'index.html', 'offline.html', 'books.html', 'tools.html', 'saved.html', 'plan.html', 'analytics.html', 'teacher.html', 'cpp.html', 'manifest.webmanifest',
-  'assets/style.css?v=19', 'assets/v2.css?v=19',
-  'assets/app.js?v=19', 'assets/cpp.js?v=19', 'assets/teacher-ask.js?v=19', 'assets/icon.svg'
-];
-self.addEventListener('install', function (e) {
-  e.waitUntil(
-    caches.open(CACHE).then(function (c) {
-      return Promise.all(CORE.map(function (u) {
-        return c.add(u).catch(function () { /* أصل واحد فشل لا يوقف التثبيت */ });
-      }));
-    }).then(function () { return self.skipWaiting(); })
-  );
+// FCAI Hub v3 service worker — root scope after swap 2026-12-13.
+// Network-first for navigation/JSON (never traps stale versions),
+// cache-first for same-origin static assets. Cross-origin requests
+// (Firestore, Drive, YouTube, CDNs) are never intercepted.
+const CACHE = 'fcai-root-2026-12-13a';
+const CORE = ['./', './index.html', './manifest.webmanifest', './icon.svg',
+  './css/tokens.css', './css/base.css', './css/components.css', './css/features.css',
+  './css/tools.css', './css/lab.css', './css/extras.css', './js/main.js'];
+
+self.addEventListener('install', (e) => {
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
 });
-self.addEventListener('activate', function (e) {
-  e.waitUntil(
-    caches.keys().then(function (keys) {
-      return Promise.all(keys.map(function (k) {
-        return k !== CACHE ? caches.delete(k) : Promise.resolve(false);
-      }));
-    }).then(function () { return self.clients.claim(); })
-  );
+self.addEventListener('activate', (e) => {
+  e.waitUntil(caches.keys().then((keys) => Promise.all(
+    keys.filter((k) => (k.startsWith('fcai-v3-') || k.startsWith('fcai-study-') || k.startsWith('fcai-root-')) && k !== CACHE).map((k) => caches.delete(k)),
+  )).then(() => self.clients.claim()));
 });
-self.addEventListener('fetch', function (e) {
-  var req = e.request;
-  if (req.method !== 'GET') return;
-  var url = new URL(req.url);
-  if (url.origin !== self.location.origin) return; /* خارجي: Firestore/Drive/يوتيوب — سيبه يعدي */
-  var isNav = req.mode === 'navigate' || (req.headers.get('accept') || '').indexOf('text/html') !== -1;
-  var isData = /\/data\/[^/]+\.json$/.test(url.pathname);
-  if (isNav || isData) {
-    e.respondWith(
-      fetch(req).then(function (res) {
-        var copy = res.clone();
-        caches.open(CACHE).then(function (c) { c.put(req, copy); });
-        return res;
-      }).catch(function () {
-        return caches.match(req, { ignoreSearch: isNav }).then(function (hit) {
-          return hit || (isNav ? caches.match('offline.html') : Response.error());
-        });
-      })
-    );
+self.addEventListener('fetch', (e) => {
+  const url = new URL(e.request.url);
+  if (url.origin !== location.origin) return; // never intercept external
+  if (e.request.method !== 'GET') return;
+  const isNav = e.request.mode === 'navigate';
+  const isJson = url.pathname.endsWith('.json');
+  if (isNav || isJson) {
+    e.respondWith(fetch(e.request).then((res) => {
+      const copy = res.clone();
+      caches.open(CACHE).then((c) => c.put(e.request, copy));
+      return res;
+    }).catch(() => caches.match(e.request).then((hit) => hit
+      || (isNav ? caches.match('./index.html') : Response.error()))));
     return;
   }
-  e.respondWith(
-    caches.match(req).then(function (hit) {
-      var net = fetch(req).then(function (res) {
-        if (res && res.ok) {
-          var copy = res.clone();
-          caches.open(CACHE).then(function (c) { c.put(req, copy); });
-        }
-        return res;
-      }).catch(function () { return hit; });
-      return hit || net;
-    })
-  );
+  e.respondWith(caches.match(e.request).then((hit) => hit || fetch(e.request).then((res) => {
+    const copy = res.clone();
+    caches.open(CACHE).then((c) => c.put(e.request, copy));
+    return res;
+  })));
 });
