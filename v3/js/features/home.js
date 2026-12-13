@@ -154,6 +154,8 @@ export function renderHome(view, { subjects, catalog }) {
     </section>
   </div>
 
+  <section id="ann-box" hidden></section>
+
   <div class="section-head"><h2>موادي</h2><a href="#/subjects">كل المواد ←</a></div>
   <div class="grid">${subjects.map((s) => subjectCard(s, done)).join('')}</div>
 
@@ -164,10 +166,62 @@ export function renderHome(view, { subjects, catalog }) {
     <div class="stat"><b>${t.books}</b><span>كتاب وملف</span></div>
   </div>`;
 
+  loadAnnouncements(view);
   view.querySelectorAll('[data-rec-min]').forEach((btn) => btn.addEventListener('click', () => {
     recMinutes = Number(btn.dataset.recMin);
     view.querySelectorAll('[data-rec-min]').forEach((b) =>
       b.classList.toggle('on', Number(b.dataset.recMin) === recMinutes));
     view.querySelector('#rec-grid').innerHTML = recHtml();
   }));
+}
+
+// Cohort announcements from Mina's Hub sheet (same Apps Script endpoint and
+// cache key as the current site). Hidden entirely when empty/unreachable —
+// never fake data. Rendered with textContent only.
+const ANN_URL = 'https://script.google.com/macros/s/AKfycbykBXJyaxHApA7zQxZvzGQXZ_nz0D1kUoMlkTu8OHa5tqps5fbMtHHIMIpOntajWx1Low/exec?action=sheet';
+async function loadAnnouncements(view) {
+  const box = view.querySelector('#ann-box');
+  if (!box) return;
+  let items = null;
+  try {
+    const cache = JSON.parse(localStorage.getItem('fcai2-ann-cache') || 'null');
+    if (cache && Date.now() - cache.at < 10 * 60 * 1000) items = cache.items;
+  } catch { /* ignore */ }
+  if (!items) {
+    try {
+      const res = await fetch(ANN_URL, { signal: AbortSignal.timeout(8000) });
+      const data = await res.json();
+      items = data?.sheet?.announcements || [];
+      try { localStorage.setItem('fcai2-ann-cache', JSON.stringify({ at: Date.now(), items })); } catch { /* ignore */ }
+    } catch { return; }
+  }
+  if (!Array.isArray(items) || !items.length) return;
+  const sorted = [...items].sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0)).slice(0, 4);
+  const head = document.createElement('div');
+  head.className = 'section-head';
+  const h = document.createElement('h2');
+  h.textContent = '📣 إعلانات الدفعة';
+  head.append(h);
+  box.append(head);
+  for (const a of sorted) {
+    const card = document.createElement('div');
+    card.className = 'card';
+    const title = document.createElement('h3');
+    title.textContent = String(a.title || a.text || 'إعلان');
+    card.append(title);
+    if (a.body || a.details) {
+      const p = document.createElement('p');
+      p.className = 'meta';
+      p.textContent = String(a.body || a.details);
+      card.append(p);
+    }
+    if (typeof a.url === 'string' && a.url.startsWith('https://')) {
+      const link = document.createElement('a');
+      link.href = a.url; link.target = '_blank'; link.rel = 'noopener';
+      link.textContent = 'افتح الرابط ←';
+      card.append(link);
+    }
+    box.append(card);
+  }
+  box.hidden = false;
 }

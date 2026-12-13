@@ -44,6 +44,14 @@ export async function renderTools(view, data, params) {
     <div class="grid">${TOOLS.map((t) => `
       <a class="card" href="#/tools?tool=${t.id}"><h3>${t.icon} ${t.name}</h3>
       <div class="meta">${t.desc}</div></a>`).join('')}
+    </div>
+    <div class="section-head"><h2>من النسخة الحالية</h2></div>
+    <p class="meta">صفحات لسه شغالة في النسخة الحالية وهتتنقل هنا — الروابط بتفتحها كما هي:</p>
+    <div class="grid">
+      <a class="card" href="../skills.html"><h3>🧠 المهارات</h3><div class="meta">مهارات التعلم والتفكير</div></a>
+      <a class="card" href="../dev.html"><h3>🚀 مسار التطوير</h3><div class="meta">C++ وICPC وخطة ما بعد الفاينل</div></a>
+      <a class="card" href="../patterns.html"><h3>🧩 أنماط وأفكار الحل</h3><div class="meta">أنماط أسئلة الامتحانات وأفكار حلها</div></a>
+      <a class="card" href="../all-lessons.html"><h3>🗂️ فهرس كل الدروس</h3><div class="meta">137 درساً في قائمة واحدة</div></a>
     </div>`;
     return;
   }
