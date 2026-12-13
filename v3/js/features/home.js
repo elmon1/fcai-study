@@ -1,9 +1,10 @@
 import { store, subjectProgress, dueCards, daysUntil } from '../core/store.js';
+import { sanitizeFsrs } from '../core/fsrs.js';
 import { escapeHtml } from '../core/search.js';
 
 export function renderHome(view, { subjects, catalog }) {
   const done = store.done();
-  const due = dueCards(store.fsrs());
+  const due = dueCards(sanitizeFsrs(store.fsrsRaw()));
   const profile = store.profile();
   const upcoming = subjects.filter((s) => s.examDate && daysUntil(s.examDate) >= 0)
     .sort((a, b) => a.examDate.localeCompare(b.examDate));
@@ -23,7 +24,7 @@ export function renderHome(view, { subjects, catalog }) {
       ${inProgress ? `<a class="btn primary" href="#/subjects/${inProgress.s.slug}">▶ كمّل ${escapeHtml(inProgress.s.name)} (${inProgress.p.pct}%)</a>` : ''}
       <a class="btn" href="#/subjects">📚 موادي</a>
       <a class="btn" href="../plan.html">🗓️ مخطط المذاكرة</a>
-      ${due ? `<a class="btn" href="../flashcards.html?scope=all">🃏 راجع المستحق</a>` : ''}
+      ${due ? `<a class="btn" href="#/revision">🃏 راجع المستحق</a>` : ''}
     </div>
   </section>
 

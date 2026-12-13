@@ -21,17 +21,16 @@ export function renderSubject(view, { subjects }, slug) {
     <p>${s.counts.lessons} درساً · ${s.counts.questions} سؤالاً · ${s.counts.cards} بطاقة · ${s.counts.books} ملفاً · ${s.counts.videos} فيديو
     ${days !== null && days >= 0 ? `· الفاينل بعد ${days} يوم (مبدئي)` : ''} · أنجزت ${p.pct}%</p>
     <div class="row">
-      <a class="btn primary" href="../subjects/${s.slug}.html">افتح المادة كاملة</a>
-      <a class="btn" href="../quiz.html?subject=${s.slug}">✍️ كويز المادة</a>
-      <a class="btn" href="../flashcards.html?scope=${s.slug}">🃏 بطاقاتها</a>
+      <a class="btn primary" href="#/practice?mode=subject&subject=${s.slug}">✍️ كويز المادة</a>
+      <a class="btn" href="#/revision?subject=${s.slug}">🃏 بطاقاتها</a>
       <a class="btn" href="../books.html#${s.slug}">📚 كتبها وملفاتها</a>
     </div></section>
   <div class="section-head"><h2>الدروس</h2><span class="meta">${p.finished}/${p.total} منجز</span></div>
   ${s.lessons.map((l) => {
     const isDone = !!done[`${s.slug}:${l.id}`];
-    return `<a class="lesson-row" href="../subjects/${s.slug}.html">
+    return `<a class="lesson-row" href="#/lesson/${s.slug}/${encodeURIComponent(l.id)}">
       <span class="st" aria-hidden="true">${isDone ? '✅' : '⬜'}</span>
       <span>${escapeHtml(l.title)}<small>${l.minutes} دقيقة تقريباً${l.exam ? ' · ⭐ مهم للامتحان' : ''}${isDone ? ' · منجز' : ''}</small></span></a>`;
   }).join('')}
-  <p class="meta">قراءة الدروس داخل v3 تأتي في المرحلة التالية؛ الروابط تفتح الدرس في النسخة الحالية حتى يكتمل النقل.</p>`;
+`;
 }

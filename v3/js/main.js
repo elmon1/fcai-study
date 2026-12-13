@@ -1,26 +1,39 @@
 import { initSearch } from './core/search.js';
 import { renderHome } from './features/home.js';
 import { renderSubjects, renderSubject } from './features/subjects.js';
+import { renderLesson } from './features/lesson.js';
+import { renderRevision } from './features/cards.js';
+import { renderMistakes } from './features/mistakes.js';
+import { renderPractice } from './features/quiz.js';
 
 // Primary sections (research decision: 8 sections, progressive disclosure).
-// Sections not yet rebuilt natively link to their working current-site page —
-// no dead buttons, and the phase that rebuilds each is stated honestly.
+// Rebuilt sections route inside v3; the rest link to their working current
+// page with the rebuilding phase stated honestly — no dead buttons.
 const SECTIONS = [
   { id: 'home', label: 'الرئيسية', icon: '🏠', tab: true },
   { id: 'subjects', label: 'موادي', icon: '📚', tab: true },
   { id: 'planner', label: 'المخطط', icon: '🗓️', href: '../plan.html', phase: 3 },
-  { id: 'revision', label: 'المراجعة', icon: '🃏', tab: true, href: '../flashcards.html?scope=all', phase: 2 },
-  { id: 'practice', label: 'التدريب والامتحانات', icon: '✍️', tab: true, href: '../quiz.html', phase: 2 },
+  { id: 'revision', label: 'المراجعة', icon: '🃏', tab: true },
+  { id: 'practice', label: 'التدريب والامتحانات', icon: '✍️', tab: true },
   { id: 'performance', label: 'أدائي', icon: '📈', href: '../analytics.html', phase: 3 },
   { id: 'tools', label: 'الأدوات', icon: '🧰', href: '../tools.html', phase: 4 },
-  { id: 'settings', label: 'الإعدادات', icon: '⚙️', href: '../settings.html', phase: 4 },
+  { id: 'settings', label: 'الإعدادات', icon: '⚙️', href: '../tools.html', phase: 4 },
 ];
 
 const view = document.getElementById('view');
 let data = null;
 
+function parseHash() {
+  const raw = location.hash.replace(/^#\/?/, '');
+  const [path, query = ''] = raw.split('?');
+  return { parts: path.split('/').filter(Boolean).map(decodeURIComponent),
+    params: new URLSearchParams(query) };
+}
+
 function nav() {
-  const current = (location.hash.replace('#/', '').split('/')[0]) || 'home';
+  const { parts } = parseHash();
+  let current = parts[0] || 'home';
+  if (current === 'lesson') current = 'subjects';
   document.getElementById('sidenav').innerHTML = SECTIONS.map((s) =>
     `<a href="#/${s.id}" class="${current === s.id ? 'active' : ''}"><span>${s.icon}</span>${s.label}</a>`).join('');
   const tabs = [...SECTIONS.filter((s) => s.tab), { id: 'more', label: 'المزيد', icon: '☰' }];
@@ -43,7 +56,9 @@ function renderMore() {
 
 async function route() {
   nav();
-  const [page, arg] = location.hash.replace('#/', '').split('/');
+  document.body.classList.remove('focus-mode');
+  const { parts, params } = parseHash();
+  const [page, arg, arg2] = parts;
   try {
     if (!data) {
       const [subjects, catalog] = await Promise.all([
@@ -57,8 +72,12 @@ async function route() {
     return;
   }
   if (!page || page === 'home') renderHome(view, data);
+  else if (page === 'lesson' && arg && arg2) await renderLesson(view, data, arg, arg2);
   else if (page === 'subjects' && arg) renderSubject(view, data, arg);
   else if (page === 'subjects') renderSubjects(view, data);
+  else if (page === 'revision' && arg === 'mistakes') await renderMistakes(view, data);
+  else if (page === 'revision') await renderRevision(view, data, params);
+  else if (page === 'practice') await renderPractice(view, data, params);
   else if (page === 'more') renderMore();
   else {
     const section = SECTIONS.find((s) => s.id === page);

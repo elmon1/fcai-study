@@ -23,7 +23,7 @@ export async function initSearch(input, box) {
     for (const h of hits) (groups[h.t] ||= []).push(h);
     box.innerHTML = Object.entries(groups).map(([t, items]) =>
       `<h4>${TYPE_LABEL[t] || t} (${items.length})</h4>` + items.slice(0, 6).map((h) =>
-        `<a href="../${h.href || ''}">${escapeHtml(h.title)}<small>${escapeHtml(h.subject || '')}</small></a>`).join('')
+        `<a href="${h.route || ('../' + (h.href || ''))}">${escapeHtml(h.title)}<small>${escapeHtml(h.subject || '')}</small></a>`).join('')
     ).join('');
     box.hidden = false;
   };
