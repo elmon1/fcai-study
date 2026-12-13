@@ -761,10 +761,10 @@ pre{overflow-x:auto;max-width:100%}
 }
 
 /* ---------- صفحة الكتب المستقلة + مداخل بارزة ---------- */
-.books-page{max-width:980px;margin:0 auto;padding:0 14px 30px}
+.books-page{max-width:980px;margin:0 auto;padding:0 14px 210px;width:100%;box-sizing:border-box}
 .books-page-search{font-size:1.05rem;padding:13px 18px;min-height:52px}
-.books-page .search-filters{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
-.books-page .search-chip{min-height:44px;padding:8px 16px;font-size:.95rem}
+.books-page .search-filters{display:flex;flex-direction:row;flex-wrap:wrap;gap:8px;margin:10px 0;width:100%;box-sizing:border-box;position:static;border-bottom:none;background:transparent;padding:0}
+.books-page .search-chip{flex:0 1 auto;width:auto;max-width:100%;min-height:44px;padding:8px 16px;font-size:.95rem;white-space:normal}
 .books-page .search-chip.on{background:var(--accent);color:var(--surface);border-color:var(--accent)}
 .books-subject{margin:26px 0 8px;scroll-margin-top:90px}
 .books-subject h2{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -780,3 +780,8 @@ pre{overflow-x:auto;max-width:100%}
   .books-big-link{width:100%;justify-content:center}
   .subject-books-cta .btn{flex:1 1 100%;justify-content:center}
 }
+
+/* مسافة سفلية: زر واتساب العائم + التبويبات لا يحجبان آخر المحتوى */
+main{padding-bottom:190px}
+.books-page{padding-bottom:210px}
+@media (max-width:640px){.books-page .search-filters{gap:7px}.books-page .search-chip{padding:8px 13px;font-size:.9rem}}
