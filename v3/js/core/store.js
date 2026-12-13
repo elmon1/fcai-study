@@ -113,6 +113,19 @@ export const store = {
     });
   },
   profile: () => load('fcai2-profile-v1', {}),
+  plannerRaw: () => load('fcai2-planner-v1', null),
+  savePlanner: (st) => save('fcai2-planner-v1', st),
+  focusRaw: () => load('fcai2-focus-v1', null),
+  quizBest: () => {
+    const raw = load('fcai2-quiz-best', {});
+    const out = {};
+    if (raw && typeof raw === 'object') {
+      for (const [k, v] of Object.entries(raw)) {
+        if (Number.isFinite(v)) out[k] = Math.min(100, Math.max(0, Math.round(v)));
+      }
+    }
+    return out;
+  },
 };
 
 export function subjectProgress(subject, done) {
