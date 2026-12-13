@@ -55,7 +55,7 @@ export async function renderLesson(view, { subjects }, slug, lessonId) {
           <button class="btn small" id="btn-bookmark" aria-pressed="${!!saved.b}">${saved.b ? '★ محفوظ' : '☆ احفظ الدرس'}</button>
           <a class="btn small" href="#/practice?mode=lesson&subject=${slug}&lesson=${encodeURIComponent(lesson.id)}">✍️ كويز الدرس</a>
           <a class="btn small" href="#/revision?subject=${slug}">🃏 بطاقات المادة</a>
-          <a class="btn small" href="../books.html#${slug}">📚 ملفات المادة</a>
+          <a class="btn small" href="#/books?subject=${slug}">📚 ملفات المادة</a>
         </div>
       </header>
       ${lesson.objectivesHtml && !compact ? `<section class="lesson-block"><h2>🎯 أهداف الدرس</h2>${lesson.objectivesHtml}</section>` : ''}

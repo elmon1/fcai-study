@@ -1,0 +1,22 @@
+{
+  "name": "FCAI Study Hub — منصة مذاكرة FCAI",
+  "short_name": "FCAI Hub",
+  "description": "مواد ودروس وبطاقات FSRS وكويزات ومخطط ومعمل فيزياء وكتب — عربي RTL",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./#/home",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7fb",
+  "theme_color": "#4f46e5",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon-maskable.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "المراجعة", "url": "./#/revision" },
+    { "name": "التدريب والامتحانات", "url": "./#/practice" },
+    { "name": "الكتب والملفات", "url": "./#/books" },
+    { "name": "معمل فيزياء 1", "url": "./#/lab" }
+  ]
+}

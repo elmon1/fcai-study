@@ -23,7 +23,7 @@ export function renderSubject(view, { subjects }, slug) {
     <div class="row">
       <a class="btn primary" href="#/practice?mode=subject&subject=${s.slug}">✍️ كويز المادة</a>
       <a class="btn" href="#/revision?subject=${s.slug}">🃏 بطاقاتها</a>
-      <a class="btn" href="../books.html#${s.slug}">📚 كتبها وملفاتها</a>
+      <a class="btn" href="#/books?subject=${s.slug}">📚 كتبها وملفاتها</a>
     </div></section>
   <div class="section-head"><h2>الدروس</h2><span class="meta">${p.finished}/${p.total} منجز</span></div>
   ${s.lessons.map((l) => {
