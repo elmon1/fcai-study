@@ -7,7 +7,7 @@ const LS_KEY = 'fcai2-lab-v1';            // مفتاح المعمل داخل م
 const LS_KEY_OLD = 'physlab-v2-progress-v1'; // مفتاح موقع المعمل المنفصل (نفس الأصل) — قراءة للترحيل فقط، لا يُمسح
 
 /* ---------- state ---------- */
-let store = {done:{}, stars:{}, quiz:{}, order:{}, practical:{}, seenWelcome:false, theme:'light', sound:true};
+let store = {done:{}, stars:{}, quiz:{}, order:{}, practical:{}, seenWelcome:false, hideWelcome:false, theme:'light', sound:true};
 try{ const s = JSON.parse(localStorage.getItem(LS_KEY) || localStorage.getItem(LS_KEY_OLD) || 'null'); if(s) store = Object.assign(store, s); }catch(e){}
 function save(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(store)); }catch(e){} }
 let cur = null;        // current experiment
@@ -71,8 +71,19 @@ function expCardHtml(e){
     <h3>${e.title}</h3>
     <p class="en">${e.en}</p>
     <p class="res">الناتج: <strong>${e.result}</strong></p>
+    <div class="chips">
+      <span class="chip ${store.done[e.id]?'on':''}">الخطوات ${store.done[e.id]?'✓':''}</span>
+      <span class="chip ${(store.quiz[e.id]||0)>=7?'on':''}">النظري ${store.quiz[e.id]?store.quiz[e.id]+'/10':''}</span>
+      <span class="chip ${store.order[e.id]?'on':''}">الترتيب ${store.order[e.id]?'✓':''}</span>
+      <span class="chip ${store.practical && store.practical[e.id]?'on':''}">العملي ${store.practical && store.practical[e.id]?'✓':''}</span>
+    </div>
     <div class="foot"><span class="stars" title="نجوم التجربة">${starsHtml(st)}</span>
-    ${store.done[e.id] ? '<span class="done-tag">مكتملة</span>' : '<span class="muted">لم تكتمل بعد</span>'}</div>
+    ${st===3 ? '<span class="done-tag">مكتملة ★★★</span>' : store.done[e.id] ? '<span class="done-tag">الخطوات خلصت</span>' : '<span class="muted">لم تكتمل بعد</span>'}</div>
+    <div class="card-actions">
+      <button class="mini-btn" type="button" data-card-open="${e.id}">افتح التجربة</button>
+      <button class="mini-btn" type="button" data-card-theory="${e.id}">النظري</button>
+      <button class="mini-btn" type="button" data-card-practical="${e.id}">العملي</button>
+    </div>
   </article>`;
 }
 function bindExpCards(scope){
@@ -80,6 +91,9 @@ function bindExpCards(scope){
     c.addEventListener('click', ()=>openExp(c.dataset.id));
     c.addEventListener('keydown', ev=>{ if(ev.key==='Enter'||ev.key===' '){ ev.preventDefault(); openExp(c.dataset.id); } });
   });
+  (scope || document).querySelectorAll('[data-card-open]').forEach(b=>b.addEventListener('click',ev=>{ev.stopPropagation();openExp(b.dataset.cardOpen);}));
+  (scope || document).querySelectorAll('[data-card-theory]').forEach(b=>b.addEventListener('click',ev=>{ev.stopPropagation();openExp(b.dataset.cardTheory);startTheory();}));
+  (scope || document).querySelectorAll('[data-card-practical]').forEach(b=>b.addEventListener('click',ev=>{ev.stopPropagation();openExp(b.dataset.cardPractical);openPractical();}));
 }
 function renderExamMap(){
   const box = $('exam-map-grid'); if(!box) return;
@@ -129,6 +143,11 @@ function goEntry(kind){
 document.querySelectorAll('[data-entry]').forEach(b=>b.addEventListener('click',()=>goEntry(b.dataset.entry)));
 $('btn-exam-map').addEventListener('click',()=>goEntry('exam-map'));
 $('btn-help').addEventListener('click',()=>showWelcome(true));
+const qu=$('quick-units'); if(qu) qu.addEventListener('click',()=>$('btn-units').click());
+document.querySelectorAll('[data-jump]').forEach(b=>b.addEventListener('click',()=>{
+  const el=document.getElementById(b.dataset.jump);
+  if(el && el.scrollIntoView) el.scrollIntoView({behavior:'smooth', block:'start'});
+}));
 
 /* ---------- experiment view ---------- */
 function openExp(id){
@@ -1025,7 +1044,8 @@ $('unit-convert').addEventListener('click', ()=>{
 /* ---------- welcome modal ---------- */
 let welcomeTimer = null;
 function showWelcome(force){
-  if(store.seenWelcome && !force) return;
+  if(store.hideWelcome && !force) return;
+  const cb=$('welcome-hide'); if(cb) cb.checked = !!store.hideWelcome;
   $('modal-welcome').classList.remove('hidden');
   clearInterval(welcomeTimer);
   let n = 10; $('welcome-count').textContent = n;
@@ -1034,6 +1054,7 @@ function showWelcome(force){
 function closeWelcome(){
   clearInterval(welcomeTimer); welcomeTimer = null;
   const m = $('modal-welcome'); if(m) m.classList.add('hidden');
+  const cb=$('welcome-hide'); if(cb) store.hideWelcome = cb.checked;
   store.seenWelcome = true; save();
 }
 $('welcome-start').addEventListener('click', closeWelcome);
