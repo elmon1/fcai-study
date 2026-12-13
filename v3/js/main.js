@@ -5,6 +5,8 @@ import { renderLesson } from './features/lesson.js';
 import { renderRevision } from './features/cards.js';
 import { renderMistakes } from './features/mistakes.js';
 import { renderPractice } from './features/quiz.js';
+import { renderPlanner } from './features/planner.js';
+import { renderPerformance } from './features/performance.js';
 
 // Primary sections (research decision: 8 sections, progressive disclosure).
 // Rebuilt sections route inside v3; the rest link to their working current
@@ -12,10 +14,10 @@ import { renderPractice } from './features/quiz.js';
 const SECTIONS = [
   { id: 'home', label: 'الرئيسية', icon: '🏠', tab: true },
   { id: 'subjects', label: 'موادي', icon: '📚', tab: true },
-  { id: 'planner', label: 'المخطط', icon: '🗓️', href: '../plan.html', phase: 3 },
+  { id: 'planner', label: 'المخطط', icon: '🗓️' },
   { id: 'revision', label: 'المراجعة', icon: '🃏', tab: true },
   { id: 'practice', label: 'التدريب والامتحانات', icon: '✍️', tab: true },
-  { id: 'performance', label: 'أدائي', icon: '📈', href: '../analytics.html', phase: 3 },
+  { id: 'performance', label: 'أدائي', icon: '📈' },
   { id: 'tools', label: 'الأدوات', icon: '🧰', href: '../tools.html', phase: 4 },
   { id: 'settings', label: 'الإعدادات', icon: '⚙️', href: '../tools.html', phase: 4 },
 ];
@@ -50,7 +52,7 @@ function renderSectionPlaceholder(section) {
 function renderMore() {
   view.innerHTML = `<div class="section-head"><h2>☰ المزيد</h2></div><div class="grid">${
     SECTIONS.filter((s) => !s.tab).map((s) =>
-      `<a class="card" href="#/${s.id}"><h3>${s.icon} ${s.label}</h3><div class="meta">يُعاد بناؤه في المرحلة ${s.phase} — يعمل الآن في النسخة الحالية</div></a>`).join('')
+      `<a class="card" href="#/${s.id}"><h3>${s.icon} ${s.label}</h3><div class="meta">${s.phase ? `يُعاد بناؤه في المرحلة ${s.phase} — يعمل الآن في النسخة الحالية` : 'شغال داخل النسخة الجديدة'}</div></a>`).join('')
   }</div>`;
 }
 
@@ -78,6 +80,8 @@ async function route() {
   else if (page === 'revision' && arg === 'mistakes') await renderMistakes(view, data);
   else if (page === 'revision') await renderRevision(view, data, params);
   else if (page === 'practice') await renderPractice(view, data, params);
+  else if (page === 'planner') renderPlanner(view, data, params);
+  else if (page === 'performance') await renderPerformance(view, data);
   else if (page === 'more') renderMore();
   else {
     const section = SECTIONS.find((s) => s.id === page);
