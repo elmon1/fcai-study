@@ -61,6 +61,21 @@
     soundOn = !soundOn;
     try { localStorage.setItem(SOUND_KEY, soundOn ? '1' : '0'); } catch (e) {}
     renderSoundBtn();
+
+  // ---- تحية بالاسم من صفحة الإعدادات (fcai2-profile-v1) ----
+  (function greet() {
+    var el = document.getElementById('dashGreet');
+    if (!el) return;
+    try {
+      var p = JSON.parse(localStorage.getItem('fcai2-profile-v1') || 'null');
+      var name = p && typeof p.name === 'string' ? p.name.trim().slice(0, 40) : '';
+      if (!name) return;
+      var h = new Date().getHours();
+      var hello = h < 12 ? 'صباح الخير' : h < 18 ? 'أهلاً بيك' : 'مساء الخير';
+      el.textContent = hello + ' يا ' + name + ' 👋 يلا نكمل من حيث وقفنا.';
+      el.hidden = false;
+    } catch (e) {}
+  })();
     if (soundOn) beepOk();
   });
   renderSoundBtn();
@@ -2153,12 +2168,25 @@
       }
     }
     // عدّادات الأوضاع الذكية على الخيارات نفسها (من إحصاءات حقيقية فقط)
+    function resolvedMistakes() {
+      try {
+        var raw = JSON.parse(localStorage.getItem('fcai2-mistakes-v1') || 'null');
+        var out = {};
+        if (raw && raw.v === 1 && raw.items) {
+          Object.keys(raw.items).forEach(function (id) {
+            if (raw.items[id] && raw.items[id].resolved) out[id] = 1;
+          });
+        }
+        return out;
+      } catch (e) { return {}; }
+    }
     function paintFocusCounts() {
       if (!focusSel) return;
       var items = loadQStats().items;
+      var resolved = resolvedMistakes();
       var mistakes = 0, flagged = 0;
       Object.keys(items).forEach(function (id) {
-        if (items[id].last === 0) mistakes++;
+        if (items[id].last === 0 && !resolved[id]) mistakes++;
         if (items[id].f) flagged++;
       });
       Array.prototype.forEach.call(focusSel.options, function (o) {
@@ -2280,7 +2308,8 @@
         var rates = subjectErrorRates();
         var hasStats = Object.keys(items).length > 0;
         if (focus === 'mistakes') {
-          pool = pool.filter(function (q) { var e = items[q.id]; return e && e.last === 0; });
+          var resolvedM = resolvedMistakes();
+          pool = pool.filter(function (q) { var e = items[q.id]; return e && e.last === 0 && !resolvedM[q.id]; });
           pool.sort(function (a, b) {
             var ea = items[a.id], eb = items[b.id];
             return (eb.w - ea.w) || (eb.t - ea.t);
@@ -3462,7 +3491,7 @@
     var rs = document.getElementById('levelReset');
     if (rs) rs.addEventListener('click', function () {
       if (!confirm('هتمسح كل التقدم المحفوظ (الدروس والبطاقات ونتائج ومحاولات الاختبارات والستريك والمحفوظات والملاحظات وخطة المذاكرة) وتبدأ من الأول؟')) return;
-      ['fcai2-done-v1', 'fcai2-cards', 'fcai2-quiz-best', 'fcai2-visit-days', 'fcai2-seen-new-q', ATTEMPTS_KEY, QSTATS_KEY, FSRS_KEY, SAVED_KEY, PLANNER_KEY, LAST_KEY, 'fcai2-cpp-v1'].forEach(function (k) { localStorage.removeItem(k); });
+      ['fcai2-done-v1', 'fcai2-cards', 'fcai2-quiz-best', 'fcai2-visit-days', 'fcai2-seen-new-q', ATTEMPTS_KEY, QSTATS_KEY, FSRS_KEY, SAVED_KEY, PLANNER_KEY, LAST_KEY, 'fcai2-cpp-v1', 'fcai2-mistakes-v1', 'fcai2-focus-v1'].forEach(function (k) { localStorage.removeItem(k); });
       location.reload();
     });
   }
