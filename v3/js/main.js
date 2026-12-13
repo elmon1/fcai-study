@@ -1,0 +1,81 @@
+import { initSearch } from './core/search.js';
+import { renderHome } from './features/home.js';
+import { renderSubjects, renderSubject } from './features/subjects.js';
+
+// Primary sections (research decision: 8 sections, progressive disclosure).
+// Sections not yet rebuilt natively link to their working current-site page —
+// no dead buttons, and the phase that rebuilds each is stated honestly.
+const SECTIONS = [
+  { id: 'home', label: 'الرئيسية', icon: '🏠', tab: true },
+  { id: 'subjects', label: 'موادي', icon: '📚', tab: true },
+  { id: 'planner', label: 'المخطط', icon: '🗓️', href: '../plan.html', phase: 3 },
+  { id: 'revision', label: 'المراجعة', icon: '🃏', tab: true, href: '../flashcards.html?scope=all', phase: 2 },
+  { id: 'practice', label: 'التدريب والامتحانات', icon: '✍️', tab: true, href: '../quiz.html', phase: 2 },
+  { id: 'performance', label: 'أدائي', icon: '📈', href: '../analytics.html', phase: 3 },
+  { id: 'tools', label: 'الأدوات', icon: '🧰', href: '../tools.html', phase: 4 },
+  { id: 'settings', label: 'الإعدادات', icon: '⚙️', href: '../settings.html', phase: 4 },
+];
+
+const view = document.getElementById('view');
+let data = null;
+
+function nav() {
+  const current = (location.hash.replace('#/', '').split('/')[0]) || 'home';
+  document.getElementById('sidenav').innerHTML = SECTIONS.map((s) =>
+    `<a href="#/${s.id}" class="${current === s.id ? 'active' : ''}"><span>${s.icon}</span>${s.label}</a>`).join('');
+  const tabs = [...SECTIONS.filter((s) => s.tab), { id: 'more', label: 'المزيد', icon: '☰' }];
+  document.getElementById('tabbar').innerHTML = tabs.map((s) =>
+    `<a href="#/${s.id}" class="${current === s.id ? 'active' : ''}"><span class="ico">${s.icon}</span>${s.label}</a>`).join('');
+}
+
+function renderSectionPlaceholder(section) {
+  view.innerHTML = `<div class="section-head"><h2>${section.icon} ${section.label}</h2></div>
+  <div class="empty"><p>القسم ده شغال كامل في النسخة الحالية، وإعادة بنائه داخل v3 في <strong>المرحلة ${section.phase}</strong>.</p>
+  <p><a class="btn primary" href="${section.href}">افتح ${section.label} الآن</a></p></div>`;
+}
+
+function renderMore() {
+  view.innerHTML = `<div class="section-head"><h2>☰ المزيد</h2></div><div class="grid">${
+    SECTIONS.filter((s) => !s.tab).map((s) =>
+      `<a class="card" href="#/${s.id}"><h3>${s.icon} ${s.label}</h3><div class="meta">يُعاد بناؤه في المرحلة ${s.phase} — يعمل الآن في النسخة الحالية</div></a>`).join('')
+  }</div>`;
+}
+
+async function route() {
+  nav();
+  const [page, arg] = location.hash.replace('#/', '').split('/');
+  try {
+    if (!data) {
+      const [subjects, catalog] = await Promise.all([
+        fetch('data/subjects.json').then((r) => r.json()),
+        fetch('data/catalog.json').then((r) => r.json()),
+      ]);
+      data = { subjects, catalog };
+    }
+  } catch {
+    view.innerHTML = '<div class="error-box">تعذر تحميل بيانات المنصة. حدّث الصفحة أو افتح <a href="../index.html">النسخة الحالية</a>.</div>';
+    return;
+  }
+  if (!page || page === 'home') renderHome(view, data);
+  else if (page === 'subjects' && arg) renderSubject(view, data, arg);
+  else if (page === 'subjects') renderSubjects(view, data);
+  else if (page === 'more') renderMore();
+  else {
+    const section = SECTIONS.find((s) => s.id === page);
+    if (section?.href) renderSectionPlaceholder(section);
+    else renderHome(view, data);
+  }
+  view.focus({ preventScroll: true });
+  window.scrollTo(0, 0);
+}
+
+const THEMES = ['light', 'dark', 'sepia'];
+document.getElementById('theme-btn').addEventListener('click', () => {
+  const next = THEMES[(THEMES.indexOf(document.documentElement.dataset.theme) + 1) % THEMES.length];
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem('fcai-theme', next); } catch {}
+});
+
+initSearch(document.getElementById('global-search'), document.getElementById('search-results'));
+window.addEventListener('hashchange', route);
+route();

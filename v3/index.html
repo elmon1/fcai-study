@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FCAI Study Hub — النسخة الجديدة (معاينة)</title>
+<meta name="description" content="منصة مذاكرة FCAI الجديدة: مواد ودروس وبطاقات FSRS وكويزات ومخطط ذكي ومعمل فيزياء — معاينة v3">
+<meta name="theme-color" content="#4f46e5">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<script>try{var t=localStorage.getItem('fcai-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#/home"><span class="brand-mark" aria-hidden="true">🎓</span><span>FCAI <strong>Study Hub</strong></span><span class="badge">v3 معاينة</span></a>
+  <div class="searchbox">
+    <input id="global-search" type="search" placeholder="ابحث في الدروس والأسئلة والبطاقات والكتب…" aria-label="بحث شامل" autocomplete="off">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <button id="theme-btn" class="icon-btn" aria-label="تبديل الثيم">🌙</button>
+</header>
+
+<nav class="sidenav" aria-label="التنقل الرئيسي" id="sidenav"></nav>
+<main id="view" class="view" tabindex="-1"><div class="skeleton" aria-label="جارٍ التحميل"></div></main>
+<nav class="tabbar" aria-label="التنقل" id="tabbar"></nav>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
