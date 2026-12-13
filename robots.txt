@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /fcai-study/
+Sitemap: https://elmon1.github.io/fcai-study/sitemap.xml
