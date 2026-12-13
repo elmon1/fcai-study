@@ -1,0 +1,80 @@
+/* Books + tools center (features/books.js, features/tools.js).
+   Additions only — base/components/features stay untouched. */
+.tools-gap{margin-top:var(--space-4)}
+.tools-chips{margin:var(--space-3) 0}
+a.chip-btn{display:inline-flex;align-items:center;text-decoration:none}
+input[type=text],input[type=search]{width:100%;font:inherit;color:var(--text);
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius-sm);padding:10px 12px;box-sizing:border-box;min-height:var(--tap)}
+label input[type=text],label input[type=search]{margin-top:6px;font-weight:400}
+
+/* books */
+.book-group{margin-bottom:var(--space-3);padding:0;overflow:hidden}
+.book-group summary{cursor:pointer;padding:var(--space-4);min-height:var(--tap);
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.book-files{border-top:1px solid var(--border)}
+.book-file{display:flex;align-items:center;gap:12px;padding:10px var(--space-4);
+  border-bottom:1px solid var(--border)}
+.book-file:last-child{border-bottom:0}
+.book-ico{font-size:1.3rem;flex:none}
+.book-main{flex:1 1 auto;min-width:0}
+.book-name{display:block;font-weight:600;overflow-wrap:anywhere}
+.book-main small{color:var(--muted)}
+.book-actions{display:flex;gap:6px;flex:none}
+@media (max-width:560px){
+  .book-file{flex-wrap:wrap}
+  .book-actions{width:100%}
+  .book-actions .btn{flex:1}
+}
+
+/* GPA rows */
+.gpa-row{display:grid;grid-template-columns:1fr 90px 1.2fr auto auto;gap:8px;
+  align-items:center;margin-bottom:8px;padding:10px 12px}
+.gpa-row input,.gpa-row select{min-height:44px}
+@media (max-width:640px){
+  .gpa-row{grid-template-columns:1fr 80px}
+  .gpa-row .gpa-grade{grid-column:1/-1}
+}
+
+/* calculator */
+.calc-keys{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));
+  gap:6px;margin:var(--space-3) 0}
+.calc-key{font-weight:700}
+
+/* converter steps */
+.tools-steps{margin:var(--space-2) 0;padding-inline-start:22px;line-height:2}
+.tools-steps li{overflow-wrap:anywhere}
+
+/* logic gates + tables + Karnaugh */
+.gate-row{gap:var(--space-3);margin:var(--space-3) 0}
+.gate-in.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.gate-box{border:2px solid var(--accent);border-radius:var(--radius-sm);
+  padding:10px 18px;font-weight:800;background:var(--surface-2)}
+.gate-out{font-weight:800;font-size:1.1rem}
+.gate-out.on{color:var(--good)}
+.tools-table-wrap{overflow-x:auto;margin:var(--space-3) 0}
+.tools-table{border-collapse:collapse;min-width:min(420px,100%);text-align:center}
+.tools-table th,.tools-table td{border:1px solid var(--border);padding:8px 14px}
+.tools-table thead th{background:var(--surface-2)}
+.tools-table tr.current td{background:color-mix(in srgb,var(--accent) 14%,var(--surface))}
+.karnaugh td{font-size:1.15rem;font-weight:700;min-width:64px}
+.karnaugh td small{display:block;font-size:.68rem;color:var(--muted);font-weight:600}
+.karnaugh td.k-one{color:var(--accent)}
+.k-g0{background:color-mix(in srgb,#4f46e5 18%,var(--surface))}
+.k-g1{background:color-mix(in srgb,#0ea5a4 20%,var(--surface))}
+.k-g2{background:color-mix(in srgb,#d97706 20%,var(--surface))}
+.k-g3{background:color-mix(in srgb,#db2777 16%,var(--surface))}
+.k-g4{background:color-mix(in srgb,#16a34a 18%,var(--surface))}
+.k-g5{background:color-mix(in srgb,#7c3aed 18%,var(--surface))}
+
+/* pomodoro */
+.pomo{text-align:center}
+.pomo-time{font-size:3.4rem;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}
+.pomo .progress{max-width:420px;margin:var(--space-3) auto}
+.pomo-actions{justify-content:center}
+
+/* glossary + saved */
+.gloss-card,.saved-card{margin-bottom:var(--space-3)}
+.gloss-card p{margin:8px 0 4px;line-height:1.8}
+.saved-note{white-space:pre-wrap;line-height:1.8;background:var(--surface-2);
+  border-radius:var(--radius-sm);padding:10px 12px}
