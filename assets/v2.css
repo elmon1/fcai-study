@@ -759,3 +759,24 @@ pre{overflow-x:auto;max-width:100%}
   .cpp-controls button{flex:1 1 42%}
   .ask-form select,.ask-form button{flex:1 1 100%}
 }
+
+/* ---------- صفحة الكتب المستقلة + مداخل بارزة ---------- */
+.books-page{max-width:980px;margin:0 auto;padding:0 14px 30px}
+.books-page-search{font-size:1.05rem;padding:13px 18px;min-height:52px}
+.books-page .search-filters{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.books-page .search-chip{min-height:44px;padding:8px 16px;font-size:.95rem}
+.books-page .search-chip.on{background:var(--accent);color:var(--surface);border-color:var(--accent)}
+.books-subject{margin:26px 0 8px;scroll-margin-top:90px}
+.books-subject h2{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.books-big-link{min-height:52px;padding:12px 24px;font-size:1.05rem;text-decoration:none}
+.books-cta{border:2px solid var(--accent);border-radius:var(--radius);padding:18px;background:var(--accent-soft)}
+.books-subject-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.books-subject-links a{display:inline-flex;align-items:center;min-height:44px;padding:7px 14px;border:1px solid var(--border-strong);border-radius:var(--radius-pill);background:var(--surface);color:var(--text);font-weight:700}
+.subject-books-cta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 4px}
+.book-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;font-size:1rem}
+@media (max-width:640px){
+  .book-actions{flex:1 1 100%;margin-inline-start:0}
+  .book-btn{flex:1 1 0}
+  .books-big-link{width:100%;justify-content:center}
+  .subject-books-cta .btn{flex:1 1 100%;justify-content:center}
+}

@@ -2807,6 +2807,74 @@
       if (booksEmpty) booksEmpty.hidden = anyShown;
     });
   }
+
+  // ================= BOOKS PAGE (صفحة الكتب المستقلة) =================
+  (function booksPage() {
+    var root = document.getElementById('booksApp');
+    if (!root) return;
+    var search = document.getElementById('booksPageSearch');
+    var countEl = document.getElementById('booksShownCount');
+    var emptyEl = document.getElementById('booksPageEmpty');
+    var sections = Array.prototype.slice.call(root.querySelectorAll('.books-subject'));
+    var total = root.querySelectorAll('.book-file').length;
+    var state = { subject: 'all', cat: 'all', q: '' };
+    function fromHash() {
+      var h = (location.hash || '').replace(/^#/, '');
+      return sections.some(function (sec) { return sec.getAttribute('data-subject') === h; }) ? h : 'all';
+    }
+    function apply() {
+      var shown = 0;
+      sections.forEach(function (sec) {
+        var secOk = state.subject === 'all' || sec.getAttribute('data-subject') === state.subject;
+        var secShown = 0;
+        sec.querySelectorAll('.book-group').forEach(function (grp) {
+          var grpOk = secOk && (state.cat === 'all' || grp.getAttribute('data-cat') === state.cat);
+          var gShown = 0;
+          grp.querySelectorAll('.book-file').forEach(function (row) {
+            var ok = grpOk && (!state.q || normAttr(row, 'data-name').indexOf(state.q) !== -1);
+            row.style.display = ok ? '' : 'none';
+            if (ok) { gShown++; }
+          });
+          grp.style.display = gShown ? '' : 'none';
+          if (gShown && (state.q || state.subject !== 'all' || state.cat !== 'all')) grp.open = true;
+          secShown += gShown;
+        });
+        sec.style.display = secShown ? '' : 'none';
+        shown += secShown;
+      });
+      if (countEl) countEl.textContent = 'الظاهر: ' + shown + ' ملف من ' + total;
+      if (emptyEl) emptyEl.hidden = shown > 0;
+      root.querySelectorAll('[data-book-subject]').forEach(function (b) {
+        var on = b.getAttribute('data-book-subject') === state.subject;
+        b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      root.querySelectorAll('[data-book-cat]').forEach(function (b) {
+        var on = b.getAttribute('data-book-cat') === state.cat;
+        b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    }
+    root.querySelectorAll('[data-book-subject]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        state.subject = b.getAttribute('data-book-subject');
+        try {
+          if (state.subject === 'all') history.replaceState(null, '', location.pathname + location.search);
+          else history.replaceState(null, '', '#' + state.subject);
+        } catch (e) {}
+        apply();
+      });
+    });
+    root.querySelectorAll('[data-book-cat]').forEach(function (b) {
+      b.addEventListener('click', function () { state.cat = b.getAttribute('data-book-cat'); apply(); });
+    });
+    if (search) search.addEventListener('input', function () { state.q = normAr(search.value); apply(); });
+    window.addEventListener('hashchange', function () { state.subject = fromHash(); apply(); });
+    state.subject = fromHash();
+    apply();
+    if (state.subject !== 'all') {
+      var el = document.getElementById('books-' + state.subject);
+      if (el) setTimeout(function () { el.scrollIntoView({ block: 'start' }); }, 60);
+    }
+  })();
   // ================= محفوظاتي (Phase 3ب): دروس محفوظة + ملاحظات شخصية =================
   // البيانات من localStorage فقط؛ نصوص الطالب تُعرض بـ textContent حصراً.
   (function savedPage() {
