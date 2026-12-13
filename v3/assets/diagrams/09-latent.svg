@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="360" viewBox="0 0 520 360">
+  <rect width="520" height="360" fill="#fffdf5"/>
+  <text x="260" y="28" text-anchor="middle" font-size="18" font-weight="bold" fill="#333">Latent Heat of Fusion of Ice (calorimeter)</text>
+  <!-- calorimeter -->
+  <rect x="180" y="110" width="160" height="150" fill="#d9ecf5" stroke="#337ab7" stroke-width="3"/>
+  <rect x="165" y="95" width="190" height="18" fill="#aaa" stroke="#555" stroke-width="2"/>
+  <text x="260" y="160" text-anchor="middle" font-size="14" fill="#337ab7">warm water (Ti)</text>
+  <!-- melting ice cubes -->
+  <rect x="222" y="200" width="34" height="34" fill="#eef4f6" stroke="#337ab7" stroke-width="2"/>
+  <rect x="262" y="208" width="30" height="30" fill="#eef4f6" stroke="#337ab7" stroke-width="2"/>
+  <rect x="296" y="216" width="22" height="22" fill="#cfe3ea" stroke="#337ab7" stroke-width="2"/>
+  <text x="262" y="262" text-anchor="middle" font-size="13" fill="#333">ice at 0°C — melting</text>
+  <!-- stirrer -->
+  <line x1="205" y1="95" x2="205" y2="205" stroke="#c9a227" stroke-width="4"/>
+  <line x1="195" y1="205" x2="215" y2="205" stroke="#c9a227" stroke-width="4"/>
+  <text x="150" y="130" text-anchor="middle" font-size="13" fill="#8a6d3b">stirrer</text>
+  <!-- thermometer -->
+  <line x1="325" y1="95" x2="325" y2="210" stroke="#d9534f" stroke-width="4"/>
+  <circle cx="325" cy="220" r="9" fill="#d9534f"/>
+  <text x="340" y="130" font-size="13" fill="#d9534f">thermometer → Tf</text>
+  <!-- heat flow arrows -->
+  <path d="M 240 185 L 240 165" stroke="#d9534f" stroke-width="2"/>
+  <polygon points="240,165 235,177 245,177" fill="#d9534f"/>
+  <text x="380" y="180" font-size="13" fill="#333">heat lost</text>
+  <text x="380" y="200" font-size="13" fill="#333">= heat gained</text>
+  <!-- tip -->
+  <text x="100" y="250" font-size="12" fill="#666">dry the ice</text>
+  <text x="100" y="267" font-size="12" fill="#666">before weighing</text>
+  <text x="260" y="320" text-anchor="middle" font-size="13" fill="#666">mw·cw·(Ti − Tf) + mc·cc·(Ti − Tf) = mice·Lf + mice·cw·Tf</text>
+  <text x="260" y="342" text-anchor="middle" font-size="13" fill="#666">standard Lf = 334 kJ/kg = 80 cal/g</text>
+</svg>

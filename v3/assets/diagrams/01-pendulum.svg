@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="360" viewBox="0 0 520 360">
+  <rect width="520" height="360" fill="#fffdf5"/>
+  <text x="260" y="28" text-anchor="middle" font-size="18" font-weight="bold" fill="#333">Simple Pendulum</text>
+  <!-- stand -->
+  <line x1="120" y1="50" x2="120" y2="320" stroke="#555" stroke-width="5"/>
+  <line x1="120" y1="50" x2="330" y2="50" stroke="#555" stroke-width="5"/>
+  <line x1="90" y1="320" x2="200" y2="320" stroke="#555" stroke-width="5"/>
+  <!-- string + bob at angle -->
+  <line x1="330" y1="50" x2="400" y2="240" stroke="#8a6d3b" stroke-width="2"/>
+  <circle cx="400" cy="255" r="22" fill="#c9a227" stroke="#8a6d3b" stroke-width="2"/>
+  <!-- vertical dashed + arc -->
+  <line x1="330" y1="50" x2="330" y2="280" stroke="#999" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <path d="M 330 110 A 60 60 0 0 1 375 100" fill="none" stroke="#d9534f" stroke-width="2"/>
+  <text x="352" y="95" font-size="16" fill="#d9534f">θ ≈ 10°</text>
+  <!-- length label -->
+  <line x1="348" y1="58" x2="408" y2="228" stroke="#337ab7" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="420" y="150" font-size="16" fill="#337ab7">L</text>
+  <!-- swing arc -->
+  <path d="M 270 262 A 210 210 0 0 0 440 262" fill="none" stroke="#5cb85c" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <text x="330" y="300" font-size="14" fill="#5cb85c">swing (small arc)</text>
+  <!-- stopwatch -->
+  <circle cx="470" cy="300" r="26" fill="#fff" stroke="#333" stroke-width="2"/>
+  <line x1="470" y1="300" x2="470" y2="282" stroke="#333" stroke-width="2"/>
+  <line x1="470" y1="300" x2="482" y2="306" stroke="#333" stroke-width="2"/>
+  <text x="470" y="342" text-anchor="middle" font-size="13" fill="#333">stopwatch: time 10 swings</text>
+  <text x="260" y="352" text-anchor="middle" font-size="13" fill="#666">T = 2π√(L/g)</text>
+</svg>
