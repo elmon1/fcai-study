@@ -46,16 +46,22 @@ export async function renderLesson(view, { subjects }, slug, lessonId) {
           <span class="chip" id="lesson-status">${STATUS[status]}</span>
           <span class="chip">${lesson.questionCount} سؤالاً · ${lesson.cardCount} بطاقة</span>
         </div>
-        <div class="row wrap" role="group" aria-label="وضع القراءة">
-          ${MODES.map((m) => `<button class="btn small ${mode === m.id ? 'primary' : ''}" data-mode="${m.id}">${m.label}</button>`).join('')}
-        </div>
-        <div class="row wrap">
+        <div class="row wrap lesson-actions">
+          <a class="btn small primary" href="#/practice?mode=lesson&subject=${slug}&lesson=${encodeURIComponent(lesson.id)}">✍️ كويز الدرس</a>
           <button class="btn small" id="btn-done">${doneNow ? '↩️ إلغاء الإنجاز' : '✅ علّم كمنجز'}</button>
-          <button class="btn small" id="btn-review">${status === 'review' ? '↩️ إلغاء المراجعة' : '🔁 يحتاج مراجعة'}</button>
-          <button class="btn small" id="btn-bookmark" aria-pressed="${!!saved.b}">${saved.b ? '★ محفوظ' : '☆ احفظ الدرس'}</button>
-          <a class="btn small" href="#/practice?mode=lesson&subject=${slug}&lesson=${encodeURIComponent(lesson.id)}">✍️ كويز الدرس</a>
-          <a class="btn small" href="#/revision?subject=${slug}">🃏 بطاقات المادة</a>
-          <a class="btn small" href="#/books?subject=${slug}">📚 ملفات المادة</a>
+          ${slug === 'physics1' ? '<a class="btn small" href="#/lab">🔬 المعمل</a>' : ''}
+          <details class="lesson-more">
+            <summary class="btn small">⋯ إجراءات ووضع القراءة</summary>
+            <div class="row wrap" role="group" aria-label="وضع القراءة">
+              ${MODES.map((m) => `<button class="btn small ${mode === m.id ? 'primary' : ''}" data-mode="${m.id}">${m.label}</button>`).join('')}
+            </div>
+            <div class="row wrap">
+              <button class="btn small" id="btn-review">${status === 'review' ? '↩️ إلغاء المراجعة' : '🔁 يحتاج مراجعة'}</button>
+              <button class="btn small" id="btn-bookmark" aria-pressed="${!!saved.b}">${saved.b ? '★ محفوظ' : '☆ احفظ الدرس'}</button>
+              <a class="btn small" href="#/practice?tab=cards&subject=${slug}">🃏 بطاقات المادة</a>
+              <a class="btn small" href="#/library?subject=${slug}">📖 ملفات المادة</a>
+            </div>
+          </details>
         </div>
       </header>
       ${lesson.objectivesHtml && !compact ? `<section class="lesson-block"><h2>🎯 أهداف الدرس</h2>${lesson.objectivesHtml}</section>` : ''}

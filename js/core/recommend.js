@@ -13,7 +13,7 @@ export function recommendNow(input) {
     cands.push({
       kind: 'cards', title: `راجع بطاقاتك المستحقة (${input.dueCards})`,
       reason: `عندك ${input.dueCards} بطاقة مستحقة النهاردة — المراجعة في معادها هي اللي بتثبّت المعلومة في الذاكرة الطويلة.`,
-      href: '#/revision',
+      href: '#/practice?tab=cards',
       estMin: Math.min(minutes, Math.max(5, Math.ceil(input.dueCards * 0.5))),
       score: 52 + Math.min(28, input.dueCards) + (minutes <= 15 ? 12 : 0),
     });

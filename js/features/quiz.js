@@ -35,10 +35,14 @@ export async function renderPractice(view, { subjects }, params) {
     lesson: params.get('lesson') || '',
   };
   view.innerHTML = `
-  <div class="section-head"><h2>✍️ التدريب والامتحانات</h2>
+  <div class="section-head"><h3>✍️ كويز</h3>
     <span class="meta">${questions.length} سؤالاً من بنك منهجك</span></div>
   ${last ? `<p class="meta">آخر محاولة: ${last.correct}/${last.scored} (${last.pct ?? '—'}%) · ${attempts.length} محاولة مسجلة</p>` : ''}
   <form class="card quiz-setup" id="quiz-setup">
+    <button class="btn primary big" type="submit">▶ ابدأ الكويز</button>
+    <p class="meta" id="q-pool"></p>
+    <details class="setup-more">
+      <summary>⚙️ إعدادات الكويز (اختيارية) — الوضع والمادة والعدد والمؤقّت</summary>
     <label>الوضع
       <select id="q-mode">${MODES.map((m) =>
         `<option value="${m.id}" ${preset.mode === m.id ? 'selected' : ''}>${m.label}${
@@ -57,8 +61,7 @@ export async function renderPractice(view, { subjects }, params) {
         <option value="all">الكل</option>
       </select></label>
     <label class="check"><input type="checkbox" id="q-timed" ${preset.mode === 'timed' ? 'checked' : ''}> بمؤقّت (دقيقة لكل سؤال)</label>
-    <p class="meta" id="q-pool"></p>
-    <button class="btn primary big" type="submit">▶ ابدأ</button>
+    </details>
   </form>
   <div id="quiz-run"></div>`;
 
@@ -102,7 +105,7 @@ export async function renderPractice(view, { subjects }, params) {
       lessonId: lessonEl.value || null, count, qstats, resolved,
     });
     if (!picked.length) return;
-    store.recordLast({ kind: 'quiz', title: 'التدريب والامتحانات', href: '#/practice' });
+    store.recordLast({ kind: 'quiz', title: 'تدريب — كويز', href: '#/practice' });
     runQuiz(view.querySelector('#quiz-run'), picked, {
       mode: modeEl.value, timed: timedEl.checked,
       scope: subjectEl.value || 'all',
@@ -262,7 +265,7 @@ function runQuiz(mount, questions, { mode, timed, scope }) {
         <span class="chip ${r.pct < 50 ? 'hot' : ''}">${r.correct}/${r.scored} · ${r.pct}%</span></div>`).join('')}` : ''}
       ${weak.length ? `<h4>ركّز على دول</h4><div class="row wrap">
         ${weak.map((r) => `<a class="btn small" href="#/lesson/${r.subject}/${encodeURIComponent(r.lessonId)}">📖 ${escapeHtml(r.lessonTitle)}</a>`).join('')}
-        <a class="btn small" href="#/revision/mistakes">📓 دفتر أخطائي</a>
+        <a class="btn small" href="#/practice?tab=mistakes">📓 دفتر أخطائي</a>
         <a class="btn small" href="#/practice?mode=mistakes">✍️ أعد أخطائي</a></div>` : ''}
       <h4>مراجعة الإجابات</h4>
       ${graded.results.map((r, ri) => `<article class="card mistake">
@@ -273,7 +276,7 @@ function runQuiz(mount, questions, { mode, timed, scope }) {
         ${r.q.sourceNote ? `<p class="meta">(${escapeHtml(r.q.sourceNote)})</p>` : ''}
       </article>`).join('')}
       <p><a class="btn primary" href="#/practice">كويز جديد</a>
-         <a class="btn" href="#/revision">🃏 راجع بطاقاتك</a></p>
+         <a class="btn" href="#/practice?tab=cards">🃏 راجع بطاقاتك</a></p>
     </div>`;
     mount.scrollIntoView({ behavior: 'smooth' });
   };

@@ -18,8 +18,6 @@ import {
 const TOOLS = [
   { id: 'gpa', icon: '🎓', name: 'حاسبة GPA', desc: 'معدل الفصل والتراكمي والمستهدف — بساعات موادك وتقديراتك' },
   { id: 'focus', icon: '🍅', name: 'بومودورو وتركيز', desc: 'مؤقّت 25/5 قابل للضبط وجلساتك المحفوظة على جهازك' },
-  { id: 'glossary', icon: '📖', name: 'قاموس المصطلحات', desc: 'مصطلحات موادك إنجليزي–عربي مع بحث وفلتر مادة' },
-  { id: 'saved', icon: '🔖', name: 'محفوظاتي', desc: 'الدروس اللي حفظتها وملاحظاتك عليها' },
   { id: 'calc', icon: '🧮', name: 'حاسبة علمية', desc: 'sin/cos/log وجذور وقوى — محلل آمن من غير eval' },
   { id: 'bases', icon: '🔢', name: 'محول الأنظمة العددية', desc: 'ثنائي/ثماني/عشري/ست عشري مع خطوات التحويل' },
   { id: 'logic', icon: '🔌', name: 'بوابات منطقية وكارنو', desc: 'بوابات تفاعلية وجدول حقيقة وخريطة كارنو بتبسيط' },
@@ -36,7 +34,9 @@ const fmt = (n, d = 2) => (n === null || !Number.isFinite(n) ? '—' : Number(n)
 
 export async function renderTools(view, data, params) {
   const tool = params?.get('tool') || '';
-  const active = TOOLS.find((t) => t.id === tool);
+  const legacy = { saved: { id: 'saved', icon: '🔖', name: 'محفوظاتي' },
+    glossary: { id: 'glossary', icon: '🔤', name: 'قاموس المصطلحات' } }[tool];
+  const active = TOOLS.find((t) => t.id === tool) || legacy;
   if (!active) {
     view.innerHTML = `
     <div class="section-head"><h2>🧰 مركز الأدوات</h2></div>
@@ -44,6 +44,10 @@ export async function renderTools(view, data, params) {
     <div class="grid">${TOOLS.map((t) => `
       <a class="card" href="#/tools?tool=${t.id}"><h3>${t.icon} ${t.name}</h3>
       <div class="meta">${t.desc}</div></a>`).join('')}
+      <a class="card" href="#/cpp"><h3>💻 بيئة C++</h3>
+      <div class="meta">اكتب وشغّل C++ في المتصفح مع تمارين</div></a>
+      <a class="card" href="#/teacher"><h3>🧑‍🏫 اسأل المعلم</h3>
+      <div class="meta">اسأل في منهجك وإجابة من دروسك</div></a>
     </div>
     <div class="section-head"><h2>من النسخة الحالية</h2></div>
     <p class="meta">صفحات لسه شغالة في النسخة الحالية وهتتنقل هنا — الروابط بتفتحها كما هي:</p>
@@ -584,7 +588,7 @@ function renderFocus(body) {
 }
 
 // ---------- glossary ----------
-async function renderGlossary(body, { subjects } = {}) {
+export async function renderGlossary(body, { subjects } = {}) {
   body.innerHTML = loadingHtml;
   let terms;
   try {
@@ -667,7 +671,7 @@ async function renderGlossary(body, { subjects } = {}) {
 }
 
 // ---------- saved lessons & notes ----------
-function renderSaved(body, { subjects } = {}) {
+export function renderSaved(body, { subjects } = {}) {
   const lessonTitle = (slug, id) => {
     const s = (subjects || []).find((x) => x.slug === slug);
     const lesson = s?.lessons.find((l) => l.id === id);

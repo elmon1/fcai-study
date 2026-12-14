@@ -22,8 +22,9 @@ export function renderSubject(view, { subjects }, slug) {
     ${days !== null && days >= 0 ? `· الفاينل بعد ${days} يوم (مبدئي)` : ''} · أنجزت ${p.pct}%</p>
     <div class="row">
       <a class="btn primary" href="#/practice?mode=subject&subject=${s.slug}">✍️ كويز المادة</a>
-      <a class="btn" href="#/revision?subject=${s.slug}">🃏 بطاقاتها</a>
-      <a class="btn" href="#/books?subject=${s.slug}">📚 كتبها وملفاتها</a>
+      <a class="btn" href="#/practice?tab=cards&subject=${s.slug}">🃏 بطاقاتها</a>
+      <a class="btn" href="#/library?subject=${s.slug}">📖 كتبها وملفاتها</a>
+      ${s.slug === 'physics1' ? '<a class="btn lab-cta" href="#/lab">🔬 معمل فيزياء 1 — التجارب التسعة</a>' : ''}
     </div></section>
   <div class="section-head"><h2>الدروس</h2><span class="meta">${p.finished}/${p.total} منجز</span></div>
   ${s.lessons.map((l) => {

@@ -27,7 +27,7 @@ export async function renderChat(view) {
   let savedName = '';
   try { savedName = localStorage.getItem(NAME_KEY) || ''; } catch {}
   view.innerHTML = `
-  <div class="section-head"><h2>💬 شات الطلاب</h2></div>
+  <div class="section-head"><h3>💬 شات الطلاب</h3></div>
   <p class="meta">مكان الدفعة كلها: اسأل عن محاضرة أو شيت أو ميعاد، ورد على زمايلك.
   اكتب اسمك مرة واحدة وهيتحفظ على جهازك، وبعدين اتكلم على طول من غير حسابات.
   خلي الكلام في المذاكرة والكلية، واحترم زمايلك — الرسائل بتظهر للكل ومبتتمسحش.</p>

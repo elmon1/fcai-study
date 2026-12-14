@@ -12,7 +12,7 @@ const KIND_ICON = { lesson: '📖', mock: '⏱️', review: '🃏', exam: '🎓'
 function taskHref(t) {
   if (t.kind === 'lesson') return `#/lesson/${t.subject}/${encodeURIComponent(t.lessonId)}`;
   if (t.kind === 'mock') return `#/practice?mode=timed&subject=${t.subject}`;
-  if (t.kind === 'review') return '#/revision';
+  if (t.kind === 'review') return '#/practice?tab=cards';
   return `#/subjects/${t.subject}`;
 }
 
@@ -105,6 +105,10 @@ export function renderPlanner(view, { subjects }, params) {
         : '<div class="empty">لا أيام في العرض ده — جرّب عرض الكل أو أعد توليد الخطة.</div>';
     }
     view.innerHTML = `
+    <div class="chips hub-tabs" role="tablist" aria-label="اليوم والمخطط">
+      <a class="chip-btn" role="tab" aria-selected="false" href="#/home">🏠 اليوم</a>
+      <a class="chip-btn on" role="tab" aria-selected="true" href="#/planner">🗓️ المخطط الكامل</a>
+    </div>
     <div class="section-head"><h2>🗓️ مخطط المذاكرة</h2>
       <span class="meta">جدول الفاينل مبدئي قابل للتعديل</span></div>
 
@@ -118,6 +122,7 @@ export function renderPlanner(view, { subjects }, params) {
 
     <section class="card">
       <h3>⚙️ إعدادات خطتك</h3>
+      <p class="meta">وقت المذاكرة اليومي ده هو نفسه اللي في <a href="#/me?tab=settings">👤 أنا ← الإعدادات</a> — قيمة واحدة في مكانين للعرض بس.</p>
       <label>دقائق متاحة يومياً
         <input type="number" id="plan-minutes" min="30" max="720" step="15"
           value="${state.settings.minutesPerDay}" inputmode="numeric"></label>

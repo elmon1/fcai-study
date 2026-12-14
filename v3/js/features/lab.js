@@ -153,7 +153,7 @@ export async function renderLab(view, data, params) {
       <button class="btn small" type="button" data-entry="practical">العملي والقراءات</button>
       <button class="btn small" type="button" data-entry="map">خريطة الامتحان</button>
       <button class="btn small" type="button" data-tool="units">مفتاح التحويلات</button>
-      <a class="btn small" href="#/books?subject=physics1">ملفات PDF المعمل</a>
+      <a class="btn small" href="#/library?subject=physics1">ملفات PDF المعمل</a>
       <a class="btn small" href="https://t.me/Fanq5" target="_blank" rel="noopener">تيليجرام مينا</a>
     </div>
     <div class="section-head" id="lab-experiments"><h2>تجارب الميكانيكا</h2></div>
@@ -366,7 +366,7 @@ export async function renderLab(view, data, params) {
       <button class="btn small" type="button" id="lab-btn-practical">📐 العملي: قيس بنفسك</button>
       <a class="btn small" href="${driveView(PDF_FILES.electronic.id)}" target="_blank" rel="noopener">PDF إلكتروني — ${escapeHtml(PDF_FILES.electronic.name)}</a>
       <a class="btn small" href="${driveView(PDF_FILES.handwritten.id)}" target="_blank" rel="noopener">PDF بخط اليد — ${escapeHtml(PDF_FILES.handwritten.name)}</a>
-      <a class="btn small" href="#/books?subject=physics1">كل ملفات المعمل</a>
+      <a class="btn small" href="#/library?subject=physics1">كل ملفات المعمل</a>
       <button class="btn small" type="button" id="lab-btn-csv">تصدير القراءات Excel/CSV</button>
       <a class="btn small" href="https://t.me/Fanq5" target="_blank" rel="noopener">تيليجرام مينا @Fanq5</a>
       <button class="btn small" type="button" id="lab-btn-copy">انسخ لينك التجربة</button>

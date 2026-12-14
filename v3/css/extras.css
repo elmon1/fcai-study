@@ -85,3 +85,16 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
   .chat-msg{max-width:92%}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* إعادة ترتيب 2026-12-14: 6 أقسام وتبويبات داخلية */
+.hub-tabs{margin:var(--space-3) 0;flex-wrap:wrap}
+.hub-tabs .chip-btn{text-decoration:none}
+.tabbar a{font-size:.72rem;padding:6px 1px}
+details.setup-more,details.lesson-more{margin-top:var(--space-3)}
+details.setup-more>summary,details.lesson-more>summary{cursor:pointer;font-weight:600;color:var(--muted);list-style:none}
+details.setup-more>summary::-webkit-details-marker,details.lesson-more>summary::-webkit-details-marker{display:none}
+details.setup-more label{display:block;margin-top:var(--space-3)}
+.lesson-more{display:inline-block}
+.lesson-more .row{margin-top:var(--space-2)}
+.lab-cta{font-weight:700}
+.quiz-setup .btn.big,.card .btn.big{width:100%}

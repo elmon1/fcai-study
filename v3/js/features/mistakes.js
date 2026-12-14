@@ -19,7 +19,7 @@ export async function renderMistakes(view, { subjects }) {
       bySubject.get(r.q.subject).push(r);
     }
     view.innerHTML = `
-    <div class="section-head"><h2>📓 دفتر أخطائي</h2><a href="#/revision">🃏 المراجعة ←</a></div>
+    <div class="section-head"><h3>📓 دفتر أخطائي</h3></div>
     ${rows.length ? `
     <div class="stat-row">
       <div class="stat"><b>${open.length}</b><span>خطأ لسه مفتوح</span></div>

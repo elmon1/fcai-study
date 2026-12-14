@@ -225,7 +225,7 @@ export async function renderTeacher(view, data) {
         const quiz = el('a', 'btn small', 'كويز المادة');
         quiz.href = `#/practice?subject=${slug}`;
         const cards = el('a', 'btn small', 'بطاقات المادة');
-        cards.href = `#/revision?subject=${slug}`;
+        cards.href = `#/practice?tab=cards&subject=${slug}`;
         links.append(quiz, cards);
       }
       card.appendChild(links);

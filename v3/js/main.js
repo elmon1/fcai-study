@@ -9,30 +9,32 @@ import { renderPlanner } from './features/planner.js';
 import { renderPerformance } from './features/performance.js';
 import { renderBooks } from './features/books.js';
 import { renderLab } from './features/lab.js';
-import { renderTools } from './features/tools.js';
+import { renderTools, renderSaved, renderGlossary } from './features/tools.js';
 import { renderChat } from './features/chat.js';
 import { renderCpp } from './features/cpp.js';
 import { renderTeacher } from './features/teacher.js';
 import { renderSettings } from './features/settings.js';
 
-// Primary sections (research decision: 8 sections, progressive disclosure).
-// Rebuilt sections route inside v3; the rest link to their working current
-// page with the rebuilding phase stated honestly — no dead buttons.
+// التنقل الرئيسي 6 عناصر بس (قرار مينا 2026-12-14 بعد مقارنة المنصات).
+// كل قسم قديم له مكان واحد واضح هنا، وروابطه القديمة (#/revision إلخ)
+// تفضل شغالة وبتفتح نفس المحتوى تحت عنصره الجديد.
 const SECTIONS = [
-  { id: 'home', label: 'الرئيسية', icon: '🏠', tab: true },
-  { id: 'subjects', label: 'موادي', icon: '📚', tab: true },
-  { id: 'planner', label: 'المخطط', icon: '🗓️' },
-  { id: 'revision', label: 'المراجعة', icon: '🃏', tab: true },
-  { id: 'practice', label: 'التدريب والامتحانات', icon: '✍️', tab: true },
-  { id: 'performance', label: 'أدائي', icon: '📈' },
-  { id: 'books', label: 'الكتب والملفات', icon: '📖' },
-  { id: 'lab', label: 'معمل فيزياء 1', icon: '🔬' },
-  { id: 'tools', label: 'الأدوات', icon: '🧰' },
-  { id: 'chat', label: 'شات الطلاب', icon: '💬' },
-  { id: 'cpp', label: 'بيئة C++', icon: '💻' },
-  { id: 'teacher', label: 'اسأل المعلم', icon: '🤖' },
-  { id: 'settings', label: 'الإعدادات', icon: '⚙️' },
+  { id: 'home', label: 'اليوم', icon: '🏠' },
+  { id: 'subjects', label: 'موادي', icon: '📚' },
+  { id: 'practice', label: 'تدريب', icon: '✍️' },
+  { id: 'library', label: 'مكتبتي', icon: '📖' },
+  { id: 'tools', label: 'أدوات', icon: '🧰' },
+  { id: 'me', label: 'أنا', icon: '👤' },
 ];
+// كل راوت قديم/فرعي بيتنسب لعنصر رئيسي واحد عشان التاب الصح ينوّر.
+const PARENT = {
+  today: 'home', planner: 'home',
+  lesson: 'subjects', lab: 'subjects',
+  revision: 'practice', mistakes: 'practice',
+  books: 'library', saved: 'library', glossary: 'library',
+  cpp: 'tools', teacher: 'tools',
+  performance: 'me', chat: 'me', settings: 'me',
+};
 
 const view = document.getElementById('view');
 let data = null;
@@ -47,19 +49,64 @@ function parseHash() {
 function nav() {
   const { parts } = parseHash();
   let current = parts[0] || 'home';
-  if (current === 'lesson') current = 'subjects';
-  document.getElementById('sidenav').innerHTML = SECTIONS.map((s) =>
-    `<a href="#/${s.id}" class="${current === s.id ? 'active' : ''}"><span>${s.icon}</span>${s.label}</a>`).join('');
-  const tabs = [...SECTIONS.filter((s) => s.tab), { id: 'more', label: 'المزيد', icon: '☰' }];
-  document.getElementById('tabbar').innerHTML = tabs.map((s) =>
-    `<a href="#/${s.id}" class="${current === s.id ? 'active' : ''}"><span class="ico">${s.icon}</span>${s.label}</a>`).join('');
+  current = PARENT[current] || current;
+  const html = SECTIONS.map((s) =>
+    `<a href="#/${s.id}" class="${current === s.id ? 'active' : ''}"${current === s.id ? ' aria-current="page"' : ''}><span class="ico">${s.icon}</span>${s.label}</a>`).join('');
+  document.getElementById('sidenav').innerHTML = html;
+  document.getElementById('tabbar').innerHTML = html;
 }
 
-function renderMore() {
-  view.innerHTML = `<div class="section-head"><h2>☰ المزيد</h2></div><div class="grid">${
-    SECTIONS.filter((s) => !s.tab).map((s) =>
-      `<a class="card" href="#/${s.id}"><h3>${s.icon} ${s.label}</h3><div class="meta">'شغال داخل النسخة الجديدة'</div></a>`).join('')
-  }</div>`;
+// تبويبات داخلية لأي عنصر رئيسي بيجمع أكتر من صفحة قديمة.
+function hub(title, tabs, active, base) {
+  view.innerHTML = `<div class="section-head"><h2>${title}</h2></div>
+  <div class="chips hub-tabs" role="tablist" aria-label="${title}">
+    ${tabs.map((t) => `<a class="chip-btn${t.id === active ? ' on' : ''}" role="tab"
+      aria-selected="${t.id === active}" href="#/${base}${t.id === tabs[0].id ? '' : `?tab=${t.id}`}">${t.icon} ${t.label}</a>`).join('')}
+  </div><div id="hub-body"></div>`;
+  return view.querySelector('#hub-body');
+}
+
+const PRACTICE_TABS = [
+  { id: 'quiz', label: 'كويز', icon: '✍️' },
+  { id: 'cards', label: 'بطاقات', icon: '🃏' },
+  { id: 'mistakes', label: 'أخطائي', icon: '📓' },
+];
+async function renderPracticeHub(tab, params) {
+  const body = hub('✍️ تدريب', PRACTICE_TABS, tab, 'practice');
+  if (tab === 'cards') await renderRevision(body, data, params);
+  else if (tab === 'mistakes') await renderMistakes(body, data);
+  else await renderPractice(body, data, params);
+}
+
+const LIBRARY_TABS = [
+  { id: 'books', label: 'الكتب والملفات', icon: '📖' },
+  { id: 'saved', label: 'محفوظاتي وملاحظاتي', icon: '🔖' },
+  { id: 'glossary', label: 'قاموس المصطلحات', icon: '🔤' },
+];
+async function renderLibrary(tab, params) {
+  const body = hub('📖 مكتبتي', LIBRARY_TABS, tab, 'library');
+  if (tab === 'saved') renderSaved(body, data);
+  else if (tab === 'glossary') await renderGlossary(body, data);
+  else await renderBooks(body, data, params);
+}
+
+const ME_TABS = [
+  { id: 'performance', label: 'أدائي', icon: '📈' },
+  { id: 'chat', label: 'شات الطلاب', icon: '💬' },
+  { id: 'settings', label: 'الإعدادات', icon: '⚙️' },
+];
+async function renderMe(tab, params) {
+  const body = hub('👤 أنا', ME_TABS, tab, 'me');
+  if (tab === 'chat') await renderChat(body, data, params);
+  else if (tab === 'settings') await renderSettings(body, data, params);
+  else await renderPerformance(body, data);
+}
+
+function renderNotFound(page) {
+  view.innerHTML = `<div class="empty"><h2>🧭 الصفحة دي مش موجودة</h2>
+    <p class="meta">الرابط «#/${page}» مش بيودّي لأي قسم في الموقع — يمكن اتنقل أو فيه غلطة كتابة.</p>
+    <p class="row wrap"><a class="btn primary" href="#/home">🏠 ارجع لليوم</a>
+    <a class="btn" href="#/subjects">📚 موادي</a></p></div>`;
 }
 
 async function route() {
@@ -79,27 +126,39 @@ async function route() {
     view.innerHTML = '<div class="error-box">تعذر تحميل بيانات المنصة. حدّث الصفحة وحاول تاني.</div>';
     return;
   }
-  if (!page || page === 'home') renderHome(view, data);
+  const tab = params.get('tab') || '';
+  if (!page || page === 'home' || page === 'today') renderHome(view, data);
+  else if (page === 'planner') renderPlanner(view, data, params);
   else if (page === 'lesson' && arg && arg2) await renderLesson(view, data, arg, arg2);
   else if (page === 'subjects' && arg) renderSubject(view, data, arg);
   else if (page === 'subjects') renderSubjects(view, data);
-  else if (page === 'revision' && arg === 'mistakes') await renderMistakes(view, data);
-  else if (page === 'revision') await renderRevision(view, data, params);
-  else if (page === 'practice') await renderPractice(view, data, params);
-  else if (page === 'planner') renderPlanner(view, data, params);
-  else if (page === 'performance') await renderPerformance(view, data);
-  else if (page === 'books') await renderBooks(view, data, params);
   else if (page === 'lab') await renderLab(view, data, params);
+  else if (page === 'practice') await renderPracticeHub(
+    PRACTICE_TABS.some((t) => t.id === tab) ? tab : 'quiz', params);
+  else if (page === 'revision' && arg === 'mistakes') await renderPracticeHub('mistakes', params);
+  else if (page === 'revision') await renderPracticeHub('cards', params);
+  else if (page === 'mistakes') await renderPracticeHub('mistakes', params);
+  else if (page === 'library') await renderLibrary(
+    LIBRARY_TABS.some((t) => t.id === tab) ? tab : 'books', params);
+  else if (page === 'books') await renderLibrary('books', params);
+  else if (page === 'saved') await renderLibrary('saved', params);
+  else if (page === 'glossary') await renderLibrary('glossary', params);
   else if (page === 'tools') await renderTools(view, data, params);
-  else if (page === 'chat') await renderChat(view, data, params);
   else if (page === 'cpp') await renderCpp(view, data, params);
   else if (page === 'teacher') await renderTeacher(view, data, params);
-  else if (page === 'settings') await renderSettings(view, data, params);
-  else if (page === 'more') renderMore();
-  else {
-    const section = SECTIONS.find((s) => s.id === page);
-    renderHome(view, data);
+  else if (page === 'me') await renderMe(
+    ME_TABS.some((t) => t.id === tab) ? tab : 'performance', params);
+  else if (page === 'performance') await renderMe('performance', params);
+  else if (page === 'chat') await renderMe('chat', params);
+  else if (page === 'settings') await renderMe('settings', params);
+  else if (page === 'more') {
+    // رابط «المزيد» القديم: خريطة للأقسام الستة بدل صفحة مدفونة.
+    view.innerHTML = `<div class="section-head"><h2>🧭 أقسام الموقع</h2></div>
+    <p class="meta">الموقع اترتب في 6 أقسام بس، وكل حاجة قديمة ليها مكان واضح:</p>
+    <div class="grid">${SECTIONS.map((x) =>
+      `<a class="card" href="#/${x.id}"><h3>${x.icon} ${x.label}</h3></a>`).join('')}</div>`;
   }
+  else renderNotFound(page);
   view.focus({ preventScroll: true });
   window.scrollTo(0, 0);
 }

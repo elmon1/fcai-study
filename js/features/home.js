@@ -89,22 +89,13 @@ export function renderHome(view, { subjects, catalog }) {
   <section class="hero">
     <h1>${profile.name ? `أهلاً ${escapeHtml(profile.name)} 👋` : 'أهلاً بيك في FCAI Study Hub 👋'}</h1>
     <p>${next ? `أقرب فاينل: <strong>${escapeHtml(next.name)}</strong> بعد <strong>${daysUntil(next.examDate)} يوم</strong> (جدول مبدئي).` : 'لا امتحانات قادمة في الجدول الحالي.'}
-    ${due ? ` وعندك <strong>${due} بطاقة مستحقة</strong> النهاردة.` : ''}
     ${streak ? ` سلسلة نشاطك <strong>${streak} يوم 🔥</strong>` : ''}</p>
     <div class="row">
       ${last?.href ? `<a class="btn primary" href="${escapeHtml(last.href.startsWith('#') ? last.href : `/fcai-study/${last.href.replace(/^\//, '')}`)}">▶ كمّل: ${escapeHtml(last.title)}</a>` : ''}
-      <a class="btn" href="#/planner">🗓️ مخططي</a>
-      ${due ? `<a class="btn" href="#/revision">🃏 راجع المستحق (${due})</a>` : ''}
-      <a class="btn" href="#/performance">📈 أدائي</a>
+      <a class="btn ${last?.href ? '' : 'primary'}" href="#/practice?tab=cards">🃏 ${due ? `راجع المستحق (${due})` : 'بطاقاتي'}</a>
     </div>
   </section>
 
-  <div class="stat-row" aria-label="ملخص اليوم">
-    <div class="stat"><b>${streak} 🔥</b><span>سلسلة أيام نشاط</span></div>
-    <div class="stat"><b>${fsrs.stats.days[today] || 0}/${fsrs.goal}</b><span>بطاقات النهاردة من هدفك</span></div>
-    <div class="stat"><b>${time.hasFocusData ? time.focusTodayMin : '—'}</b><span>${time.hasFocusData ? 'دقيقة تركيز النهاردة' : 'لا جلسات تركيز مسجلة'}</span></div>
-    <div class="stat"><b>${totalDone}/${t.lessons}</b><span>درساً أنجزته</span></div>
-  </div>
 
   <div class="section-head"><h2>🎯 ذاكر ايه دلوقتي؟</h2>
     <div class="chips" role="group" aria-label="الوقت المتاح">
@@ -112,7 +103,11 @@ export function renderHome(view, { subjects, catalog }) {
     </div></div>
   <div class="grid rec-grid" id="rec-grid">${recHtml()}</div>
 
-  <div class="section-head"><h2>🗓️ خطة النهاردة</h2><a href="#/planner">المخطط كاملاً ←</a></div>
+  <div class="chips hub-tabs" role="tablist" aria-label="اليوم والمخطط">
+    <a class="chip-btn on" role="tab" aria-selected="true" href="#/home">🏠 اليوم</a>
+    <a class="chip-btn" role="tab" aria-selected="false" href="#/planner">🗓️ المخطط الكامل</a>
+  </div>
+  <div class="section-head"><h2>🗓️ خطة النهاردة</h2></div>
   ${todayPlan ? (todayPlan.rest
     ? '<div class="empty">🌴 النهاردة يوم راحة في خطتك. راجع بطاقاتك المستحقة لو حابب، أو ارتاح بضمير مرتاح.</div>'
     : `<section class="card">
@@ -121,50 +116,16 @@ export function renderHome(view, { subjects, catalog }) {
           <a class="task-main" href="${x.kind === 'lesson'
             ? `#/lesson/${x.subject}/${encodeURIComponent(x.lessonId)}`
             : x.kind === 'mock' ? `#/practice?mode=timed&subject=${x.subject}`
-            : x.kind === 'review' ? '#/revision' : `#/subjects/${x.subject}`}">
+            : x.kind === 'review' ? '#/practice?tab=cards' : `#/subjects/${x.subject}`}">
             <span class="task-title">${x.status === 'done' ? '✅ ' : ''}${escapeHtml(x.title)}</span>
             <span class="meta">${x.minutes ? `${x.minutes} دقيقة` : ''}</span></a></li>`).join('')}
         </ul></section>`)
     : `<div class="empty"><p>لسه معندكش خطة مولّدة. المخطط هيوزع دروسك لحد آخر فاينل على وقتك اليومي.</p>
        <p><a class="btn primary" href="#/planner">✨ ولّد خطتي</a></p></div>`}
 
-  <div class="grid">
-    <section class="card">
-      <h3>⏳ أقرب الامتحانات</h3>
-      ${upcoming.slice(0, 3).map((s) => {
-        const d = daysUntil(s.examDate);
-        const p = subjectProgress(s, done);
-        return `<div class="analysis-row wrap-row"><span>
-          <a href="#/subjects/${s.slug}">${escapeHtml(s.name)}</a>
-          <small class="meta">أنجزت ${p.pct}% من دروسها</small></span>
-          <span class="chip${d <= 10 ? ' hot' : ''}">${d === 0 ? 'النهاردة' : `بعد ${d} يوم`}</span></div>`;
-      }).join('') || '<p class="meta">لا امتحانات قادمة في الجدول الحالي.</p>'}
-    </section>
-    <section class="card">
-      <h3>🧩 أضعف مواضيعك</h3>
-      ${weakest.length ? weakest.map(({ s, acc }) => `
-        <div class="analysis-row wrap-row"><span>${escapeHtml(s.name)}
-          <small class="meta">دقة أسئلتك المسجلة ${acc}%</small></span>
-          <a class="btn small" href="#/practice?mode=weak&subject=${s.slug}">تدرّب</a></div>`).join('')
-        : '<p class="meta">لسه مفيش نتائج كويزات كفاية لتحديد أضعف مواضيعك بصدق.</p>'}
-      <p class="meta">${mistakes
-        ? `عندك <a href="#/practice?mode=mistakes"><strong>${mistakes} خطأ سابقاً</strong></a> مستني تصحيح.`
-        : 'لا أخطاء سابقة مستنية تصحيح.'}
-      ${lastAttempt ? ` آخر محاولة: ${lastAttempt.correct}/${lastAttempt.scored} (${lastAttempt.pct ?? '—'}%).` : ''}</p>
-    </section>
-  </div>
-
   <section id="ann-box" hidden></section>
 
-  <div class="section-head"><h2>موادي</h2><a href="#/subjects">كل المواد ←</a></div>
-  <div class="grid">${subjects.map((s) => subjectCard(s, done)).join('')}</div>
-
-  <div class="stat-row" aria-label="أعداد المنصة" style="margin-top:var(--space-4)">
-    <div class="stat"><b>${t.lessons}</b><span>درساً</span></div>
-    <div class="stat"><b>${t.questions}</b><span>سؤال تدريب</span></div>
-    <div class="stat"><b>${t.cards}</b><span>بطاقة FSRS</span></div>
-    <div class="stat"><b>${t.books}</b><span>كتاب وملف</span></div>
-  </div>`;
+`;
 
   loadAnnouncements(view);
   view.querySelectorAll('[data-rec-min]').forEach((btn) => btn.addEventListener('click', () => {

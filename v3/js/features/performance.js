@@ -82,7 +82,7 @@ export async function renderPerformance(view, { subjects }) {
   const empty = (msg) => `<div class="empty">${msg}</div>`;
 
   view.innerHTML = `
-  <div class="section-head"><h2>📈 أدائي</h2>
+  <div class="section-head"><h3>📈 أدائي</h3>
     <span class="meta">من بياناتك الفعلية على جهازك — لا أرقام مخترعة</span></div>
 
   <div class="stat-row">
@@ -172,7 +172,7 @@ export async function renderPerformance(view, { subjects }) {
         <a class="btn small" href="#/lesson/${r.subject}/${encodeURIComponent(r.lessonId)}">الدرس</a>
       </div>`).join('')}
       <p><a class="btn primary" href="#/practice?mode=mistakes">✍️ أعد أخطائي السابقة</a>
-      <a class="btn" href="#/revision/mistakes">📓 دفتر الأخطاء</a></p>`
+      <a class="btn" href="#/practice?tab=mistakes">📓 دفتر الأخطاء</a></p>`
       : empty('لا أخطاء متكررة مسجلة — يا إما لسه مبدأتش، يا إما ماشي صح 👏')}
   </section>
 

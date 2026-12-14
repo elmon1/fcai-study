@@ -50,14 +50,14 @@ export async function renderSettings(view) {
   const bytes = keys.reduce((a, k) => a + k.length + (localStorage.getItem(k) || '').length, 0);
 
   view.innerHTML = `
-  <div class="section-head"><h2>⚙️ الإعدادات وملفي</h2></div>
+  <div class="section-head"><h3>⚙️ الإعدادات وملفي</h3></div>
   <p class="meta" id="set-msg" role="status" aria-live="polite"></p>
   <div class="grid">
     <section class="card">
       <h3>👤 ملفي</h3>
       <label class="set-row">اسمك
         <input id="set-name" type="text" maxlength="40" autocomplete="name"
-          placeholder="اسمك هيظهر في التحية" value="${escapeHtml(profile.name)}">
+          placeholder="اسمك هيظهر في تحية اليوم" value="${escapeHtml(profile.name)}">
       </label>
       <p class="meta">بيتحفظ على جهازك بس، وبيظهر في تحية الرئيسية.</p>
     </section>
@@ -113,7 +113,7 @@ export async function renderSettings(view) {
 
   $('#set-name').addEventListener('input', (e) => {
     saveRaw('fcai2-profile-v1', sanitizeProfile({ name: e.target.value }));
-    say('اتحفظ اسمك — هيظهر في تحية الرئيسية.');
+    say('اتحفظ اسمك — هيظهر في تحية «اليوم».');
   });
 
   $('#set-theme').addEventListener('change', (e) => {

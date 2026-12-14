@@ -23,7 +23,7 @@ export async function renderRevision(view, { subjects }, params) {
     ? Math.round(st.stats.recalled / st.stats.mature * 100) : null;
 
   view.innerHTML = `
-  <div class="section-head"><h2>🃏 المراجعة</h2><a href="#/revision/mistakes">📓 دفتر أخطائي ←</a></div>
+  <div class="section-head"><h3>🃏 بطاقات FSRS</h3></div>
   <div class="stat-row">
     <div class="stat"><b>${due.length}</b><span>بطاقة مستحقة</span></div>
     <div class="stat"><b>${fresh.length}</b><span>بطاقة جديدة</span></div>
@@ -32,29 +32,27 @@ export async function renderRevision(view, { subjects }, params) {
     ${retention !== null ? `<div class="stat"><b>${retention}%</b><span>احتفاظ تقريبي</span></div>` : ''}
   </div>
   <div class="card">
-    <label>المادة
-      <select id="rev-subject">
-        <option value="">كل المواد (${cards.length} بطاقة)</option>
-        ${subjects.map((s) => `<option value="${s.slug}" ${subject === s.slug ? 'selected' : ''}>${escapeHtml(s.name)} (${s.counts.cards})</option>`).join('')}
-      </select></label>
-    <label>الهدف اليومي (بطاقات جديدة)
-      <input id="rev-goal" type="number" min="5" max="200" step="5" value="${st.goal}"></label>
-    <p class="meta">الطابور: ${due.length} مستحقة + ${Math.min(fresh.length, Math.max(0, st.goal - todayDone))} جديدة ضمن الهدف.
-    التكرار المتباعد FSRS بيجدول كل بطاقة حسب تقييمك — «تاني» ترجع بعد 10 دقائق.</p>
     <button class="btn primary big" id="rev-start" ${queue.length ? '' : 'disabled'}>
       ${queue.length ? `▶ ابدأ المراجعة (${queue.length})` : '✅ مفيش بطاقات مستحقة دلوقتي'}</button>
+    <p class="meta">الطابور: ${due.length} مستحقة + ${Math.min(fresh.length, Math.max(0, st.goal - todayDone))} جديدة ضمن هدفك اليومي (${st.goal}).
+    التكرار المتباعد FSRS بيجدول كل بطاقة حسب تقييمك — «تاني» ترجع بعد 10 دقائق.
+    هدف البطاقات اليومي بيتظبط من <a href="#/me?tab=settings">👤 أنا ← الإعدادات</a>.</p>
+    <details class="setup-more">
+      <summary>⚙️ مادة معينة بس (اختياري)</summary>
+      <label>المادة
+        <select id="rev-subject">
+          <option value="">كل المواد (${cards.length} بطاقة)</option>
+          ${subjects.map((s) => `<option value="${s.slug}" ${subject === s.slug ? 'selected' : ''}>${escapeHtml(s.name)} (${s.counts.cards})</option>`).join('')}
+        </select></label>
+    </details>
   </div>
   <div id="rev-session"></div>`;
 
   view.querySelector('#rev-subject').addEventListener('change', (e) => {
-    location.hash = e.target.value ? `#/revision?subject=${e.target.value}` : '#/revision';
-  });
-  view.querySelector('#rev-goal').addEventListener('change', (e) => {
-    const v = Math.min(200, Math.max(5, parseInt(e.target.value, 10) || 20));
-    st.goal = v; store.saveFsrs(st); renderRevision(view, { subjects }, params);
+    location.hash = e.target.value ? `#/practice?tab=cards&subject=${e.target.value}` : '#/practice?tab=cards';
   });
   view.querySelector('#rev-start')?.addEventListener('click', () => {
-    store.recordLast({ kind: 'cards', title: 'مراجعة البطاقات', href: '#/revision' });
+    store.recordLast({ kind: 'cards', title: 'مراجعة البطاقات', href: '#/practice?tab=cards' });
     runSession(view.querySelector('#rev-session'), queue, st, () =>
       renderRevision(view, { subjects }, params));
   });

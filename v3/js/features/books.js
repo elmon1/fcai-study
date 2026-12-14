@@ -26,12 +26,12 @@ function fileRow(f) {
 }
 
 export async function renderBooks(view, { subjects } = {}, params) {
-  view.innerHTML = `<div class="section-head"><h2>📚 الكتب والملفات</h2></div>${loadingHtml}`;
+  view.innerHTML = `<div class="section-head"><h3>📖 الكتب والملفات</h3></div>${loadingHtml}`;
   let books;
   try {
     books = await loadJson('data/books.json');
   } catch {
-    view.innerHTML = `<div class="section-head"><h2>📚 الكتب والملفات</h2></div>${errorHtml()}`;
+    view.innerHTML = `<div class="section-head"><h3>📖 الكتب والملفات</h3></div>${errorHtml()}`;
     return;
   }
 
@@ -59,7 +59,7 @@ export async function renderBooks(view, { subjects } = {}, params) {
   let cap = RENDER_CAP;
 
   view.innerHTML = `
-  <div class="section-head"><h2>📚 الكتب والملفات</h2>
+  <div class="section-head"><h3>📖 الكتب والملفات</h3>
     <span class="meta" id="books-count"></span></div>
   <p class="meta">كل ملفات موادك من Drive في مكان واحد — عرض أو تنزيل مباشر.
     البحث بالاسم وبيتجاهل الهمزات والتشكيل وة/ه.</p>
