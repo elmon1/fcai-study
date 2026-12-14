@@ -146,3 +146,27 @@ details.setup-more label{display:block;margin-top:var(--space-3)}
 .aichat-note{margin:0;padding:0 14px 10px;font-size:.72rem;color:var(--faint)}
 .aichat-card{padding:0;overflow:hidden}
 @media (prefers-reduced-motion:reduce){.aichat-typing span{animation:none}}
+
+/* تحديث تصميم 2026-12-14 — مبادئ DESIGN.md (لون واحد مقنّن، أسطح وحدود رفيعة، هرمية واضحة) */
+body{font-size:16.5px;letter-spacing:0}
+h1,h2,h3{letter-spacing:-.01em}
+.view{padding-top:var(--space-5)}
+.topbar{background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.tabbar{background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 -6px 24px rgba(20,20,60,.08)}
+.tabbar a{padding:8px 2px;border-radius:14px;transition:background .15s,color .15s}
+.tabbar a.active{box-shadow:inset 0 0 0 1px var(--border)}
+.hero{border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);padding:28px var(--space-5)}
+.hero h1{font-size:1.85rem;font-weight:800}
+.card,.stat,.lesson-row,.lesson-block,.lesson-body,.flashcard{box-shadow:none}
+a.card:hover,.lesson-row:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--border));transform:translateY(-1px)}
+.btn{border-radius:14px;transition:transform .12s,background .15s,border-color .15s}
+.btn:active{transform:scale(.98)}
+.btn.primary{box-shadow:0 6px 18px color-mix(in srgb,var(--accent) 35%,transparent)}
+.section-head h2{font-size:1.35rem;font-weight:800}
+.section-head{margin-top:var(--space-6)}
+.chip,.chip-btn{border-radius:999px}
+.searchbox input{border-radius:14px;background:var(--surface)}
+.searchbox input:focus{border-color:var(--accent);outline:2px solid color-mix(in srgb,var(--accent) 30%,transparent)}
+.aichat-fab{box-shadow:0 10px 28px color-mix(in srgb,var(--accent) 45%,transparent),0 0 0 3px var(--surface)}
+.progress{height:8px}
+@media (max-width:480px){.hero{padding:22px var(--space-4)}.hero h1{font-size:1.5rem}.view{padding-inline:14px}}

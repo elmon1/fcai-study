@@ -179,7 +179,14 @@ try {
   if (fontPx >= 15 && fontPx <= 24) document.documentElement.style.fontSize = fontPx + 'px';
 } catch {}
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('sw.js').catch(() => {});
+  // updateViaCache:'none' + explicit update(): a new deploy must reach
+  // phones on the next open, not whenever the HTTP cache expires.
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' })
+    .then((reg) => reg.update()).catch(() => {});
+  let reloaded = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (reloaded) return; reloaded = true; location.reload();
+  });
 }
 window.addEventListener('hashchange', route);
 route();

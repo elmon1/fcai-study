@@ -2,13 +2,14 @@
 // Network-first for navigation/JSON (never traps stale versions),
 // cache-first for same-origin static assets. Cross-origin requests
 // (Firestore, Drive, YouTube, CDNs) are never intercepted.
-const CACHE = 'fcai-v3-2026-12-14f';
+const CACHE = 'fcai-v3-2026-12-14h';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon.svg',
   './css/tokens.css', './css/base.css', './css/components.css', './css/features.css',
-  './css/tools.css', './css/lab.css', './css/extras.css', './js/main.js'];
+  './css/tools.css', './css/lab.css', './css/extras.css', './js/main.js',
+  './js/features/aichat.js', './js/core/aichat-logic.js'];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then((keys) => Promise.all(
@@ -21,13 +22,17 @@ self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
   const isNav = e.request.mode === 'navigate';
   const isJson = url.pathname.endsWith('.json');
-  if (isNav || isJson) {
+  // JS/CSS network-first: cache-first trapped a stale main.js on phones
+  // (2026-12-14 aichat route missing). Fresh code wins, cache is fallback.
+  const isCode = /\.(js|css)$/.test(url.pathname);
+  if (isNav || isJson || isCode) {
     e.respondWith(fetch(e.request).then((res) => {
       const copy = res.clone();
       caches.open(CACHE).then((c) => c.put(e.request, copy));
       return res;
     }).catch(() => caches.match(e.request).then((hit) => hit
-      || (isNav ? caches.match('./index.html') : Response.error()))));
+      || (isNav ? caches.match('./index.html') : caches.match(e.request, { ignoreSearch: true })
+        .then((h) => h || Response.error())))));
     return;
   }
   e.respondWith(caches.match(e.request).then((hit) => hit || fetch(e.request).then((res) => {
