@@ -1,7 +1,7 @@
 // Books & files library: data/books.json
 // { slug: { name, total, groups: [{ name, files: [{id, name, size, mime}] }] } }
 // Subject + category filters, Arabic-normalized name search, lazy group
-// rendering so 926 files never hit the DOM at once.
+// rendering so 940 files never hit the DOM at once.
 import { loadJson, loadingHtml, errorHtml } from '../core/data.js';
 import { escapeHtml } from '../core/search.js';
 import { normalizeArabic, formatBytes, mimeInfo } from '../core/tools-logic.js';
