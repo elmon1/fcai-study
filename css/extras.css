@@ -170,3 +170,95 @@ a.card:hover,.lesson-row:hover{border-color:color-mix(in srgb,var(--accent) 45%,
 .aichat-fab{box-shadow:0 10px 28px color-mix(in srgb,var(--accent) 45%,transparent),0 0 0 3px var(--surface)}
 .progress{height:8px}
 @media (max-width:480px){.hero{padding:22px var(--space-4)}.hero h1{font-size:1.5rem}.view{padding-inline:14px}}
+
+/* أجرأ وألوان أكتر 2026-12-15 — طاقة Spotify/Duolingo كمبادئ، من غير نسخ هوية براند */
+:root{
+  --vivid:linear-gradient(120deg,#6d28d9,#db2777 45%,#f59e0b 80%,#10b981);
+  --vivid-btn:linear-gradient(120deg,#7c3aed,#db2777);
+}
+html[data-theme="dark"]{--vivid-btn:linear-gradient(120deg,#8b5cf6,#ec4899)}
+body{background:
+  radial-gradient(560px 320px at 85% -60px,color-mix(in srgb,#db2777 16%,transparent),transparent 70%),
+  radial-gradient(560px 320px at 10% -40px,color-mix(in srgb,#0ea5e9 16%,transparent),transparent 70%),
+  radial-gradient(700px 420px at 50% 115%,color-mix(in srgb,#10b981 10%,transparent),transparent 70%),
+  var(--bg);background-attachment:fixed}
+.hero{background:var(--vivid);background-size:220% 220%;animation:vivid-pan 14s ease-in-out infinite alternate;
+  border:0;box-shadow:0 14px 34px color-mix(in srgb,#db2777 32%,transparent)}
+@keyframes vivid-pan{from{background-position:0% 40%}to{background-position:100% 60%}}
+.hero h1{text-shadow:0 2px 14px rgba(0,0,0,.25)}
+.hero .btn{backdrop-filter:blur(6px);font-weight:800}
+.hero .btn.primary{color:#be185d;box-shadow:0 8px 20px rgba(0,0,0,.22)}
+.btn.primary{background:var(--vivid-btn);border-color:transparent;color:#fff;
+  box-shadow:0 8px 22px color-mix(in srgb,#db2777 38%,transparent)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn:not(.primary):hover{border-color:color-mix(in srgb,var(--accent) 55%,var(--border))}
+.brand-mark{background:var(--vivid);box-shadow:0 6px 16px color-mix(in srgb,#db2777 35%,transparent)}
+.badge{background:linear-gradient(120deg,color-mix(in srgb,#7c3aed 16%,var(--surface)),color-mix(in srgb,#db2777 16%,var(--surface)));
+  color:var(--text);border-color:color-mix(in srgb,#db2777 35%,var(--border))}
+.section-head h2{position:relative;padding-inline-start:14px}
+.section-head h2::before{content:"";position:absolute;inset-inline-start:0;top:12%;height:76%;width:6px;
+  border-radius:99px;background:var(--vivid)}
+/* كل مادة لونها */
+.subject-card,.subject-hero{--sc:#7c3aed;--sc2:#db2777}
+[data-subject="electronics"]{--sc:#f59e0b;--sc2:#ef4444}
+[data-subject="physics1"]{--sc:#0ea5e9;--sc2:#6366f1}
+[data-subject="math1"]{--sc:#8b5cf6;--sc2:#ec4899}
+[data-subject="math0"]{--sc:#6366f1;--sc2:#06b6d4}
+[data-subject="it-basics"]{--sc:#10b981;--sc2:#0ea5e9}
+[data-subject="english1"]{--sc:#ec4899;--sc2:#f97316}
+[data-subject="communication"]{--sc:#f97316;--sc2:#eab308}
+[data-subject="scientific-thinking"]{--sc:#14b8a6;--sc2:#84cc16}
+[data-subject="societal-issues"]{--sc:#e11d48;--sc2:#f59e0b}
+[data-subject="islamic-culture"]{--sc:#059669;--sc2:#ca8a04}
+.subject-card{position:relative;overflow:hidden;border-color:color-mix(in srgb,var(--sc) 38%,var(--border));
+  background:linear-gradient(160deg,color-mix(in srgb,var(--sc) 13%,var(--surface)),var(--surface) 55%)}
+.subject-card::before{content:"";position:absolute;inset-inline:0;top:0;height:6px;
+  background:linear-gradient(90deg,var(--sc),var(--sc2))}
+.subject-card h3{color:color-mix(in srgb,var(--sc) 72%,var(--text));font-size:1.15rem;font-weight:800}
+.subject-card .progress>i{background:linear-gradient(90deg,var(--sc),var(--sc2))}
+.subject-card .chip:first-child{background:color-mix(in srgb,var(--sc) 16%,var(--surface));
+  border-color:color-mix(in srgb,var(--sc) 45%,var(--border));color:var(--text);font-weight:800}
+.subject-hero{background:linear-gradient(120deg,var(--sc),var(--sc2));background-size:200% 200%}
+.subject-hero .btn.primary{color:color-mix(in srgb,var(--sc) 80%,#000)}
+/* تقدم وشارات وإحصائيات ملونة */
+.progress{height:12px;background:color-mix(in srgb,var(--accent) 14%,var(--surface-2))}
+.progress>i{background:linear-gradient(90deg,#7c3aed,#db2777,#f59e0b,#10b981);background-size:200% 100%;
+  animation:vivid-pan 6s ease-in-out infinite alternate;transition:width .6s ease}
+.chip.hot{background:linear-gradient(120deg,#ef4444,#f97316);color:#fff;border-color:transparent;font-weight:800}
+.chip-btn.on{background:var(--vivid-btn);border-color:transparent;color:#fff;font-weight:800;
+  box-shadow:0 6px 16px color-mix(in srgb,#db2777 32%,transparent)}
+.stat{border-top:5px solid var(--accent)}
+.stat:nth-child(4n+1){border-top-color:#7c3aed}.stat:nth-child(4n+1) b{color:#7c3aed}
+.stat:nth-child(4n+2){border-top-color:#db2777}.stat:nth-child(4n+2) b{color:#db2777}
+.stat:nth-child(4n+3){border-top-color:#f59e0b}.stat:nth-child(4n+3) b{color:#d97706}
+.stat:nth-child(4n+4){border-top-color:#10b981}.stat:nth-child(4n+4) b{color:#059669}
+html[data-theme="dark"] .stat b{filter:brightness(1.45)}
+.rec-card.main{border:2px solid transparent;
+  background:linear-gradient(var(--surface),var(--surface)) padding-box,var(--vivid) border-box}
+.lesson-row:hover{border-color:color-mix(in srgb,var(--accent) 50%,var(--border));transform:translateX(-2px)}
+.lesson-row{transition:transform .15s,border-color .15s}
+.flashcard{border:2px solid color-mix(in srgb,var(--accent) 35%,var(--border));
+  background:linear-gradient(160deg,color-mix(in srgb,#7c3aed 10%,var(--surface)),var(--surface) 60%)}
+/* تنقل سفلي/جانبي: نشط متدرج */
+.tabbar a.active{background:var(--vivid-btn);color:#fff;box-shadow:0 6px 16px color-mix(in srgb,#db2777 35%,transparent)}
+.tabbar a.active .ico{transform:scale(1.18)}
+.tabbar a .ico{transition:transform .18s}
+.sidenav a.active{background:var(--vivid-btn);color:#fff}
+.aichat-fab{background:var(--vivid-btn);color:#fff;border:0;
+  box-shadow:0 12px 30px color-mix(in srgb,#db2777 45%,transparent),0 0 0 3px var(--surface)}
+.aichat-msg.user{background:var(--vivid-btn);color:#fff}
+.aichat-head{background:linear-gradient(120deg,color-mix(in srgb,#7c3aed 18%,var(--surface)),color-mix(in srgb,#db2777 18%,var(--surface)))}
+/* دخول حيوي خفيف */
+@keyframes vivid-in{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+.view .card,.view .stat,.view .lesson-row{animation:vivid-in .45s ease both}
+.view .grid>*:nth-child(2),.view .stat-row>*:nth-child(2){animation-delay:.05s}
+.view .grid>*:nth-child(3),.view .stat-row>*:nth-child(3){animation-delay:.1s}
+.view .grid>*:nth-child(4),.view .stat-row>*:nth-child(4){animation-delay:.15s}
+.view .grid>*:nth-child(5){animation-delay:.2s}
+.view .grid>*:nth-child(6){animation-delay:.25s}
+.view .grid>*:nth-child(n+7){animation-delay:.3s}
+a.card:active,.btn:active{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){
+  .hero,.progress>i,.view .card,.view .stat,.view .lesson-row{animation:none!important}
+  .lesson-row:hover,a.card:active,.btn:active{transform:none}
+}

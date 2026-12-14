@@ -10,7 +10,7 @@ import { escapeHtml } from '../core/search.js';
 export function subjectCard(s, done) {
   const p = subjectProgress(s, done);
   const days = s.examDate ? daysUntil(s.examDate) : null;
-  return `<a class="card" href="#/subjects/${s.slug}">
+  return `<a class="card subject-card" data-subject="${s.slug}" href="#/subjects/${s.slug}">
     <h3>${escapeHtml(s.name)}</h3>
     <div class="meta">${s.counts.lessons} درساً · ${s.counts.questions} سؤالاً · ${s.counts.cards} بطاقة · ${s.counts.books} ملفاً</div>
     <div class="progress" role="progressbar" aria-valuenow="${p.pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${p.pct}%"></i></div>

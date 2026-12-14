@@ -17,7 +17,7 @@ export function renderSubject(view, { subjects }, slug) {
   const days = s.examDate ? daysUntil(s.examDate) : null;
   view.innerHTML = `
   <p><a href="#/subjects">← كل المواد</a></p>
-  <section class="hero"><h1>${escapeHtml(s.name)}</h1>
+  <section class="hero subject-hero" data-subject="${s.slug}"><h1>${escapeHtml(s.name)}</h1>
     <p>${s.counts.lessons} درساً · ${s.counts.questions} سؤالاً · ${s.counts.cards} بطاقة · ${s.counts.books} ملفاً · ${s.counts.videos} فيديو
     ${days !== null && days >= 0 ? `· الفاينل بعد ${days} يوم (مبدئي)` : ''} · أنجزت ${p.pct}%</p>
     <div class="row">
