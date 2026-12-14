@@ -132,7 +132,8 @@ export async function renderTeacher(view, data) {
     <p class="meta">عايز شرح بصياغة تانية؟ الزرار ده بيبعت <strong>نص سؤالك والمادة بس</strong>
     (من غير أي بيانات شخصية) لوسيط FCAI Hub بتاع مينا اللي بيكلم Gemini بمفتاح محفوظ عنده برّه الموقع،
     وبيرد بشرح <strong>مولّد</strong> موسوم بوضوح — راجعه دايماً مع الدرس، وليه حد يومي مشترك بين كل الطلاب.</p>
-    <p><button type="button" id="ask-ai" class="btn">شرح مولّد بالذكاء الاصطناعي</button></p>
+    <p><button type="button" id="ask-ai" class="btn">شرح مولّد بالذكاء الاصطناعي</button>
+    <a class="btn" href="#/aichat">🤖 أو كلم مساعد المذاكرة في شات</a></p>
     <div id="ask-ai-out" aria-live="polite"></div>
   </section>
   <section class="card">

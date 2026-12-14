@@ -48,6 +48,8 @@ export async function renderTools(view, data, params) {
       <div class="meta">اكتب وشغّل C++ في المتصفح مع تمارين</div></a>
       <a class="card" href="#/teacher"><h3>🧑‍🏫 اسأل المعلم</h3>
       <div class="meta">اسأل في منهجك وإجابة من دروسك</div></a>
+      <a class="card" href="#/aichat"><h3>🤖 مساعد المذاكرة AI</h3>
+      <div class="meta">شات ذكاء اصطناعي يشرح ويلخّص ويختبرك — ممكن يغلط</div></a>
     </div>
     <div class="section-head"><h2>من النسخة الحالية</h2></div>
     <p class="meta">صفحات لسه شغالة في النسخة الحالية وهتتنقل هنا — الروابط بتفتحها كما هي:</p>

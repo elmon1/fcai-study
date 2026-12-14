@@ -13,6 +13,7 @@ import { renderTools, renderSaved, renderGlossary } from './features/tools.js';
 import { renderChat } from './features/chat.js';
 import { renderCpp } from './features/cpp.js';
 import { renderTeacher } from './features/teacher.js';
+import { renderAiChat, initAiChatFloat } from './features/aichat.js';
 import { renderSettings } from './features/settings.js';
 
 // التنقل الرئيسي 6 عناصر بس (قرار مينا 2026-12-14 بعد مقارنة المنصات).
@@ -32,7 +33,7 @@ const PARENT = {
   lesson: 'subjects', lab: 'subjects',
   revision: 'practice', mistakes: 'practice',
   books: 'library', saved: 'library', glossary: 'library',
-  cpp: 'tools', teacher: 'tools',
+  cpp: 'tools', teacher: 'tools', aichat: 'tools',
   performance: 'me', chat: 'me', settings: 'me',
 };
 
@@ -146,6 +147,7 @@ async function route() {
   else if (page === 'tools') await renderTools(view, data, params);
   else if (page === 'cpp') await renderCpp(view, data, params);
   else if (page === 'teacher') await renderTeacher(view, data, params);
+  else if (page === 'aichat') renderAiChat(view);
   else if (page === 'me') await renderMe(
     ME_TABS.some((t) => t.id === tab) ? tab : 'performance', params);
   else if (page === 'performance') await renderMe('performance', params);
@@ -171,6 +173,7 @@ document.getElementById('theme-btn').addEventListener('click', () => {
 });
 
 initSearch(document.getElementById('global-search'), document.getElementById('search-results'));
+initAiChatFloat();
 try {
   const fontPx = parseInt(localStorage.getItem('fcai-font'), 10);
   if (fontPx >= 15 && fontPx <= 24) document.documentElement.style.fontSize = fontPx + 'px';
