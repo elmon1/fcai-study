@@ -17,6 +17,7 @@ export function subjectCard(s, done) {
     <div class="chips">
       <span class="chip">أنجزت ${p.finished}/${p.total} (${p.pct}%)</span>
       ${days !== null && days >= 0 ? `<span class="chip ${days <= 10 ? 'hot' : ''}">الفاينل بعد ${days} يوم</span>` : ''}
+      ${s.finalScopeShort ? `<span class="chip">🎯 ${escapeHtml(s.finalScopeShort)}</span>` : ''}
     </div></a>`;
 }
 

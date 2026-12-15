@@ -26,12 +26,16 @@ export function renderSubject(view, { subjects }, slug) {
       <a class="btn" href="#/library?subject=${s.slug}">📖 كتبها وملفاتها</a>
       ${s.slug === 'physics1' ? '<a class="btn lab-cta" href="#/lab">🔬 معمل فيزياء 1 — التجارب التسعة</a>' : ''}
     </div></section>
+  ${s.finalScope ? `<section class="final-scope"><strong>🎯 تحديد الفاينل (15 ديسمبر):</strong> ${escapeHtml(s.finalScope)}</section>` : ''}
   <div class="section-head"><h2>الدروس</h2><span class="meta">${p.finished}/${p.total} منجز</span></div>
   ${s.lessons.map((l) => {
     const isDone = !!done[`${s.slug}:${l.id}`];
-    return `<a class="lesson-row" href="#/lesson/${s.slug}/${encodeURIComponent(l.id)}">
+    const badge = l.final === 'out' ? ' · <span class="final-badge">🚫 محذوف من الفاينل</span>'
+      : l.final === 'partial' ? ' · <span class="final-badge">⚠️ داخل جزئياً</span>' : '';
+    const note = l.finalNote ? ` · ${escapeHtml(l.finalNote)}` : '';
+    return `<a class="lesson-row${l.final ? ` final-${l.final}` : ''}" href="#/lesson/${s.slug}/${encodeURIComponent(l.id)}">
       <span class="st" aria-hidden="true">${isDone ? '✅' : '⬜'}</span>
-      <span>${escapeHtml(l.title)}<small>${l.minutes} دقيقة تقريباً${l.exam ? ' · ⭐ مهم للامتحان' : ''}${isDone ? ' · منجز' : ''}</small></span></a>`;
+      <span>${escapeHtml(l.title)}<small>${l.minutes} دقيقة تقريباً${l.exam ? ' · ⭐ مهم للامتحان' : ''}${isDone ? ' · منجز' : ''}${badge}${note}</small></span></a>`;
   }).join('')}
 `;
 }

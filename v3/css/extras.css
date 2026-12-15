@@ -262,3 +262,11 @@ a.card:active,.btn:active{transform:scale(.97)}
   .hero,.progress>i,.view .card,.view .stat,.view .lesson-row{animation:none!important}
   .lesson-row:hover,a.card:active,.btn:active{transform:none}
 }
+
+/* Finals scope (تحديد الفاينل 2026-12-15) */
+.final-scope{background:var(--surface);border:1px solid var(--accent);border-radius:var(--radius-lg);padding:var(--space-4);margin-top:var(--space-4)}
+.final-scope strong{color:var(--accent)}
+.lesson-row.final-out{opacity:.62}
+.lesson-row .final-badge{font-weight:700}
+.lesson-row.final-out .final-badge{color:var(--bad)}
+.lesson-row.final-partial .final-badge{color:var(--accent)}
