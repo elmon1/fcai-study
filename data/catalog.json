@@ -1,14 +1,14 @@
 {
- "totals": {
-  "subjects": 10,
-  "lessons": 137,
-  "questions": 1721,
-  "cards": 1118,
-  "glossary": 1570,
-  "books": 977,
-  "videos": 46,
-  "labExperiments": 9,
-  "searchEntries": 5781
- },
- "generatedAt": "2026-12-14T18:25:20.872Z"
+  "totals": {
+    "subjects": 10,
+    "lessons": 137,
+    "questions": 1721,
+    "cards": 1118,
+    "glossary": 1570,
+    "books": 978,
+    "videos": 46,
+    "labExperiments": 9,
+    "searchEntries": 5782
+  },
+  "generatedAt": "2026-12-14T18:25:20.872Z"
 }
