@@ -1,8 +1,8 @@
-// FCAI Hub v3 service worker — root scope after swap 2026-12-13.
+// FCAI Hub v3 service worker — scope is this /v3/ folder only.
 // Network-first for navigation/JSON (never traps stale versions),
 // cache-first for same-origin static assets. Cross-origin requests
 // (Firestore, Drive, YouTube, CDNs) are never intercepted.
-const CACHE = 'fcai-root-2026-12-17a';
+const CACHE = 'fcai-v3-2026-12-17b';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon.svg',
   './css/tokens.css', './css/base.css', './css/components.css', './css/features.css',
   './css/tools.css', './css/lab.css', './css/extras.css', './js/main.js',
@@ -13,7 +13,7 @@ self.addEventListener('install', (e) => {
 });
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then((keys) => Promise.all(
-    keys.filter((k) => (k.startsWith('fcai-v3-') || k.startsWith('fcai-study-') || k.startsWith('fcai-root-')) && k !== CACHE).map((k) => caches.delete(k)),
+    keys.filter((k) => k.startsWith('fcai-v3-') && k !== CACHE).map((k) => caches.delete(k)),
   )).then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', (e) => {
