@@ -1,0 +1,169 @@
+/* Warm Brown Study — shared visual layer. Semantic status colors remain distinct. */
+html[data-theme="light"]{
+  color-scheme:light;
+  --bg:#f5efe7;--surface:#fffaf4;--surface-2:#eee3d6;
+  --text:#3b241b;--muted:#674d40;--faint:#765f50;--border:#dfcfbd;
+  --accent:#79513a;--accent-2:#bd906c;--on-accent:#fff;
+  --hero:linear-gradient(120deg,#3b241b,#79513a);
+  --shadow:0 3px 14px rgba(59,36,27,.08);
+  --shadow-lg:0 10px 28px rgba(59,36,27,.14);
+}
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#211712;--surface:#30221b;--surface-2:#402e24;
+  --text:#fff3e6;--muted:#ddc6b2;--faint:#c4a991;--border:#594235;
+  --accent:#bd906c;--accent-2:#e1b897;--on-accent:#2b1b13;
+  --hero:linear-gradient(120deg,#3b241b,#79513a);
+}
+html[data-theme="sepia"]{
+  --bg:#f1e5d5;--surface:#fff6e8;--surface-2:#e9d8c2;
+  --text:#3b241b;--muted:#674d40;--faint:#765f50;--border:#d7c1a8;
+  --accent:#79513a;--accent-2:#bd906c;--on-accent:#fff;
+  --hero:linear-gradient(120deg,#3b241b,#79513a);
+}
+:root{--radius-sm:12px;--radius:18px;--radius-lg:24px}
+.topbar{box-shadow:0 2px 12px rgba(59,36,27,.06)}
+.brand-mark{background:#3b241b;color:#fff}
+.searchbox input{border-color:var(--border)}
+.hero .btn.primary{color:#3b241b}
+.sidenav a.active,.tabbar a.active{box-shadow:inset 0 -2px 0 var(--accent-2)}
+.card,.stat,.lesson-row{border-color:var(--border)}
+.btn.primary:hover{filter:brightness(1.08)}
+@media(min-width:900px){
+ .sidenav{overflow-y:auto}
+ .sidenav a.active{box-shadow:inset -3px 0 0 var(--accent-2)}
+}
+
+/* Dashboard composition */
+.view{max-width:1160px;padding-top:26px}
+.section-head{margin-top:30px}
+.section-head h2{letter-spacing:-.02em}
+.hero{
+ position:relative;overflow:hidden;isolation:isolate;
+ padding:clamp(24px,4vw,42px);min-height:190px;
+ background:linear-gradient(115deg,#3b241b 0%,#65432f 58%,#79513a 100%);
+ border:1px solid rgba(255,255,255,.12);
+}
+.hero:after{
+ content:"";position:absolute;z-index:-1;width:280px;height:280px;
+ inset-inline-end:-90px;top:-130px;border:1px solid rgba(255,255,255,.16);
+ border-radius:50%;box-shadow:0 0 0 28px rgba(255,255,255,.035),0 0 0 58px rgba(255,255,255,.025);
+}
+.hero h1{font-size:clamp(1.55rem,3vw,2.15rem);max-width:720px}
+.hero p{max-width:720px;line-height:1.9}
+.hero .row{margin-top:22px;gap:10px}
+.hero .btn{backdrop-filter:blur(8px);min-height:46px}
+.hero .btn.primary{background:#fff8ef;color:#3b241b;border-color:#fff8ef}
+.rec-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr))}
+.rec-card{display:flex;flex-direction:column;gap:8px;min-height:174px}
+.rec-card h3{font-size:1.03rem;line-height:1.6}
+.rec-card p{margin:0;line-height:1.8}
+.rec-card .row{margin-top:auto;padding-top:8px}
+.rec-card.main{background:linear-gradient(145deg,var(--surface),var(--surface-2));border-width:1px}
+.card{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+a.card:hover{transform:translateY(-3px);border-color:var(--accent-2)}
+.chip-btn{transition:background .15s ease,color .15s ease,border-color .15s ease}
+.sidenav{gap:7px}
+.sidenav a{min-height:46px;border-radius:13px}
+.tabbar{box-shadow:0 -6px 22px rgba(59,36,27,.07)}
+.searchbox input:focus{background:var(--surface);border-color:var(--accent-2);outline:3px solid color-mix(in srgb,var(--accent-2) 22%,transparent)}
+.plan-task{transition:border-color .15s ease,background .15s ease}
+.plan-task:hover{border-color:var(--accent-2)}
+.progress>i{background:linear-gradient(90deg,#79513a,#bd906c)}
+.stat b{color:var(--accent)}
+@media(max-width:600px){
+ .view{padding:14px 13px 170px}
+ .hero{border-radius:20px;padding:23px 19px;min-height:0}
+ .hero .row .btn{flex:1 1 100%}
+ .section-head{align-items:flex-start;flex-direction:column;gap:10px}
+ .rec-card{min-height:0}
+ .topbar{padding:8px 10px;gap:8px}
+ .brand{font-size:.94rem}
+ .brand-mark{padding:5px 7px}
+}
+@media(prefers-reduced-motion:reduce){
+ .card,.chip-btn,.plan-task{transition:none}
+}
+
+/* Subject catalogue and learning workspace */
+.subject-card{position:relative;overflow:hidden;min-height:172px}
+.subject-card:before{content:"";position:absolute;inset-inline-end:-28px;top:-38px;width:112px;height:112px;border-radius:50%;background:color-mix(in srgb,var(--accent-2) 13%,transparent)}
+.subject-card h3{position:relative;font-size:1.12rem;margin-bottom:10px}
+.subject-card .meta{position:relative;line-height:1.8}
+.subject-card .chips{position:relative;margin-top:12px}
+.subject-hero{margin-bottom:22px}
+.final-scope{padding:14px 18px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface-2);line-height:1.9}
+.lesson{max-width:850px;margin-inline:auto}
+.lesson>header{padding:clamp(18px,3vw,28px);background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow);margin-bottom:20px}
+.lesson>header h1{font-size:clamp(1.35rem,3vw,1.9rem);line-height:1.55;margin:0 0 12px}
+.lesson-actions{align-items:center}
+.lesson-more{position:relative}
+.lesson-more summary{list-style:none}
+.lesson-more summary::-webkit-details-marker{display:none}
+.lesson-more[open]{display:grid;gap:10px}
+.lesson-more[open]>div{padding:10px;background:var(--surface-2);border-radius:var(--radius)}
+.lesson-block h2{font-size:1.12rem;margin-top:0}
+.lesson-body{line-height:2;font-size:1.02rem}
+.lesson-body h2,.lesson-body h3{line-height:1.6;margin-top:1.5em}
+.lesson-body blockquote{margin:16px 0;padding:12px 16px;border-inline-start:4px solid var(--accent-2);background:var(--surface-2);border-radius:10px}
+.lesson textarea{min-height:110px;resize:vertical}
+.prev-next .btn{max-width:48%;line-height:1.5}
+.quiz-setup{margin:16px 0 22px}
+.quiz-setup>button.big{width:100%;margin:0 0 8px}
+.quiz-setup details summary{cursor:pointer;color:var(--accent);font-weight:750;padding:12px 0}
+.quiz-setup label{margin:14px 0}
+#quiz-run{max-width:850px;margin-inline:auto}
+#quiz-run>.card,.quiz-question,.quiz-result{border-radius:var(--radius-lg)}
+.q-text{line-height:1.95}
+.option{transition:border-color .15s,background .15s;line-height:1.65}
+.option:focus-visible{outline-offset:3px}
+.q-nav{padding:10px 0}
+.q-dot{width:42px;height:42px}
+.chips.hub-tabs{padding:5px;background:var(--surface-2);border-radius:999px;width:max-content;max-width:100%;margin:18px 0;gap:4px}
+.hub-tabs .chip-btn{border-color:transparent;background:transparent}
+.hub-tabs .chip-btn.on{background:var(--surface);color:var(--accent);box-shadow:var(--shadow)}
+.empty{line-height:1.9}
+input:focus,textarea:focus,select:focus{border-color:var(--accent-2);outline:3px solid color-mix(in srgb,var(--accent-2) 20%,transparent)}
+button:active,.btn:active{transform:translateY(1px)}
+::selection{background:color-mix(in srgb,var(--accent-2) 30%,transparent)}
+@media(max-width:600px){
+ .lesson>header{padding:16px;border-radius:18px}
+ .lesson-actions>.btn{flex:1 1 calc(50% - 8px)}
+ .lesson-more{width:100%}
+ .lesson-more summary{width:100%}
+ .prev-next .btn{max-width:100%;flex:1 1 100%}
+ .chips.hub-tabs{width:100%;border-radius:16px;overflow-x:auto;flex-wrap:nowrap}
+ .hub-tabs .chip-btn{white-space:nowrap;flex:none}
+}
+
+/* Final brand-color normalization: override the previous experimental vivid theme. */
+body{background:var(--bg);background-attachment:initial}
+.hero,.subject-hero{background:var(--hero);background-size:auto;animation:none;box-shadow:var(--shadow-lg)}
+.hero h1{text-shadow:none}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);box-shadow:none}
+.hero .btn.primary{background:#fff8ef;color:#3b241b;border-color:#fff8ef}
+.brand-mark{background:#3b241b;box-shadow:none;color:#fff}
+.badge{background:var(--surface-2);color:var(--muted);border-color:var(--border)}
+.section-head h2::before{background:var(--accent-2)}
+.subject-card,.subject-hero{--sc:#79513a;--sc2:#bd906c}
+.subject-card{border-color:var(--border);background:var(--surface)}
+.subject-card:before{height:112px;width:112px;inset-inline: auto -28px;top:-38px;border-radius:50%;background:color-mix(in srgb,var(--accent-2) 13%,transparent)}
+.subject-card::after{content:none}
+.subject-card h3{color:var(--text)}
+.subject-card .progress>i{background:linear-gradient(90deg,#79513a,#bd906c)}
+.subject-card .chip:first-child{background:var(--surface-2);border-color:var(--border);color:var(--muted)}
+.subject-hero .btn.primary{color:#3b241b}
+html[data-theme="dark"] .subject-hero .btn.primary{color:#3b241b}
+
+
+/* Remove remaining vivid experimental accents so every surface follows the brown system. */
+.sidenav a.active,.tabbar a.active{background:var(--accent);color:var(--on-accent);box-shadow:inset 0 -2px 0 var(--accent-2)}
+@media(min-width:900px){.sidenav a.active{box-shadow:inset -3px 0 0 var(--accent-2)}}
+.chip-btn.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent);box-shadow:none}
+.aichat-fab{background:var(--accent);color:var(--on-accent);border:1px solid var(--border);box-shadow:var(--shadow-lg)}
+.aichat-msg.user{background:var(--accent);color:var(--on-accent)}
+.aichat-head{background:var(--surface-2);color:var(--text)}
+.flashcard{border-color:var(--border);background:var(--surface);box-shadow:var(--shadow)}
+.stat:nth-child(n){border-top-color:var(--accent-2)}
+.stat:nth-child(n) b{color:var(--accent)}
+.view .card,.view .stat,.view .lesson-row{animation:none}

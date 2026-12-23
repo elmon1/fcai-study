@@ -2,10 +2,10 @@
 // Network-first for navigation/JSON (never traps stale versions),
 // cache-first for same-origin static assets. Cross-origin requests
 // (Firestore, Drive, YouTube, CDNs) are never intercepted.
-const CACHE = 'fcai-root-quiz-draft-v1';
+const CACHE = 'fcai-root-warm-brown-v4';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon.svg',
   './css/tokens.css', './css/base.css', './css/components.css', './css/features.css',
-  './css/tools.css', './css/lab.css', './css/extras.css', './js/main.js',
+  './css/warm-brown.css', './css/tools.css', './css/lab.css', './css/extras.css', './js/main.js',
   './js/features/aichat.js', './js/core/aichat-logic.js'];
 
 self.addEventListener('install', (e) => {
