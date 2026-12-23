@@ -116,15 +116,22 @@ export async function renderPractice(view, { subjects }, params) {
 function runQuiz(mount, questions, { mode, timed, scope }) {
   const answers = {}; const selfGrades = {}; const flagged = new Set(
     questions.filter((q) => store.qstats().items[q.id]?.f).map((q) => q.id));
+  // A new session replaces any previous session in this mount.
+  mount._stopQuizTimer?.();
   let i = 0, submitted = false, startedAt = Date.now();
   let remaining = timed ? questions.length * 60 : null;
+  const deadline = timed ? startedAt + remaining * 1000 : null;
   let timer = null;
   mount.scrollIntoView({ behavior: 'smooth' });
 
   const stopTimer = () => { if (timer) clearInterval(timer); timer = null; };
+  mount._stopQuizTimer = stopTimer;
   if (timed) {
     timer = setInterval(() => {
-      remaining--;
+      // Use wall-clock time: background tabs may throttle intervals.
+      // Stop work when the student navigates away or starts another quiz.
+      if (!mount.isConnected) { stopTimer(); return; }
+      remaining = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
       const el = mount.querySelector('#q-timer');
       if (el) {
         el.textContent = `⏱️ ${String(Math.floor(remaining / 60)).padStart(2, '0')}:${String(remaining % 60).padStart(2, '0')}`;
