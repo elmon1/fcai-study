@@ -86,47 +86,85 @@ export function renderHome(view, { subjects, catalog }) {
   const todayTasks = todayPlan?.tasks.filter((x) => x.status !== 'cancelled') || [];
   const todayDone = todayTasks.filter((x) => x.status === 'done').length;
 
+  const dateLabel = new Intl.DateTimeFormat('ar-EG', {
+    weekday: 'long', day: 'numeric', month: 'long',
+  }).format(new Date());
+  const completion = t.lessons ? Math.round((totalDone / t.lessons) * 100) : 0;
+  const topSubjects = [...subjects].sort((a, b) =>
+    subjectProgress(b, done).pct - subjectProgress(a, done).pct).slice(0, 3);
+
   view.innerHTML = `
-  <section class="hero">
-    <h1>${profile.name ? `أهلاً ${escapeHtml(profile.name)} 👋` : 'أهلاً بيك في FCAI Study Hub 👋'}</h1>
-    <p>${next ? `أقرب فاينل: <strong>${escapeHtml(next.name)}</strong> بعد <strong>${daysUntil(next.examDate)} يوم</strong> (جدول مبدئي).` : 'لا امتحانات قادمة في الجدول الحالي.'}
-    ${streak ? ` سلسلة نشاطك <strong>${streak} يوم 🔥</strong>` : ''}</p>
-    <div class="row">
-      ${last?.href ? `<a class="btn primary" href="${escapeHtml(last.href.startsWith('#') ? last.href : `/fcai-study/${last.href.replace(/^\//, '')}`)}">▶ كمّل: ${escapeHtml(last.title)}</a>` : ''}
-      <a class="btn ${last?.href ? '' : 'primary'}" href="#/practice?tab=cards">🃏 ${due ? `راجع المستحق (${due})` : 'بطاقاتي'}</a>
+  <div class="dashboard-intro">
+    <div>
+      <span class="eyebrow">مساحة مذاكرتك الشخصية</span>
+      <p class="dashboard-date">${dateLabel}</p>
+      <h1>${profile.name ? 'أهلاً ' + escapeHtml(profile.name) + ' 👋' : 'أهلاً بيك، جاهز تنجز؟ 👋'}</h1>
+      <p class="dashboard-lead">${next ? 'أقرب امتحان ليك <strong>' + escapeHtml(next.name) + '</strong>، فاضله <strong>' + daysUntil(next.examDate) + ' يوم</strong>.' : 'خطوة صغيرة كل يوم بتفرق. اختار هتبدأ منين النهارده.'}
+      ${streak ? ' <span class="streak-pill">🔥 ' + streak + ' يوم نشاط</span>' : ''}</p>
+    </div>
+    <div class="intro-mark" aria-hidden="true">✦</div>
+  </div>
+
+  <section class="dashboard-stats" aria-label="ملخص تقدمك">
+    <article class="dash-stat"><span class="dash-stat-icon">📚</span><strong>${totalDone}</strong><span>درس خلصته</span></article>
+    <article class="dash-stat"><span class="dash-stat-icon">🧠</span><strong>${due}</strong><span>بطاقة للمراجعة</span></article>
+    <article class="dash-stat"><span class="dash-stat-icon">⏱️</span><strong>${time}</strong><span>دقيقة مذاكرة اليوم</span></article>
+    <article class="dash-stat"><span class="dash-stat-icon">🎯</span><strong>${attempts.length}</strong><span>محاولة تدريب</span></article>
+  </section>
+
+  <section class="hero dashboard-hero">
+    <div class="hero-copy">
+      <span class="hero-kicker">خطوتك الجاية</span>
+      <h2>${last?.title ? 'كمّل من حيث توقفت' : 'ابدأ جلسة مذاكرة مركّزة'}</h2>
+      <p>${last?.title ? 'آخر حاجة كنت بتذاكرها: ' + escapeHtml(last.title) : 'اختار مادة، خلّص جزء صغير، وسجّل تقدمك أول بأول.'}</p>
+      <div class="row">
+        ${last?.href ? '<a class="btn primary" href="' + escapeHtml(last.href.startsWith('#') ? last.href : '/fcai-study/' + last.href.replace(/^\//, '')) + '">▶ كمّل مذاكرتك</a>' : '<a class="btn primary" href="#/subjects">ابدأ بموادي ←</a>'}
+        <a class="btn hero-secondary" href="#/planner">🗓️ خطتي</a>
+      </div>
+    </div>
+    <div class="hero-progress" aria-label="إنجاز الدروس">
+      <div class="ring" style="--progress:${completion}"><span>${completion}%</span></div>
+      <small>إنجازك في الدروس</small>
     </div>
   </section>
 
+  <section class="quick-section">
+    <div class="section-head"><div><span class="eyebrow">اختصارات سريعة</span><h2>تبدأ بإيه؟</h2></div></div>
+    <div class="quick-grid">
+      <a class="quick-tile" href="#/subjects"><span>📚</span><strong>موادي</strong><small>الدروس والمحتوى</small><b>←</b></a>
+      <a class="quick-tile" href="#/practice"><span>✍️</span><strong>اختبر نفسك</strong><small>كويز وتدريب</small><b>←</b></a>
+      <a class="quick-tile" href="#/practice?tab=cards"><span>🃏</span><strong>مراجعة البطاقات</strong><small>${due ? due + ' بطاقة مستحقة' : 'ثبّت معلوماتك'}</small><b>←</b></a>
+      <a class="quick-tile" href="#/library"><span>📖</span><strong>مكتبتي</strong><small>كتب وملفات ومحفوظات</small><b>←</b></a>
+    </div>
+  </section>
 
-  <div class="section-head"><h2>🎯 ذاكر ايه دلوقتي؟</h2>
-    <div class="chips" role="group" aria-label="الوقت المتاح">
-      ${[15, 30, 60].map((m) => `<button class="chip-btn${m === recMinutes ? ' on' : ''}" data-rec-min="${m}">${m} دقيقة</button>`).join('')}
-    </div></div>
-  <div class="grid rec-grid" id="rec-grid">${recHtml()}</div>
+  <section class="recommend-section">
+    <div class="section-head"><div><span class="eyebrow">اقتراح حسب وقتك</span><h2>🎯 ذاكر إيه دلوقتي؟</h2></div>
+      <div class="chips time-choices" role="group" aria-label="الوقت المتاح">
+        ${[15, 30, 60].map((m) => '<button class="chip-btn' + (m === recMinutes ? ' on' : '') + '" data-rec-min="' + m + '">' + m + ' د</button>').join('')}
+      </div>
+    </div>
+    <div class="grid rec-grid" id="rec-grid">${recHtml()}</div>
+  </section>
 
-  <div class="chips hub-tabs" role="tablist" aria-label="اليوم والمخطط">
-    <a class="chip-btn on" role="tab" aria-selected="true" href="#/home">🏠 اليوم</a>
-    <a class="chip-btn" role="tab" aria-selected="false" href="#/planner">🗓️ المخطط الكامل</a>
-  </div>
-  <div class="section-head"><h2>🗓️ خطة النهاردة</h2></div>
-  ${todayPlan ? (todayPlan.rest
-    ? '<div class="empty">🌴 النهاردة يوم راحة في خطتك. راجع بطاقاتك المستحقة لو حابب، أو ارتاح بضمير مرتاح.</div>'
-    : `<section class="card">
-        <p class="meta">أنجزت ${todayDone} من ${todayTasks.length} مهمة · ${todayPlan.used}/${todayPlan.capacity} دقيقة مخططة</p>
-        <ul class="plan-tasks">${todayTasks.map((x) => `<li class="plan-task${x.status === 'done' ? ' done' : ''}">
-          <a class="task-main" href="${x.kind === 'lesson'
-            ? `#/lesson/${x.subject}/${encodeURIComponent(x.lessonId)}`
-            : x.kind === 'mock' ? `#/practice?mode=timed&subject=${x.subject}`
-            : x.kind === 'review' ? '#/practice?tab=cards' : `#/subjects/${x.subject}`}">
-            <span class="task-title">${x.status === 'done' ? '✅ ' : ''}${escapeHtml(x.title)}</span>
-            <span class="meta">${x.minutes ? `${x.minutes} دقيقة` : ''}</span></a></li>`).join('')}
-        </ul></section>`)
-    : `<div class="empty"><p>لسه معندكش خطة مولّدة. المخطط هيوزع دروسك لحد آخر فاينل على وقتك اليومي.</p>
-       <p><a class="btn primary" href="#/planner">✨ ولّد خطتي</a></p></div>`}
+  <section class="subjects-snapshot">
+    <div class="section-head"><div><span class="eyebrow">تابع تقدمك</span><h2>موادك الحالية</h2></div><a class="text-link" href="#/subjects">كل المواد ←</a></div>
+    <div class="grid rec-grid">${topSubjects.map((s) => subjectCard(s, done)).join('')}</div>
+  </section>
 
-  <section id="ann-box" hidden></section>
+  <section class="today-plan-section">
+    <div class="section-head"><div><span class="eyebrow">خطة التنفيذ</span><h2>🗓️ خطة النهارده</h2></div>
+      <a class="text-link" href="#/planner">المخطط الكامل ←</a>
+    </div>
+    ${todayPlan ? (todayPlan.rest
+      ? '<div class="empty">🌴 النهارده يوم راحة في خطتك. راجع بطاقاتك المستحقة لو حابب، أو ارتاح بضمير مرتاح.</div>'
+      : '<section class="card today-plan-card"><p class="meta">أنجزت ' + todayDone + ' من ' + todayTasks.length + ' مهمة · ' + todayPlan.used + '/' + todayPlan.capacity + ' دقيقة مخططة</p><ul class="plan-tasks">' + todayTasks.map((x) => '<li class="plan-task' + (x.status === 'done' ? ' done' : '') + '"><a class="task-main" href="' + (x.kind === 'lesson' ? '#/lesson/' + x.subject + '/' + encodeURIComponent(x.lessonId) : x.kind === 'mock' ? '#/practice?mode=timed&subject=' + x.subject : x.kind === 'review' ? '#/practice?tab=cards' : '#/subjects/' + x.subject) + '"><span class="task-title">' + (x.status === 'done' ? '✅ ' : '') + escapeHtml(x.title) + '</span><span class="meta">' + (x.minutes ? x.minutes + ' دقيقة' : '') + '</span></a></li>').join('') + '</ul></section>')
+      : '<div class="empty planner-empty"><p>لسه معندكش خطة يومية. خلّي المخطط يوزّع الدروس على وقتك لحد الامتحان.</p><p><a class="btn primary" href="#/planner">✨ اعمل خطة مذاكرة</a></p></div>'}
+  </section>
 
+  <section id="ann-box" class="announcements-section" hidden></section>
 `;
+
 
   loadAnnouncements(view);
   view.querySelectorAll('[data-rec-min]').forEach((btn) => btn.addEventListener('click', () => {
