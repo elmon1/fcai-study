@@ -170,23 +170,28 @@ function runQuiz(mount, questions, { mode, timed, scope, draft = null }) {
   // A new session replaces any previous session in this mount.
   mount._stopQuizTimer?.();
   let i = Math.max(0, Math.min(questions.length - 1, Number.isInteger(draft?.i) ? draft.i : 0));
-  let submitted = false, startedAt = draft?.startedAt || Date.now();
+  let submitted = false, grading = draft?.phase === 'grading', autoSubmitted = !!draft?.autoSubmitted;
+  let startedAt = draft?.startedAt || Date.now();
   const deadline = timed ? (draft?.deadline || startedAt + questions.length * 60000) : null;
   let remaining = timed ? Math.max(0, Math.ceil((deadline - Date.now()) / 1000)) : null;
   const persist = () => saveDraft({
     v: 1, ids: questions.map((q) => String(q.id)), answers, selfGrades,
-    flagged: [...flagged], i, startedAt, deadline, mode, timed, scope,
+    flagged: [...flagged].map(String), i, startedAt, deadline, mode, timed, scope,
+    phase: grading ? 'grading' : 'running', autoSubmitted,
   });
   if (draft && Array.isArray(draft.flagged)) {
     flagged.clear();
-    for (const id of draft.flagged) if (questions.some((q) => String(q.id) === String(id))) flagged.add(id);
+    for (const id of draft.flagged) {
+      const q = questions.find((q) => String(q.id) === String(id));
+      if (q) flagged.add(q.id);
+    }
   }
   let timer = null;
   mount.scrollIntoView({ behavior: 'smooth' });
 
   const stopTimer = () => { if (timer) clearInterval(timer); timer = null; };
   mount._stopQuizTimer = stopTimer;
-  if (timed) {
+  if (timed && !grading) {
     timer = setInterval(() => {
       // Use wall-clock time: background tabs may throttle intervals.
       // Stop work when the student navigates away or starts another quiz.
@@ -288,9 +293,13 @@ function runQuiz(mount, questions, { mode, timed, scope, draft = null }) {
   const submit = (auto) => {
     if (submitted) return;
     submitted = true; stopTimer();
+    autoSubmitted = auto;
     // Timed open questions get a self-grading pass before stats are recorded.
     const openQs = questions.filter((q) => q.type === 'open' && selfGrades[q.id] === undefined);
-    if (timed && openQs.length) return selfGradePass(openQs, auto);
+    if (timed && openQs.length) {
+      grading = true; persist();
+      return selfGradePass(openQs, auto);
+    }
     finalize(auto);
   };
 
@@ -302,13 +311,14 @@ function runQuiz(mount, questions, { mode, timed, scope, draft = null }) {
         <p class="meta">إجابتك: ${escapeHtml(answers[q.id] || '(فاضية)')}</p>
         <p>${escapeHtml(answerText(q))}${q.explanation ? ` — ${escapeHtml(q.explanation)}` : ''}</p>
         <div class="row">
-          <button class="btn small" data-self="1">✅ صح</button>
-          <button class="btn small" data-self="0">❌ غلط</button>
+          <button class="btn small ${selfGrades[q.id] === true ? 'primary' : ''}" data-self="1">✅ صح</button>
+          <button class="btn small ${selfGrades[q.id] === false ? 'primary' : ''}" data-self="0">❌ غلط</button>
         </div></article>`).join('')}
       <button class="btn primary big" id="q-finalize">عرض النتيجة</button></div>`;
     mount.querySelectorAll('[data-qid]').forEach((el) => {
       el.querySelectorAll('[data-self]').forEach((b) => b.addEventListener('click', () => {
         selfGrades[el.dataset.qid] = b.dataset.self === '1';
+        persist();
         el.querySelectorAll('[data-self]').forEach((x) => x.classList.toggle('primary', x === b));
       }));
     });
@@ -350,6 +360,13 @@ function runQuiz(mount, questions, { mode, timed, scope, draft = null }) {
     mount.scrollIntoView({ behavior: 'smooth' });
   };
 
-  draw();
-  if (timed && remaining <= 0) submit(true);
+  if (grading && timed) {
+    submitted = true;
+    const openQs = questions.filter((q) => q.type === 'open' && selfGrades[q.id] === undefined);
+    if (openQs.length) selfGradePass(openQs, autoSubmitted);
+    else finalize(autoSubmitted);
+  } else {
+    draw();
+    if (timed && remaining <= 0) submit(true);
+  }
 }
