@@ -84,3 +84,54 @@ a.card:hover{transform:translateY(-3px);border-color:var(--accent-2)}
 @media(prefers-reduced-motion:reduce){
  .card,.chip-btn,.plan-task{transition:none}
 }
+
+/* Subject catalogue and learning workspace */
+.subject-card{position:relative;overflow:hidden;min-height:172px}
+.subject-card:before{content:"";position:absolute;inset-inline-end:-28px;top:-38px;width:112px;height:112px;border-radius:50%;background:color-mix(in srgb,var(--accent-2) 13%,transparent)}
+.subject-card h3{position:relative;font-size:1.12rem;margin-bottom:10px}
+.subject-card .meta{position:relative;line-height:1.8}
+.subject-card .chips{position:relative;margin-top:12px}
+.subject-hero{margin-bottom:22px}
+.final-scope{padding:14px 18px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface-2);line-height:1.9}
+.lesson{max-width:850px;margin-inline:auto}
+.lesson>header{padding:clamp(18px,3vw,28px);background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow);margin-bottom:20px}
+.lesson>header h1{font-size:clamp(1.35rem,3vw,1.9rem);line-height:1.55;margin:0 0 12px}
+.lesson-actions{align-items:center}
+.lesson-more{position:relative}
+.lesson-more summary{list-style:none}
+.lesson-more summary::-webkit-details-marker{display:none}
+.lesson-more[open]{display:grid;gap:10px}
+.lesson-more[open]>div{padding:10px;background:var(--surface-2);border-radius:var(--radius)}
+.lesson-block h2{font-size:1.12rem;margin-top:0}
+.lesson-body{line-height:2;font-size:1.02rem}
+.lesson-body h2,.lesson-body h3{line-height:1.6;margin-top:1.5em}
+.lesson-body blockquote{margin:16px 0;padding:12px 16px;border-inline-start:4px solid var(--accent-2);background:var(--surface-2);border-radius:10px}
+.lesson textarea{min-height:110px;resize:vertical}
+.prev-next .btn{max-width:48%;line-height:1.5}
+.quiz-setup{margin:16px 0 22px}
+.quiz-setup>button.big{width:100%;margin:0 0 8px}
+.quiz-setup details summary{cursor:pointer;color:var(--accent);font-weight:750;padding:12px 0}
+.quiz-setup label{margin:14px 0}
+#quiz-run{max-width:850px;margin-inline:auto}
+#quiz-run>.card,.quiz-question,.quiz-result{border-radius:var(--radius-lg)}
+.q-text{line-height:1.95}
+.option{transition:border-color .15s,background .15s;line-height:1.65}
+.option:focus-visible{outline-offset:3px}
+.q-nav{padding:10px 0}
+.q-dot{width:42px;height:42px}
+.chips.hub-tabs{padding:5px;background:var(--surface-2);border-radius:999px;width:max-content;max-width:100%;margin:18px 0;gap:4px}
+.hub-tabs .chip-btn{border-color:transparent;background:transparent}
+.hub-tabs .chip-btn.on{background:var(--surface);color:var(--accent);box-shadow:var(--shadow)}
+.empty{line-height:1.9}
+input:focus,textarea:focus,select:focus{border-color:var(--accent-2);outline:3px solid color-mix(in srgb,var(--accent-2) 20%,transparent)}
+button:active,.btn:active{transform:translateY(1px)}
+::selection{background:color-mix(in srgb,var(--accent-2) 30%,transparent)}
+@media(max-width:600px){
+ .lesson>header{padding:16px;border-radius:18px}
+ .lesson-actions>.btn{flex:1 1 calc(50% - 8px)}
+ .lesson-more{width:100%}
+ .lesson-more summary{width:100%}
+ .prev-next .btn{max-width:100%;flex:1 1 100%}
+ .chips.hub-tabs{width:100%;border-radius:16px;overflow-x:auto;flex-wrap:nowrap}
+ .hub-tabs .chip-btn{white-space:nowrap;flex:none}
+}
