@@ -4,6 +4,27 @@ import { selectQuestions, gradeSession, attemptRecord } from '../core/quiz-engin
 import { escapeHtml } from '../core/search.js';
 import { answerText } from './mistakes.js';
 
+// One recoverable session per browser. Separate from completed attempts.
+const DRAFT_KEY = 'fcai3-quiz-draft-v1';
+function readDraft() {
+  try {
+    const d = JSON.parse(localStorage.getItem(DRAFT_KEY));
+    return d?.v === 1 && Array.isArray(d.ids) && d.ids.length &&
+      d.ids.every((id) => typeof id === 'string') &&
+      d.answers && typeof d.answers === 'object' &&
+      d.selfGrades && typeof d.selfGrades === 'object' &&
+      Number.isFinite(d.startedAt) && (!d.timed || Number.isFinite(d.deadline))
+      ? d : null;
+  } catch { return null; }
+}
+function saveDraft(d) {
+  try { localStorage.setItem(DRAFT_KEY, JSON.stringify(d)); return true; }
+  catch { return false; }
+}
+function clearDraft() {
+  try { localStorage.removeItem(DRAFT_KEY); } catch {}
+}
+
 const MODES = [
   { id: 'quick', label: '⚡ كويز سريع' },
   { id: 'lesson', label: '📖 تدريب درس' },
@@ -29,6 +50,7 @@ export async function renderPractice(view, { subjects }, params) {
   const attempts = store.attempts();
   const last = attempts.at(-1);
 
+  const draft = readDraft();
   const preset = {
     mode: params.get('mode') || 'quick',
     subject: params.get('subject') || '',
@@ -38,6 +60,12 @@ export async function renderPractice(view, { subjects }, params) {
   <div class="section-head"><h3>✍️ كويز</h3>
     <span class="meta">${questions.length} سؤالاً من بنك منهجك</span></div>
   ${last ? `<p class="meta">آخر محاولة: ${last.correct}/${last.scored} (${last.pct ?? '—'}%) · ${attempts.length} محاولة مسجلة</p>` : ''}
+  ${draft ? `<div class="card" id="quiz-draft">
+    <h4>جلسة تدريب غير مكتملة</h4>
+    <p class="meta">محفوظة محليًا · ${draft.ids.length} سؤال. تقدر تكملها أو تحذفها.</p>
+    <div class="row wrap"><button class="btn primary" id="resume-quiz">استكمال الجلسة</button>
+    <button class="btn" id="discard-quiz">حذف الجلسة</button></div>
+    <div id="draft-confirm"></div></div>` : ''}
   <form class="card quiz-setup" id="quiz-setup">
     <button class="btn primary big" type="submit">▶ ابدأ الكويز</button>
     <p class="meta" id="q-pool"></p>
@@ -65,6 +93,27 @@ export async function renderPractice(view, { subjects }, params) {
   </form>
   <div id="quiz-run"></div>`;
 
+  if (draft) {
+    const box = view.querySelector('#quiz-draft');
+    const confirmBox = box.querySelector('#draft-confirm');
+    box.querySelector('#discard-quiz').addEventListener('click', () => {
+      confirmBox.innerHTML = '<p>تحذف الجلسة المحفوظة؟</p><button class="btn" id="discard-yes">احذف</button> <button class="btn" id="discard-no">رجوع</button>';
+      confirmBox.querySelector('#discard-no').onclick = () => { confirmBox.innerHTML = ''; };
+      confirmBox.querySelector('#discard-yes').onclick = () => { clearDraft(); box.remove(); };
+    });
+    box.querySelector('#resume-quiz').addEventListener('click', () => {
+      const byId = new Map(questions.map((q) => [String(q.id), q]));
+      const picked = draft.ids.map((id) => byId.get(id));
+      if (picked.some((q) => !q) || new Set(draft.ids).size !== draft.ids.length) {
+        confirmBox.textContent = 'بنك الأسئلة اتغير ومش ممكن استكمال الجلسة بأمان. احذفها وابدأ جلسة جديدة.';
+        return;
+      }
+      box.remove();
+      runQuiz(view.querySelector('#quiz-run'), picked, {
+        mode: draft.mode, timed: draft.timed, scope: draft.scope, draft,
+      });
+    });
+  }
   const modeEl = view.querySelector('#q-mode');
   const subjectEl = view.querySelector('#q-subject');
   const lessonEl = view.querySelector('#q-lesson');
@@ -105,6 +154,8 @@ export async function renderPractice(view, { subjects }, params) {
       lessonId: lessonEl.value || null, count, qstats, resolved,
     });
     if (!picked.length) return;
+    if (readDraft() && !window.confirm('بدء جلسة جديدة هتستبدل الجلسة المحفوظة. تكمل؟')) return;
+    view.querySelector('#quiz-draft')?.remove();
     store.recordLast({ kind: 'quiz', title: 'تدريب — كويز', href: '#/practice' });
     runQuiz(view.querySelector('#quiz-run'), picked, {
       mode: modeEl.value, timed: timedEl.checked,
@@ -113,18 +164,39 @@ export async function renderPractice(view, { subjects }, params) {
   });
 }
 
-function runQuiz(mount, questions, { mode, timed, scope }) {
-  const answers = {}; const selfGrades = {}; const flagged = new Set(
+function runQuiz(mount, questions, { mode, timed, scope, draft = null }) {
+  const answers = draft?.answers || {}; const selfGrades = draft?.selfGrades || {}; const flagged = new Set(
     questions.filter((q) => store.qstats().items[q.id]?.f).map((q) => q.id));
-  let i = 0, submitted = false, startedAt = Date.now();
-  let remaining = timed ? questions.length * 60 : null;
+  // A new session replaces any previous session in this mount.
+  mount._stopQuizTimer?.();
+  let i = Math.max(0, Math.min(questions.length - 1, Number.isInteger(draft?.i) ? draft.i : 0));
+  let submitted = false, grading = draft?.phase === 'grading', autoSubmitted = !!draft?.autoSubmitted;
+  let startedAt = draft?.startedAt || Date.now();
+  const deadline = timed ? (draft?.deadline || startedAt + questions.length * 60000) : null;
+  let remaining = timed ? Math.max(0, Math.ceil((deadline - Date.now()) / 1000)) : null;
+  const persist = () => saveDraft({
+    v: 1, ids: questions.map((q) => String(q.id)), answers, selfGrades,
+    flagged: [...flagged].map(String), i, startedAt, deadline, mode, timed, scope,
+    phase: grading ? 'grading' : 'running', autoSubmitted,
+  });
+  if (draft && Array.isArray(draft.flagged)) {
+    flagged.clear();
+    for (const id of draft.flagged) {
+      const q = questions.find((q) => String(q.id) === String(id));
+      if (q) flagged.add(q.id);
+    }
+  }
   let timer = null;
   mount.scrollIntoView({ behavior: 'smooth' });
 
   const stopTimer = () => { if (timer) clearInterval(timer); timer = null; };
-  if (timed) {
+  mount._stopQuizTimer = stopTimer;
+  if (timed && !grading) {
     timer = setInterval(() => {
-      remaining--;
+      // Use wall-clock time: background tabs may throttle intervals.
+      // Stop work when the student navigates away or starts another quiz.
+      if (!mount.isConnected) { stopTimer(); return; }
+      remaining = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
       const el = mount.querySelector('#q-timer');
       if (el) {
         el.textContent = `⏱️ ${String(Math.floor(remaining / 60)).padStart(2, '0')}:${String(remaining % 60).padStart(2, '0')}`;
@@ -138,6 +210,7 @@ function runQuiz(mount, questions, { mode, timed, scope }) {
     answers[q.id] !== undefined && answers[q.id] !== '').length;
 
   const draw = () => {
+    persist();
     const q = questions[i];
     const chosen = answers[q.id];
     const showFeedback = !timed && chosen !== undefined && q.type !== 'open';
@@ -186,7 +259,7 @@ function runQuiz(mount, questions, { mode, timed, scope }) {
       answers[q.id] = q.type === 'mcq' ? parseInt(b.dataset.opt, 10) : b.dataset.opt === 'true';
       draw();
     }));
-    mount.querySelector('#q-open')?.addEventListener('input', (e) => { answers[q.id] = e.target.value; });
+    mount.querySelector('#q-open')?.addEventListener('input', (e) => { answers[q.id] = e.target.value; persist(); });
     mount.querySelectorAll('[data-self]').forEach((b) => b.addEventListener('click', () => {
       selfGrades[q.id] = b.dataset.self === '1';
       if (answers[q.id] === undefined) answers[q.id] = '(تقييم ذاتي)';
@@ -220,9 +293,13 @@ function runQuiz(mount, questions, { mode, timed, scope }) {
   const submit = (auto) => {
     if (submitted) return;
     submitted = true; stopTimer();
+    autoSubmitted = auto;
     // Timed open questions get a self-grading pass before stats are recorded.
     const openQs = questions.filter((q) => q.type === 'open' && selfGrades[q.id] === undefined);
-    if (timed && openQs.length) return selfGradePass(openQs, auto);
+    if (timed && openQs.length) {
+      grading = true; persist();
+      return selfGradePass(openQs, auto);
+    }
     finalize(auto);
   };
 
@@ -234,13 +311,14 @@ function runQuiz(mount, questions, { mode, timed, scope }) {
         <p class="meta">إجابتك: ${escapeHtml(answers[q.id] || '(فاضية)')}</p>
         <p>${escapeHtml(answerText(q))}${q.explanation ? ` — ${escapeHtml(q.explanation)}` : ''}</p>
         <div class="row">
-          <button class="btn small" data-self="1">✅ صح</button>
-          <button class="btn small" data-self="0">❌ غلط</button>
+          <button class="btn small ${selfGrades[q.id] === true ? 'primary' : ''}" data-self="1">✅ صح</button>
+          <button class="btn small ${selfGrades[q.id] === false ? 'primary' : ''}" data-self="0">❌ غلط</button>
         </div></article>`).join('')}
       <button class="btn primary big" id="q-finalize">عرض النتيجة</button></div>`;
     mount.querySelectorAll('[data-qid]').forEach((el) => {
       el.querySelectorAll('[data-self]').forEach((b) => b.addEventListener('click', () => {
         selfGrades[el.dataset.qid] = b.dataset.self === '1';
+        persist();
         el.querySelectorAll('[data-self]').forEach((x) => x.classList.toggle('primary', x === b));
       }));
     });
@@ -254,6 +332,7 @@ function runQuiz(mount, questions, { mode, timed, scope }) {
       mode: timed ? 'exam' : mode, scope, total: questions.length,
       graded, durSec: (Date.now() - startedAt) / 1000,
     }));
+    clearDraft();
     const weak = graded.byLesson.filter((r) => r.pct < 70).slice(0, 3);
     mount.innerHTML = `
     <div class="card quiz-result">
@@ -281,5 +360,13 @@ function runQuiz(mount, questions, { mode, timed, scope }) {
     mount.scrollIntoView({ behavior: 'smooth' });
   };
 
-  draw();
+  if (grading && timed) {
+    submitted = true;
+    const openQs = questions.filter((q) => q.type === 'open' && selfGrades[q.id] === undefined);
+    if (openQs.length) selfGradePass(openQs, autoSubmitted);
+    else finalize(autoSubmitted);
+  } else {
+    draw();
+    if (timed && remaining <= 0) submit(true);
+  }
 }
