@@ -220,3 +220,28 @@ html[data-theme="dark"] .subject-hero .btn.primary{color:#3b241b}
  .ring{width:58px}.ring:before{inset:5px}
  .time-choices .chip-btn{font-size:.76rem;padding-inline:8px}
 }
+
+
+/* Navigation polish: compact dock on phones, calmer sidebar on wide screens. */
+.tabbar{gap:5px;padding:8px 9px calc(8px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(18px);border-top:1px solid color-mix(in srgb,var(--border) 75%,transparent)}
+.tabbar a{position:relative;min-width:0;min-height:58px;justify-content:center;gap:4px;padding:6px 3px;font-size:.72rem;font-weight:750;transition:background .18s,color .18s}
+.tabbar a .ico{display:grid;place-items:center;width:34px;height:29px;border-radius:11px;font-size:1.22rem;transition:transform .18s,background .18s}
+.tabbar a.active{background:transparent;color:var(--accent);box-shadow:none}
+.tabbar a.active .ico{background:var(--surface-2);transform:translateY(-2px);outline:1px solid var(--border)}
+.topbar{min-height:72px}
+.brand{font-weight:650;letter-spacing:-.02em}
+.brand-mark{width:42px;height:42px;display:grid;place-items:center;border-radius:14px}
+@media(max-width:600px){
+ .topbar{min-height:68px;padding:8px 12px;gap:9px}
+ .brand{font-size:.86rem;gap:6px}
+ .brand-mark{width:38px;height:38px;font-size:1rem}
+ .searchbox input{min-height:44px;padding-inline:14px;font-size:.88rem}
+ .icon-btn{min-width:42px;min-height:42px}
+ .tabbar a{min-height:56px;font-size:.68rem}
+ .tabbar a .ico{width:32px;height:28px}
+}
+@media(min-width:900px){
+ .sidenav{padding:18px 14px;gap:8px}
+ .sidenav a{min-height:50px;border:1px solid transparent;transition:background .18s,border-color .18s}
+ .sidenav a.active{background:var(--surface-2);border-color:var(--border);color:var(--accent);font-weight:850}
+}
