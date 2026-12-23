@@ -1,0 +1,35 @@
+/* Warm Brown Study — shared visual layer. Semantic status colors remain distinct. */
+html[data-theme="light"]{
+  color-scheme:light;
+  --bg:#f5efe7;--surface:#fffaf4;--surface-2:#eee3d6;
+  --text:#3b241b;--muted:#674d40;--faint:#765f50;--border:#dfcfbd;
+  --accent:#79513a;--accent-2:#bd906c;--on-accent:#fff;
+  --hero:linear-gradient(120deg,#3b241b,#79513a);
+  --shadow:0 3px 14px rgba(59,36,27,.08);
+  --shadow-lg:0 10px 28px rgba(59,36,27,.14);
+}
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#211712;--surface:#30221b;--surface-2:#402e24;
+  --text:#fff3e6;--muted:#ddc6b2;--faint:#c4a991;--border:#594235;
+  --accent:#bd906c;--accent-2:#e1b897;--on-accent:#2b1b13;
+  --hero:linear-gradient(120deg,#3b241b,#79513a);
+}
+html[data-theme="sepia"]{
+  --bg:#f1e5d5;--surface:#fff6e8;--surface-2:#e9d8c2;
+  --text:#3b241b;--muted:#674d40;--faint:#765f50;--border:#d7c1a8;
+  --accent:#79513a;--accent-2:#bd906c;--on-accent:#fff;
+  --hero:linear-gradient(120deg,#3b241b,#79513a);
+}
+:root{--radius-sm:12px;--radius:18px;--radius-lg:24px}
+.topbar{box-shadow:0 2px 12px rgba(59,36,27,.06)}
+.brand-mark{background:#3b241b;color:#fff}
+.searchbox input{border-color:var(--border)}
+.hero .btn.primary{color:#3b241b}
+.sidenav a.active,.tabbar a.active{box-shadow:inset 0 -2px 0 var(--accent-2)}
+.card,.stat,.lesson-row{border-color:var(--border)}
+.btn.primary:hover{filter:brightness(1.08)}
+@media(min-width:900px){
+ .sidenav{overflow-y:auto}
+ .sidenav a.active{box-shadow:inset -3px 0 0 var(--accent-2)}
+}
