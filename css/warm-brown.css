@@ -135,3 +135,22 @@ button:active,.btn:active{transform:translateY(1px)}
  .chips.hub-tabs{width:100%;border-radius:16px;overflow-x:auto;flex-wrap:nowrap}
  .hub-tabs .chip-btn{white-space:nowrap;flex:none}
 }
+
+/* Final brand-color normalization: override the previous experimental vivid theme. */
+body{background:var(--bg);background-attachment:initial}
+.hero,.subject-hero{background:var(--hero);background-size:auto;animation:none;box-shadow:var(--shadow-lg)}
+.hero h1{text-shadow:none}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);box-shadow:none}
+.hero .btn.primary{background:#fff8ef;color:#3b241b;border-color:#fff8ef}
+.brand-mark{background:#3b241b;box-shadow:none;color:#fff}
+.badge{background:var(--surface-2);color:var(--muted);border-color:var(--border)}
+.section-head h2::before{background:var(--accent-2)}
+.subject-card,.subject-hero{--sc:#79513a;--sc2:#bd906c}
+.subject-card{border-color:var(--border);background:var(--surface)}
+.subject-card:before{height:112px;width:112px;inset-inline: auto -28px;top:-38px;border-radius:50%;background:color-mix(in srgb,var(--accent-2) 13%,transparent)}
+.subject-card::after{content:none}
+.subject-card h3{color:var(--text)}
+.subject-card .progress>i{background:linear-gradient(90deg,#79513a,#bd906c)}
+.subject-card .chip:first-child{background:var(--surface-2);border-color:var(--border);color:var(--muted)}
+.subject-hero .btn.primary{color:#3b241b}
+html[data-theme="dark"] .subject-hero .btn.primary{color:#3b241b}
