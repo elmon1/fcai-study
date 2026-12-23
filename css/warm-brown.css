@@ -154,3 +154,16 @@ body{background:var(--bg);background-attachment:initial}
 .subject-card .chip:first-child{background:var(--surface-2);border-color:var(--border);color:var(--muted)}
 .subject-hero .btn.primary{color:#3b241b}
 html[data-theme="dark"] .subject-hero .btn.primary{color:#3b241b}
+
+
+/* Remove remaining vivid experimental accents so every surface follows the brown system. */
+.sidenav a.active,.tabbar a.active{background:var(--accent);color:var(--on-accent);box-shadow:inset 0 -2px 0 var(--accent-2)}
+@media(min-width:900px){.sidenav a.active{box-shadow:inset -3px 0 0 var(--accent-2)}}
+.chip-btn.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent);box-shadow:none}
+.aichat-fab{background:var(--accent);color:var(--on-accent);border:1px solid var(--border);box-shadow:var(--shadow-lg)}
+.aichat-msg.user{background:var(--accent);color:var(--on-accent)}
+.aichat-head{background:var(--surface-2);color:var(--text)}
+.flashcard{border-color:var(--border);background:var(--surface);box-shadow:var(--shadow)}
+.stat:nth-child(n){border-top-color:var(--accent-2)}
+.stat:nth-child(n) b{color:var(--accent)}
+.view .card,.view .stat,.view .lesson-row{animation:none}
