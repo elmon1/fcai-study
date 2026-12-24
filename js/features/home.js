@@ -99,7 +99,7 @@ export function renderHome(view, { subjects, catalog }) {
       <span class="eyebrow">مساحة مذاكرتك الشخصية</span>
       <p class="dashboard-date">${dateLabel}</p>
       <h1>${profile.name ? 'أهلاً ' + escapeHtml(profile.name) + ' 👋' : 'أهلاً بيك، جاهز تنجز؟ 👋'}</h1>
-      <p class="dashboard-lead">${next ? 'أقرب امتحان ليك <strong>' + escapeHtml(next.name) + '</strong>، فاضله <strong>' + daysUntil(next.examDate) + ' يوم</strong>.' : 'خطوة صغيرة كل يوم بتفرق. اختار هتبدأ منين النهارده.'}
+      <p class="dashboard-lead">${next ? (daysUntil(next.examDate) === 0 ? 'امتحان النهارده: <strong>' + escapeHtml(next.name) + '</strong>.' : 'أقرب امتحان ليك <strong>' + escapeHtml(next.name) + '</strong>، فاضله <strong>' + daysUntil(next.examDate) + ' يوم</strong>.') : 'خطوة صغيرة كل يوم بتفرق. اختار هتبدأ منين النهارده.'}
       ${streak ? ' <span class="streak-pill">🔥 ' + streak + ' يوم نشاط</span>' : ''}</p>
     </div>
     <div class="intro-mark" aria-hidden="true">✦</div>
