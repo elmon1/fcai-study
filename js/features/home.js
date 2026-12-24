@@ -105,13 +105,6 @@ export function renderHome(view, { subjects, catalog }) {
     <div class="intro-mark" aria-hidden="true">✦</div>
   </div>
 
-  <section class="dashboard-stats" aria-label="ملخص تقدمك">
-    <article class="dash-stat"><span class="dash-stat-icon">📚</span><strong>${totalDone}</strong><span>درس خلصته</span></article>
-    <article class="dash-stat"><span class="dash-stat-icon">🧠</span><strong>${due}</strong><span>بطاقة للمراجعة</span></article>
-    <article class="dash-stat"><span class="dash-stat-icon">⏱️</span><strong>${Math.round(time.focusTodayMin + time.quizTodayMin)}</strong><span>دقيقة مذاكرة اليوم</span></article>
-    <article class="dash-stat"><span class="dash-stat-icon">🎯</span><strong>${attempts.length}</strong><span>محاولة تدريب</span></article>
-  </section>
-
   <section class="hero dashboard-hero">
     <div class="hero-copy">
       <span class="hero-kicker">خطوتك الجاية</span>
@@ -126,6 +119,13 @@ export function renderHome(view, { subjects, catalog }) {
       <div class="ring" style="--progress:${completion}"><span>${completion}%</span></div>
       <small>إنجازك في الدروس</small>
     </div>
+  </section>
+
+  <section class="dashboard-stats" aria-label="ملخص تقدمك">
+    <article class="dash-stat"><span class="dash-stat-icon">📚</span><strong>${totalDone}</strong><span>درس خلصته</span></article>
+    <article class="dash-stat"><span class="dash-stat-icon">🧠</span><strong>${due}</strong><span>بطاقة للمراجعة</span></article>
+    <article class="dash-stat"><span class="dash-stat-icon">⏱️</span><strong>${Math.round(time.focusTodayMin + time.quizTodayMin)}</strong><span>دقيقة مذاكرة اليوم</span></article>
+    <article class="dash-stat"><span class="dash-stat-icon">🎯</span><strong>${attempts.length}</strong><span>محاولة تدريب</span></article>
   </section>
 
   <section class="quick-section">
