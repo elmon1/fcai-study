@@ -2,7 +2,7 @@
 // Network-first for navigation/JSON (never traps stale versions),
 // cache-first for same-origin static assets. Cross-origin requests
 // (Firestore, Drive, YouTube, CDNs) are never intercepted.
-const CACHE = 'fcai-root-premium-v6';
+const CACHE = 'fcai-root-premium-v7';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon.svg',
   './css/tokens.css', './css/base.css', './css/components.css', './css/features.css',
   './css/warm-brown.css', './css/tools.css', './css/lab.css', './css/extras.css', './js/main.js', './js/features/home.js',
