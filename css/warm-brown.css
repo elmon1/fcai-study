@@ -245,3 +245,26 @@ html[data-theme="dark"] .subject-hero .btn.primary{color:#3b241b}
  .sidenav a{min-height:50px;border:1px solid transparent;transition:background .18s,border-color .18s}
  .sidenav a.active{background:var(--surface-2);border-color:var(--border);color:var(--accent);font-weight:850}
 }
+
+/* Compact dashboard: keep the next action visible on small screens. */
+@media(max-width:700px){
+ .dashboard-intro{padding:0 0 10px}
+ .dashboard-intro h1{font-size:1.45rem;margin:3px 0;line-height:1.35}
+ .dashboard-date{font-size:.78rem}
+ .dashboard-lead{font-size:.86rem;line-height:1.6}
+ .intro-mark{display:none}
+ .dashboard-hero{margin:4px 0 14px;min-height:0;padding:18px 14px;display:flex;align-items:center;gap:8px}
+ .dashboard-hero h2{font-size:1.18rem}
+ .dashboard-hero p{font-size:.86rem;margin:4px 0 10px}
+ .dashboard-hero .row .btn{flex:0 1 auto;padding:8px 12px}
+ .hero-progress{display:grid;flex:0 0 62px;margin:0;gap:4px}
+ .hero-progress small{font-size:.65rem;text-align:center}
+ .ring{width:58px}.ring:before{inset:5px}
+ .dashboard-stats{gap:8px;margin:0 0 14px}
+ .dash-stat{grid-template-columns:auto 1fr;align-items:center;gap:2px 8px;padding:10px 12px;box-shadow:none}
+ .dash-stat-icon{grid-row:span 2}
+ .dash-stat strong{font-size:1.15rem}
+ .dash-stat>span:last-child{font-size:.72rem}
+ .quick-section,.recommend-section,.subjects-snapshot,.today-plan-section{margin:18px 0}
+ .quick-tile{min-height:92px;padding:12px;gap:3px;box-shadow:none}
+}
